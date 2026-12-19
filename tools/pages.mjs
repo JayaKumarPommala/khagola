@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } f
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { createKhagola } from '../khagola.mjs'
+import { organization } from './organization.mjs'
 
 const revision = process.argv[2] ?? 'local'
 assert(/^(local|[a-f0-9]{40})$/.test(revision), 'Expected a commit SHA')
@@ -49,6 +50,8 @@ assert(
 writeFileSync(loader, hosted)
 writeFileSync(join(dir, '.nojekyll'), '')
 writeFileSync(join(dir, 'revision.txt'), revision + '\n')
+
+organization(dir, revision)
 
 // Check the actual module copied to Pages with both wire formats.
 const app = await createKhagola(readFileSync(join(dir, 'kala.wasm')))

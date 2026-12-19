@@ -37,3 +37,11 @@ NODE_PATH="$PWD/build/qa/node_modules" CHROMIUM="$(command -v google-chrome)" no
 - A validation failure prevents the publisher from starting. Fix the first failing check and push again.
 - For a publication failure, compare the public revision with the source SHA in the run. A deployment can already be visible when a verification request fails. Inspect the Pages build and deployment run before retrying.
 - Rerun failed jobs for a transient build failure. For a regression, revert the offending source change on the engine branch and push the revert through the same checks. Avoid editing generated files to roll back.
+
+## VedicAstronomy
+
+[The organization site](https://vedicastronomy.github.io/) uses the same tested release as the project site. On every navigation the organization page reads the public revision from the project, loads the matching `vedic.js` module, and confirms that the revision embedded in the module agrees. This module bundles the chart UI, CSS, icons, adapter and WebAssembly. The city database is loaded on demand. The new address stays in the browser throughout. Look for the commit link in the footer.
+
+A push to `engine/astro-kalachakra` updates the shared release after validation. No cross-repository write token is used. The [organization workflow](https://github.com/VedicAstronomy/vedicastronomy.github.io/actions) publishes the loader and a standby copy of the app from the public `gh-pages` branch. Re-run it when changing the loader or refreshing that backup. When the project release is unavailable, inconsistent or takes over eight seconds, the page uses the bundled copy and labels its commit “Backup version”. Already open charts keep their version until reloaded.
+
+The organization site trusts the project site's published code. Protect write access to both repositories. No birth data is included in the revision or module requests. The default engine runs on the device. The browser tests simulate both remote release delivery and failure on all three screen sizes.

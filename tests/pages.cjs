@@ -125,6 +125,52 @@ async function check(browser, width) {
   console.log(width + 'px passed: chart, research, city search and asset loading')
   await page.close()
 }
+// Exercise the organization host without depending on the production site.
+// The remote and bundled paths must both calculate on the user's device.
+async function checkOrganization(browser, width) {
+  const page = await browser.newPage({
+    viewport: { width, height: 844 },
+    isMobile: width < 600,
+    hasTouch: width < 600,
+  })
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.setDefaultTimeout(12000)
+  let offline = false
+  const revision = (await readFile('build/khagola/revision.txt', 'utf8')).trim()
+  const sha = revision === 'local' ? 'a'.repeat(40) : revision
+  await page.route('https://jayakumarpommala.github.io/khagola/**', async (route) => {
+    if (offline) return route.abort()
+    const path = new URL(route.request().url()).pathname
+    assert(['/khagola/revision.txt', '/khagola/vedic.js', '/khagola/cities.json'].includes(path))
+    let body = await readFile('build' + path, 'utf8')
+    if (revision === 'local') body = body.replace('local', sha)
+    return route.fulfill({
+      body,
+      contentType: mime[extname(path)] || 'text/plain',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    })
+  })
+  for (const source of ['release', 'snapshot']) {
+    offline = source === 'snapshot'
+    await page.goto('http://127.0.0.1:' + server.address().port + '/khagola/organization.html')
+    await page.locator('#results').waitFor({ state: 'visible' })
+    assert.equal(await page.locator('html').getAttribute('data-source'), source)
+    assert.equal(await page.locator('html').getAttribute('data-revision'), offline ? revision : sha)
+    assert.equal(await page.locator('#wheel path').count(), 36)
+    assert.equal(await page.locator('#areas details').count(), 10)
+    assert.match(await page.locator('#engineStatus').innerText(), /Calculated locally/)
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await page.locator('#edit').click()
+    await page.locator('#city').fill('Bhubaneswar')
+    await page.locator('#matches button').first().click()
+    assert.match(await page.locator('#zone').innerText(), /Asia\/Kolkata/)
+    assert.deepEqual(errors, [])
+  }
+  console.log(width + 'px passed: VedicAstronomy release and local snapshot')
+  await page.close()
+}
+
 async function run() {
   await new Promise((resolve, reject) =>
     server.once('error', reject).listen(0, '127.0.0.1', resolve)
@@ -132,7 +178,10 @@ async function run() {
   linux = await startLinux('http://127.0.0.1:' + server.address().port)
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, headless: true })
   try {
-    for (const width of [1440, 390, 320]) await check(browser, width)
+    for (const width of [1440, 390, 320]) {
+      await check(browser, width)
+      await checkOrganization(browser, width)
+    }
   } finally {
     await browser.close()
   }

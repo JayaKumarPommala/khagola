@@ -140,7 +140,7 @@ jobs:
           for attempt in {1..50}; do
             if curl -fsSL --max-time 10 "${site}revision.txt?run=${GITHUB_RUN_ID}-$attempt" -o revision &&
                cmp -s staged/revision.txt revision; then
-              for path in index.html kala.wasm khagola.mjs local.js; do
+              for path in index.html kala.wasm khagola.mjs local.js vedic.js organization.html; do
                 curl -fsSL --retry 3 --max-time 30 "${site}${path}?v=${GITHUB_SHA}" -o fetched
                 cmp "staged/$path" fetched
               done
