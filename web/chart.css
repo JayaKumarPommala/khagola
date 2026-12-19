@@ -1,0 +1,118 @@
+body {
+  font: 16px system-ui;
+  background: #faf8f2;
+  color: #334155;
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+section {
+  background: white;
+  padding: 18px;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+label {
+  display: grid;
+  gap: 4px;
+}
+input,
+select,
+button {
+  padding: 8px;
+  font: inherit;
+}
+svg {
+  width: 100%;
+  max-width: 680px;
+  display: block;
+  margin: auto;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+button {
+  background: #dae8df;
+  color: #263e35;
+  border: 1px solid #aab8b0;
+}
+#kc {
+  border-top: 4px solid #367566;
+}
+#kc h2 {
+  margin: 0 0 8px;
+}
+#kc small {
+  display: block;
+  color: #53646b;
+  line-height: 1.55;
+}
+#kcgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+#kcgrid div {
+  background: #edf5f1;
+  border-radius: 9px;
+  padding: 13px;
+  overflow-wrap: anywhere;
+}
+#kcgrid strong {
+  display: block;
+  font-size: 1.17rem;
+  color: #174d43;
+  margin: 5px 0;
+}
+#kcread {
+  line-height: 1.55;
+  white-space: pre-line;
+}
+#kc select,
+#kc input {
+  min-width: 0;
+  max-width: 100%;
+}
+#kc details {
+  margin: 0.65rem 0;
+  padding: 0.75rem;
+  border-radius: 9px;
+  background: #f6f8f6;
+  overflow-wrap: anywhere;
+}
+#kc summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: #174d43;
+}
+#kc details div {
+  white-space: pre-line;
+  line-height: 1.6;
+  margin-top: 0.6rem;
+}
+#kc label {
+  margin-top: 10px;
+}
+#kctime button {
+  margin-top: 10px;
+}
+@media (max-width: 550px) {
+  body {
+    padding: 8px;
+  }
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  input,
+  select {
+    min-width: 0;
+  }
+}

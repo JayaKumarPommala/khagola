@@ -1,11 +1,73 @@
-# Khagola
+# Khagola · Astro-Kalachakra
 
-Khagola is a bit-oriented language and compiler project for astronomical calculations.
+Calculate Kālachakra Daśā periods, inspect a nine-graha chart, or decode sixteen divisional charts from a 20-byte response. The calculations and request rules live in [Khagola source](src). The offline application runs locally.
 
-## Engines
+[Quick start](#quick-start) · [Engine design](docs/architecture.md) · [Requests](docs/requests.md) · [Binary ABI](docs/ABI.md) · [V16/1](docs/v16.md) · [Testing and benchmarks](docs/verification.md) · [Development](CONTRIBUTING.md)
 
-| Engine | Source and documentation |
-| --- | --- |
-| Astro-Kalachakra | [engine/astro-kalachakra](https://github.com/JayaKumarPommala/khagola/tree/engine/astro-kalachakra) |
+## Quick start
 
-Each engine branch contains its own build instructions, examples, validation suite and performance notes.
+Use a Unix-like shell with GNU Make 4.3+, Node.js 20+ and a hosted C11 compiler. The regular build has no npm dependencies. Run from the repository root.
+
+```sh
+git clone --branch engine/astro-kalachakra --single-branch https://github.com/JayaKumarPommala/khagola.git
+cd khagola
+make
+printf '%s\n' '{"moon":30}' | build/kala
+build/kala < examples/birth.xml
+```
+
+The first response includes `"birth_pada":10`. The timing API displays one-based pādas. The corresponding zero-based absolute index in the compact protocol is 9.
+
+### Offline chart
+
+```sh
+make offline
+```
+
+Open **Khagola-Offline.html** in a browser with WebAssembly and BigInt support. The bundle embeds the chart, WebAssembly module, city list and icons. The sample loads locally. References to external publications open only when followed. For development, serve the repository root on a local HTTP server and open `/web/` after `make generate`.
+
+### Compact chart client
+
+```sh
+build/kala --vargas-v1 < examples/birth.json > build/chart.bin
+wc -c < build/chart.bin
+node examples/chart-client.mjs
+node examples/select.mjs
+```
+
+A successful chart contains 20 bytes. The default client computes only the requested fields from the packet. An optional lookup reader shares one index across all twelve signs. See [the encoding and status rules](docs/v16.md).
+
+## Choose a build
+
+| Target | Command | Output and dependencies |
+| --- | --- | --- |
+| Hosted CLI | `make` | `build/kala` uses the C runtime and math library. |
+| Direct WebAssembly | `make generate` | `generated/kernel.wasm`, `kala.wasm` and `varga.wasm`. Only Node.js is needed during generation. |
+| Native V16 library | `make client` | `build/libv16.so` on Linux. See [v16.h](runtime/v16.h). |
+| Offline app | `make offline` | One generated HTML file with the full WebAssembly engine. |
+| Linux x86-64 | `make native` | Static syscall executables for the pre-V16 application. See [native profile](native/x86_64/README.md). |
+
+Python is used for tests, fixture generation and comparison benchmarks. No production calculation requires Python. The portable compiler is implemented in JavaScript. It supports the language subset used here.
+
+For a CMake build with Node.js and CMake 3.16+ installed, run the following commands in a writable checkout.
+
+```sh
+cmake -S . -B out -DCMAKE_BUILD_TYPE=Release
+cmake --build out --config Release
+```
+
+CMake builds a static library and, on desktop targets, a CLI. The verified host is Linux x86-64. Cross-platform builds require their own SDK and target validation.
+
+## Verify a change
+
+```sh
+make test
+make verify-native
+make benchmark
+```
+
+The first command needs Python 3.11+ and Linux shared-library support. The second also requires Linux x86-64 and GNU binutils. The third measures the JS/WebAssembly client under Node.js. [Verification notes](docs/verification.md) explain the datasets, numerical tolerances, browser runner and profiling tools.
+
+## Scope and provenance
+
+This branch ports the [Astro-kalachakra project](https://github.com/JayaKumarPommala/Astro-kalachakra/tree/35e0b4c0462c659b4257946b32763fc9c23a01c6) into Khagola. The chart interface and Python comparison code derive from that project. [Data and icon credits](web/credits.txt) accompany the offline app. The rules implement a particular set of conventions. Agreement with the included reference establishes implementation compatibility. It does not authenticate a historical edition or measure physical ephemeris accuracy.

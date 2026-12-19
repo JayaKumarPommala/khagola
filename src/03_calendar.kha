@@ -1,0 +1,211 @@
+# Convert civil timestamps and offsets to the day counts used by both chart instants.
+# Gregorian day numbers and fixed-offset timestamps.
+map leap
+    -> ly ly 4 % not ly 100 % 0 ne ly 400 % not or and
+end
+
+fn monthlen
+    -> mm -> yy
+    mm 2 eq if
+        28 yy leap +
+    else
+        2773 mm 1 - shr 1 and 30 +
+    end
+end
+
+stage civilinit
+    0 -> year 0 -> month 0 -> day 0 -> clock 0 -> zone 0 -> timestamp
+end
+
+formula jdn
+    14 month - 12 / -> jan
+    year 4800 + jan - -> yrs
+    month jan 12 * + 3 - -> mos
+    day 153 mos * 2 + 5 / + yrs 365 * + yrs 4 / + yrs 100 / - yrs 400 / + 32045 -
+end
+
+map readn
+    -> nd 0 -> v
+    while nd do
+        timestamp peek digit require
+        v 10 * timestamp peek 48 - + -> v
+        timestamp 1 + -> timestamp nd 1 - -> nd
+    end
+    v
+end
+
+sink sep
+    timestamp peek eq require timestamp 1 + -> timestamp
+end
+
+formula hm
+    2 readn -> hh 58 sep 2 readn -> mi
+    hh 24 lt mi 60 lt and require hh 60 * mi +
+end
+
+sink instant
+    -> timestamp timestamp require
+    4 readn -> year 45 sep 2 readn -> month 45 sep 2 readn -> day
+    year 1 ge month 1 ge and month 12 le and require
+    day 1 ge day year month monthlen le and require
+    0 -> clock 0 -> zone 0 -> explicit
+    timestamp peek if
+        84 sep hm 60 * -> clock
+        timestamp peek 58 eq if
+            58 sep 2 readn -> sec sec 60 lt require clock sec + -> clock
+        end
+        timestamp peek if
+            1 -> explicit
+            timestamp peek 90 eq if
+                90 sep
+            else
+                timestamp peek 45 eq -> west
+                west if
+                    45
+                else
+                    43
+                end
+                sep hm 60 * -> zone
+                zone 50400 le require west if
+                    0 zone - -> zone
+                end
+            end
+        end
+    end
+    timestamp peek not require
+    jdn 86400 * clock + -> local
+end
+
+stage birthtime
+    "birth" arg instant
+    year -> by month -> bm day -> bd clock -> bc zone -> bz local -> birth
+    local zone - -> utc
+end
+
+map anniversary
+    by + -> year bm -> month bd -> day
+    jdn 86400 * bc +
+end
+
+stage selectedtime
+    explicit require "selected" arg instant explicit require zone bz eq require
+    local -> selected local birth ge require
+    year by - -> age
+    age anniversary selected gt if
+        age 1 - -> age
+    end
+    age 120 lt require
+end
+
+sink datepart
+    32044 + -> da da 4 * 3 + 146097 / -> db
+    da 146097 db * 4 / - -> dc
+    dc 4 * 3 + 1461 / -> dd
+    dc 1461 dd * 4 / - -> de
+    de 5 * 2 + 153 / -> dm
+    db 100 * dd + 4800 - dm 10 / + -> yr
+    yr 0 gt yr 10000 lt and require
+    yr 4 padded 45 byte dm 3 + 12 dm 10 / * - 2 padded 45 byte
+    de 153 dm * 2 + 5 / - 1 + 2 padded
+end
+
+sink stamp
+    -> instantsec beginstr instantsec 86400 / datepart 84 byte
+    instantsec 3600 / 24 % 2 padded 58 byte instantsec 60 / 60 % 2 padded 58 byte instantsec 60 % 2
+    padded
+    bz 0 lt if
+        45
+    else
+        43
+    end
+    byte bz magnitude 3600 / 2 padded 58 byte bz magnitude 60 / 60 % 2 padded endstr
+end
+
+# Exact mixed rational endpoint = whole + part/scale - consumed.
+stage boundsinit
+    0 -> whole 0 -> part 1 -> scale 0 -> seconds
+end
+
+stage endpoint
+    4 result scale gcd -> common
+    4 result common / -> m scale common / -> b
+    scale m * -> den
+    whole den * part m * + 3 result b * - -> num reduce
+end
+
+formula secondsfloor
+    num den / seconds * num den % seconds den muldiv +
+end
+
+formula stampvalue
+    secondsfloor num den % seconds den mulrem 0 ne + birth +
+end
+
+stage precision
+    "fraction_digits" arg -> meta
+    meta if
+        "birth" arg require 5 get not require
+        meta integer -> places places 0 ge places 18 le and require
+        2 -> gran
+        while places do
+            gran 10 * -> gran places 1 - -> places
+        end
+        0 result 1 - -> bp
+        bp 3 and bp 12 / 1 and 3 * xor -> rowid
+        rowid not if
+            100
+        else
+            rowid 1 eq if
+                85
+            else
+                rowid 2 eq if
+                    83
+                else
+                    86
+                end
+            end
+        end
+        -> span
+        span seconds * -> weight
+    end
+end
+
+sink showdate
+    beginstr datepart endstr
+end
+
+stage project
+    birth 4 get 5 eq bc * - -> origin0 origin0 secondsfloor + -> middle
+    middle 86400 / -> nominal
+    meta if
+        num den % seconds den mulrem -> tail
+        origin0 whole seconds * + part seconds scale muldiv + -> clamp
+        middle weight gran / - tail den weight gran % gran below - clamp weight - max 86400 / -> early
+        middle weight gran / + tail den gran weight gran % - gran below not + clamp min 86400 / -> late
+        object "nominal" title nominal showdate "earliest" title early showdate "latest" title late
+        showdate
+        "date" title early late eq if
+            early showdate
+        else
+            null
+        end
+        "ambiguous" early late ne boolean endobj
+    else
+        nominal showdate
+    end
+end
+
+sink majorpoint
+    result -> whole 0 -> part 1 -> scale endpoint
+end
+
+sink childpoint
+    -> ci 15 result -> whole ci result -> part
+    ci 24 - 5 / 5 * 28 + result -> scale endpoint
+end
+
+stage projected
+    "projected_dates" obj
+    "major" arr 15 majorpoint project 16 majorpoint project endarr
+    "minor" arr 26 childpoint project 27 childpoint project endarr endobj
+end

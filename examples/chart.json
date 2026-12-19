@@ -1,0 +1,15 @@
+{
+  "positions": {
+    "Sun": 0,
+    "Moon": "110/3",
+    "Mars": 61,
+    "Mercury": 10,
+    "Jupiter": 133,
+    "Venus": 12,
+    "Saturn": 345,
+    "Rahu": 260,
+    "Ketu": 80
+  },
+  "lagna": 4,
+  "elapsed": 86
+}

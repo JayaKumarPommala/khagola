@@ -1,0 +1,16 @@
+build/
+out/
+results/
+generated/
+!bench/old/generated/
+!bench/old/generated/varga.h
+__pycache__/
+*.py[cod]
+*.o
+*.so
+*.su
+node_modules/
+Khagola-Offline.html
+Khagola-Browser-Benchmark.html
+native/x86_64/src/
+native/x86_64/web/cities.json

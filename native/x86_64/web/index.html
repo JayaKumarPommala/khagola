@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kālachakra Daśā · Your life cycle</title>
+  <meta
+    name="description"
+    content="Explore your Kālachakra Daśā periods and Sudarshana Chakra year. Calculate a birth chart on your device and inspect the Sanskrit sources."
+  />
+  <link rel="stylesheet" href="chart.css" />
+  <link rel="stylesheet" href="personal.css" />
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="42" height="42" viewBox="-22 -22 44 44" id="lotus"></svg>
+          Kālachakra
+        </div>
+        <nav>
+          <button id="homeBtn" aria-pressed="true">Personal</button>
+          <button id="labBtn" aria-pressed="false">Research</button>
+        </nav>
+        <button id="edit">
+          <img src="icons/pencil.svg" />
+          Birth details
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="personal">
+        <div class="intro">
+          <div>
+            <h1>Your life cycle</h1>
+            <div id="profile"></div>
+          </div>
+          <div class="when">
+            <button id="today">Today</button>
+            <input type="date" aria-label="View chart on date" id="day" />
+          </div>
+        </div>
+        <div id="message" role="status">Preparing the example chart on this device…</div>
+        <div id="results" hidden>
+          <article>
+            <div class="story">
+              <div class="eyebrow" id="phase"></div>
+              <h2 id="headline"></h2>
+              <p id="reflection"></p>
+              <div id="periods"></div>
+            </div>
+            <svg id="dial" viewBox="-175 -175 350 350" role="img" aria-label="Annual cycle"></svg>
+          </article>
+          <h2>What the chart suggests</h2>
+          <p id="windowNote"></p>
+          <div id="readingCards"></div>
+          <div class="columns">
+            <div>
+              <h2>Life areas</h2>
+              <p class="guide">
+                Open a topic for its chart evidence, Sanskrit and next annual window. Dates mark
+                periods of emphasis, not event dates. Conflicting signs stay mixed.
+              </p>
+              <div class="panel" id="areas"></div>
+            </div>
+            <div>
+              <h2>Your timeline</h2>
+              <div class="panel">
+                <div id="ranges">
+                  <button>30 days</button>
+                  <button>1 year</button>
+                  <button>12 years</button>
+                  <button>Lifetime</button>
+                </div>
+                <div id="events"></div>
+              </div>
+            </div>
+          </div>
+          <details class="panel fineBox">
+            <summary>Finer periods · experimental</summary>
+            <p>
+              Calculated ranges only. The consulted texts do not establish event readings at these
+              three levels for this sign sequence.
+            </p>
+            <div id="finer"></div>
+          </details>
+          <h2>Inside your birth chart</h2>
+          <div id="anchors" class="panel"></div>
+          <section id="audit" aria-labelledby="auditHeading">
+            <h2 id="auditHeading">How the readings were checked</h2>
+            <p>
+              Verse numbers follow the Sanskrit Documents text of Bṛhat Parāśara Horā Śāstra (BPHS).
+              Each reading links to its Sanskrit basis. English summaries are interpretations. The
+              available evidence supports a comparison of editions, not a reconstruction of the
+              original manuscript.
+            </p>
+            <details>
+              <summary>Birth chart · what each rule can establish</summary>
+              <p>
+                <a
+                  href="https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par1120.html"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  BPHS 11.2–13
+                </a>
+                assigns topics to houses. It does not give the date, likelihood or outcome of a
+                specific event. An unmatched condition leaves the outcome open.
+              </p>
+              <dl>
+                <dt>Resources and gains · 13.1–2, 22.2</dt>
+                <dd>
+                  The second ruler in the second, an angle or a trine favours resources. Houses 6, 8
+                  and 12 indicate pressure. The eleventh ruler in the eleventh, an angle or a trine
+                  favours gains. Neither rule specifies a salary, a source of income or payment
+                  instalments.
+                </dd>
+                <dt>Home and vehicles · 15.3</dt>
+                <dd>
+                  The Sanskrit reads the fourth ruler. Its own sign, own navāṃśa or exaltation
+                  supports domestic comfort. One English transcription says fifth. The Sanskrit
+                  wording and chapter context favour the fourth. No purchase date follows.
+                </dd>
+                <dt>Children and learning · 11.6, 16.1–2</dt>
+                <dd>
+                  Education and children share the fifth. The opening placement clause in chapter 16
+                  differs in the transcripts and Santhanam’s translation. The disputed clause is
+                  excluded from the decision. There is no inference about fertility, birth date or
+                  exam marks.
+                </dd>
+                <dt>Marriage · 18.1, 46.143–144</dt>
+                <dd>
+                  The seventh ruler in its own or exaltation sign supports marital happiness. A
+                  seventh-house period can highlight marriage. Neither result specifies a wedding
+                  date or a negotiating partner.
+                </dd>
+                <dt>Work · 21.2, 8, 14, 18</dt>
+                <dd>
+                  Own sign alone does not prove strength. Verse 8 requires an exalted tenth ruler
+                  with Jupiter and the ninth ruler in the tenth. Verse 14 concerns actions, so job
+                  security is left open. For verse 18, the tenth from the tenth is house 7. The
+                  debilitated career ruler and adverse occupants in both houses are required.
+                  Obstacles do not imply dismissal.
+                </dd>
+                <dt>Expenses and travel · 23.1–2, 11</dt>
+                <dd>
+                  Constructive spending differs from reduced spending. For 23.1–2 the app tests the
+                  narrower conjunction of conditions. For 23.11 it conservatively checks adverse
+                  company and aspect for both the twelfth and its ruler. This is a sufficient test
+                  used here. Movement between regions does not prove emigration.
+                </dd>
+              </dl>
+              <p>
+                <a
+                  href="https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par2130.html"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Chapters 21–23 in Sanskrit ↗
+                </a>
+              </p>
+            </details>
+            <details>
+              <summary>Annual and long periods · how conflicting indications are handled</summary>
+              <p>
+                <b>Annual cycle.</b>
+                BPHS 74.8–14 distinguishes occupants, aspects and the ruler of an empty, unaspected
+                house. The app follows 74.19–22 for coincident anchors and annual progression.
+                Comparing a single active sign across the three circles is an implementation choice.
+                Santhanam’s worked examples and Mishra’s notes include other strength checks. The
+                counts shown here are preliminary under 74.15–17 and 27–28.
+              </p>
+              <p>
+                <b>Mahādaśā.</b>
+                BPHS 46.129–154 treats the twelve houses separately. Opposing sign and occupant
+                indications are mixed. The app estimates sign quality from its ruler. A favourable
+                sign in house 6 has a mixed reading. In houses 8 and 12 a warning is softened. An
+                adverse sign in houses 7, 9 and 11 reduces a benefit, while in house 10 the result
+                is mixed. Reduced benefit is not a reversal or a probability.
+              </p>
+              <p>
+                <b>Disagreements.</b>
+                House readings and annual counts are kept distinct. Opposed indications stay mixed.
+                Coincident dates show a shared sign only. There is no classical vote weighting in
+                the summary. For example, BPHS 49.7 and 65.2 disagree about Virgo in the Aries
+                division. Neither alternative is used as an event forecast. Research tables
+                reproduce competing motifs for comparison.
+              </p>
+              <p>
+                <a
+                  href="https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par7180.html"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Chapter 74 ↗
+                </a>
+                ·
+                <a
+                  href="https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par4650.html"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Chapters 46 and 49 ↗
+                </a>
+                ·
+                <a
+                  href="https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par6170.html"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Chapter 65 ↗
+                </a>
+              </p>
+            </details>
+            <details>
+              <summary>How the periods are ordered and what the texts support</summary>
+              <p>
+                <b>Which order does this chart use?</b>
+                The default Mahādaśā continues within the same direction. After the fourth pāda it
+                switches to the other four-row pattern. BPHS 46.91–95 sets out the nine signs and
+                their starting point. The switch follows P. V. R. Narasimha Rao’s rule 4 and remains
+                an interpretive choice.
+              </p>
+              <p>
+                <b>Antardaśā stays in one row.</b>
+                Begin at the active sign’s position and wrap from position nine to one. BPHS 51.1–2
+                supports starting with the period ruler.
+                <a
+                  href="https://ignca.gov.in/Asi_data/6945.pdf#page=285"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Phaladīpikā 22.13–14 ↗
+                </a>
+                supports using the order and total of one formula. The Subodhinī edition shows the
+                wrap in both directions. In the forward 100-year row Sagittarius is followed by
+                Aries within its subperiods. In reverse, Aries is followed by Sagittarius. See
+                <a
+                  href="https://sa.wikisource.org/wiki/पृष्ठम्:श्रीमद्बृहत्पाराशरहोराशास्त्रम्_(सुबोधिनीटीकासहितम्).pdf/३८६"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  scan 386 ↗
+                </a>
+                and
+                <a
+                  href="https://sa.wikisource.org/wiki/पृष्ठम्:श्रीमद्बृहत्पाराशरहोराशास्त्रम्_(सुबोधिनीटीकासहितम्).pdf/४१६"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  scan 416 ↗
+                </a>
+                . Rao’s rule 5 instead crosses into the next row.
+              </p>
+              <p>
+                <a
+                  href="https://github.com/JayaKumarPommala/Astro-kalachakra/blob/main/docs/continuation.md"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Compare both orders and the Sanskrit evidence ↗
+                </a>
+              </p>
+              <p>
+                <b>Antardaśā.</b>
+                Santhanam’s chapter 51 notes, printed page 625, and Mishra’s Kālachakra example
+                divide a parent sign period by its row total after multiplying by the child sign
+                years. Aries in Aries is 7 × 7 ÷ 100 = 0.49 daśā years. This example establishes the
+                proportion. It does not prove every boundary transition.
+              </p>
+              <p>
+                BPHS 64.56–58 permits a friendship qualification. The app examines the short ruler’s
+                natural relationship toward the long ruler. The verse does not settle all ways of
+                measuring friendship. A neutral or identical ruler yields no directional verdict
+                under this rule. The reverse sequence has no automatic transfer of individual
+                forward examples.
+              </p>
+              <p>
+                <a
+                  href="https://astrofoxx.wordpress.com/wp-content/uploads/2018/11/jataka-parijata-vol-3.pdf#page=297"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Jātaka Pārijāta 17.107–111 ↗
+                </a>
+                gives additional evidence for the durations below. The order of the nine signs at
+                these depths remains a modeling choice.
+              </p>
+              <dl>
+                <dt>Pratyantardaśā · 17.109</dt>
+                <dd>
+                  Divide the subperiod proportionally using the years of the selected sign and the
+                  total for this pāda.
+                </dd>
+                <dt>Sūkṣma · 17.110</dt>
+                <dd>
+                  The printed translation explicitly includes Kālachakra. It uses the appropriate
+                  cycle total, which can differ from the 120-year planetary example in BPHS 62.1.
+                </dd>
+                <dt>Prāṇa · 17.111 and BPHS 63.1</dt>
+                <dd>
+                  The first gives a general proportion. The second describes a planetary period.
+                  Using the nine signs at this fifth level remains experimental.
+                </dd>
+              </dl>
+              <p>
+                These three intervals show timing only. The texts reviewed give no explicit
+                Kālachakra event table for these levels. The friendship rule stops at Antardaśā.
+              </p>
+              <p>
+                <a
+                  href="https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par5160.html"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Chapter 51 ↗
+                </a>
+                ·
+                <a
+                  href="https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par6170.html"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Chapters 61–64 ↗
+                </a>
+              </p>
+            </details>
+            <details>
+              <summary>Manuscripts, editions and commentary consulted</summary>
+              <p>
+                <a
+                  href="https://samhitadev.iicdelhi.in/manuscripts/brhatparasarahorasastra-ms-coll-390item-1806"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  University of Pennsylvania, Ms. Coll. 390, item 1806 ↗
+                </a>
+                · SAMHiTA dates this copy to 1700–1850. Its record and preview were inspected. The
+                relevant folios could not be established. No reading is marked
+                manuscript-authenticated.
+              </p>
+              <p>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  href="https://www.paruluniversity.ac.in/wp-content/uploads/2025/12/Parashara_Hora_Shastra.pdf"
+                >
+                  Maharishi University Sanskrit edition ↗
+                </a>
+                · Comparison for selected house rules and chapter 46. OCR differences are not
+                evidence of a manuscript variant.
+              </p>
+              <p>
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  href="https://sourcelibrary.org/book/the-great-compendium-of-astrology-by-parashara-latter-ed"
+                >
+                  Khemraj edition, 1926 ↗
+                </a>
+                · Contents checked for numbering only. Its first section lists Sudarshana as chapter
+                51. In the linked Sanskrit Documents text, it is chapter 74.
+              </p>
+              <p>
+                <a
+                  href="https://www.scribd.com/doc/133113539/BRIHAT-PARASHARA-HORA-SHASTRA-Vol-1-En-gI-isht-rans-I-a-tion-c-ommenlary-annotation-and-editing-by-R-SANTHANAM"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  R. Santhanam, volume I ↗
+                </a>
+                ·
+                <a
+                  href="https://www.scribd.com/document/623154606/Jyotish-BPHS-Santhanam-Vol-2"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Volume II ↗
+                </a>
+                ·
+                <a
+                  href="https://sanjayrath.com/wp-content/uploads/BPHS-BJC2.pdf#page=42"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Worked example ↗
+                </a>
+                ·
+                <a
+                  href="https://www.scribd.com/document/944175445/Brihat-Parashar-Hora-Shastra-Suresh-Chandra-Mishra-text"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Suresh Chandra Mishra, Hindi explanation ↗
+                </a>
+                . These are modern interpretive sources accessed through scans or OCR. No early
+                commentary was authenticated for all these passages.
+              </p>
+            </details>
+          </section>
+          <details class="notes">
+            <summary>How to read this chart</summary>
+            <p>
+              The annual theme follows the highlighted house in the rising sign circle. The Moon and
+              Sun give two further perspectives in Research. The long and short periods follow a
+              separate Kālachakra clock. Dates use your birth time offset throughout. Each birthday
+              starts a new annual theme.
+            </p>
+            <p>
+              Life areas compare the birth chart with active annual and long periods. A period match
+              means its sign falls in the same house as the annual focus. This comparison is an app
+              convention. Subperiod friendship is shown as separate context. We leave opposing
+              indications mixed without inventing a strength ranking. The forecast cards show the
+              timing separately. BPHS refers to Bṛhat Parāśara Horā Śāstra. Sanskrit excerpts link
+              to the Sanskrit Documents transcription. The English forecasts are modern
+              applications, not literal translations. Planet counts are provisional. BPHS 74.15–17
+              and 27–28 also call for strength and Aṣṭakavarga comparisons, which are not resolved
+              in these summaries. A lifetime view covers the model’s 120 years and says nothing
+              about lifespan.
+            </p>
+            <p id="convention"></p>
+          </details>
+        </div>
+      </div>
+      <div id="research" hidden>
+        <h1>Sudarshana Chakra · SC-I01 Integrated</h1>
+        <p id="engineStatus" role="status">Loading the calculation engine…</p>
+        <p>
+          Local Khagola calculation. Standard chart profile only. The optional BPHS pending modules
+          are unavailable. No live sky data. Lagna uses the injected reference offset. Five
+          planetary corrections and classical Lagna remain unvalidated.
+        </p>
+        <section>
+          <form id="f">
+            <label>
+              Birth ISO date with offset
+              <input name="birth" value="1996-07-14T08:15:00+05:30" required />
+            </label>
+            <label>
+              Selected ISO date with offset
+              <input name="selected" value="2026-12-08T12:00:00+05:30" required />
+            </label>
+            <label>
+              Latitude
+              <input name="latitude" type="number" step="any" value="20.296" required />
+            </label>
+            <label>
+              Longitude
+              <input name="longitude" type="number" step="any" value="85.824" required />
+            </label>
+            <label>
+              Ayanāṃśa
+              <select id="frameChoice">
+                <option value="lahiri">Automatic · mean Lahiri</option>
+                <option value="manual">Manual reference offset</option>
+              </select>
+            </label>
+            <label id="manualFrame">
+              Reference frame offset (degrees)
+              <input name="offset" type="number" step="any" value="24" required />
+            </label>
+            <small id="frameValue"></small>
+            <label>
+              Venus apogee profile
+              <select name="variant">
+                <option>535</option>
+                <option>635</option>
+              </select>
+            </label>
+            <label>
+              Partner Moon longitude (optional)
+              <input name="partner_moon" type="number" min="0" max="359.999999" step="any" />
+            </label>
+            <label>
+              Chart role for matching
+              <select name="matching_role">
+                <option value="bride">Bride</option>
+                <option value="groom">Groom</option>
+              </select>
+            </label>
+            <label>
+              Supplied sunrise (optional)
+              <input name="sunrise" type="time" />
+            </label>
+            <label>
+              Supplied sunset (optional)
+              <input name="sunset" type="time" />
+            </label>
+            <button>Calculate</button>
+          </form>
+          <p id="err" role="alert"></p>
+        </section>
+        <section>
+          <label>
+            Life year
+            <span id="yr"></span>
+            <input id="slider" type="range" min="1" max="120" value="1" />
+          </label>
+          <p id="preview_status"></p>
+          <button id="sync" type="button">Recalculate selected date at preview year</button>
+          <label>
+            Mode
+            <select id="mode">
+              <option value="sign">Common sign</option>
+              <option value="house">Same house</option>
+            </select>
+          </label>
+          <label>
+            Grahas
+            <select id="display">
+              <option value="natal">Natal</option>
+              <option value="transit">Transit</option>
+              <option value="both">Both</option>
+            </select>
+          </label>
+          <svg id="wheel" viewBox="0 0 600 600"></svg>
+          <p>Inner: Lagna · Middle: Chandra · Outer: Surya · Gold: active sector</p>
+          <pre id="reading"></pre>
+        </section>
+        <section>
+          <h2>Selected life-area evidence</h2>
+          <div id="themes"></div>
+        </section>
+        <section id="kc">
+          <h2>Kālachakra Daśā</h2>
+          <small id="kcdate"></small>
+          <label>
+            Calculation method
+            <select name="kala_policy" form="f" id="kcp">
+              <option value="zodiac">Next zodiac pāda</option>
+              <option value="tutorial">Tutorial · Family, 360 days, natal anchors</option>
+              <option value="triad">Stay in the triad</option>
+              <option value="family" selected>Alternate families</option>
+              <option value="star">Stay in the birth star</option>
+              <option value="repeat">Repeat the row</option>
+            </select>
+          </label>
+          <label>
+            Birth balance
+            <select id="kcb">
+              <option value="angular">Moon longitude · 200 arcminutes</option>
+              <option value="mean15">Time · mean 15 ghaṭikās</option>
+              <option value="actual">Time · actual quarter</option>
+            </select>
+          </label>
+          <div id="kctime" hidden>
+            <small>
+              Enter elapsed and total time for the entire birth star in ghaṭikās. Use decimals or
+              fractions. The quarter must match the Moon.
+            </small>
+            <label>
+              Elapsed
+              <input id="kcel" placeholder="58.25" />
+            </label>
+            <label>
+              Total
+              <input id="kctotal" placeholder="3571/60" />
+            </label>
+            <button id="kcapply" type="button">Apply times</button>
+          </div>
+          <div id="kcgrid"></div>
+          <div id="kcread" aria-live="polite"></div>
+          <section id="kccompare">
+            <details open>
+              <summary>After the ninth sign</summary>
+              <div id="kcnxt"></div>
+              <p>
+                Family continuation follows Rao’s rule 4. BPHS 46.91–95 does not specify a unique
+                wrap.
+              </p>
+            </details>
+            <details>
+              <summary>Nine Antardaśās in this Mahādaśā</summary>
+              <p id="kcorder"></p>
+              <p>
+                Start at the active major position and wrap within the same row. Each duration
+                equals the major period multiplied by the sign’s years and divided by the row total.
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  href="https://github.com/JayaKumarPommala/Astro-kalachakra/blob/main/docs/continuation.md"
+                >
+                  Why this order? ↗
+                </a>
+              </p>
+            </details>
+            <details>
+              <summary>Three finer periods · timing only</summary>
+              <div id="kcfine"></div>
+            </details>
+            <details>
+              <summary>Source comparisons and uncertainties</summary>
+              <div id="kctable"></div>
+            </details>
+            <details>
+              <summary>Directions, anchors and natal yogas</summary>
+              <div id="kcctx"></div>
+            </details>
+          </section>
+          <small>
+            Traditional interpretations. Dates use the birth clock and fixed offset. Tutorial counts
+            days from midnight. Exact boundaries determine the selected period. The annual preview
+            does not move these periods. Recalculate to change the date.
+          </small>
+        </section>
+        <section>
+          <h2>Module results</h2>
+          <p>Expand each result for full evidence and source profiles.</p>
+          <div id="details"></div>
+          <button id="export" type="button">Export calculation JSON</button>
+        </section>
+      </div>
+      <footer>
+        Traditional astrology. Outcomes are uncertain. The rising sign and five planetary
+        corrections are experimental.
+        <a href="credits.txt" target="_blank">Data & credits</a>
+        · 0.53
+      </footer>
+    </main>
+    <dialog id="modal">
+      <form id="entry">
+        <div class="bar">
+          <h2>Birth details</h2>
+          <button type="button" id="closeBtn" aria-label="Close"><img src="icons/x.svg" /></button>
+        </div>
+        <label>
+          Birth date
+          <input required type="date" id="dob" />
+        </label>
+        <label>
+          Local birth time
+          <input required type="time" id="tob" step="1" />
+        </label>
+        <label>
+          Birthplace
+          <input required id="city" placeholder="Search for a city" autocomplete="off" />
+        </label>
+        <div id="matches"></div>
+        <div id="zone"></div>
+        <details id="custom">
+          <summary>City missing or time different?</summary>
+          <label>
+            Latitude
+            <input type="number" step="any" min="-90" max="90" id="lat" />
+          </label>
+          <label>
+            Longitude
+            <input type="number" step="any" min="-180" max="180" id="lon" />
+          </label>
+          <label>
+            UTC offset at birth
+            <input placeholder="+05:30" id="utc" />
+          </label>
+        </details>
+        <p id="warning" role="alert"></p>
+        <button id="save">Show my chart</button>
+        <small>
+          Birth details are processed by the local Khagola executable. Refreshing restores the
+          sample.
+        </small>
+      </form>
+    </dialog>
+    <footer class="wrap" style="padding: 1rem 0 2rem">
+      <a href="https://github.com/JayaKumarPommala/Astro-kalachakra">Source code</a>
+      ·
+      <a href="credits.txt">Credits</a>
+    </footer>
+    <script src="local.js"></script>
+    <script src="chart.js"></script>
+    <script src="ayanamsa.js"></script>
+    <script src="predictions.js"></script>
+    <script src="forecast.js"></script>
+    <script src="personal.js"></script>
+  </body>
+</html>

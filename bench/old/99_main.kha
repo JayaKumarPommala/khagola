@@ -1,0 +1,17 @@
+# Separate binary endpoint. Existing JSON and XML responses stay unchanged.
+stage vxchart
+    born supplied not and require
+    0 -> vout
+    while vout 10 lt do
+        vout 9 eq if lagna else vout nat end
+        504 * 1000000000 / vxpoint -> vpacket
+        vpacket 255 and byte vpacket 8 shr byte vout 1 + -> vout
+    end
+    20 257 set
+end
+engine
+    init parse schema civilinit boundsinit motioninit chartinit options chartinput
+    memory 3900 + peek if vxchart else
+        begin born supplied not and if overview else periods end finish
+    end
+end

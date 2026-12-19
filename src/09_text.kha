@@ -1,0 +1,249 @@
+# Preserve source labels verbatim so an interpretation can be traced to its rule.
+# R3–R6. Static tables transcribed from the project edition.
+formula placement
+    "initiative|scholarship|resources|family|recognition|rivalry|partnership|scholarship|devotion|career|gains|spending|family|resources|courage|property|earnings|rivalry|profession|property|diligence|recognition|gains|spending|initiative|effort|siblings|resources|family|rivalry|service|employment|partnership|earnings|commerce|spending|property|resources|charity|administration|earnings|independence|education|comforts|devotion|recognition|charity|comforts|education|resources|siblings|learning|friendship|family|service|family|authorship|recognition|authorship|family|recognition|communication|rivalry|resources|finances|kinship|recognition|rivalry|commerce|communication|gains|spending|skills|resources|family|integrity|resources|conflict|skills|partnership|enterprise|devotion|resources|spending|beliefs|resources|siblings|property|resources|competition|business|longevity|beliefs|livelihood|resources|spending|recognition|scholarship|siblings|property|learning|rivalry|partnership|resources|fortune|leadership|gains|hospitality|learning and recognition|resources and recognition|initiative and communication|property and family duties|learning and resources|competition and financial constraints|partnership and communication|interruption of activity|standing and resources|skill and integrity|resources and satisfaction|expenses and concerns|gains|resources|skills|property|education|travel|partnership|setbacks|recognition|standing|gains|charity|spending|speech|siblings|property|pilgrimage|conflict|spending|gains|relationships|expenditure|resources|expenditure"
+end
+
+formula careerurl
+    "https://divyachadhava.com/en/sanatan-sahitya/bphs-chapter-24-effects-of-the-bhava-lords"
+end
+
+map trans
+    190 + get 30000000000 /
+end
+
+stage r3
+    "r3_classical" obj "functional" obj
+    "source"
+    "BPHS 34.19–22|BPHS 34.23–24|BPHS 34.25–26|BPHS 34.27–28|BPHS 34.29–30|BPHS 34.31–32|BPHS 34.33–34|BPHS 34.35–36|BPHS 34.37–38|BPHS 34.39–40|BPHS 34.41–42|BPHS 34.43–44"
+    0 anchor pick text
+    "profile" "explicit labels only; association qualifications and other editions pending" text
+    "classification" obj 0 -> i3
+    while i3 7 lt do
+        i3 graha "unspecified|support|challenge|neutral|contextual"
+        "104212212022212020210011212010121220221210202123101321221010320322121002242112112022" 0
+        anchor 7 * i3 + + peek 48 - pick text
+        i3 1 + -> i3
+    end
+    endobj endobj
+    "vedha" obj "profile"
+    "Phaladipika 26.3–8, seven visible grahas only; Venus ordering as in Sastri OCR, unresolved alternate ordering"
+    text
+    "results" obj 0 -> i3
+    while i3 7 lt do
+        i3 graha obj i3 trans 1 pos house -> h3 "house" h3 numeric
+        "00900<00045050900<20048000<0090000500503090108<00<004030:080871:9005;03600<009000050" i3 12
+        * h3 1 - + + peek 48 - -> v3
+        "vedha_house" title v3 if
+            v3 int
+        else
+            null
+        end
+        0 -> blockers 0 -> j3
+        while j3 7 lt do
+            j3 i3 ne j3 "6391990" i3 + peek 48 - ne and j3 trans 1 pos house v3 eq and if
+                blockers j3 bit or -> blockers
+            end
+            j3 1 + -> j3
+        end
+        "blockers" title blockers masknames "status" v3 not if
+            "not_listed"
+        else
+            blockers if
+                "obstructed"
+            else
+                "unobstructed"
+            end
+        end
+        text
+        endobj i3 1 + -> i3
+    end
+    endobj endobj
+    "moolatrikona" obj 0 -> i3
+    while i3 7 lt do
+        i3 graha i3 pos "410586:" i3 + peek 48 - eq
+        i3 nat 30000000000 % 1000000000 / -> d3
+        d3 "030?000" i3 + peek 48 - ge and d3 "DN<D:?D" i3 + peek 48 - lt and boolean
+        i3 1 + -> i3
+    end
+    endobj endobj
+end
+
+map placementinit
+    -> home
+    0 anchor home + 12 % lord -> vlord vlord pos 0 anchor house -> placed
+    home 12 * placed + -> verse
+    vlord graha
+end
+
+stage themes
+    "r4_classical" obj myths "career_lord" obj "lord" 9 placementinit text "house" placed numeric
+    "verse" verse numeric "theme" placement verse 1 - pick text "source" careerurl text
+    "status" "partial traditional theme; not prediction; strength unresolved" text endobj
+    "ghati_profiles" obj "parent_ghatis" 150 numeric
+    "literal_12_ghati" obj "children" 12 numeric "allocated" 144 numeric "residual" 6 numeric endobj
+    "equal_partition" obj "child_ghatis" "25/2" text "allocated" 150 numeric
+    "status" "mathematical alternative, not verified textual reading" text endobj
+    "active_vidasha" title null endobj endobj
+    "r5_house_lord_themes" arr 0 -> hi5
+    while hi5 12 lt do
+        object "lord" hi5 placementinit text
+        "owned_house" home 1 + numeric "occupied_house" placed numeric "verse" verse numeric
+        "theme" placement verse 1 - pick text "source" careerurl text
+        "cross_reference" "https://nithinpalal.com/granthalaya/horashastra/24" text
+        "qualification_required" 1 boolean
+        "explicit_condition_flag"
+        "000001100001001101100000000010000000000000000000000010000000000000000000000000000000000000110111000000000000000000000000000000000000000000000000"
+        verse 1 - + peek 49 eq boolean
+        "status" "partial thematic index, not full interpretation" text endobj
+        hi5 1 + -> hi5
+    end
+    endarr
+end
+
+# BPHS 26 aspect weights scaled by two billion.
+fn aspectweight
+    -> to -> from
+    to nat from nat - 360000000000 % -> gap
+    gap 30000000000 / -> sg gap 30000000000 % -> rem
+    0 -> aw
+    sg 1 eq if
+        rem -> aw
+    end
+    sg 2 eq if
+        rem 2 * 30000000000 + -> aw
+    end
+    sg 3 eq if
+        90000000000 rem - -> aw
+    end
+    sg 4 eq if
+        60000000000 rem 2 * - -> aw
+    end
+    sg 5 eq if
+        rem 4 * -> aw
+    end
+    sg 6 ge sg 10 lt and if
+        300000000000 gap - -> aw
+    end
+    from 6 eq if
+        sg 1 eq if
+            rem 4 * -> aw
+        end
+        sg 2 eq if
+            120000000000 rem - -> aw
+        end
+        sg 8 eq if
+            rem 2 * 60000000000 + -> aw
+        end
+        sg 9 eq if
+            30000000000 rem - 4 * -> aw
+        end
+    end
+    from 2 eq if
+        sg 3 eq sg 7 eq or if
+            120000000000 rem 2 * - -> aw
+        end
+        sg 2 eq if
+            30000000000 rem 3 * + -> aw
+        end
+        sg 6 eq if
+            120000000000 -> aw
+        end
+    end
+    from 4 eq if
+        sg 3 eq sg 7 eq or if
+            90000000000 rem + -> aw
+        end
+        sg 4 eq sg 8 eq or if
+            120000000000 rem 4 * - -> aw
+        end
+    end
+    aw
+end
+
+stage aspectprofiles
+    "r6_strength_evidence" obj
+    "sources" arr "https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/" string
+    "https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-26" string endarr
+    "limitations" arr "Exact textual boundary conventions and Mars special rule variant unresolved"
+    string
+    "Directional strength requires validated angular house cusps; not inferred from sign indices"
+    string endarr
+    "profile"
+    "BPHS 26.6–12 candidate, half-open sign intervals; supplied natal longitude frame remains provisional"
+    text
+    "aspect_matrix" obj 0 -> i6
+    while i6 7 lt do
+        i6 graha obj 0 -> j6
+        while j6 7 lt do
+            i6 j6 ne if
+                j6 graha title i6 j6 aspectweight 2000000000 rational
+            end
+            j6 1 + -> j6
+        end
+        endobj i6 1 + -> i6
+    end
+    endobj
+    "drik_candidate" obj 0 -> j6
+    while j6 7 lt do
+        0 -> drik 0 -> un 0 -> i6
+        while i6 7 lt do
+            i6 j6 ne if
+                i6 3 eq i6 4 eq or if
+                    4
+                else
+                    i6 bit 84 result and if
+                        1
+                    else
+                        i6 bit 85 result and if
+                            0 1 -
+                        else
+                            1 -> un 0
+                        end
+                    end
+                end
+                i6 j6 aspectweight * drik + -> drik
+            end
+            i6 1 + -> i6
+        end
+        j6 graha title un if
+            null
+        else
+            drik 8000000000 rational
+        end
+        j6 1 + -> j6
+    end
+    endobj
+    "paksha_literal_27_10_11" obj 0 -> i6
+    while i6 7 lt do
+        i6 graha title 1 nat 0 nat - degrees90 -> pb
+        i6 bit 58 and if
+            pb
+        else
+            180000000000 pb -
+        end
+        3000000000 rational
+        i6 1 + -> i6
+    end
+    endobj
+    "dig_bala" title null "complete_shadbala" title null endobj
+end
+
+stage research
+    geometric r3 themes aspectprofiles
+    "reading_evidence" arr 0 -> ring
+    while ring 3 lt do
+        object "reference" ring ref text ring anchor -> refsign active -> s
+        "selected" obj cell endobj endobj ring 1 + -> ring
+    end
+    endarr
+    "bphs_integrated" arg if
+        "bphs_integrated" arg integer if
+            "bphs_integrated" obj "status" "partial" text
+            "scope"
+            "Native chart rules, house evidence and R3 through R6 candidate calculations. Specialized pending modules are excluded."
+            text
+            "source_authentication_complete" 0 boolean endobj
+        end
+    end
+end

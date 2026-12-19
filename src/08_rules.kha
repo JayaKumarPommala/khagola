@@ -1,0 +1,289 @@
+# Read the kernel masks and materialize the associated rule and aspect evidence.
+map named
+    197 and
+end
+
+stage periodcontext
+    "natal_occupants" arr 5 result occ int 6 result occ int endarr
+    "active_occupants" arr 8 result occ int 9 result occ int endarr
+    "anchor_occupants" arr 88 result int 89 result int endarr
+    "houses" arr 77 result int 78 result int 79 result int endarr
+    "occupants" 14 result occ numeric "aspectors" 14 result asp numeric
+    "lord" 80 result graha text "lord_sign" 81 result signname text
+    "vimshottari" arr array 99 result graha string
+    100 result 98 result * 97 result - -> vimstart
+    vimstart 98 result rational 101 result 98 result * 97 result - 98 result rational endarr
+    array 102 result graha string
+    vimstart 120 * 103 result 98 result * + 98 result 120 * rational
+    vimstart 120 * 104 result 98 result * + 98 result 120 * rational endarr endarr
+end
+
+stage anchorrules
+    "anchors" arr 0 -> ank
+    while ank 2 lt do
+        ank 88 + result -> mask ank 95 + result -> cnt object
+        "bits" mask numeric "named_123" mask named numeric "count_123" cnt numeric
+        "named_128" mask 56 and numeric
+        "polarity" 126 result ank 3 * 10 + shr 7 and polarity text
+        "specific_124" title mask 85 result and if
+            ank if
+                "fear"
+            else
+                "body"
+            end
+            string
+        else
+            null
+        end
+        "count_passage" "none|46.123|46.124|46.124|46.125" cnt pick text
+        "competing_lists" cnt 0 ne mask 56 and 0 ne and boolean
+        "diminished_moon" mask 2 and if
+            "unassessed|waxing|waning proxy" 83 result pick
+        else
+            "absent"
+        end
+        text
+        "tags_126_127" arr 0 -> t1
+        while t1 9 lt do
+            mask 461 and t1 bit and if
+                "fire||weapons|wind|||abdominal illness|poison (Rahu)|poison (Ketu)" t1 pick string
+            end
+            t1 1 + -> t1
+        end
+        mask 2 and 0 ne 83 result 2 eq and if
+            "water (waning proxy)" string
+        end
+        endarr
+        endobj ank 1 + -> ank
+    end
+    endarr
+end
+
+stage rules
+    "rules" obj
+    0 result 1 - 12 % -> am
+    "amsa" arr am signout amsas am pick string am 4 / 120 + int endarr
+    "amsa_status" am 9 eq if
+        "edition-variant"
+    else
+        "attested"
+    end
+    text
+    "amsa_source" am 9 eq if
+        "Mishra II, verse 70"
+    else
+        "BPHS 46"
+    end
+    text
+    77 result -> h
+    "house" arr h int houses h 1 - 3 * pick string h 2 * 129 + int h 2 * 130 + int endarr
+    "house_modifier" 91 result 1 eq 91 result 2 eq or if
+        houses h 1 - 3 * 91 result + pick
+    else
+        "unknown"
+    end
+    text
+    "first_house_dignified" 87 result numeric
+    "field" 91 result polarity text "occupants" 92 result polarity text
+    "combined" 93 result polarity text "joint" 94 result polarity text
+    "support_bits" 84 result numeric "challenge_bits" 85 result numeric "unknown_bits" 86 result
+    numeric
+    "both_affected" 90 result boolean anchorrules endobj
+end
+
+sink motif
+    -> mt mt peek 63 eq if
+        null
+    else
+        mt string
+    end
+end
+
+stage evidenceinit
+    10 result -> divi 19 result 1 - -> col 82 result -> minorlord
+    M49 divi 9 * col + pick -> tag49
+    M65 divi 9 * col + pick -> tag65
+    M64 divi 7 * minorlord + pick -> tag64
+    divi 10 eq 14 result 1 eq and 13 result 8 eq and 20 result 3 lt and 2 result not and -> reversehit
+    divi 9 eq minorlord 0 eq minorlord 6 eq or and -> saturn
+    divi 5 eq divi 8 eq or minorlord 3 eq and -> mercury
+end
+
+stage chapters
+    "ch49" arr V49 divi pick string tag49 motif endarr
+    "ch65" arr V65 divi pick string tag65 motif endarr
+    "ch64" arr V64 divi pick string tag64 motif endarr
+end
+
+fn sametag
+    -> rtag -> ltag
+    while ltag peek rtag peek eq ltag peek 124 ne and ltag peek 0 ne and do
+        rtag 1 + -> rtag ltag 1 + -> ltag
+    end
+    ltag peek 124 eq ltag peek not or rtag peek 124 eq rtag peek not or and
+end
+
+stage evidence
+    "evidence" obj
+    "division" 1 result 1 - 12 % signname text "slot" 13 result 1 + numeric
+    "minor_lord" minorlord graha text "minor_nature" 126 result 4 shr 7 and polarity text
+    "relation" 126 result 3 and relation text "adjusted" 126 result 7 shr 7 and polarity text
+    "grahas" obj 0 -> gi1
+    while gi1 7 lt do
+        127 result gi1 bit and if
+            gi1 graha "strain|recognition|injury|resources|family|education|adversity" gi1 pick text
+        end
+        gi1 1 + -> gi1
+    end
+    endobj
+    2 result if
+        chapters "comparison" tag49 tag65 sametag if
+            "same tag"
+        else
+            "different tags"
+        end
+        text
+    else
+        "ch49" title null "ch65" title null "ch64" title null "comparison" "reverse wheel" text
+    end
+    "reverse_parallel" title reversehit if
+        array minorlord 5 eq if
+            "64.45"
+        else
+            "64.49"
+        end
+        string tag64 motif endarr
+    else
+        null
+    end
+    "source_notes" arr
+    reversehit if
+        "Mishra comparison · Aquarius division, second Taurus major." string
+    end
+    2 result divi 9 eq and col 6 eq and if
+        "49.29 damaged reading. Property is provisional." string
+    end
+    saturn 2 result minorlord not or and if
+        "64.41 and 64.44 both name Saturn. Sun unassigned." string
+    end
+    mercury 2 result and if
+        divi 5 eq if
+            "Mercury supported by Mishra, verse 25 (Sanskrit)."
+        else
+            "Mercury supported by Mishra, verse 38 (Hindi gloss)."
+        end
+        string
+    end
+    endarr endobj
+end
+
+map depthname
+    -> dep "Pratyantardaśā|Sūkṣma|Prāṇa" dep pick
+end
+
+# Split integer and fractional terms so huge numerator printing stays exact.
+sink finepoint
+    -> point
+    point 24 - 5 / 5 * 28 + result -> sd
+    15 result sd * point result + -> top
+end
+
+stage fineratio
+    beginstr top sd 0 3 result - 4 result memory 190000 + sumratio raw endstr
+end
+
+formula finestamp
+    top seconds sd muldiv 3 result seconds 4 result muldiv -
+    3 result seconds 4 result mulrem 4 result top seconds sd mulrem sd below + birth +
+end
+
+stage fine
+    0 -> di
+    while di 3 lt do
+        29 di 5 * + -> off
+        object "level" di depthname text "slot" off result 1 + numeric
+        "sign" off 1 + result signname text
+        "start" title off 2 + finepoint fineratio
+        "end" title off 3 + finepoint fineratio endobj
+        di 1 + -> di
+    end
+end
+
+sink strength
+    -> st st 7 ge if
+        null
+    else
+        "south|north|south|east|east|north|west" st pick string
+    end
+end
+
+stage detail
+    "detail" obj "subperiods" arr fine endarr
+    "extension" "BPHS 51.1–2 proportional recursion, experimental for Kālachakra" text
+    "rollover" obj "at_year" title 105 majorpoint num den rational "from_sign" 11 result 32 shr
+    signname text
+    "options" obj 0 -> ri
+    while ri 5 lt do
+        ri 4 * 106 + -> rb ri policyname obj "pada" rb result numeric
+        "first" rb 1 + result signname text "second" rb 2 + result signname text
+        "entry" rb 3 + result gati text endobj ri 1 + -> ri
+    end
+    endobj endobj
+    "table" obj "basis" 2 result if
+        "direct"
+    else
+        "reflected comparison only"
+    end
+    text
+    "division" divi signname text "slot" col 1 + numeric chapters
+    "equal_tags" tag49 tag65 sametag boolean "notes" arr
+    divi 9 eq col 6 eq and if
+        "49.29 damaged reading" string
+    end
+    saturn if
+        "64.41 and 64.44 both name Saturn. Sun unassigned." string
+    end
+    mercury if
+        "Mercury per Mishra commentary or text" string
+    end
+    endarr
+    "saturn_variants" arr saturn minorlord 6 eq and if
+        array "64.41" string "displacement" string endarr
+        array "64.44" string "paternal kin, illness and authority" string endarr
+    end
+    endarr endobj
+    "markati" obj "contextual" title 18 result movement "leo_to_cancer" revpair boolean
+    "either_direction" revpair fwd or boolean endobj
+    "relation_major_to_minor" 126 result 2 shr 3 and relation text
+    "relation_asymmetric" 126 result 2 shr 3 and 126 result 3 and ne boolean
+    "directions" obj "sign" "east|south|west|north" 14 result 4 % pick text
+    "sign_basis" 14 result 3 eq if
+        "inferred from water triplicity"
+    else
+        "BPHS 4"
+    end
+    text
+    "lord_strength" title 80 result strength
+    "occupant_strength" obj 0 -> si
+    while si 9 lt do
+        14 result occ si bit and if
+            si graha title si strength
+        end
+        si 1 + -> si
+    end
+    endobj "pair_passage" title passage endobj
+    "node_mask" 14 result occ 384 and numeric
+    born if
+        "yoga_context" obj "basic" title yogas "qualified" title qualified "scope"
+        "Natal formations, without inferred period activation" text endobj
+    end
+    "reading_scope" "Historical annotations only. No synthesized prognosis or prescribed remedy."
+    text endobj
+end
+
+stage periods
+    timing
+    10 get if
+        periodcontext rules evidenceinit evidence detail
+    end
+end

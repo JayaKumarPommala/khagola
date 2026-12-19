@@ -1,0 +1,595 @@
+# Kālachakra Daśā. Numeric KH integer profile. Words are postfix.
+# Source of truth for sign order: 16 distinct packed rows, first nibble earliest.
+# The six four-pada groups repeat in the order A B A C D D.
+stage tables
+    0 -> ed 0 -> en 0 -> cn 0 -> cd
+    0 -> p 0 -> word 0 -> slot 0 -> policy 0 -> direction
+    0 -> prev 0 -> cur 0 -> before 0 -> after 0 -> right 0 -> divisor 0 -> levels 0 -> mask
+    36344967696 0 store 9719675817 1 store 8867392257 2 store 50088863043 3 store
+    47263790439 4 store 22601074842 5 store 23215118454 6 store 36954968643 7 store
+    13993294488 8 store 27793209189 9 store 45499884357 10 store 31762686219 11 store
+    14049315243 12 store 4490625042 13 store 41531364162 14 store 305419896 15 store
+    # Continuation widths. 0 family, 1 zodiac, 2 triad, 3 star, 4 repeat.
+    8 16 store 108 17 store 12 18 store 4 19 store 1 20 store
+    # Directional relationships from domain.FRIENDS, two bits per recipient.
+    # Enemy=0, neutral=1, friend=2, self=3. Scratch 24..30.
+    619 24 store 5534 25 store 5690 26 store 6610 27 store
+    4906 28 store 11664 29 store 14720 30 store
+end
+
+formula row
+    p 4 / 6 % -> group
+    group 2 eq if
+        0 -> group
+    end
+    group 3 eq if
+        2 -> group
+    end
+    group 4 ge if
+        3 -> group
+    end
+    group 4 * p 3 and + fetch
+end
+
+formula span
+    p 3 and p 12 / 1 and 3 * xor -> idx
+    0 -> years
+    idx 0 eq if
+        100 -> years
+    end
+    idx 1 eq if
+        85 -> years
+    end
+    idx 2 eq if
+        83 -> years
+    end
+    idx 3 eq if
+        86 -> years
+    end
+    years
+end
+
+formula sign
+    word slot 4 * shr 15 and
+end
+
+formula weight
+    364943560427611655 sign 5 * shr 31 and
+end
+
+formula division
+    p -> mapped
+    p 12 / 1 and if
+        7 p - -> mapped
+    end
+    mapped 12 %
+end
+
+formula step
+    policy 16 + fetch -> width
+    p width % -> offset
+    p offset - -> base
+    policy 0 eq if
+        p 12 % -> offset
+        p offset - -> base
+        offset 8 ge if
+            offset direction + -> moved
+            moved 8 ge moved 12 lt and if
+                12 -> width
+            else
+                base 24 % 0 eq if
+                    8 -> delta
+                else
+                    4 -> delta
+                end
+                offset delta - -> offset
+            end
+        end
+    end
+    base offset direction + width % +
+end
+
+# An exact floor of the two residual fractions on any subdivision grid.
+# Divide each product before adding. The carry test avoids forming ed*cd.
+stage tails
+    en ed % -> age_tail
+    cn cd % -> balance_tail
+end
+
+formula residual
+    age_tail divisor ed muldiv balance_tail divisor cd muldiv +
+    age_tail divisor ed mulrem ed
+    cd balance_tail divisor cd mulrem - cd below not +
+end
+
+stage combine
+    tails
+    1 -> divisor
+    residual -> carry
+    en ed / cn cd / + carry + -> target
+end
+
+stage positions
+    0 input -> mn 1 input -> md
+    2 input -> en 3 input -> ed
+    4 input -> requested 5 input -> method
+    mn 0 ge md 0 gt and en 0 ge and ed 0 gt and require
+    requested 0 ge requested 5 le and require
+    method 0 ge method 2 le and require
+    requested -> policy
+    requested 5 eq if
+        0 -> policy
+    end
+    mn 360 md * % 3 * -> pos
+    md 10 * -> scale
+    pos scale / -> p
+    p -> birth
+    row -> word
+    span -> length
+    pos scale % -> num
+    scale -> den
+    method if
+        # Input ghatis have been placed on the same integer time scale.
+        6 input -> used 7 input -> duration 8 input -> unit
+        unit 0 gt duration 0 gt and used 0 ge and used duration lt and require
+        used 4 * duration / p 3 and eq require
+        used 4 * duration % -> num
+        duration -> den
+        method 1 eq if
+            unit 60 * -> den
+        end
+        num den lt require
+    end
+    num den gcd -> g
+    num g / -> num den g / -> den
+    length den gcd -> g
+    num length g / * -> cn den g / -> cd
+    combine
+    # Until output, endpoints are years from the beginning of the birth row.
+    p 12 / 1 and 8 * -> slot
+    sign 5 emit
+    8 slot - -> slot
+    sign 6 emit
+    birth 1 + 0 emit
+    division 7 emit
+    cn 3 emit cd 4 emit
+end
+
+stage select_row
+    policy 16 + fetch 4 / 354 * -> period
+    policy 4 eq if
+        length -> period
+    end
+    target period / period * -> start
+    12 -> previous
+    start if
+        policy 0 eq p 12 % 8 ge and if
+            p 24 % 12 lt if
+                p 8 - -> p
+            else
+                p 4 - -> p
+            end
+        end
+        p -> active
+        0 1 - -> direction
+        step -> p row 32 shr -> previous
+        active -> p
+    end
+    1 -> direction
+    while target start - length ge do
+        word 32 shr -> previous
+        start length + -> start
+        step -> p row -> word span -> length
+    end
+    p 1 + 1 emit
+    p 12 / 1 and -> reverse
+    reverse not 2 emit
+    reverse 8 * -> slot
+    sign -> deha
+    8 slot - -> slot
+    sign -> jiva
+    deha 8 emit jiva 9 emit
+    division 10 emit
+    word 11 emit length 12 emit
+end
+
+# Gati neuron inputs are sign codes. The two-neighbor context distinguishes
+# the middle step of a three-step leap from an ordinary adjacent movement.
+neuron frog
+    prev 5 eq cur 3 eq and prev 4 eq cur 2 eq and or
+    prev 2 eq cur 4 eq and or prev 3 eq cur 5 eq and or
+end
+
+neuron lion
+    prev 11 eq cur 7 eq and prev 7 eq cur 11 eq and or
+    prev 8 eq cur 0 eq and or prev 0 eq cur 8 eq and or
+end
+
+neuron monkey
+    before 5 eq prev 3 eq and cur 4 eq and after 2 eq and
+    before 2 eq prev 4 eq and cur 3 eq and after 5 eq and or
+end
+
+neuron partial_leap
+    prev 3 eq cur 4 eq and prev 4 eq cur 3 eq and or
+    before prev - -> dif1 after cur - -> dif2
+    dif1 2 eq dif1 2 + 0 eq or dif2 2 eq or dif2 2 + 0 eq or and
+end
+
+formula transition
+    5 -> result
+    prev cur - 12 % -> arc
+    arc 1 eq arc 11 eq or if
+        1 -> result
+    end
+    partial_leap if
+        5 -> result
+    end
+    monkey if
+        3 -> result
+    end
+    lion if
+        4 -> result
+    end
+    frog if
+        2 -> result
+    end
+    prev 12 eq if
+        0 -> result
+    end
+    result
+end
+
+stage major
+    0 -> slot
+    while target start - weight ge do
+        sign -> previous
+        start weight + -> start
+        slot 1 + -> slot
+    end
+    slot -> major_slot
+    sign -> major_sign
+    weight -> size
+    start size + -> stop
+    slot 13 emit major_sign 14 emit start 15 emit stop 16 emit
+    previous 17 emit
+    previous -> prev major_sign -> cur
+    p -> active word -> active_word
+    slot 2 lt if
+        0 1 - -> direction
+        step -> p row -> word
+        slot 7 + -> slot
+    else
+        slot 2 - -> slot
+    end
+    sign -> before
+    active -> p active_word -> word
+    major_slot 8 eq if
+        1 -> direction step -> p row -> word 0 -> slot
+    else
+        major_slot 1 + -> slot
+    end
+    sign -> after
+    active -> p active_word -> word
+    transition 18 emit
+    reverse if
+        9 major_slot - -> ordinal
+    else
+        major_slot 1 + -> ordinal
+    end
+    ordinal 19 emit
+    major_slot -> slot
+end
+
+# All children at one depth share the divisor. Compute the exact tick once.
+formula grid_tick
+    target start - carry - divisor * residual +
+end
+
+stage locate
+    grid_tick -> tick
+end
+
+neuron contains
+    tick right lt
+end
+
+stage children
+    0 -> left 1 -> divisor
+    0 -> depth
+    while depth levels lt do
+        left length * -> left
+        divisor length * -> divisor
+        locate
+        0 -> skip
+        left size weight * + -> right
+        while contains not do
+            right -> left
+            slot 1 + 9 % -> slot
+            skip 1 + -> skip skip 9 lt require
+            left size weight * + -> right
+        end
+        right left - -> size
+        depth 5 * 24 + -> dest
+        slot dest emit sign dest 1 + emit
+        left dest 2 + emit right dest 3 + emit divisor dest 4 + emit
+        depth 0 eq if
+            skip 20 emit
+            reverse if
+                9 slot - -> ord2
+            else
+                slot 1 + -> ord2
+            end
+            ord2 21 emit sign -> minor_sign
+        end
+        depth 1 + -> depth
+    end
+end
+
+# Static synapses. Scratch banks 32..43 hold occupants, 44..55 aspectors.
+# Bank 64..72 holds graha signs. Signs and whole-sign houses stay distinct.
+stage charts
+    10 input 1 - -> lagna
+    lagna 0 ge lagna 12 lt and require
+    0 -> planet 11 -> field
+    while planet 9 lt do
+        planet 1 eq if
+            mn -> a md -> d
+        else
+            field input -> a field 1 + input -> d
+            field 2 + -> field
+        end
+        d 0 gt a 0 ge and require
+        a 360 d * % -> a
+        planet 0 eq if
+            a -> sun_n d -> sun_d
+        end
+        a 30 d * / -> r
+        r planet 64 + store
+        r planet 68 + emit
+        1 planet shl -> bit
+        r 32 + -> address
+        address fetch bit or address store
+        planet 7 lt if
+            r 6 + 12 % 44 + -> address
+            address fetch bit or address store
+            0 -> extra
+            planet 2 eq if
+                3 -> extra
+            end
+            planet 4 eq if
+                4 -> extra
+            end
+            planet 6 eq if
+                2 -> extra
+            end
+            extra if
+                planet 2 eq if
+                    7 -> other
+                else
+                    planet 4 eq if
+                        8 -> other
+                    else
+                        9 -> other
+                    end
+                end
+                r extra + 12 % 44 + -> address
+                address fetch bit or address store
+                r other + 12 % 44 + -> address
+                address fetch bit or address store
+            end
+        end
+        planet 1 + -> planet
+    end
+    0 -> z
+    while z 24 lt do
+        z 32 + fetch z 44 + emit z 1 + -> z
+    end
+    major_sign lagna - 12 % 1 + -> house
+    house 77 emit
+    major_sign 65 fetch - 12 % 1 + 78 emit
+    major_sign 64 fetch - 12 % 1 + 79 emit
+    41680208618 major_sign 3 * shr 7 and -> lord
+    lord 80 emit
+    lord 64 + fetch 81 emit
+    41680208618 minor_sign 3 * shr 7 and -> sublord sublord 82 emit
+    # Compare Moon and Sun exactly without forming a common denominator.
+    # 0 = unassessed at 0/180, 1 = waxing, 2 = waning proxy.
+    mn 360 md * % -> moon_n
+    sun_n 180 sun_d * + 360 sun_d * % -> opp
+    moon_n md sun_n sun_d below -> lt_s
+    sun_n sun_d moon_n md below -> gt_s
+    moon_n md opp sun_d below -> lt_o
+    opp sun_d moon_n md below -> gt_o
+    0 -> phase
+    lt_s gt_s or lt_o gt_o or and if
+        2 -> phase
+        sun_n opp lt if
+            gt_s lt_o and if
+                1 -> phase
+            end
+        else
+            gt_s lt_o or if
+                1 -> phase
+            end
+        end
+    end
+    27 input if
+        0 -> phase
+    end
+    phase 83 emit
+    48 -> posbits 453 -> negbits
+    phase 1 eq if
+        posbits 2 or -> posbits
+    end
+    phase 2 eq if
+        negbits 2 or -> negbits
+    end
+    67 fetch 32 + fetch -> contacts
+    27 input not if
+        contacts negbits and if
+            negbits 8 or -> negbits
+        else
+            contacts 2 and 0 ne phase 0 eq and not if
+                posbits 8 or -> posbits
+            end
+        end
+    end
+    posbits 84 emit negbits 85 emit
+    511 posbits negbits or xor 86 emit
+    0 -> special
+    house 1 eq if
+        major_sign 6 lt if
+            281477124195329 -> dignities
+        else
+            1125900443713600 -> dignities
+        end
+        dignities major_sign 6 % 9 * shr 511 and 1 lord shl or
+        major_sign 32 + fetch and -> special
+    end
+    special 87 emit
+    requested 5 eq if
+        birth 12 / 1 and 8 * -> slot
+        p -> keep birth -> p row -> word
+        sign -> deha 8 slot - -> slot sign -> jiva
+        keep -> p row -> word
+    end
+    deha 32 + fetch -> body jiva 32 + fetch -> soul
+    body 88 emit soul 89 emit
+end
+
+neuron both_affected
+    body negbits and 0 ne soul negbits and 0 ne and
+end
+
+formula polarity
+    0 -> classification
+    mask posbits and if
+        1 -> classification
+    end
+    mask negbits and if
+        2 -> classification
+    end
+    mask posbits negbits or 511 xor and if
+        3 -> classification
+    end
+    mask posbits and 0 ne mask negbits and 0 ne and if
+        4 -> classification
+    end
+    classification
+end
+
+stage initialize_relation
+    0 -> relation 0 -> nature
+end
+
+neuron reconciles
+    relation 2 eq nature 2 eq and
+end
+
+neuron opposes
+    relation 0 eq nature 1 eq and
+end
+
+stage rules
+    both_affected 90 emit
+    1 lord shl -> mask polarity 91 emit
+    major_sign 32 + fetch -> mask polarity 92 emit
+    mask 1 lord shl or -> mask polarity 93 emit
+    body soul or -> mask polarity 94 emit
+    body 197 and count 95 emit soul 197 and count 96 emit
+    initialize_relation
+    sublord 24 + fetch lord 2 * shr 3 and -> relation
+    lord 24 + fetch sublord 2 * shr 3 and -> converse
+    1 sublord shl -> mask polarity -> nature
+    nature -> adjusted
+    reconciles if
+        1 -> adjusted
+    end
+    opposes if
+        2 -> adjusted
+    end
+    relation converse 2 shl or nature 4 shl or adjusted 7 shl or -> bundle
+    body -> mask bundle polarity 10 shl or -> bundle
+    soul -> mask bundle polarity 13 shl or 126 emit
+    major_sign 32 + fetch 1 lord shl or 127 and 127 emit
+end
+
+# Two levels of Vimshottari, on the civil-year basis even under tutorial.
+formula vim_years
+    19362324224647 slot 5 * shr 31 and
+end
+
+formula vim_lord
+    14570098776 slot 4 * shr 15 and
+end
+
+stage vimshottari
+    moon_n 3 * -> pos md 40 * -> scale
+    pos scale / 9 % -> slot
+    pos scale % -> num
+    num scale gcd -> g
+    num g / -> num scale g / -> den
+    vim_years den gcd -> g
+    num vim_years g / * -> cn den g / -> cd
+    requested 5 eq if
+        en 146097 gcd -> g
+        en g / -> en ed 146097 g / * -> ed
+        ed 144000 gcd -> g
+        ed g / -> ed en 144000 g / * -> en
+    end
+    combine
+    target 120 / 120 * -> start
+    while target start - vim_years ge do
+        start vim_years + -> start
+        slot 1 + 9 % -> slot
+    end
+    cn 97 emit cd 98 emit vim_lord 99 emit
+    start 100 emit
+    vim_years -> size
+    start size + 101 emit
+    0 -> left 120 -> divisor
+    locate
+    size vim_years * -> right
+    while contains not do
+        right -> left slot 1 + 9 % -> slot
+        left size vim_years * + -> right
+    end
+    vim_lord 102 emit left 103 emit right 104 emit
+end
+
+stage rollover
+    active -> p active_word -> word major_slot -> slot
+    stop -> limit
+    while slot 8 lt do
+        slot 1 + -> slot limit weight + -> limit
+    end
+    limit 105 emit
+    sign -> prev 7 -> slot sign -> before
+    0 -> policy 1 -> direction
+    while policy 5 lt do
+        active -> p step -> p
+        row -> word 0 -> slot sign -> cur 1 -> slot sign -> after
+        policy 4 * 106 + -> dest
+        p 1 + dest emit cur dest 1 + emit after dest 2 + emit
+        transition dest 3 + emit
+        policy 1 + -> policy
+    end
+end
+
+engine
+    tables
+    positions
+    select_row
+    major
+    9 input -> levels
+    levels 1 eq levels 4 eq or require
+    children
+    27 input 0 ge 27 input 1 le and require
+    10 input if
+        charts
+        rules
+        vimshottari
+        rollover
+    end
+end

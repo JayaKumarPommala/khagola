@@ -1,0 +1,43 @@
+# Check every field in its parent namespace before arithmetic or response generation.
+fn listed
+    -> list -> fieldname
+    0 -> valid
+    while list peek 0 ne valid not and do
+        fieldname list sametag -> valid
+        while list peek 0 ne list peek 124 ne and do
+            list 1 + -> list
+        end
+        list peek if
+            list 1 + -> list
+        end
+    end
+    valid
+end
+
+stage schema
+    0 -> si1
+    while si1 fields lt do
+        si1 field -> fld fld load -> parentid fld 8 + load -> kname
+        kname parentid not if
+            "moon|elapsed|policy|kala_policy|lagna|birth|selected|latitude|longitude|variant|partner_moon|matching_role|sunrise|sunset|offset|fraction_digits|overview|bphs_integrated"
+        else
+            parentid 1 eq if
+                "method|elapsed|total"
+            else
+                parentid 2 eq if
+                    "Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Ketu"
+                else
+                    "method|degrees|epoch|precession|nutation"
+                end
+            end
+        end
+        listed require
+        si1 1 + -> si1
+    end
+    3 "method" find -> fm
+    fm if
+        fm "manual" same fm "lahiri" same or require
+        "offset" arg require 3 "degrees" find require
+        "offset" arg floating 3 "degrees" find floating eq require
+    end
+end

@@ -1,0 +1,227 @@
+# Map validated request fields into kernel slots. Sign indices start at Aries = 0.
+map signname
+    "Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces" -> names
+    names -> bank -> id bank id pick
+end
+
+map graha
+    -> gi
+    gi 0 eq if
+        "Sun"
+    else
+        gi 1 eq if
+            "Moon"
+        else
+            gi 2 eq if
+                "Mars"
+            else
+                gi 3 eq if
+                    "Mercury"
+                else
+                    gi 4 eq if
+                        "Jupiter"
+                    else
+                        gi 5 eq if
+                            "Venus"
+                        else
+                            gi 6 eq if
+                                "Saturn"
+                            else
+                                gi 7 eq if
+                                    "Rahu"
+                                else
+                                    "Ketu"
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+map policyname
+    -> idx "family|zodiac|triad|star|repeat|tutorial" idx pick
+end
+
+map gati
+    -> idx "none|ordinary|manduki|markati|simhavalokana|unresolved" idx pick
+end
+
+map polarity
+    -> idx "empty|support|challenge|unknown|mixed" idx pick
+end
+
+map relation
+    -> idx "enemy|neutral|friend|same" idx pick
+end
+
+map lord
+    3 * -> idx 41680208618 idx shr 7 and
+end
+
+map pos
+    68 + result
+end
+
+map occ
+    44 + result
+end
+
+map asp
+    56 + result
+end
+
+map nat
+    180 + get
+end
+
+map tr
+    190 + get
+end
+
+map bit
+    -> shift 1 shift shl
+end
+
+fn house
+    - 12 % 1 +
+end
+
+map anchor
+    200 + get
+end
+
+stage options
+    "policy" arg -> opt "kala_policy" arg -> mode
+    opt not if
+        mode -> opt
+    else
+        mode not require
+    end
+    opt not if
+        "family" -> opt
+    end
+    opt "family" same if
+        0
+    else
+        opt "zodiac" same if
+            1
+        else
+            opt "triad" same if
+                2
+            else
+                opt "star" same if
+                    3
+                else
+                    opt "repeat" same if
+                        4
+                    else
+                        opt "tutorial" same require 5
+                    end
+                end
+            end
+        end
+    end
+    4 set
+    4 get 5 eq -> tut
+    tut if
+        31104000
+    else
+        31556952
+    end
+    -> seconds
+    seen 2 and if
+        1 "method" find -> method method require
+        method "mean15" same if
+            1
+        else
+            method "actual" same require 2
+        end
+        5 set
+        1 "elapsed" find ratio num -> used den -> unit
+        1 "total" find ratio unit den gcd -> g
+        used den g / * 6 set num unit g / * 7 set unit den g / * 8 set
+    end
+    4 9 set
+    "birth" arg 0 ne -> hasdate
+    "selected" arg 0 ne -> born
+    0 -> age
+    hasdate if
+        birthtime
+    end
+    born if
+        seen 4 and not require
+        hasdate require selectedtime
+        "elapsed" arg not require
+        selected birth - -> num seconds -> den reduce
+    else
+        "elapsed" arg if
+            "elapsed" arg ratio
+        else
+            0 -> num 1 -> den
+        end
+        num 0 ge require
+    end
+    num 2 set den 3 set
+    seen 4 and 0 ne -> supplied
+    0 -> wi
+end
+
+sink packangle
+    -> k
+    num den 360 * % -> num
+    num 1000000000 den muldiv k 180 + set
+    k 1 eq if
+        0
+    else
+        k not if
+            11
+        else
+            k 2 * 9 +
+        end
+    end
+    -> slot
+    num slot set den slot 1 + set
+end
+
+stage chartinput
+    supplied if
+        "lagna" arg integer -> asc asc 0 ge asc 12 lt and require asc 1 + 10 set
+        0 -> wi
+        while wi 9 lt do
+            2 wi graha find ratio wi packangle
+            wi nat wi 190 + set wi 1 + -> wi
+        end
+        "moon" arg if
+            "moon" arg ratio num den 360 * % 0 get eq den 1 get eq and require
+        end
+    else
+        "moon" arg if
+            born not require "moon" arg ratio 1 packangle
+        else
+            born require angles
+            "variant" arg if
+                "variant" arg integer -> venus
+                venus 535 eq venus 635 eq or require venus 35 store
+            end
+            180 -> where utc grahas 190 -> where selected bz - grahas
+            0 -> wi
+            while wi 9 lt do
+                wi 1 eq if
+                    moon13 -> num 10000000000000 -> den
+                else
+                    wi nat -> num 1000000000 -> den
+                end
+                reduce wi packangle wi 1 + -> wi
+            end
+        end
+    end
+    calculate precision
+    10 get if
+        10 get 1 - 200 set 1 pos 201 set 0 pos 202 set
+        0 anchor 1 anchor eq 0 anchor 2 anchor eq or 1 anchor 2 anchor eq or -> fallback
+        0 anchor age + 12 % -> active
+    end
+end

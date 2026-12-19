@@ -1,0 +1,79 @@
+.DELETE_ON_ERROR:
+CC ?= cc
+CFLAGS ?= -std=c11 -O2 -Wall -Wextra -pedantic-errors -fno-fast-math -ffp-contract=off
+PYTHON ?= python3
+APP := runtime/kernel.c runtime/application.c runtime/cli.c
+HEADERS := $(wildcard runtime/*.h)
+SOURCES := $(wildcard src/*.kha compiler/*.cjs)
+OUTPUTS := generated/application.inc generated/kernel.inc generated/varga.h \
+           generated/kala.wasm generated/kernel.wasm generated/varga.wasm
+.PHONY: all generate regenerate offline test codec client client-test chart-test \
+        benchmark browser-benchmark profile decoder-profile native sanitize clean
+
+all: build/kala
+generate: $(OUTPUTS)
+# One compiler invocation emits all six artifacts, even under a parallel build.
+$(OUTPUTS) &: $(SOURCES)
+	node compiler/verify-grid.cjs
+	node compiler/wasm.cjs
+regenerate:
+	$(MAKE) -B generate
+	$(MAKE) offline
+build:
+	mkdir -p $@
+build/kala: $(APP) $(HEADERS) $(OUTPUTS) | build
+	$(CC) $(CFLAGS) $(APP) -lm -o $@
+offline: Khagola-Offline.html
+Khagola-Offline.html: $(OUTPUTS) khagola.mjs tools/bundle.cjs $(wildcard web/*.* web/icons/*.svg)
+	node tools/bundle.cjs
+client: build/libv16.so
+build/libv16.so: runtime/client.c runtime/v16.c $(HEADERS) $(OUTPUTS) | build
+	$(CC) $(CFLAGS) -fPIC -shared runtime/client.c runtime/v16.c -o $@
+codec: all
+	$(CC) $(CFLAGS) -fPIC -shared runtime/v16.c -o build/v16.so
+	$(PYTHON) tests/v16check.py
+	node tests/v16wasm.mjs
+	$(PYTHON) tests/charts.py
+chart-test: generate
+	cd bench/client && node validate.mjs
+client-test: all
+	sh decoder/check.sh
+test: all offline codec chart-test
+	sh tests/cli.sh
+	node examples/chart-client.mjs
+	$(PYTHON) tests/corpus.py
+	$(PYTHON) tests/verify.py build/kala
+	$(PYTHON) tests/verify.py tests/runner.mjs
+	node tests/offline.cjs
+	node decoder/check.mjs
+	KALA_BIN=build/kala $(PYTHON) tests/validate.py
+	$(CC) $(CFLAGS) examples/select.c runtime/client.c runtime/v16.c -o build/select
+	build/select
+sanitize: all
+	$(PYTHON) tests/corpus.py
+	$(CC) $(CFLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all $(APP) -lm -o build/checked
+	ASAN_OPTIONS=detect_leaks=0 $(PYTHON) tests/verify.py build/checked
+benchmark: chart-test | build
+	cd bench/client && node node.mjs
+browser-benchmark: generate
+	cd bench/client && node generate.cjs && node smoke.cjs
+profile: all
+	sh bench/profile.sh
+	sh bench/charts.sh
+decoder-profile: codec
+	$(PYTHON) bench/data.py
+	sh bench/build.sh
+	$(PYTHON) decoder/inputs.py
+	SHAPES=-DALL_SHAPES sh decoder/run.sh confirm 15
+	node decoder/node-cost.mjs > decoder/results/node.csv
+	$(PYTHON) decoder/checkmask.py
+native:
+	$(MAKE) -C native/x86_64
+clean:
+	rm -rf build generated Khagola-Offline.html bench/client/Khagola-Browser-Benchmark.html
+	$(MAKE) -C native/x86_64 clean
+
+.PHONY: verify-native
+verify-native: all native
+	$(PYTHON) tests/corpus.py
+	sh native/x86_64/check-corpus.sh

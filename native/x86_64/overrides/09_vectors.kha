@@ -1,0 +1,211 @@
+stage vectors
+    "chakra_concepts" obj
+    "selected_utc" title bz -> savedzone selected bz - 0 -> bz stamp savedzone -> bz
+    "elapsed_days" title selected birth - 86400 rational
+    "references" arr 0 anchor int 1 anchor int 2 anchor int endarr
+    "classical_eligible" fallback not boolean
+    "annual" obj "cycle_year" age 12 % 1 + numeric "sign_aligned" obj "sign" active numeric
+    "houses" arr active 0 anchor house int active 1 anchor house int active 2 anchor house int endarr
+    endobj
+    "same_house" obj "signs" arr 0 anchor age + 12 % int 1 anchor age + 12 % int 2 anchor age + 12 %
+    int endarr
+    "houses" arr age 12 % 1 + int age 12 % 1 + int age 12 % 1 + int endarr endobj endobj
+    0 -> side
+    while side 2 lt do
+        side if
+            "pada_transit"
+        else
+            "pada_natal"
+        end
+        obj
+        0 -> z8
+        while z8 9 lt do
+            z8 graha obj side if
+                z8 tr
+            else
+                z8 nat
+            end
+            3 * 10000000000 / -> q8
+            "index" q8 1 + numeric "sign" q8 9 / numeric "nakshatra" q8 4 / 1 + numeric "pada" q8 4 %
+            1 + numeric
+            "lower_degree" title q8 10 * 3 rational "upper_degree" title q8 1 + 10 * 3 rational
+            endobj
+            z8 1 + -> z8
+        end
+        endobj side 1 + -> side
+    end
+    "graha_house_vectors" obj 0 -> z8
+    while z8 9 lt do
+        z8 graha arr
+        z8 pos 0 anchor house int z8 pos 1 anchor house int z8 pos 2 anchor house int endarr z8 1 +
+        -> z8
+    end
+    endobj
+    "panchanga" obj 0 tr 1 tr panchanga endobj
+    "dasha_lords" arr 0 -> z8
+    while z8 5 lt do
+        z8 5 * 260 + get graha string z8 1 + -> z8
+    end
+    endarr
+    "concepts" title object "kriya" title object "classification" title "theological" string
+    "meaning" title "Active divine power associated with Sudarshana; not a processing-speed formula."
+    string
+    "locator" title "Ahirbudhnya Samhita ch. 3; Schrader overview pp. 102–103" string
+    "runtime_rule" title 0 bool endobj
+    "bhuti" title object "classification" title "theological" string
+    "meaning" title "Manifestation or material aspect of divine power." string
+    "locator" title "Ahirbudhnya Samhita ch. 3" string
+    "runtime_rule" title 0 bool endobj
+    "wheel" title object "classification" title "distinct textual tradition" string
+    "meaning" title
+    "Schrader describes a twelve-spoked great wheel among multiple cosmological wheels. This is not a prescription to modify the astrological chart."
+    string
+    "locator" title "Schrader overview pp. 105–106" string
+    "runtime_rule" title 0 bool endobj
+    xml if
+        "N108_blades"
+    else
+        "108_blades"
+    end
+    title object "classification" title "unverified" string
+    "meaning" title "No supporting passage located in the material reviewed; not admitted as a rule."
+    string
+    "runtime_rule" title 0 bool endobj endobj
+    "sources" title object "AS_TEXT" title
+    "https://indike.org/pramana/in.sampradaya.vaisnava.pancaratra.samhita.divyasamhita.ahirbudhnya"
+    string
+    "AS_STUDY" title
+    "https://jnanalaya.kailasa.ai/books/ahirbudhnya-samhita-adyar-part-3/chapter-1-ahirbudhnya-samhita-adyar-part-3"
+    string
+    "AS_TRANSLATION" title
+    "https://123deta.com/document/qo56k50y-%E5%AF%86%E6%95%99%E6%96%87%E5%8C%96Vol199No1684%E6%9D%BE%E5%8E%9F%E5%85%89%E6%B3%95CHAPTERSONPANCARATRATHEOLOGYINTHEAHIRBUDHNYASAMHITA2PL16L7.html"
+    string
+    "BPHS74" title "https://nithinpalal.com/granthalaya/horashastra/74" string endobj
+    "status" "Mathematical synchronization of existing candidate inputs; no new predictive rules."
+    text endobj
+end
+
+map ownhouses
+    -> owner 0 -> hm8 0 -> h8
+    while h8 12 lt do
+        h8 0 anchor + 12 % lord owner eq if
+            hm8 h8 bit or -> hm8
+        end
+        h8 1 + -> h8
+    end
+    hm8
+end
+
+sink hlist
+    -> hbits array 0 -> h8
+    while h8 12 lt do
+        hbits h8 bit and if
+            h8 1 + int
+        end
+        h8 1 + -> h8
+    end
+    endarr
+end
+
+map natalnature
+    -> np np bit 84 result and if
+        "support"
+    else
+        np bit 85 result and if
+            "challenge"
+        else
+            "unknown"
+        end
+    end
+end
+
+stage owners
+    "lordship" obj 0 -> i8
+    while i8 7 lt do
+        i8 graha obj i8 ownhouses -> own
+        "houses" title own hlist "kendra" title own 585 and hlist "trikona" title own 273 and hlist
+        "growth_challenge" title own 1060 and hlist "dusthana" title own 2208 and hlist
+        "eighth_lord_luminary_exception" own 128 and 0 ne i8 2 lt and boolean
+        "distinct_kendra_trikona" own 585 and 0 ne own 273 and 0 ne and own 857 and count 1 gt and
+        boolean
+        "non_lagna_kendra_trikona" own 584 and 0 ne own 272 and 0 ne and boolean
+        endobj i8 1 + -> i8
+    end
+    endobj
+    "nature" obj 0 -> i8
+    while i8 9 lt do
+        i8 graha i8 natalnature text i8 1 + -> i8
+    end
+    endobj
+    "dasha" arr 0 -> i8
+    while i8 5 lt do
+        i8 5 * 260 + -> x8 x8 get -> g8 x8 3 + get -> div8
+        object "planet" g8 graha text "occupied_house" g8 pos 0 anchor house numeric "owned_houses"
+        title g8 ownhouses hlist
+        "nature" g8 natalnature text "dispositor" g8 pos lord graha text "strength_status" "partial"
+        text
+        "start" title beginstr 100 result div8 * x8 1 + get + div8 0 97 result - 98 result memory
+        190000 + sumratio raw endstr
+        "end" title beginstr 100 result div8 * x8 2 + get + div8 0 97 result - 98 result memory
+        190000 + sumratio raw endstr
+        endobj i8 1 + -> i8
+    end
+    endarr
+end
+
+stage dignities
+    "varga_dignity" obj 0 -> i8
+    while i8 7 lt do
+        i8 graha obj "rows" arr 0 -> j8
+        while j8 7 lt do
+            "12379<N" j8 + peek 48 - -> dv8 i8 nat dv8 varga -> s8 s8 lord -> p8
+            object "division" dv8 numeric "sign" s8 numeric "lord" p8 graha text "own" p8 i8 eq
+            boolean
+            "compound_natal" title
+            i8 p8 eq if
+                null "candidate_weight" 30 numeric
+            else
+                p8 pos i8 pos - 12 % bit 3598 and 0 ne 2 * 1 - i8 p8 friendship + 1 - -> fr8
+                fr8 int "candidate_weight" "24:?D" fr8 2 + + peek 48 - numeric
+            end
+            endobj j8 1 + -> j8
+        end
+        endarr
+        "total" title null "reason" "Moolatrikona and divisional friendship convention not finalized"
+        text endobj
+        i8 1 + -> i8
+    end
+    endobj
+    "ashtakavarga_transit_lookup" obj 0 -> i8
+    while i8 7 lt do
+        i8 graha obj i8 trans -> ts8
+        "transit_sign" ts8 numeric "own_bhinna_points" i8 12 * 300 + ts8 + get numeric "sarva_points"
+        ts8 220 + get numeric
+        "interpretation" title null endobj i8 1 + -> i8
+    end
+    endobj
+end
+
+stage expanded
+    vectors
+    "classical8" obj "yoga" title qualified
+    "sources" title object "nature" title
+    "BPHS 3.11 https://vedicastroguide.blogspot.com/2012/08/brihat-parashara-hora-sashtra-chapter-3.html"
+    string
+    "strength" title
+    "BPHS 27.2-6,10-11 https://enjoylearningsanskrit.com/scriptures/parashara/chapter-27/ ; numerical profile https://barbarapijan.com/bpa/Graha/bala_BPHS_ch27_StrengthWeights.htm"
+    string
+    "lordship" title
+    "BPHS 34.2-12 https://sanskritdocuments.org/doc_z_misc_sociology_astrology/horaashaastraEng34-45.html"
+    string
+    "yoga" title
+    "BPHS 35.7,16-17; 36.3-6 https://sanskritdocuments.org/doc_z_misc_sociology_astrology/horaashaastraEng34-45.html"
+    string
+    "dasha" title
+    "BPHS general dasha effects, transcript and https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf"
+    string endobj
+    "sudarshana_candidate" title classical
+    owners dignities "strength" title 1 components
+    "final_judgment" title null "status" "partial source profiles; no universal precedence" text
+    endobj
+end
