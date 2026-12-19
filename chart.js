@@ -313,9 +313,10 @@ function balanceInput() {
   if (!elapsed || !total) throw Error('Enter both birth-star times and choose Apply times.')
   return { kala_balance: { method: $('kcb').value, elapsed, total } }
 }
-// Keep the user's choice in this page only. A new load always begins locally.
-const apiOrigin = $('engineChoice').dataset?.api
-let onServer = false
+// The native executable serves a renderer with a fixed same-origin API.
+const nativeOnly = $('engineChoice').dataset?.engine === 'linux'
+const apiOrigin = nativeOnly ? location.origin : $('engineChoice').dataset?.api
+let onServer = nativeOnly
 if (apiOrigin) {
   const disclosure =
     'Server calculation sends birth time, coordinates, dates and chart settings to ' +
@@ -334,10 +335,15 @@ if (apiOrigin) {
   }
   updateChoice()
   $('engineChoice').hidden = false
-  $('switchEngine').onclick = () => {
-    onServer = !onServer
-    updateChoice()
-    run()
+  if (nativeOnly) {
+    $('switchEngine').hidden = true
+    $('switchEngine').style.display = 'none'
+  } else {
+    $('switchEngine').onclick = () => {
+      onServer = !onServer
+      updateChoice()
+      run()
+    }
   }
 }
 
