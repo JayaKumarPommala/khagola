@@ -1,0 +1,109 @@
+name: Validate and publish Astro-Kalachakra
+
+on:
+  push:
+    branches: [engine/astro-kalachakra]
+
+# Never interrupt a publish between updating the branch and requesting its build.
+concurrency:
+  group: astro-kalachakra-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check C11, WebAssembly, JSON, XML, V16 and the reference corpus
+        run: make test
+      - name: Exercise optimized, scalar and supported SIMD clients
+        run: make client-test
+      - name: Check the CLI under ASan and UBSan
+        run: make sanitize
+      - name: Compare the assembly and C11 responses
+        run: make verify-native
+      - name: Build the site and check its WebAssembly module
+        run: make pages REVISION="$GITHUB_SHA"
+      - name: Test the staged project URL on desktop and mobile
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          test -x "$CHROMIUM"
+          node tests/pages.cjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: astro-site
+          path: build/khagola/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+
+  publish:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: gh-pages
+          path: public
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: astro-site
+          path: staged
+      - name: Publish only the validated branch head
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(cat staged/revision.txt)" = "$GITHUB_SHA"
+          test -s staged/index.html && test -s staged/kala.wasm && test -f staged/.nojekyll
+          rsync -a --delete --exclude='.git' staged/ public/
+          cd public
+          git add -A
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/engine/astro-kalachakra" --jq '.object.sha')
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "A newer engine revision superseded this run." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish Astro-Kalachakra $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
+          # A GITHUB_TOKEN push alone does not trigger branch-based Pages.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          echo "published=true" >> "$GITHUB_OUTPUT"
+      - name: Verify the public revision and application
+        if: steps.release.outputs.published == 'true'
+        run: |
+          set -euo pipefail
+          site=https://jayakumarpommala.github.io/khagola/
+          for attempt in {1..60}; do
+            if curl -fsSL --max-time 10 "${site}revision.txt?run=${GITHUB_RUN_ID}-$attempt" -o revision &&
+               cmp -s staged/revision.txt revision; then
+              for path in index.html kala.wasm khagola.mjs local.js; do
+                curl -fsSL --retry 3 --max-time 30 "${site}${path}?v=${GITHUB_SHA}" -o fetched
+                cmp "staged/$path" fetched
+              done
+              echo "Verified [$GITHUB_SHA]($site) on GitHub Pages." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The published revision did not become visible in time."
+          exit 1

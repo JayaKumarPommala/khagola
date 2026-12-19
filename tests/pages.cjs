@@ -1,0 +1,78 @@
+// Smoke-test the staged files under the same URL prefix as the public project.
+const { chromium } = require('playwright-core')
+const assert = require('node:assert/strict')
+const { createServer } = require('node:http')
+const { readFile } = require('node:fs/promises')
+const { extname } = require('node:path')
+const mime = {
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.css': 'text/css',
+  '.html': 'text/html',
+  '.svg': 'image/svg+xml',
+  '.wasm': 'application/wasm',
+  '.json': 'application/json',
+}
+const server = createServer(async (req, res) => {
+  const path = req.url === '/khagola/' ? '/khagola/index.html' : req.url
+  if (path === '/favicon.ico') return res.writeHead(204).end()
+  if (!/^\/khagola\/(?:icons\/)?[\w-]+\.[\w]+$/.test(path)) return res.writeHead(404).end()
+  try {
+    const data = await readFile('build' + path)
+    res.writeHead(200, { 'Content-Type': mime[extname(path)] || 'text/plain' }).end(data)
+  } catch {
+    res.writeHead(404).end()
+  }
+})
+async function check(browser, width) {
+  const page = await browser.newPage({
+    viewport: { width, height: 844 },
+    isMobile: width < 600,
+    hasTouch: width < 600,
+  })
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('response', (r) => {
+    if (!r.ok()) errors.push(r.status() + ' ' + r.url())
+  })
+  page.on('requestfailed', (r) => errors.push(r.url()))
+  page.setDefaultTimeout(15000)
+  const origin = 'http://127.0.0.1:' + server.address().port
+  await page.goto(origin + '/khagola/')
+  await page.locator('#results').waitFor({ state: 'visible' })
+  assert.equal(await page.locator('#areas details').count(), 10)
+  assert.equal(await page.locator('#wheel path').count(), 36)
+  for (const tab of ['homeBtn', 'labBtn']) {
+    await page.locator('#' + tab).click()
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    )
+    assert.equal(overflow, 0, tab + ' overflow at ' + width)
+  }
+  assert.match(await page.locator('#engineStatus').innerText(), /Calculated locally/)
+  await page.locator('#edit').click()
+  await page.locator('#city').fill('Bhubaneswar')
+  await page.locator('#matches button').first().click()
+  assert.match(await page.locator('#zone').innerText(), /Asia\/Kolkata/)
+  await page.locator('#closeBtn').click()
+  assert.deepEqual(errors, [])
+  console.log(width + 'px passed: chart, research, city search and asset loading')
+  await page.close()
+}
+async function run() {
+  await new Promise((resolve, reject) =>
+    server.once('error', reject).listen(0, '127.0.0.1', resolve)
+  )
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, headless: true })
+  try {
+    for (const width of [1440, 390, 320]) await check(browser, width)
+  } finally {
+    await browser.close()
+  }
+}
+run()
+  .catch((e) => {
+    console.error(e)
+    process.exitCode = 1
+  })
+  .finally(() => server.close())

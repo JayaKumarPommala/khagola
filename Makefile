@@ -77,3 +77,7 @@ clean:
 verify-native: all native
 	$(PYTHON) tests/corpus.py
 	sh native/x86_64/check-corpus.sh
+
+.PHONY: pages
+pages: generate
+	node tools/pages.mjs $(if $(REVISION),"$(REVISION)")
