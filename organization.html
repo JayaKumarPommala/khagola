@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Astro-Kalachakra · Vedic Astronomy</title>
+    <meta
+      name="description"
+      content="Explore Kālachakra Daśā and Sudarshana Chakra. Calculate a birth chart on your device with Khagola."
+    />
+  </head>
+  <body>
+    <main>
+      <h1>Astro-Kalachakra</h1>
+      <p id="status" role="status">Loading the chart…</p>
+      <noscript>Enable JavaScript to calculate a chart in this browser.</noscript>
+      <a href="https://jayakumarpommala.github.io/khagola/">Open the project site</a>
+    </main>
+    <script type="module">
+      const base = 'https://jayakumarpommala.github.io/khagola/'
+      async function latest() {
+        const response = await fetch(base + 'revision.txt?t=' + Date.now(), {
+          cache: 'no-store',
+          credentials: 'omit',
+          redirect: 'error',
+        })
+        if (!response.ok) throw Error('Release unavailable')
+        const revision = (await response.text()).trim()
+        if (!/^[a-f0-9]{40}$/.test(revision)) throw Error('Invalid revision')
+        const app = await import(base + 'vedic.js?v=' + revision)
+        if (app.revision !== revision) throw Error('Release still publishing')
+        return app
+      }
+      async function start() {
+        let timer
+        let app
+        const root = document.documentElement
+        try {
+          app = await Promise.race([
+            latest(),
+            new Promise((_, reject) => {
+              timer = setTimeout(() => reject(Error('Release timed out')), 8000)
+            }),
+          ])
+          root.dataset.source = 'release'
+        } catch {
+          app = await import('./vedic.js')
+          root.dataset.source = 'snapshot'
+        } finally {
+          clearTimeout(timer)
+        }
+        app.mount()
+        const footer = document.querySelector('footer')
+        const link = document.createElement('a')
+        link.href = 'https://github.com/JayaKumarPommala/khagola/commit/' + app.revision
+        link.textContent =
+          (root.dataset.source === 'snapshot' ? 'Backup version ' : 'Version ') +
+          app.revision.slice(0, 7)
+        footer?.append(' · ', link)
+      }
+      start().catch(() => {
+        document.body.textContent = 'Unable to load Astro-Kalachakra. Please refresh the page.'
+      })
+    </script>
+  </body>
+</html>
