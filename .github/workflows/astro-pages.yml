@@ -68,16 +68,24 @@ jobs:
           set -euo pipefail
           docker build --tag khagola:test .
           docker run --detach --read-only --cap-drop ALL --name kh-test \
-            -e KH_WORKERS=1 -e PORT=10000 -p 127.0.0.1:18080:10000 khagola:test
+            -e KH_WORKERS=1 -e PORT=10000 -e RENDER_EXTERNAL_URL=https://native.example.org -p 127.0.0.1:18080:10000 khagola:test
           trap 'docker logs kh-test && docker rm -f kh-test' EXIT
           base=http://127.0.0.1:18080
           curl -fsS --retry 6 --retry-connrefused "$base/healthz" | grep -qx ok
+          curl -fsS "$base/" -o native.html
+          grep -q 'data-engine="linux"' native.html
+          curl -fsS "$base/local.js" -o native.js
+          grep -q '/v1/calculate' native.js
+          if grep -qE 'wasm|khagola.mjs' native.js; then exit 1; fi
           for ext in json xml; do
             curl -fsS -H "Content-Type: application/$ext" --data-binary "@examples/birth.$ext" \
               "$base/v1/vargas" -o "$ext.bin"
             test "$(wc -c < "$ext.bin")" -eq 20
           done
           cmp json.bin xml.bin
+          curl -fsS -H 'Origin: https://native.example.org' -H 'Content-Type: application/json' \
+            --data-binary '{"moon":30}' "$base/v1/calculate" -o timing.json
+          grep -q '"birth_pada":10' timing.json
 
   publish:
     needs: [validate, container]

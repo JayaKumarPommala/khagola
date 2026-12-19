@@ -9,3 +9,7 @@
 !runtime/
 !runtime/*.c
 !runtime/*.h
+!server/renderer.S
+!server/pack.mjs
+!web/
+!web/**

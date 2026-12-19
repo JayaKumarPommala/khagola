@@ -1,4 +1,4 @@
-# Create a Blueprint from engine/astro-kalachakra. The frontend stays on Pages.
+# Create a Blueprint from engine/astro-kalachakra. The image serves both UI and API. Pages remains separate.
 services:
   - type: web
     name: khagola-astro-kalachakra

@@ -85,6 +85,42 @@ async function check(browser, width) {
     document.querySelector('#engineStatus').textContent.includes('Calculated locally')
   )
   assert.equal(posts.length, 1)
+  // The standalone Linux executable serves the whole UI and calculates
+  // both the initial sample and subsequent user edits on its own origin.
+  posts.length = 0
+  const resources = []
+  page.on('request', (req) => resources.push(req.url()))
+  await page.goto(linux.url + '/')
+  await page.locator('#results').waitFor({ state: 'visible' })
+  assert.equal(await page.locator('#switchEngine').isVisible(), false)
+  assert.match(await page.locator('#engineNotice').innerText(), /Linux server active/)
+  assert.equal(await page.locator('#areas details').count(), 10)
+  assert.equal(await page.locator('#wheel path').count(), 36)
+  assert.deepEqual(posts, [linux.url + '/v1/calculate'])
+  assert.equal(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    ),
+    0
+  )
+  await page.locator('#labBtn').click()
+  await page.locator('input[name="latitude"]').fill('19.5')
+  const changed = page.waitForResponse(
+    (r) => r.request().method() === 'POST' && r.url() === linux.url + '/v1/calculate'
+  )
+  await page.locator('#f button').click()
+  const result = await changed
+  assert.equal(result.status(), 200)
+  assert.equal(Number(result.request().postDataJSON().latitude), 19.5)
+  await page.waitForFunction(() =>
+    document.querySelector('#engineStatus').textContent.includes('Calculated on Linux')
+  )
+  assert.equal(await page.evaluate(() => typeof localEngine), 'undefined')
+  assert.deepEqual(posts, [linux.url + '/v1/calculate', linux.url + '/v1/calculate'])
+  assert(
+    resources.every((url) => url.startsWith(linux.url + '/') && !/\.wasm|khagola\.mjs/.test(url))
+  )
+  console.log(width + 'px passed: embedded Linux UI, two native responses, no browser engine')
   assert.deepEqual(errors, [])
   console.log(width + 'px passed: chart, research, city search and asset loading')
   await page.close()

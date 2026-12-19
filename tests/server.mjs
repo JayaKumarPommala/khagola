@@ -38,6 +38,27 @@ function add(path, type, body, flags = []) {
 }
 try {
   assert.equal(await (await fetch(service.url + '/healthz')).text(), 'ok\n')
+  const home = await fetch(service.url + '/')
+  assert.equal(home.status, 200)
+  assert.match(home.headers.get('content-type'), /^text\/html/)
+  const html = await home.text()
+  assert.match(html, /data-engine="linux"/)
+  assert.doesNotMatch(html, /WebAssembly|on this device/)
+  const transport = await (await fetch(service.url + '/local.js')).text()
+  assert.match(transport, /v1\/calculate/)
+  assert.doesNotMatch(transport, /import\(|\.wasm|khagola\.mjs/)
+  for (const path of ['/kala.wasm', '/khagola.mjs', '/server/main.c', '/.git/config']) {
+    const response = await fetch(service.url + path)
+    assert.equal(response.status, 404)
+    await response.text()
+  }
+  const same = await fetch(service.url + calc, {
+    method: 'POST',
+    headers: { Origin: service.url, 'Content-Type': json },
+    body: sample,
+  })
+  assert.equal(same.status, 200)
+  assert.equal((await same.json()).birth_pada, 10)
   const preflight = await fetch(service.url + calc, {
     method: 'OPTIONS',
     headers: {

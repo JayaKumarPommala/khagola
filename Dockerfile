@@ -7,6 +7,7 @@ COPY Makefile ./
 COPY compiler/ compiler/
 COPY runtime/ runtime/
 COPY server/ server/
+COPY web/ web/
 COPY src/ src/
 RUN make server && strip build/khagola-server
 

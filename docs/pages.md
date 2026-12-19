@@ -2,6 +2,8 @@
 
 [Live application](https://jayakumarpommala.github.io/khagola/) · [Published source revision](https://jayakumarpommala.github.io/khagola/revision.txt) · [Workflow](../.github/workflows/astro-pages.yml) · [Actions runs](https://github.com/JayaKumarPommala/khagola/actions?query=branch%3Aengine%2Fastro-kalachakra)
 
+The [Linux executable](server.md) also serves its own UI and dynamic API on the same origin. The Docker job runs that service temporarily for testing. Only the static Pages bundle is published to GitHub Pages.
+
 ## Release process
 
 Push changes to `engine/astro-kalachakra`. The workflow runs on every push to this branch, including documentation changes. GitHub Pages serves the root of `gh-pages`. Keep that branch dedicated to generated site files. Manual changes there bypass the validation workflow and can be overwritten on the next release.

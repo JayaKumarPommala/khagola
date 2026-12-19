@@ -24,7 +24,17 @@ typedef struct {
 // A connection can remain open between fragments. Never use thread-local
 // engine memory for incomplete uploads or outstanding socket writes.
 static Upload pool[SLOTS];
-static const char *origin;
+static const char *origin, *site_origin;
+static char local_ip[64], local_name[64];
+
+extern const unsigned char kh_renderer[];
+static const struct {
+    const char *path, *type;
+    size_t offset, size;
+} assets[] = {
+#include "../build/renderer.inc"
+};
+
 static atomic_ulong completed, rejected;
 
 static void release(void *cls, struct MHD_Connection *c, void **ctx,
@@ -79,6 +89,32 @@ static enum MHD_Result error_reply(struct MHD_Connection *c, unsigned status, co
     return reply(c, status, "text/plain", message, strlen(message));
 }
 
+// No request bytes become a filename. The embedded bytes live for the entire
+// process, so a large city response needs no per-connection arena copy.
+static enum MHD_Result serve_asset(struct MHD_Connection *c, const char *path) {
+    if (!strcmp(path, "/"))
+        path = "/index.html";
+    for (size_t i = 0; i < sizeof assets / sizeof assets[0]; ++i) {
+        if (strcmp(path, assets[i].path))
+            continue;
+        struct MHD_Response *r = MHD_create_response_from_buffer(
+            assets[i].size, (void *)(kh_renderer + assets[i].offset), MHD_RESPMEM_PERSISTENT);
+        if (!r)
+            return MHD_NO;
+        enum MHD_Result rc = MHD_NO;
+        if (MHD_add_response_header(r, "Content-Type", assets[i].type) &&
+            MHD_add_response_header(r, "Cache-Control", "no-cache") &&
+            MHD_add_response_header(r, "X-Content-Type-Options", "nosniff") &&
+            MHD_add_response_header(r, "Referrer-Policy", "no-referrer") &&
+            MHD_add_response_header(r, "Content-Security-Policy",
+                                    "default-src 'self'; style-src 'self' 'unsafe-inline'; "
+                                    "frame-ancestors 'none'; base-uri 'none'; object-src 'none'"))
+            rc = MHD_queue_response(c, 200, r);
+        MHD_destroy_response(r);
+        return rc;
+    }
+    return error_reply(c, 404, "Unknown resource");
+}
 static enum MHD_Result calculate(struct MHD_Connection *c, const Upload *u) {
     if (u->used != u->expected)
         return error_reply(c, 400, "Incomplete document");
@@ -131,13 +167,27 @@ static int media(const char *value, const char *want) {
     return !strcasecmp(rest, "charset=utf-8") || !strcasecmp(rest, "charset=\"utf-8\"");
 }
 
+// Only the configured origins may submit browser requests. Never trust
+// the request Host or X-Forwarded-Host as an allowlist.
+static int allowed_origin(const char *source) {
+    if (!source || !strcmp(source, origin))
+        return 1;
+    if (site_origin)
+        return !strcmp(source, site_origin);
+    return !strcmp(source, local_ip) || !strcmp(source, local_name);
+}
+
 static enum MHD_Result begin(struct MHD_Connection *c, const char *path, const char *method,
                              void **ctx) {
     const char *source = header(c, "Origin");
-    if (source && strcmp(source, origin))
+    if (!allowed_origin(source))
         return error_reply(c, 403, "Origin denied");
     if (!strcmp(path, "/healthz") && !strcmp(method, "GET"))
         return reply(c, 200, "text/plain", "ok\n", 3);
+    if (!strcmp(path, "/favicon.ico") && !strcmp(method, "GET"))
+        return reply(c, 204, NULL, "", 0);
+    if ((!strcmp(method, "GET") || !strcmp(method, "HEAD")) && strncmp(path, "/v1/", 4))
+        return serve_asset(c, path);
     enum Route route;
     if (!strcmp(path, "/v1/calculate"))
         route = CALCULATE;
@@ -220,6 +270,19 @@ int main(void) {
     origin = getenv("KH_ORIGIN");
     if (!origin)
         origin = "https://jayakumarpommala.github.io";
+    site_origin = getenv("KH_SITE_ORIGIN");
+    if (!site_origin)
+        site_origin = getenv("RENDER_EXTERNAL_URL");
+    if (site_origin && (strncmp(site_origin, "https://", 8) || !site_origin[8] ||
+                        strpbrk(site_origin + 8, "/\r\n \t*,?#@"))) {
+        fprintf(stderr, "Invalid KH_SITE_ORIGIN or RENDER_EXTERNAL_URL\n");
+        return 2;
+    }
+    // Local preview origins are valid only on a local, unconfigured deployment.
+    if (!site_origin) {
+        snprintf(local_ip, sizeof local_ip, "http://127.0.0.1:%u", port);
+        snprintf(local_name, sizeof local_name, "http://localhost:%u", port);
+    }
     struct sockaddr_in addr = {.sin_family = AF_INET, .sin_port = htons((uint16_t)port)};
     if (inet_pton(AF_INET, bind_ip, &addr.sin_addr) != 1 ||
         (strncmp(origin, "https://", 8) && strncmp(origin, "http://127.0.0.1:", 17)) ||

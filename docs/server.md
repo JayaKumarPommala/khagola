@@ -4,6 +4,12 @@
 
 The Linux service runs the same compiled Khagola application as the CLI. The [HTTP adapter](../server/main.c) uses libmicrohttpd with an epoll worker pool. The Khagola parser, calculation rules and serializers run in process through the native C11 backend. The service links libc, libm and libmicrohttpd. Node is a build and test tool. No Python, Node, JVM or WebAssembly runtime is required in the deployed container.
 
+## One host for the page and the API
+
+Open the root URL of the running Linux service. The [asset packer](../server/pack.mjs) includes only the renderer, icons and city data in a read-only section of the executable. Linux serves those files directly from the binary. No runtime filesystem lookup or separate web server is required for these assets. The browser submits JSON to the same origin at /v1/calculate and renders the returned chart. It handles form inputs, time-zone selection, display and interpretation text. This build has no browser calculation engine or local fallback. Birth details submitted on this version travel to the Linux host.
+
+The [Pages site](https://jayakumarpommala.github.io/khagola/) is a separate deployment with local calculation by default. A GitHub Actions Docker test starts a temporary service, tests the image and removes the container. Publishing the Pages artifact cannot keep a Linux process alive. To use the combined version on the internet, deploy the Dockerfile as a web service and open its assigned HTTPS URL directly. The root URL has no /khagola/ prefix.
+
 ## Run locally
 
 On Debian or Ubuntu install a C11 compiler, GNU Make 4.3+, Node 20+ and libmicrohttpd development headers. Run from the checkout root.
@@ -21,10 +27,13 @@ docker build -t khagola .
 docker run --rm --read-only --cap-drop ALL -p 127.0.0.1:8080:8080 khagola
 ```
 
+Open http://127.0.0.1:8080/ in the browser while the service runs. Use the same port inside and outside Docker for the default loopback origin check. For a remote host configure KH_SITE_ORIGIN and HTTPS before using the site.
+
 ## API v1
 
 | Method and path | Body | Successful response |
 | --- | --- | --- |
+| GET / | None | Embedded chart UI with same-origin Linux requests |
 | GET /healthz | None | 200 and plain text ok |
 | POST /v1/calculate | One JSON or XML document | Full engine output in the same format |
 | POST /v1/vargas | Computed birth request as JSON or XML | 20 bytes of V16/1, ten ordered positions |
@@ -54,7 +63,10 @@ Every POST must have a Content-Length between 1 and 65,535 bytes. Send uncompres
 | PORT | 8080 | TCP port from 1 through 65535 |
 | KH_BIND | 127.0.0.1 | IPv4 listen address. The image sets 0.0.0.0 |
 | KH_WORKERS | 2 | 1–8 worker threads. Start with 1 on a fractional CPU |
-| KH_ORIGIN | https://jayakumarpommala.github.io | Single browser origin. No project path or trailing slash |
+| KH_ORIGIN | https://jayakumarpommala.github.io | Allowed Pages origin for cross-origin requests. No project path or trailing slash |
+| KH_SITE_ORIGIN | RENDER_EXTERNAL_URL or local loopback | Exact HTTPS origin of the combined UI and API, e.g. https://charts.example.org |
+
+Render sets RENDER_EXTERNAL_URL for its default public hostname. Override KH_SITE_ORIGIN when using a custom domain. With neither value configured, the self-hosted UI accepts local origins on 127.0.0.1 or localhost at PORT. The independent KH_ORIGIN setting still controls the Pages client.
 
 Each worker owns a 2,400,000-byte engine arena and its own calculation state. The service reserves 32 upload slots, caps concurrent connections at 64 and applies a 15-second inactivity timeout. Each response is copied before the next invocation can reuse that worker's output. HTTP handling and queued replies require additional memory. Stopping with SIGTERM or SIGINT closes the daemon and reports aggregate response and rejection counts. In-flight requests may need a retry.
 
@@ -78,4 +90,4 @@ These are optional deployments. Check current provider terms, billing settings a
 
 ## Verification
 
-`make server-test` runs the native server on a temporary loopback port and compares 240 responses against the CLI across 20 concurrent batches. It also exercises boundary inputs, malformed documents, denied origins, preflight, length limits, invalid binary status and recovery. The CLI and the server share an engine, so these checks establish transport consistency. They do not independently validate the astronomical model. The Pages workflow separately tests the Docker image and uses Chrome to exercise local mode, a cross-origin Linux calculation and the return to local mode at three screen widths.
+`make server-test` runs the native server on a temporary loopback port and compares 240 responses against the CLI across 20 concurrent batches. It also exercises boundary inputs, malformed documents, denied origins, preflight, length limits, invalid binary status and recovery. The CLI and the server share an engine, so these checks establish transport consistency. They do not independently validate the astronomical model. Chrome also opens the embedded site, verifies two same-origin requests after editing a coordinate, and checks that the browser never fetches an engine. The Pages workflow separately tests the Docker image and uses Chrome to exercise local mode, a cross-origin Linux calculation and the return to local mode at three screen widths.

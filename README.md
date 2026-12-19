@@ -22,7 +22,7 @@ The first response includes `"birth_pada":10`. The timing API displays one-based
 
 ### Linux HTTP server
 
-Install libmicrohttpd development headers and run `make server-test`, then `build/khagola-server`. The default listener uses 127.0.0.1 on port 8080. See the [HTTP API, Docker, systemd and optional Pages connection](docs/server.md). Browser calculation stays local by default.
+Install libmicrohttpd development headers and run `make server-test`, then `build/khagola-server`. Open http://127.0.0.1:8080/ for the embedded UI. The same Linux process serves the page and computes each chart. The browser receives no WebAssembly engine on this URL. See the [HTTP API, Docker, systemd and optional Pages connection](docs/server.md). Browser calculation stays local by default.
 
 ### Offline chart
 
