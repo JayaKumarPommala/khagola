@@ -4,6 +4,8 @@ Calculate Kālachakra Daśā periods, inspect a nine-graha chart, or decode sixt
 
 [Quick start](#quick-start) · [Engine design](docs/architecture.md) · [Requests](docs/requests.md) · [Binary ABI](docs/ABI.md) · [V16/1](docs/v16.md) · [Testing and benchmarks](docs/verification.md) · [Development](CONTRIBUTING.md)
 
+[Live application](https://jayakumarpommala.github.io/khagola/) · [Automatic deployment and recovery](docs/pages.md)
+
 ## Quick start
 
 Use a Unix-like shell with GNU Make 4.3+, Node.js 20+ and a hosted C11 compiler. The regular build has no npm dependencies. Run from the repository root.

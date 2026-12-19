@@ -85,15 +85,20 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish Astro-Kalachakra $GITHUB_SHA"
             git push origin HEAD:gh-pages
           fi
-          # A GITHUB_TOKEN push alone does not trigger branch-based Pages.
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          # Some Pages configurations queue a build immediately on push. Avoid
+          # cancelling it with a duplicate request. Recover on a missing/failed build.
+          commit=$(git rev-parse HEAD)
+          echo "pages_sha=$commit" >> "$GITHUB_OUTPUT"
           echo "published=true" >> "$GITHUB_OUTPUT"
       - name: Verify the public revision and application
         if: steps.release.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_SHA: ${{ steps.release.outputs.pages_sha }}
         run: |
           set -euo pipefail
           site=https://jayakumarpommala.github.io/khagola/
-          for attempt in {1..60}; do
+          for attempt in {1..50}; do
             if curl -fsSL --max-time 10 "${site}revision.txt?run=${GITHUB_RUN_ID}-$attempt" -o revision &&
                cmp -s staged/revision.txt revision; then
               for path in index.html kala.wasm khagola.mjs local.js; do
@@ -102,6 +107,17 @@ jobs:
               done
               echo "Verified [$GITHUB_SHA]($site) on GitHub Pages." >> "$GITHUB_STEP_SUMMARY"
               exit 0
+            fi
+            if [[ "$attempt" == 7 ]]; then
+              # Give the branch-triggered job a minute before checking the fallback.
+              latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '[.commit, .status] | join(" ")' || true)
+              case "$latest" in
+                "$PAGES_SHA built"|"$PAGES_SHA building"|"$PAGES_SHA queued")
+                  echo "GitHub Pages already accepted $PAGES_SHA" ;;
+                *)
+                  test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/gh-pages" --jq '.object.sha')" = "$PAGES_SHA"
+                  gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" ;;
+              esac
             fi
             sleep 10
           done
