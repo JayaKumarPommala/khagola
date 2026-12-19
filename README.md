@@ -4,7 +4,7 @@ Calculate Kālachakra Daśā periods, inspect a nine-graha chart, or decode sixt
 
 [Quick start](#quick-start) · [Engine design](docs/architecture.md) · [Requests](docs/requests.md) · [Binary ABI](docs/ABI.md) · [V16/1](docs/v16.md) · [Testing and benchmarks](docs/verification.md) · [Development](CONTRIBUTING.md)
 
-[Live application](https://jayakumarpommala.github.io/khagola/) · [Linux API and hosting](docs/server.md) · [Automatic deployment and recovery](docs/pages.md)
+[Live application](https://vedicastronomy.github.io/) · [Project mirror](https://jayakumarpommala.github.io/khagola/) · [Linux API and hosting](docs/server.md) · [Automatic deployment and recovery](docs/pages.md)
 
 ## Quick start
 

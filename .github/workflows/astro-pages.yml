@@ -89,6 +89,8 @@ jobs:
 
   publish:
     needs: [validate, container]
+    outputs:
+      published: ${{ steps.release.outputs.published }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -162,3 +164,22 @@ jobs:
           done
           echo "::error::The published revision did not become visible in time."
           exit 1
+
+  verify-organization:
+    needs: publish
+    if: needs.publish.outputs.published == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the live VedicAstronomy revision in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          export CHROMIUM="$(command -v google-chrome)"
+          node tests/live-organization.cjs
+          echo "Verified [$GITHUB_SHA](https://vedicastronomy.github.io/) on desktop and mobile." >> "$GITHUB_STEP_SUMMARY"

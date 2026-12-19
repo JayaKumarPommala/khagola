@@ -1,6 +1,6 @@
 # Astro-Kalachakra on GitHub Pages
 
-[Live application](https://jayakumarpommala.github.io/khagola/) · [Published source revision](https://jayakumarpommala.github.io/khagola/revision.txt) · [Workflow](../.github/workflows/astro-pages.yml) · [Actions runs](https://github.com/JayaKumarPommala/khagola/actions?query=branch%3Aengine%2Fastro-kalachakra)
+[Live application](https://vedicastronomy.github.io/) · [Project mirror](https://jayakumarpommala.github.io/khagola/) · [Published source revision](https://jayakumarpommala.github.io/khagola/revision.txt) · [Workflow](../.github/workflows/astro-pages.yml) · [Actions runs](https://github.com/JayaKumarPommala/khagola/actions?query=branch%3Aengine%2Fastro-kalachakra)
 
 The [Linux executable](server.md) also serves its own UI and dynamic API on the same origin. The Docker job runs that service temporarily for testing. Only the static Pages bundle is published to GitHub Pages.
 
@@ -45,3 +45,5 @@ NODE_PATH="$PWD/build/qa/node_modules" CHROMIUM="$(command -v google-chrome)" no
 A push to `engine/astro-kalachakra` updates the shared release after validation. No cross-repository write token is used. The [organization workflow](https://github.com/VedicAstronomy/vedicastronomy.github.io/actions) publishes the loader and a standby copy of the app from the public `gh-pages` branch. Re-run it when changing the loader or refreshing that backup. When the project release is unavailable, inconsistent or takes over eight seconds, the page uses the bundled copy and labels its commit “Backup version”. Already open charts keep their version until reloaded.
 
 The organization site trusts the project site's published code. Protect write access to both repositories. No birth data is included in the revision or module requests. The default engine runs on the device. The browser tests simulate both remote release delivery and failure on all three screen sizes.
+
+A separate read-only [live check](../tests/live-organization.cjs) opens the public organization URL in Chrome after publication. It requires an HTTP 200 response, the original URL, the exact pushed SHA from the primary release, a rendered chart and a layout that fits each viewport. If this check fails, inspect the deployment and the footer version. A failure reports the problem after publication and does not roll the site back.
