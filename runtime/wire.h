@@ -3,7 +3,13 @@
 #include <math.h>
 _Static_assert(sizeof(double) == 8 && DBL_MANT_DIG == 53 && FLT_RADIX == 2, "requires binary64");
 enum { CAP = 2400000 };
-static unsigned char arena[CAP];
+// The HTTP worker pool runs one complete calculation per thread at a time.
+#ifdef KH_SERVER
+#define KH_LOCAL _Thread_local
+#else
+#define KH_LOCAL
+#endif
+static KH_LOCAL unsigned char arena[CAP];
 static inline I kh_peek(Core *c, I p) {
     check(c, (U)p < CAP + sizeof literals, 1);
     return p < CAP ? arena[p] : literals[p - CAP];

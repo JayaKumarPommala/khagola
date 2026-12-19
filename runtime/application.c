@@ -3,7 +3,7 @@
 #include "../generated/application.inc"
 static int process(int projection, const unsigned char *input, size_t n, const unsigned char **out,
                    size_t *size) {
-    static State state;
+    static KH_LOCAL State state;
     static const unsigned char json[] = "{\"error\":\"Invalid request or arithmetic limit\"}\n";
     static const unsigned char xml[] =
         "<response><error>Invalid request or arithmetic limit</error></response>\n";

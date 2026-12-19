@@ -4,6 +4,8 @@ const assert = require('node:assert/strict')
 const { createServer } = require('node:http')
 const { readFile } = require('node:fs/promises')
 const { extname } = require('node:path')
+const startLinux = require('./linux-service.cjs')
+let linux
 const mime = {
   '.js': 'text/javascript',
   '.mjs': 'text/javascript',
@@ -14,11 +16,14 @@ const mime = {
   '.json': 'application/json',
 }
 const server = createServer(async (req, res) => {
-  const path = req.url === '/khagola/' ? '/khagola/index.html' : req.url
+  const useLinux = req.url === '/khagola/linux-test'
+  const path = req.url === '/khagola/' || useLinux ? '/khagola/index.html' : req.url
   if (path === '/favicon.ico') return res.writeHead(204).end()
   if (!/^\/khagola\/(?:icons\/)?[\w-]+\.[\w]+$/.test(path)) return res.writeHead(404).end()
   try {
-    const data = await readFile('build' + path)
+    let data = await readFile('build' + path)
+    // Simulate a configured release without ever posting to a public server.
+    if (useLinux) data = data.toString().replace(/data-api="[^"]*"/, 'data-api="' + linux.url + '"')
     res.writeHead(200, { 'Content-Type': mime[extname(path)] || 'text/plain' }).end(data)
   } catch {
     res.writeHead(404).end()
@@ -55,6 +60,31 @@ async function check(browser, width) {
   await page.locator('#matches button').first().click()
   assert.match(await page.locator('#zone').innerText(), /Asia\/Kolkata/)
   await page.locator('#closeBtn').click()
+  const posts = []
+  page.on('request', (req) => {
+    if (req.method() === 'POST') posts.push(req.url())
+  })
+  await page.goto(origin + '/khagola/linux-test')
+  await page.locator('#results').waitFor({ state: 'visible' })
+  assert.deepEqual(posts, [])
+  await page.locator('#switchEngine').click()
+  await page.waitForFunction(() =>
+    document.querySelector('#engineStatus').textContent.includes('Calculated on Linux')
+  )
+  assert.deepEqual(posts, [linux.url + '/v1/calculate'])
+  assert.equal(await page.locator('#areas details').count(), 10)
+  assert.equal(await page.locator('#wheel path').count(), 36)
+  assert.equal(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    ),
+    0
+  )
+  await page.locator('#switchEngine').click()
+  await page.waitForFunction(() =>
+    document.querySelector('#engineStatus').textContent.includes('Calculated locally')
+  )
+  assert.equal(posts.length, 1)
   assert.deepEqual(errors, [])
   console.log(width + 'px passed: chart, research, city search and asset loading')
   await page.close()
@@ -63,6 +93,7 @@ async function run() {
   await new Promise((resolve, reject) =>
     server.once('error', reject).listen(0, '127.0.0.1', resolve)
   )
+  linux = await startLinux('http://127.0.0.1:' + server.address().port)
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, headless: true })
   try {
     for (const width of [1440, 390, 320]) await check(browser, width)
@@ -75,4 +106,7 @@ run()
     console.error(e)
     process.exitCode = 1
   })
-  .finally(() => server.close())
+  .finally(async () => {
+    server.close()
+    if (linux) await linux.stop()
+  })

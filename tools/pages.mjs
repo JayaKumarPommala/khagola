@@ -22,6 +22,22 @@ stage('', /^(?:[\w-]+\.(?:js|css)|index\.html|cities\.json|credits\.txt)$/)
 stage('icons', /^[\w-]+\.svg$/)
 cpSync('khagola.mjs', join(dir, 'khagola.mjs'))
 cpSync('generated/kala.wasm', join(dir, 'kala.wasm'))
+// A trusted operator configures a single HTTPS origin at build time.
+// Reject paths, credentials, redirects via parameters and non-HTTPS URLs.
+const origin = process.env.KH_API_ORIGIN || ''
+if (origin) {
+  const url = new URL(origin)
+  assert(
+    url.protocol === 'https:' &&
+      url.origin === origin &&
+      /^https:\/\/[a-z0-9.-]+(:[0-9]+)?$/.test(origin),
+    'Expected an HTTPS API origin'
+  )
+  const index = join(dir, 'index.html')
+  const html = readFileSync(index, 'utf8')
+  assert(html.includes('data-api=""'))
+  writeFileSync(index, html.replace('data-api=""', 'data-api="' + origin + '"'))
+}
 const loader = join(dir, 'local.js')
 const source = readFileSync(loader, 'utf8')
 const hosted = source

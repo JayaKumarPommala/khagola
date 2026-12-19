@@ -4,7 +4,7 @@ Calculate Kālachakra Daśā periods, inspect a nine-graha chart, or decode sixt
 
 [Quick start](#quick-start) · [Engine design](docs/architecture.md) · [Requests](docs/requests.md) · [Binary ABI](docs/ABI.md) · [V16/1](docs/v16.md) · [Testing and benchmarks](docs/verification.md) · [Development](CONTRIBUTING.md)
 
-[Live application](https://jayakumarpommala.github.io/khagola/) · [Automatic deployment and recovery](docs/pages.md)
+[Live application](https://jayakumarpommala.github.io/khagola/) · [Linux API and hosting](docs/server.md) · [Automatic deployment and recovery](docs/pages.md)
 
 ## Quick start
 
@@ -19,6 +19,10 @@ build/kala < examples/birth.xml
 ```
 
 The first response includes `"birth_pada":10`. The timing API displays one-based pādas. The corresponding zero-based absolute index in the compact protocol is 9.
+
+### Linux HTTP server
+
+Install libmicrohttpd development headers and run `make server-test`, then `build/khagola-server`. The default listener uses 127.0.0.1 on port 8080. See the [HTTP API, Docker, systemd and optional Pages connection](docs/server.md). Browser calculation stays local by default.
 
 ### Offline chart
 

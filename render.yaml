@@ -1,0 +1,15 @@
+# Create a Blueprint from engine/astro-kalachakra. The frontend stays on Pages.
+services:
+  - type: web
+    name: khagola-astro-kalachakra
+    runtime: docker
+    plan: free
+    branch: engine/astro-kalachakra
+    autoDeployTrigger: checksPass
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: KH_ORIGIN
+        value: https://jayakumarpommala.github.io
+      - key: KH_WORKERS
+        value: "1"

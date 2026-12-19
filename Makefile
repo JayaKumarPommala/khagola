@@ -81,3 +81,11 @@ verify-native: all native
 .PHONY: pages
 pages: generate
 	node tools/pages.mjs $(if $(REVISION),"$(REVISION)")
+
+# Linux HTTP transport. Only the server gives each worker its own engine state.
+.PHONY: server server-test
+server: build/khagola-server
+build/khagola-server: server/main.c runtime/kernel.c runtime/application.c $(HEADERS) $(OUTPUTS) | build
+	$(CC) $(CPPFLAGS) $(CFLAGS) -DKH_SERVER -pthread $(filter %.c,$^) $(LDFLAGS) -lmicrohttpd -lm -o $@
+server-test: server all
+	node tests/server.mjs

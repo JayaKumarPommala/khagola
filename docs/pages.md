@@ -6,10 +6,10 @@
 
 Push changes to `engine/astro-kalachakra`. The workflow runs on every push to this branch, including documentation changes. GitHub Pages serves the root of `gh-pages`. Keep that branch dedicated to generated site files. Manual changes there bypass the validation workflow and can be overwritten on the next release.
 
-1. The read-only validation job checks out the pushed revision. On Ubuntu x86-64 it runs `make test`, `make client-test`, `make sanitize` and `make verify-native`. See [coverage and tolerances](verification.md).
+1. The [Linux service](server.md) is built and compared with the CLI via `make server-test`. An independent job builds and tests the unprivileged Docker image. The read-only validation job checks out the pushed revision. On Ubuntu x86-64 it runs `make test`, `make client-test`, `make sanitize` and `make verify-native`. See [coverage and tolerances](verification.md).
 2. `make pages` assembles the web assets, WebAssembly engine and JS adapter under `build/khagola/`. It rewrites the two loader paths for the project URL, rejects unexpected files and checks the packaged module with both JSON and XML.
-3. The [browser test](../tests/pages.cjs) serves the staged files under `/khagola/` on loopback. It checks the Personal and Research views, chart rendering, city lookup, time zone and horizontal overflow in Chrome at 1440, 390 and 320 CSS pixels. The narrow runs emulate mobile screens. Benchmarks do not determine release eligibility.
-4. Only a successful validation job uploads the site. The publisher downloads the artifact from that run, checks its revision and skips an outdated branch head. It pushes the tested files to `gh-pages` without force and allows the branch-triggered Pages build to finish. If no matching build is visible after one minute, the workflow requests one explicitly.
+3. Chrome checks the Linux option using a temporary loopback server. The [browser test](../tests/pages.cjs) serves the staged files under `/khagola/` on loopback. It checks the Personal and Research views, chart rendering, city lookup, time zone and horizontal overflow in Chrome at 1440, 390 and 320 CSS pixels. The narrow runs emulate mobile screens. Benchmarks do not determine release eligibility.
+4. Only a successful validation job uploads the site. Publication requires both validation and container checks to pass. The publisher downloads the artifact from that run, checks its revision and skips an outdated branch head. It pushes the tested files to `gh-pages` without force and allows the branch-triggered Pages build to finish. If no matching build is visible after one minute, the workflow requests one explicitly.
 5. The last step checks the public revision and compares the served HTML, WebAssembly, adapter and loader bytes with the artifact. Allow a few minutes for publication and cache propagation.
 
 The publish job alone gets repository contents and Pages write permissions. It uses the short-lived Actions token. No personal access token or deploy key is required. Release runs are serialized. During rapid pushes GitHub may replace an older pending run with the latest one.
@@ -19,6 +19,8 @@ The publish job alone gets repository contents and Pages write permissions. It u
 Run the following commands from a clean checkout on Linux. The Playwright driver is a test dependency. Set CHROMIUM to the installed Chrome or Chromium executable.
 
 ```sh
+sudo apt-get install libmicrohttpd-dev
+make server-test
 make test
 make client-test
 make sanitize

@@ -24,6 +24,11 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Build and exercise the Linux API
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libmicrohttpd-dev
+          make server-test
       - name: Check C11, WebAssembly, JSON, XML, V16 and the reference corpus
         run: make test
       - name: Exercise optimized, scalar and supported SIMD clients
@@ -33,6 +38,8 @@ jobs:
       - name: Compare the assembly and C11 responses
         run: make verify-native
       - name: Build the site and check its WebAssembly module
+        env:
+          KH_API_ORIGIN: ${{ vars.KH_API_ORIGIN }}
         run: make pages REVISION="$GITHUB_SHA"
       - name: Test the staged project URL on desktop and mobile
         run: |
@@ -49,8 +56,31 @@ jobs:
           if-no-files-found: error
           retention-days: 2
 
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test the unprivileged Linux image
+        run: |
+          set -euo pipefail
+          docker build --tag khagola:test .
+          docker run --detach --read-only --cap-drop ALL --name kh-test \
+            -e KH_WORKERS=1 -e PORT=10000 -p 127.0.0.1:18080:10000 khagola:test
+          trap 'docker logs kh-test && docker rm -f kh-test' EXIT
+          base=http://127.0.0.1:18080
+          curl -fsS --retry 6 --retry-connrefused "$base/healthz" | grep -qx ok
+          for ext in json xml; do
+            curl -fsS -H "Content-Type: application/$ext" --data-binary "@examples/birth.$ext" \
+              "$base/v1/vargas" -o "$ext.bin"
+            test "$(wc -c < "$ext.bin")" -eq 20
+          done
+          cmp json.bin xml.bin
+
   publish:
-    needs: validate
+    needs: [validate, container]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

@@ -27,6 +27,10 @@
       </div>
     </header>
     <main class="wrap">
+      <section id="engineChoice" data-api="" hidden>
+        <button type="button" id="switchEngine" aria-pressed="false">Use Linux server</button>
+        <p id="engineNotice" aria-live="polite"></p>
+      </section>
       <div id="personal">
         <div class="intro">
           <div>
@@ -424,9 +428,10 @@
         <h1>Sudarshana Chakra · SC-I01 Integrated</h1>
         <p id="engineStatus" role="status">Loading the calculation engine…</p>
         <p>
-          Khagola WebAssembly · offline calculation. Standard chart profile only. The optional BPHS
-          pending modules are unavailable. No live sky data. Lagna uses the injected reference
-          offset. Five planetary corrections and classical Lagna remain unvalidated.
+          <span id="engineMode">Khagola WebAssembly · on this device.</span>
+          Standard chart profile only. The optional BPHS pending modules are unavailable. No live
+          sky data. Lagna uses the injected reference offset. Five planetary corrections and
+          classical Lagna remain unvalidated.
         </p>
         <section>
           <form id="f">
@@ -652,7 +657,7 @@
         </details>
         <p id="warning" role="alert"></p>
         <button id="save">Show my chart</button>
-        <small>
+        <small id="birthPrivacy">
           Birth details are processed within this browser by Khagola WebAssembly. Refreshing
           restores the sample.
         </small>

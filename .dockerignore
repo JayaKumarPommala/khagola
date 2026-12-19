@@ -1,0 +1,11 @@
+**
+!Makefile
+!compiler/
+!compiler/*.cjs
+!server/
+!server/*.c
+!src/
+!src/*.kha
+!runtime/
+!runtime/*.c
+!runtime/*.h

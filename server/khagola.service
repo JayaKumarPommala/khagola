@@ -1,0 +1,23 @@
+[Unit]
+Description=Khagola native chart API
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/khagola-server
+DynamicUser=yes
+Environment=KH_BIND=127.0.0.1 PORT=8080 KH_WORKERS=2
+EnvironmentFile=-/etc/khagola.env
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+LimitCORE=0
+RestrictAddressFamilies=AF_INET AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
