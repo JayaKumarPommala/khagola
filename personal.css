@@ -618,3 +618,9 @@ dialog::backdrop {
     padding: 16px;
   }
 }
+
+#engineNotice {
+  margin: 0.5rem 0 0;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
