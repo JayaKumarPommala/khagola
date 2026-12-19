@@ -111,7 +111,8 @@ jobs:
           set -euo pipefail
           test "$(cat staged/revision.txt)" = "$GITHUB_SHA"
           test -s staged/index.html && test -s staged/kala.wasm && test -f staged/.nojekyll
-          rsync -a --delete --exclude='.git' staged/ public/
+          rsync -a --checksum --delete --exclude='.git' staged/ public/
+          cmp staged/revision.txt public/revision.txt
           cd public
           git add -A
           head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/engine/astro-kalachakra" --jq '.object.sha')
