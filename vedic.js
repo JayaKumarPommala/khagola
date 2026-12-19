@@ -1,4 +1,4 @@
-export const revision = "56bd76d73662d21a618a291e678bb2c5399fa7da"
+export const revision = "9eb0aff7ab1d1fdb5d16cccb7d1e24763b1dcb61"
 ;
 // Browser and server adapter. Provide the bytes of either .wasm module.
 export async function createKhagola(bytes) {
