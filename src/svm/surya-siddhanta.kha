@@ -1,0 +1,27 @@
+# Native SS source-audit rotors; Kali origin.
+engine
+  timeinit 1577917828 -> period
+  4320000 -> r 0 -> origin 0 emitrotor # Sun
+  57753336 -> r 0 -> origin 2 emitrotor # Moon
+  2296832 -> r 0 -> origin 4 emitrotor # Mars
+  4320000 -> r 0 -> origin 6 emitrotor # Mercury mean
+  17937060 -> r 0 -> origin 8 emitrotor # Mercury sighrocca
+  364220 -> r 0 -> origin 10 emitrotor # Jupiter
+  4320000 -> r 0 -> origin 12 emitrotor # Venus mean
+  7022376 -> r 0 -> origin 14 emitrotor # Venus sighrocca
+  146568 -> r 0 -> origin 16 emitrotor # Saturn
+  488203 -> r 9000 -> origin 18 emitrotor # Lunar apsis
+  0 232238 - -> r 18000 -> origin 20 emitrotor # Rahu
+  1577917828000 -> period
+  387 -> r 7713 -> origin 22 emitrotor # Solar apsis
+  204 -> r 12996 -> origin 24 emitrotor # Mars apsis
+  368 -> r 22032 -> origin 26 emitrotor # Mercury apsis
+  900 -> r 17100 -> origin 28 emitrotor # Jupiter apsis
+  535 -> r 7965 -> origin 30 emitrotor # Venus apsis
+  39 -> r 23661 -> origin 32 emitrotor # Saturn apsis
+  0 214 - -> r 4014 -> origin 34 emitrotor # Mars node
+  0 488 - -> r 708 -> origin 36 emitrotor # Mercury node
+  0 174 - -> r 7974 -> origin 38 emitrotor # Jupiter node
+  0 903 - -> r 6003 -> origin 40 emitrotor # Venus node
+  0 662 - -> r 10062 -> origin 42 emitrotor # Saturn node
+end
