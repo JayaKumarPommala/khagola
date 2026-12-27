@@ -3,7 +3,7 @@
 // This adapter performs exact input representation, frame translation and presentation.
 const {getProfile}=require('./models.cjs')
 const {createDiagnostics}=require('./diagnostics.cjs')
-const {checkSnapshot}=require('./provider-audit.cjs')
+const {checkSnapshot,checkPhase}=require('./provider-audit.cjs')
 const {resolveBirth}=require('./birth-time.cjs')
 const {model,run}=require('../compiler/svm.cjs')
 const DIV=[1,2,3,4,7,9,10,12,16,20,24,27,30,40,45,60]
@@ -79,6 +79,7 @@ function build(request,snapshot,profile,selected,diag){
  for(const [id,p] of Object.entries(snapshot?.positions??{}))bodies[id]=position(p.longitude,p.source,'epoch',profile,selected,diag)
  for(const [id,value] of Object.entries(given)){if(value===null)continue;const p=position(value,'supplied',frame,profile,selected,diag);if(snapshot&&(id==='sun'||id==='moon')&&bodies[id].status==='known'){if(!same(rational(p.longitude_deg),rational(bodies[id].longitude_deg)))throw Error('supplied '+id+' disagrees with model day');continue}bodies[id]=p}
  const t=snapshot?.phase??phase(bodies.sun,bodies.moon,diag),calendar=snapshot?.calendar
+ if(diag&&!snapshot?.phase)checkPhase(t,bodies.sun.longitude_deg,bodies.moon.longitude_deg,diag)
  return {model:profile.id,schema:'khagola.sky/1',frame:{input:frame,output:'conventional_equal_sidereal',epoch_origin_deg:profile.origin,warning:'conventional zodiac projection; not a historical physical ephemeris'},layers:{earth:earthLayer(request.earth,snapshot,profile),planets:{basis:snapshot?profile.basis:'supplied_longitudes',bodies,phase:t},stars:starLayer(bodies,request.stars??{},frame,profile,diag)},panchanga:{vara:null,tithi:t,nakshatra:bodies.moon.nakshatra??null,month:calendar?.amanta??null,ayana:calendar?.ayana??null,rtu:calendar?.rtu??null},charts:charts(bodies,selected),status:BODIES.every(id=>bodies[id].status==='known')?'complete_positions':'partial',limitations:['No historical date is inferred from a single longitude.',...profile.limits,'Divisional charts use Khagola V16 conventions as an optional later projection, not claimed as a native rule of the selected model.','Geographic coordinates do not change global mean phases; a local horizon and sunrise solver is not implemented.']}
 }
 function candidates(longitude,{body='moon',frame='epoch',cycle,model:profileId='lagadha'}={},diag=null){
@@ -96,6 +97,7 @@ function chartCore(request,{epoch:configuredEpoch,model:configuredModel}={},diag
  if(typeof request==='number'||typeof request==='string'||typeof request==='bigint')request={longitude:request}
  if(!request||typeof request!=='object'||Array.isArray(request))throw Error('chart request required')
  if(configuredModel&&request.model&&configuredModel!==request.model)throw Error('request model differs from configured model')
+ if(request.longitudes!==undefined&&(!request.longitudes||typeof request.longitudes!=='object'||Array.isArray(request.longitudes)))throw Error('longitudes must be an object')
  const selected=selectedCharts(request)
  const profile=getProfile(request.model??configuredModel??'lagadha')
  if(diag)diag.event('model',{model:profile.id,chart_count:selected.length})
@@ -119,7 +121,6 @@ function chartCore(request,{epoch:configuredEpoch,model:configuredModel}={},diag
   return result
  }
  if(request.cycle!==undefined&&request.longitude===undefined)throw Error('cycle requires a celestial anchor longitude')
- if(request.longitudes!==undefined&&(!request.longitudes||typeof request.longitudes!=='object'||Array.isArray(request.longitudes)))throw Error('longitudes must be an object')
  if(request.day!==undefined&&request.longitude!==undefined)throw Error('choose day or celestial anchor longitude')
  if(request.longitude!==undefined){
   if(diag)diag.stage('inverse_search')
