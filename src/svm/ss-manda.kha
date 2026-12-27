@@ -1,0 +1,31 @@
+# Luminary single manda, 1e6 integer units per degree and jya length.
+# Input 0/1 solar mean/apsis, 2/3 lunar mean/apsis, 4..28 jya table.
+# Quantization is explicit at the host boundary. No new opcodes.
+stage manda
+  mean 0 ge mean 360000000 lt and aps 0 ge aps 360000000 lt and and require
+  aps mean - 360000000 % -> anomaly
+  anomaly 180000000 % -> folded
+  folded 90000000 gt if 180000000 folded - -> folded end
+  folded 3750000 / -> i
+  i 24 eq if 23 -> i end
+  i 4 + input -> a
+  i 5 + input -> b
+  a 0 ge b a gt and b 3438 le and require
+  a 1000000 * folded i 3750000 * - b a - 1000000 * 3750000 muldiv + -> j
+  p j 10314 / - -> circle
+  j circle 360000000 muldiv -> bhuj
+  # bhuj <= 306 jyā units; inverse only first two segments.
+  5 input 1000000 * -> knot
+  bhuj knot le if
+    bhuj 3750000 knot muldiv -> corr
+  else
+    6 input 1000000 * -> next
+    bhuj knot - 3750000 next knot - muldiv 3750000 + -> corr
+  end
+  anomaly 180000000 gt if mean corr - else mean corr + end
+  360000000 % -> result
+end
+engine
+  0 input -> mean 1 input -> aps 14000000 -> p manda result 0 emit
+  2 input -> mean 3 input -> aps 32000000 -> p manda result 1 emit
+end
