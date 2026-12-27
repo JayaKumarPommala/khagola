@@ -36,18 +36,21 @@ function study(input,options={}){
   for(const p of input.providers){
    if(diag)diag.stage('synchronization_model')
    const provider=makeProvider(p.id,p.epoch,diag),calibration=S.synchronize(provider,input.anchor,p.angular_error_deg)
+   if(diag)diag.event('synchronization_provider',{provider:p.id,execution:p.id.startsWith('ss-true-')?'host_exact_reference':'svm',calibration:'constant_longitude_offsets'})
    const initial=calibration.at(input.anchor.day)
    const initialCheck=S.compare(initial,input.anchor)
    if(Object.values(initialCheck.residual_deg).some(v=>v!=='0'))throw Error('anchor synchronization invariant')
    if(diag)diag.invariant('synchronization_anchor_exact',true)
    const comparison=S.compare(calibration.at(input.target.day),input.target,diag)
    const rules=rulesFor(comparison.predicted,target.frame,p.id,diag,input.natalNakshatra)
-   rows.push({provider:p.id,offsets_deg:calibration.offsets_deg,...comparison,rules,
+   const ruleMatches=Object.fromEntries(['karana','deity','tithi','tara'].map(k=>[k,rules[k].status==='determined'&&refRules[k].status==='determined'?(k==='tithi'?rules[k].tithi_30===refRules[k].tithi_30:k==='tara'?rules[k].offset===refRules[k].offset:rules[k].name===refRules[k].name):null]))
+   if(diag)diag.event('synchronization_rule_comparison',{provider:p.id,karana_match:ruleMatches.karana,deity_match:ruleMatches.deity,tithi_match:ruleMatches.tithi,tara_match:ruleMatches.tara,pada_match:comparison.matches.pada})
+   rows.push({provider:p.id,native_epoch_jd:str(q(p.epoch)),offsets_deg:calibration.offsets_deg,...comparison,rules,rule_matches:ruleMatches,
     authoritative_rules:refRules,authoritative_classification:reference,
     interpretation:'independent prediction; authoritative fields use supplied modern reference, not native prediction'})
   }
   if(diag)diag.finish('complete')
-  return {schema:'khagola.synchronization/1',frame:target.frame,reference,reference_rules:refRules,rows,...(options.diagnostics?{diagnostics:diag.report()}: {})}
+  return {schema:'khagola.synchronization/1',frame:target.frame,axis:target.axis,coordinate_origin:target.coordinate_origin,anchor:{day:str(anchor.day),source:anchor.source,sun:str(anchor.positions[0]),moon:str(anchor.positions[1]),angular_error_deg:{sun:str(anchor.errors[0]),moon:str(anchor.errors[1])}},target:{day:str(target.day),source:target.source,angular_error_deg:{sun:str(target.errors[0]),moon:str(target.errors[1])}},reference,reference_rules:refRules,rows,...(options.diagnostics?{diagnostics:diag.report()}: {})}
  }catch(e){if(diag){diag.error(e);diag.finish('error');if(options.diagnostics)e.diagnostics=diag.report()}throw e}
 }
 module.exports={study,makeProvider}
