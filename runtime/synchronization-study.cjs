@@ -20,7 +20,7 @@ function makeProvider(id,epoch,diag){
 }
 function rulesFor(c,frame,id,diag,natal){
  const phase={half_tithi_index:c.half_tithi.index,elongation_deg:c.elongation_deg,tithi_30:c.tithi.index,elongation_error_deg:c.elongation_error_deg}
- return A.evaluate({astronomical_provider:id,frame,phase,nakshatra:{index:c.nakshatra.index}},{fields:['karana','deity','tithi','tara'],natalNakshatra:natal},diag).results
+ return A.evaluate({astronomical_provider:id,frame,phase,nakshatra:c.nakshatra.status==='determined'?{index:c.nakshatra.index}:null},{fields:['karana','deity','tithi','tara'],natalNakshatra:natal},diag).results
 }
 function study(input,options={}){
  const diag=createDiagnostics(options.diagnostics===true,options.logger)
@@ -30,12 +30,12 @@ function study(input,options={}){
   if(anchor.frame!==target.frame)throw Error('calibration and target frame mismatch')
   if(!Array.isArray(input.providers)||!input.providers.length)throw Error('explicit provider epochs required')
   if(new Set(input.providers.map(p=>p.id)).size!==input.providers.length)throw Error('duplicate provider')
-  const reference=S.classify(target.positions)
+  const reference=S.classify(target.positions,target.errors)
   const refRules=rulesFor(reference,target.frame,'modern_reference',diag,input.natalNakshatra)
   const rows=[]
   for(const p of input.providers){
    if(diag)diag.stage('synchronization_model')
-   const provider=makeProvider(p.id,p.epoch,diag),calibration=S.synchronize(provider,input.anchor)
+   const provider=makeProvider(p.id,p.epoch,diag),calibration=S.synchronize(provider,input.anchor,p.angular_error_deg)
    const initial=calibration.at(input.anchor.day)
    const initialCheck=S.compare(initial,input.anchor)
    if(Object.values(initialCheck.residual_deg).some(v=>v!=='0'))throw Error('anchor synchronization invariant')
