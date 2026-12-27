@@ -13,8 +13,9 @@ const STEP=Q(15,4),TURN=Q(360),HALF=Q(180)
 function jya(a,table){const u=mod(a,TURN),v=mod(u,HALF),f=cmp(v,Q(90))>0?sub(HALF,v):v;const i=Math.min(23,Number(floor(div(f,STEP))));const y=add(Q(table[i]),mul(div(sub(f,mul(Q(i),STEP)),STEP),Q(table[i+1]-table[i])));return cmp(u,HALF)>0?Q(-y[0],y[1]):y}
 function inverse(y,table){const a=abs(y);if(cmp(a,Q(R))>0)throw Error('jyā outside radius');const i=table.findIndex((v,k)=>k>0&&cmp(a,Q(v))<=0)-1;const z=mul(STEP,add(Q(i),div(sub(a,Q(table[i])),Q(table[i+1]-table[i]))));return y[0]<0n?Q(-z[0],z[1]):z}
 const bodies={sun:{rev:4320000n,aps:387n,den:1000n*D,origin:Q(7713,100),p:14},moon:{rev:57753336n,aps:488203n,den:D,origin:Q(90),p:32}}
+function phasePair(t,b){return {mean:mul(t,Q(360n*b.rev,D)),aps:add(b.origin,mul(t,Q(360n*b.aps,b.den)))}}
 function lum(t,b,table){
- const mean=mul(t,Q(360n*b.rev,D)),aps=add(b.origin,mul(t,Q(360n*b.aps,b.den)))
+ const {mean,aps}=phasePair(t,b)
  const j=jya(sub(aps,mean),table),circ=sub(Q(b.p),div(abs(j),Q(3n*R)))
  const correction=inverse(div(mul(j,circ),TURN),table)
  return {mean,aps,correction,trueUnwrapped:add(mean,correction)}
@@ -42,7 +43,7 @@ function createSS(witness){
   const decl=a=>inverse(mul(jya(a,table),Q(1397,3438)),table)
   return {sun,moon,moonLatitude:beta,sunDeclination:decl(sun),moonDeclination:add(decl(moon),beta),ayana,node,meanSun:mod(add(p.sun.mean,ayana),TURN),obliquity:inverse(Q(1397),table)}
  }
- return {id:'surya-siddhanta-tabular-luminaries',witness,geometry,frame:'native_nirayana',axis:'KALI_CIVIL_AHARGANA',positions,
+ return {id:'surya-siddhanta-tabular-luminaries',witness,geometry,phases:t=>{t=parse(t);return {sun:phasePair(t,bodies.sun),moon:phasePair(t,bodies.moon)}},frame:'native_nirayana',axis:'KALI_CIVIL_AHARGANA',positions,
   streams:{
    ingress:{spacing:Q(30),angle:t=>lum(t,bodies.sun,table).trueUnwrapped,speed:S},
    conjunction:{spacing:TURN,angle:t=>{const p=positions(t);return sub(p.moon.trueUnwrapped,p.sun.trueUnwrapped)},speed:E}
