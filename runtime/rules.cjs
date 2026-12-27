@@ -8,6 +8,17 @@ const registry=Object.freeze({
 const {q}=require('./rule-geometry.cjs')
 const F=require('./rational.cjs')
 const {Q,cmp,add,sub,str}=F
+const {createHash}=require('node:crypto')
+function canonical(x){if(x===undefined)return null;if(x===null||typeof x!=='object')return x;if(Array.isArray(x))return x.map(canonical);return Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))}
+function digest(x){return createHash('sha256').update(JSON.stringify(canonical(x))).digest('hex')}
+function rationalKey(x){return x==null?null:str(q(x))}
+function identities(c){
+ const axis=c.day_axis??'model_day',epoch=c.epoch_julian_date,absolute=c.day==null?null:axis==='julian_date_ut'?q(c.day):epoch!=null?add(q(epoch),q(c.day)):null
+ const timeKey=(x)=>x==null?null:axis==='model_day'&&epoch!=null?str(add(q(epoch),q(x))):rationalKey(x)
+ const context_key=digest({schema:'rule_context/1',frame:c.frame??null,axis:absolute!==null?'julian_date_ut':axis,unanchored_epoch:absolute===null?(c.astronomical_provider??null):null,latitude:rationalKey(c.latitude),longitude:rationalKey(c.longitude),sunrise_policy:'enclosing_sunrise_max_2_days'})
+ const input_key=digest({schema:'rule_input/1',day:absolute!==null?str(absolute):rationalKey(c.day),longitudes:{sun:rationalKey(c.longitudes?.sun),moon:rationalKey(c.longitudes?.moon)},phase:c.phase?{elongation_deg:rationalKey(c.phase.elongation_deg),half_tithi_index:c.phase.half_tithi_index??null,tithi_30:c.phase.tithi_30??null,error:rationalKey(c.phase.elongation_error_deg??'0'),status:c.phase.status??null}:null,nakshatra:c.nakshatra?{index:c.nakshatra.index,status:c.nakshatra.status??'determined'}:null,angular_error_deg:{sun:rationalKey(c.angular_error_deg?.sun??'0'),moon:rationalKey(c.angular_error_deg?.moon??'0')},sunrise:c.sunrise?{start:timeKey(c.sunrise.start),end:timeKey(c.sunrise.end),weekday:c.sunrise.weekday}:null})
+ return {context_key,input_key}
+}
 function object(v,label){if(!v||typeof v!=='object'||Array.isArray(v))throw Error(label+' must be an object');return v}
 function scoped(v,keys,label){
  if(v===undefined)return {}
@@ -109,12 +120,12 @@ function compareRecords(a,b){
  if(a.status==='underdetermined'||b.status==='underdetermined')return 'underdetermined'
  return a.value===b.value?'agreement':'disagreement'
 }
-function comparisons(by){
+function comparisons(by,identityKeys){
  const a=by.atharvana?.results,b=by['muhurta-cintamani']?.results,y=by['siddhantic-yoga']?.results,out=[]
  if(a?.tithi&&b?.siddha_tithi){
   const av=a.tithi.siddhartha_match,bv=b.siddha_tithi.raw_match
   const ast=a.tithi.siddhartha_match_status??(av==null?a.tithi.status==='underdetermined'?'underdetermined':'unavailable':'determined'),bst=b.siddha_tithi.status
-  const identity={semantic_id:'tithi_class_sunrise_weekday_pair',context_key:'same_rule_context',input_key:'same_snapshot'}
+  const identity={semantic_id:'tithi_class_sunrise_weekday_pair',context_key:identityKeys?.context_key??'same_rule_context',input_key:identityKeys?.input_key??'same_snapshot'}
   const status=compareRecords({...identity,rule_id:'atharvana.siddhartha',edition_id:by.atharvana.edition,status:ast,value:av},{...identity,rule_id:'muhurta-cintamani.siddha_tithi',edition_id:by['muhurta-cintamani'].edition,status:bst,value:bv})
   out.push({semantic_id:'tithi_class_sunrise_weekday_pair',left:'atharvana.tithi.siddhartha_match',right:'muhurta-cintamani.siddha_tithi.raw_match',status,left_value:av??null,right_value:bv??null,provenance:['Atharvana 6.11–12','Muhurta Cintamani 1.4']})
  }
@@ -127,7 +138,7 @@ function unavailable(selection){
 }
 function evaluateContext(input,selection,diag){
  if(!selection)return {}
- const {context,sunrise}=prepareContext(input,selection),by={}
+ const {context,sunrise}=prepareContext(input,selection),by={},identityKeys=selection.multi?identities(context):null
  for(const e of selection.entries){
   // Keep legacy no-axis sunrise output shape and provenance unchanged.
   const options={...e.options,...(sunrise?{sunrise}: {})}
@@ -136,12 +147,12 @@ function evaluateContext(input,selection,diag){
   if(before){const after=diag.report();diag.event('rule_provider_complete',{provider:e.id,field_count:Object.keys(result.results??{}).length,vm_calls:after.vm_calls-before.vm_calls,vm_steps:after.vm_steps-before.vm_steps,determined:Object.values(result.results??{}).filter(x=>x.status==='determined').length,unavailable:Object.values(result.results??{}).filter(x=>x.status==='unavailable').length,underdetermined:Object.values(result.results??{}).filter(x=>x.status==='underdetermined').length})}
   by[e.id]=selection.multi&&e.id==='atharvana'?{...result,source_tier:'digital_transcription_audit'}:result
  }
- return selection.multi?{rulesByProvider:by,ruleComparisons:comparisons(by)}:{rules:by[selection.entries[0].id]}
+ return selection.multi?{rulesByProvider:by,ruleComparisons:comparisons(by,identityKeys),ruleIdentity:identityKeys}:{rules:by[selection.entries[0].id]}
 }
 function apply(result,selection,diag){
  if(!selection)return result
  if(!result.layers)return Object.assign(result,unavailable(selection))
  const earth=result.layers.earth,b=result.layers.planets.bodies
- return Object.assign(result,evaluateContext({astronomical_provider:result.model,day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg}},selection,diag))
+ return Object.assign(result,evaluateContext({astronomical_provider:result.model,day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,longitude:earth.longitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg}},selection,diag))
 }
-module.exports={select,apply,evaluateContext,comparisons,compareRecords}
+module.exports={select,apply,evaluateContext,comparisons,compareRecords,identities}
