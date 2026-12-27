@@ -138,8 +138,14 @@ function chartCore(request,{epoch:configuredEpoch,model:configuredModel}={},diag
 function chart(request,options={}){
  const enabled=request?.diagnostics===true||options.diagnostics===true
  const diag=createDiagnostics(enabled,options.logger)
- if(!diag)return chartCore(request,options,null)
- try{const result=chartCore(request,options,diag);diag.finish(result.status);if(enabled)result.diagnostics=diag.report();return result}
+ const calculate=()=>{
+  const rules=request?.rules!==undefined?require('./rules.cjs'):null
+  const selected=rules?rules.select(request):null
+  const result=chartCore(request,options,diag)
+  return rules?rules.apply(result,selected,diag):result
+ }
+ if(!diag)return calculate()
+ try{const result=calculate();diag.finish(result.status);if(enabled)result.diagnostics=diag.report();return result}
  catch(e){diag.error(e);diag.finish('error');if(enabled)e.diagnostics=diag.report();throw e}
 }
 function create(options={}){return {chart:request=>chart(request,options),birth:request=>chart(request,options)}}
