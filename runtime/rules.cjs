@@ -58,7 +58,7 @@ function cloneFreeze(x){
  return Object.freeze(Array.isArray(x)?x.map(cloneFreeze):Object.fromEntries(Object.entries(x).map(([k,v])=>[k,cloneFreeze(v)])))
 }
 function convertSunrise(s,c){
- if(s==null)return null
+ if(s==null||c.day==null)return null
  const axis=s.axis??c.day_axis??'model_day',target=c.day_axis??'model_day'
  if(axis===target)return {...s,start:str(q(s.start)),end:str(q(s.end)),axis:target}
  if(c.epoch_julian_date==null)throw Error('sunrise axis conversion requires configured epoch')
@@ -86,9 +86,9 @@ function prepareContext(input,selection){
   }
  }
  const normalized=selection.entries.map(e=>convertSunrise(e.options.sunrise,c))
- const shared=convertSunrise(selection.shared.sunrise??c.sunrise,c)
- const common=shared??normalized.find(Boolean)
- if(common&&normalized.some(s=>s&&!sameSunrise(s,common)))throw Error('conflicting sunrise contexts')
+ const supplied=convertSunrise(c.sunrise,c),shared=convertSunrise(selection.shared.sunrise,c)
+ const common=shared??supplied??normalized.find(Boolean)
+ if(common&&[supplied,...normalized].some(s=>s&&!sameSunrise(s,common)))throw Error('conflicting sunrise contexts')
  if(common)c.sunrise=common
  return {context:cloneFreeze(c),sunrise:common}
 }
