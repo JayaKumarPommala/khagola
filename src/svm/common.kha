@@ -1,0 +1,20 @@
+# Exact rational cyclic rotor, with origin in 1/36000 turn.
+stage timeinit
+  0 input -> tn 1 input -> td td 0 gt require
+  0 -> r 1 -> period 0 -> origin
+end
+stage rotor
+  period td * -> d
+  tn d % r d % d mulrem -> part
+  part d gcd -> pg part pg / -> part d pg / -> d
+  origin 36000 gcd -> og origin og / -> on 36000 og / -> od
+  d od gcd -> g
+  d od g / * -> den
+  part den d / * -> a
+  on den od / * -> b
+  a den b - ge if a den b - - else a b + end -> num
+  num den gcd -> cg num cg / -> rn den cg / -> rd
+end
+sink emitrotor
+  -> idx rotor rn idx emit rd idx 1 + emit
+end
