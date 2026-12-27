@@ -28,7 +28,7 @@ function parts(value,calendar='gregorian'){
  return {year,month,day,hour,minute,second,milli,jd,ms,offset:a[8]??null}
 }
 function offsetMinutes(s){if(s==='Z')return 0n;const a=s.match(/^([+-])(\d{2}):(\d{2})$/);if(!a||Number(a[2])>23||Number(a[3])>59||s==='-00:00')throw Error('invalid UTC offset');return (a[1]==='-'?-1n:1n)*(BigInt(a[2])*60n+BigInt(a[3]))}
-function zoneOffset(p,zone,calendar){
+function zoneOffset(p,zone,calendar,explicit=null){
  // IANA timezone support for modern dates; ancient civil offsets must be explicit.
  if(calendar!=='gregorian'||p.year<1900n||p.year>2099n)throw Error('named zones supported for Gregorian 1900–2099; supply explicit offset or local_mean otherwise')
  const wall=Number((p.jd-2440588n)*DAY+p.ms)
@@ -41,6 +41,7 @@ function zoneOffset(p,zone,calendar){
  const offsets=new Set()
  for(let h=-48;h<=48;h+=6){const t=wall+h*3600000;offsets.add(local(t)-t)}
  const candidates=[...offsets].filter(o=>local(wall-o)===wall)
+ if(explicit!==null){if(!candidates.includes(Number(explicit)))throw Error('UTC offset disagrees with named zone');return explicit}
  if(candidates.length!==1)throw Error(candidates.length?'ambiguous local time; supply explicit UTC offset':'nonexistent local time; supply valid civil time')
  return BigInt(candidates[0])
 }
@@ -58,7 +59,7 @@ function instant(spec,earth={}){
  }else if(clock==='civil'){
   if(p.offset){
    const off=offsetMinutes(p.offset)*60000n
-   if(spec.timeZone&&zoneOffset(p,spec.timeZone,calendar)!==off)throw Error('UTC offset disagrees with named zone')
+   if(spec.timeZone)zoneOffset(p,spec.timeZone,calendar,off)
    n=wall-off;d=1n;basis='explicit_utc_offset'
   }else if(spec.timeZone){n=wall-zoneOffset(p,spec.timeZone,calendar);d=1n;basis='iana_zone'}
   else throw Error('birth civil time requires UTC offset or timeZone; geographic longitude alone does not identify civil time')
