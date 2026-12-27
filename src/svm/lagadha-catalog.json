@@ -15,7 +15,8 @@
     "adhika",
     "observation",
     "interval",
-    "proportional"
+    "proportional",
+    "daylight_example"
   ],
   "events": [
     "tithi",
