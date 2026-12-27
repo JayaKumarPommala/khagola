@@ -127,3 +127,8 @@ events-test:
 	node tests/events.cjs
 ss-event-scan:
 	node tools/ss-event-scan.cjs 1900 2100 GRETIL_NUMBER_WORDS
+
+.PHONY: atharvana-test
+atharvana-test:
+	node tests/atharvana.cjs
+	node tests/atharvana-integration.cjs
