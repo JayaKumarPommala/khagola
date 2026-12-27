@@ -75,14 +75,17 @@ function candidates(longitude,{body='moon',frame='epoch',cycle}={}){
 function chart(request){
  if(typeof request==='number'||typeof request==='string'||typeof request==='bigint')request={longitude:request}
  if(!request||typeof request!=='object'||Array.isArray(request))throw Error('chart request required')
+ if(request.cycle!==undefined&&request.longitude===undefined)throw Error('cycle requires a celestial anchor longitude')
+ if(request.longitudes!==undefined&&(!request.longitudes||typeof request.longitudes!=='object'||Array.isArray(request.longitudes)))throw Error('longitudes must be an object')
  if(request.day!==undefined&&request.longitude!==undefined)throw Error('choose day or celestial anchor longitude')
  if(request.longitude!==undefined){
   let found=candidates(request.longitude,request)
   // Additional Sun/Moon observations may select a unique exact model solution.
   const given=request.longitudes??{},frame=request.frame??'epoch'
+  for(const id of Object.keys(given))if(!BODIES.includes(id))throw Error('unknown body: '+id)
   if(given.sun!=null||given.moon!=null)found=found.filter(c=>{const s=L.state(c.day);return ['sun','moon'].every(id=>given[id]==null||same(zodiac(given[id],frame),epochToZodiac(s[id+'_deg_from_epoch'])))})
   if(found.length===1)return {...build(request,L.state(found[0].day)),anchor:{body:request.body??'moon',cycle:found[0].cycle}}
-  return {model:'lagadha',schema:'khagola.sky/1',status:found.length?'multiple_candidates':'no_exact_match',anchor:{body:request.body??'moon',longitude:request.longitude,frame},candidate_count:found.length,candidates:found.map(c=>{const s=L.state(c.day);return {...c,sun_deg_from_epoch:s.sun_deg_from_epoch,moon_deg_from_epoch:s.moon_deg_from_epoch,tithi_30:s.tithi_30,moon_nak:s.moon_nak,amanta:s.amanta}}),message:found.length?'Select cycle or supply a second exact longitude.':'No exact Lagadha candidate in the reference yuga.'}
+  return {model:'lagadha',schema:'khagola.sky/1',status:found.length?'multiple_candidates':'no_exact_match',anchor:{body:request.body??'moon',longitude:text(rational(request.longitude)),frame},candidate_count:found.length,candidates:found.map(c=>{const s=L.state(c.day);return {...c,sun_deg_from_epoch:s.sun_deg_from_epoch,moon_deg_from_epoch:s.moon_deg_from_epoch,tithi_30:s.tithi_30,moon_nak:s.moon_nak,amanta:s.amanta}}),message:found.length?'Select cycle or supply a second exact longitude.':'No exact Lagadha candidate in the reference yuga.'}
  }
  if(request.day!==undefined)return build(request,L.state(text(rational(request.day))))
  if(request.longitudes!==undefined)return build(request,null)
