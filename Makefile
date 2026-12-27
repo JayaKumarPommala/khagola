@@ -109,3 +109,7 @@ sky-test:
 	node tests/sky.cjs
 lagadha-api:
 	node runtime/lagadha-server.cjs
+
+.PHONY: birth-test
+birth-test:
+	node tests/birth-time.cjs
