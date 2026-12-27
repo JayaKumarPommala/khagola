@@ -137,3 +137,9 @@ atharvana-test:
 synchronization-test:
 	node tests/synchronization.cjs
 	node tests/synchronization-study.cjs
+
+.PHONY: multi-rules-test
+multi-rules-test:
+	node tests/multi-rules.cjs
+	node tests/multi-rules-chart.cjs
+	node tests/multi-rules-study.cjs
