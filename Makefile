@@ -113,3 +113,7 @@ lagadha-api:
 .PHONY: birth-test
 birth-test:
 	node tests/birth-time.cjs
+
+.PHONY: shared-test
+shared-test:
+	node tests/shared-engine.cjs
