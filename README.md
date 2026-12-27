@@ -77,3 +77,7 @@ The first command needs Python 3.11+ and Linux shared-library support. The secon
 ## Scope and provenance
 
 This branch ports the [Astro-kalachakra project](https://github.com/JayaKumarPommala/Astro-kalachakra/tree/35e0b4c0462c659b4257946b32763fc9c23a01c6) into Khagola. The chart interface and Python comparison code derive from that project. [Data and icon credits](web/credits.txt) accompany the offline app. The rules implement a particular set of conventions. Agreement with the included reference establishes implementation compatibility. It does not authenticate a historical edition or measure physical ephemeris accuracy.
+
+## Experimental Siddhāntic Virtual Machine (SVM)
+
+This branch adds an independent integer execution target for the existing Khagola language. See [SVM architecture, model interfaces and current limits](docs/SVM.md). Run `make svm-test` and `make svm-demo` using Node.js; the existing native and WebAssembly targets remain separate. The initial model programs implement Lagadha and Sūrya Siddhānta mean motion only.
