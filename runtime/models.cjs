@@ -28,7 +28,14 @@ function ssSnapshot(day,observer,diag){
 }
 const ss={id:'surya-siddhanta-mean',origin:'0',epochDesignation:'configured civil mapping of native Kali origin; not historically certified',daylightBasis:null,missing:'not computed by this SS mean-motion profile',basis:'ss_mean_plus_supplied',snapshot:ssSnapshot,
  limits:['Mean-motion prototype only: true planetary corrections, local ascendant, calendar and star coordinates are not implemented. Mercury/Venus mean rotors are not true planetary positions.']}
-const registry=Object.freeze({lagadha:Object.freeze(lagadha),'surya-siddhanta-mean':Object.freeze(ss)})
+function trueLuminary(id,witness){
+ let provider
+ return Object.freeze({id,origin:'0',epochDesignation:ss.epochDesignation,daylightBasis:null,missing:'not implemented in the true-luminary profile',basis:'ss_tabular_manda_fixedpoint',witness,
+  limits:['Two luminaries only; other true grahas, native calendar and physical Lagna not implemented. Fixed-point numerical bound applies relative to the native tabular reference, not the observed sky. Varga positions are nominal.'],
+  snapshot(day,observer,diag){return (provider??=require('./ss-manda.cjs').create(witness)).snapshot(day,observer,diag)}
+ })
+}
+const registry=Object.freeze({lagadha:Object.freeze(lagadha),'surya-siddhanta-mean':Object.freeze(ss),'ss-true-gretil':trueLuminary('ss-true-gretil','GRETIL_NUMBER_WORDS'),'ss-true-ranganatha':trueLuminary('ss-true-ranganatha','RANGANATHA_RECURRENCE')})
 function getProfile(id='lagadha'){
  if(typeof id!=='string'||!Object.hasOwn(registry,id))throw Error('unknown astronomical model: '+id)
  return registry[id]
