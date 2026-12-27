@@ -17,15 +17,22 @@ function sectors(angle,width,error='0'){
 function mask(indices,max=27){
  let m=0;for(const i of indices){if(!Number.isInteger(i)||i<0||i>=max||max>30)throw Error('invalid rule index');m|=1<<i}return m
 }
+function phaseError(c){
+ const explicit=q(c.phase?.elongation_error_deg??'0'),sun=q(c.angular_error_deg?.sun??'0'),moon=q(c.angular_error_deg?.moon??'0')
+ if([explicit,sun,moon].some(x=>cmp(x,Q(0))<0))throw Error('negative angular uncertainty')
+ const total=add(sun,moon);return str(cmp(explicit,total)>0?explicit:total)
+}
 function tithis(c){
- const p=c.phase;if(!p||p.status==='unavailable'||p.status==='underdetermined'&&p.elongation_error_deg==null)return null
+ const p=c.phase;if(!p||p.status==='unavailable')return null
+ const error=phaseError(c)
+ if(p.status==='underdetermined'&&error==='0')return null
  if(p.elongation_deg!=null){
   const a=q(p.elongation_deg);if(cmp(a,Q(0))<0||cmp(a,TURN)>=0)throw Error('phase outside full turn')
   const h=Number(floor(div(a,Q(6)))),t=Math.floor(h/2)+1
   if(p.half_tithi_index!=null&&p.half_tithi_index!==h||p.tithi_30!=null&&p.tithi_30!==t)throw Error('phase index mismatch')
-  return [...new Set(sectors(str(a),'12',p.elongation_error_deg??'0').indices.map(i=>i%15))].sort((a,b)=>a-b)
+  return [...new Set(sectors(str(a),'12',error).indices.map(i=>i%15))].sort((a,b)=>a-b)
  }
- if(p.elongation_error_deg!=null&&cmp(q(p.elongation_error_deg),Q(0))!==0||p.status==='underdetermined')return null
+ if(error!=='0'||p.status==='underdetermined')return null
  if(!Number.isInteger(p.half_tithi_index)||p.half_tithi_index<0||p.half_tithi_index>59)return null
  const t=Math.floor(p.half_tithi_index/2);if(p.tithi_30!=null&&p.tithi_30!==t+1)throw Error('phase index mismatch')
  return [t%15]
@@ -47,4 +54,4 @@ function nakshatras(c){
  return [n.index]
 }
 function collapse(values){const unique=[...new Set(values)];if(!unique.length)throw Error('empty admissible rule set');return unique.length===1?{status:'determined',value:unique[0]}:{status:'underdetermined',value:null,possible:unique}}
-module.exports={sectors,mask,tithis,nakshatras,compatibleFrame,collapse}
+module.exports={sectors,mask,tithis,nakshatras,compatibleFrame,collapse,phaseError}
