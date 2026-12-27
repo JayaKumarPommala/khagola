@@ -1,0 +1,138 @@
+{
+  "id": "muhurta-cintamani",
+  "version": "1.0",
+  "edition": "1907 Venkatesvara Press transcription, Shubhashubha Prakarana",
+  "source_tier": "digital_transcription",
+  "source": "https://jyotisha.vedicreader.com/s/shl?s=befea988178&sec=%E0%A4%B6%E0%A5%8D%E0%A4%B2%E0%A5%8B%E0%A4%95+%E0%A5%A8%E0%A5%AF",
+  "weekday_basis": "Sunday=0; enclosing sunrise",
+  "siddha_pairs": [
+    5,
+    3,
+    2,
+    6,
+    4
+  ],
+  "visa": [
+    4,
+    6,
+    7,
+    2,
+    8,
+    9,
+    7
+  ],
+  "dagdha": [
+    12,
+    11,
+    5,
+    3,
+    6,
+    8,
+    9
+  ],
+  "hutasana": [
+    12,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "yamaghanta": [
+    9,
+    15,
+    5,
+    18,
+    2,
+    3,
+    12
+  ],
+  "sarvarthasiddhi": [
+    [
+      0,
+      7,
+      11,
+      12,
+      18,
+      20,
+      25
+    ],
+    [
+      3,
+      4,
+      7,
+      16,
+      21
+    ],
+    [
+      0,
+      2,
+      8,
+      25
+    ],
+    [
+      2,
+      3,
+      4,
+      12,
+      16
+    ],
+    [
+      0,
+      6,
+      7,
+      16,
+      26
+    ],
+    [
+      0,
+      6,
+      16,
+      21,
+      26
+    ],
+    [
+      3,
+      14,
+      21
+    ]
+  ],
+  "utpata_anchors": [
+    15,
+    19,
+    22,
+    26,
+    3,
+    7,
+    11
+  ],
+  "utpata_names": [
+    "Utpāta",
+    "Mṛtyu",
+    "Kāṇa",
+    "Siddhi"
+  ],
+  "tithi_deities": [
+    "Vahni",
+    "Ka",
+    "Gaurī",
+    "Gaṇeśa",
+    "Ahi",
+    "Guha",
+    "Ravi",
+    "Śiva",
+    "Durgā",
+    "Antaka",
+    "Viśvedevas",
+    "Hari",
+    "Kāma",
+    "Śiva",
+    "Śaśī"
+  ],
+  "notes": [
+    "Raw combinations only. Regional applicability and cancellation conditions 1.31, 1.41–42 remain unevaluated.",
+    "27 equal sectors; no Abhijit-inclusive reinterpretation.",
+    "Amṛtasiddhi and Vināśa require separate verified source definitions."
+  ]
+}
