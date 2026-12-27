@@ -1,7 +1,7 @@
 'use strict'
 const assert=require('node:assert/strict')
 const L=require('../runtime/lagadha.cjs')
-const {instant,jdn}=require('../runtime/birth-time.cjs')
+const {instant,jdn,resolveBirth}=require('../runtime/birth-time.cjs')
 let count=0
 function eq(a,b){assert.deepEqual(a,b);count++}
 function throws(f){assert.throws(f);count++}
@@ -30,7 +30,7 @@ throws(()=>birth('2024-03-10T02:30:00',{timeZone:'America/New_York'}))
 throws(()=>birth('2024-01-01T00:00:00-04:00',{timeZone:'America/New_York'}))
 throws(()=>birth('2024-02-30T06:00:00Z'))
 throws(()=>birth('2024-01-01T00:00:00'))
-throws(()=>L.create({}).birth({birth:'2000-01-01T06:00:00Z',earth,epoch:null}))
+throws(()=>resolveBirth({birth:'2000-01-01T06:00:00Z',earth}))
 throws(()=>api.birth({birth:'2000-01-01T06:00:00Z',earth:{latitude:91,longitude:0}}))
 // Explicit signed astronomical year and proleptic date support.
 eq(instant({dateTime:'-000001-01-01T00:00:00Z'}).weekday.length>0,true)
