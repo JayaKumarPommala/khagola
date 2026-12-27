@@ -89,3 +89,7 @@ Use `require('./runtime/lagadha.cjs').chart({day:'915/62'})` or `make lagadha-ap
 ### Date and time of birth (v0.4)
 
 Configure a Lagadha epoch once with `L.create({epoch: ...})` or set `LAGADHA_EPOCH` before starting `make lagadha-api`. Send birth date/time, UTC offset or IANA timezone, and Earth latitude/longitude. The engine derives model time, intercalation boundaries, Sun/Moon, nakshatras, tithi and chart projections. See [birth API](docs/LAGADHA_BIRTH.md). Run `make birth-test`.
+
+### Shared model engine (v0.5)
+
+Use `require('./runtime/sky.cjs').create({model:'lagadha',epoch: ...})` to configure once, then call `birth(request)`. Earth, planets and stars share one model snapshot. The same interface accepts the experimental `surya-siddhanta-mean` profile. See [shared engine architecture and work measurements](docs/SHARED_ENGINE.md); run `make shared-test`.
