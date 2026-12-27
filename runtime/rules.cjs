@@ -173,6 +173,6 @@ function apply(result,selection,diag){
  if(!selection)return result
  if(!result.layers)return Object.assign(result,unavailable(selection))
  const earth=result.layers.earth,b=result.layers.planets.bodies
- return Object.assign(result,evaluateContext({astronomical_provider:result.model,day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,longitude:earth.longitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,angular_error_deg:result.layers.planets.angular_error_deg,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg}},selection,diag))
+ return Object.assign(result,evaluateContext({astronomical_provider:result.model,day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,longitude:earth.longitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,angular_error_deg:result.layers.planets.angular_error_deg?{sun:result.layers.planets.angular_error_deg.sun,moon:result.layers.planets.angular_error_deg.moon}:undefined,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg}},selection,diag))
 }
 module.exports={select,apply,evaluateContext,comparisons,compareRecords,identities}
