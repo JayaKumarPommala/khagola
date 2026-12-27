@@ -46,4 +46,9 @@ engine
   ti 1 + 30 % 1 + 35 emit
   nt ti eq 36 emit
   tn 603 * td 610 * / tn td + 603 * td 610 * / eq 37 emit
+  # Angular outputs in degrees, derived from canonical turn pairs.
+  0 -> origin 5 -> r rotor rn 360 * rd 38 -> fi emitfrac
+  67 -> r rotor rn 360 * rd 40 -> fi emitfrac
+  62 -> r rotor rn 360 * rd 42 -> fi emitfrac
+  tn td 44 -> fi emitfrac
 end
