@@ -101,6 +101,7 @@ engine
     x 4 / -> sq sq 11 emit sq 2 * 12 emit sq 2 * x 4 % 15 * - 13 emit
     x 2 14 -> fi emitfrac x 31 % 0 eq 16 emit x 1809 * 124 17 -> fi emitfrac
     x 73 * 124 % 1 - 27 % 5 * 5 + 27 % 19 emit
+    x 4 % 20 emit
   end
   mode 4 eq if
     y 0 ge y 14 le and require
@@ -120,6 +121,10 @@ engine
     bm 62 le 31 emit bm x 94 * 124 % gt 32 emit
     et 1 - 61 * 603 * ms 62 * le ms 62 * et 61 * 603 * lt and 33 emit
     ms 603 / et 61 * 62 / - 34 emit ms 62 * et 61 * 603 * eq 35 emit
+    et 1 - 61 * 62 36 -> fi emitfrac
+    603 5 38 -> fi emitfrac
+    bm 62 gt 40 emit
+    bm 62 gt et 1 - 61 * 603 * ms 62 * le ms 62 * et 61 * 603 * lt and and 41 emit
   end
   mode 5 eq if
     x 1 - 27 % 5 * 5 + 27 % 0 emit
