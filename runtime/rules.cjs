@@ -142,8 +142,9 @@ function evaluateContext(input,selection,diag){
  let observer=null,prepared=selection
  if(selection.shared.observerGeometry){
   const g=selection.shared.observerGeometry
-  if(input.day_axis!=='model_day'||input.epoch_julian_date==null||input.latitude==null||input.longitude==null||input.astronomical_provider!=='surya-siddhanta-mean')observer={status:'unavailable',reason:'configured_native_ss_day_and_observer_required'}
+  if(input.day_axis!=='model_day'||input.epoch_julian_date==null||input.latitude==null||input.longitude==null||!['surya-siddhanta-mean','ss-true-gretil','ss-true-ranganatha'].includes(input.astronomical_provider))observer={status:'unavailable',reason:'configured_native_ss_day_and_observer_required'}
   else{
+   if(input.astronomical_provider==='ss-true-gretil'&&g.witness!=='GRETIL_NUMBER_WORDS'||input.astronomical_provider==='ss-true-ranganatha'&&g.witness!=='RANGANATHA_RECURRENCE')throw Error('observer geometry witness differs from astronomical provider')
    if(diag)diag.stage('observer_geometry')
    observer=require('./observer-geometry.cjs').nativeSS({day:input.day,epoch_julian_date:input.epoch_julian_date,latitude:input.latitude,longitude:input.longitude,witness:g.witness,ayanaSign:g.ayanaSign,sine_error_bound:g.sine_error_bound,noon_error_days:g.noon_error_days})
    observer.status='computed'
@@ -171,6 +172,6 @@ function apply(result,selection,diag){
  if(!selection)return result
  if(!result.layers)return Object.assign(result,unavailable(selection))
  const earth=result.layers.earth,b=result.layers.planets.bodies
- return Object.assign(result,evaluateContext({astronomical_provider:result.model,day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,longitude:earth.longitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg}},selection,diag))
+ return Object.assign(result,evaluateContext({astronomical_provider:result.model,day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,longitude:earth.longitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,angular_error_deg:result.layers.planets.angular_error_deg,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg}},selection,diag))
 }
 module.exports={select,apply,evaluateContext,comparisons,compareRecords,identities}
