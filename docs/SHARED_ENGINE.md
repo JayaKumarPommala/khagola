@@ -11,11 +11,11 @@ const engine = Khagola.create({
 const result = engine.birth({
   birth: { dateTime: '2026-12-26T14:30:00+05:30' },
   earth: { latitude: 23.18, longitude: 75.78 },
-  charts: [1, 9]
+  chartType: ['D1', 'D9']
 })
 ```
 
-Existing Lagadha.chart/birth/create, raw model-day inputs, and localhost HTTP endpoints remain available. Supply an explicit UTC offset for the shortest civil-time path; named zones are still supported. Omit charts for the original sixteen charts, use [] for no chart containers. Selection saves response construction and transfer, not the existing per-body V16 classification instructions.
+Existing Lagadha.chart/birth/create, raw model-day inputs, and localhost HTTP endpoints remain available. Supply an explicit UTC offset for the shortest civil-time path; named zones are still supported. Chart generation is opt-in (v0.6). Pass chartType: 'D9' for one chart, chartType: ['D1','D9'] for multiple, or chartType: 'all' explicitly for all sixteen. Omission returns no chart containers and skips all divisional computations. Legacy charts: [1,9] remains accepted; do not combine both selectors. The per-body vargas object contains only requested divisions.
 
 ## Three execution responsibilities
 
@@ -46,7 +46,7 @@ ss.chart({day:'1/2',charts:[1,9]})
 
 ## Work reduction
 
-Measured in the isolated JavaScript harness by instrumenting SVM.run on the same explicit-offset date/location and demo epoch in the example above (all 16 charts, no supplied grahas). Baseline commit 26bdc417a3133e44e182aac0e2e616a094535ded.
+Measured in the isolated JavaScript harness by instrumenting SVM.run on the same explicit-offset date/location and demo epoch in the example above (v0.5 historical benchmark: all 16 charts, no supplied grahas). Baseline commit 26bdc417a3133e44e182aac0e2e616a094535ded.
 
 | Metric | Before | After |
 | --- | ---: | ---: |
@@ -58,3 +58,7 @@ Measured in the isolated JavaScript harness by instrumenting SVM.run on the same
 Calendar, planets, stars, panchanga, charts and completion status were identical for this request. VM invocation count fell 62.5%; instruction count fell about 65.5%. Neither is a measured end-to-end latency or throughput improvement.
 
 Run make shared-test for the deterministic work regression and second-model contract. Existing Lagadha, SVM, sky and birth-time tests were rerun: 110030 assertions passed, plus 27 shared-engine assertions. Real Node socket/network and native C/WASM performance have not been benchmarked. The original astronomical assumptions and checked word limits remain; no historical calibration was introduced.
+
+## v0.6 opt-in projection
+
+For the same benchmark request, the new selected-divisions path executes 2,137 instructions with explicit all charts, 1,621 for D9, 1,629 for D1+D9, and 1,449 when omitted (three VM calls each). The full mask adds selection checks; single-chart and calendar-only requests avoid unnecessary divisional arithmetic. These are deterministic work counts, not wall-clock latency. Low-level mode 0 retains its full V16 output; mode 3 accepts a 16-bit division mask. No SVM core or astronomical model changes.
