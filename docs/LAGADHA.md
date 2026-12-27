@@ -85,3 +85,7 @@ All angles are epoch-relative. Rule dispatch has 17 modes listed in src/svm/laga
 ## Remaining boundary
 
 This port covers the accessible arithmetic reference engine, not the separately discussed LMVM v2.0.0 ISA or its entire 40-unit textual ledger: those files were not located on the accessible Lagadha branches. Recension-specific unresolved rules, historical reset policy, observed moonrise, physical sky, true motion, planets and eclipses are outside this mean-motion model. No unsupported rule is silently implemented. Native Sūrya Siddhānta remains unchanged in this release.
+
+## v0.3 three-layer sky interface
+
+See [Lagadha sky API](LAGADHA_API.md) for the simple longitude/day request, Earth/planets/stars response, V16 chart projections and local HTTP service.
