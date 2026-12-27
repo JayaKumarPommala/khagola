@@ -17,8 +17,8 @@ const lagadha={
 let ssProgram
 function fraction(n,d){let a=n<0n?-n:n,b=d;while(b)[a,b]=[b,a%b];return d/a===1n?String(n/a):n/a+'/'+d/a}
 function ssSnapshot(day,observer,diag){
- const [n,d='1']=day.split('/'),r=run(ssProgram??=model('surya-siddhanta'),[n,d],diag?{diagnostics:true}:undefined)
- if(diag)diag.vm('surya-siddhanta',r)
+ const [n,d='1']=day.split('/'),r=run(ssProgram??=model('surya-siddhanta-mean'),[n,d],diag?{diagnostics:true}:undefined)
+ if(diag)diag.vm('surya-siddhanta-mean',r)
  if(r.status)throw Object.assign(Error(r.error),{status:r.status})
  const slots={sun:0,moon:2,mars:4,mercury:6,jupiter:10,venus:12,saturn:16,rahu:20}
  const positions={}
