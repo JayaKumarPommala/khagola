@@ -1,0 +1,207 @@
+{
+  "id": "atharvana",
+  "version": "1.0",
+  "edition": "Bhagavad Datta 1924 tradition; targeted CSU digital transcription audit, not critical collation",
+  "scope": "computational sections 1–11; sections 12–14 excluded",
+  "sources": [
+    "https://www.csu-lucknow.edu.in/e-books/atharvajyotish/p2.html",
+    "https://www.csu-lucknow.edu.in/e-books/atharvajyotish/p3.html",
+    "https://www.csu-lucknow.edu.in/e-books/atharvajyotish/p4.html",
+    "https://www.csu-lucknow.edu.in/e-books/atharvajyotish/p5.html",
+    "https://www.csu-lucknow.edu.in/e-books/atharvajyotish/p6.html"
+  ],
+  "metrology": {
+    "verse": "1.4–5",
+    "normalization": "30 muhurtas per normalized uniform day; not a sunrise interval",
+    "per_day": {
+      "day": 1,
+      "muhurta": 30,
+      "truti": 900,
+      "kala": 27000,
+      "lava": 810000,
+      "nimesha": 9720000
+    }
+  },
+  "karana": {
+    "verses": "4.1–11; 5.1; 5.15–17",
+    "basis": "angular reconstruction of source day/night assignments",
+    "names": [
+      "Bava",
+      "Bālava",
+      "Kaulava",
+      "Taitila",
+      "Garaja",
+      "Vaṇij",
+      "Viṣṭi",
+      "Kaustubha",
+      "Śakuni",
+      "Catuṣpada",
+      "Nāga"
+    ],
+    "source_tokens": [
+      "बव",
+      "बालव",
+      "कौलव",
+      "तैतिल",
+      "गराजि",
+      "वणिज",
+      "विष्टि",
+      "कौस्तुभ",
+      "शकुनि",
+      "चतुष्पद",
+      "नाग"
+    ],
+    "deities": [
+      "Viṣṇu",
+      "Prajāpati",
+      "Soma",
+      "Śatakratu",
+      "Vasudeva",
+      "Maṇibhadra",
+      "Mṛtyu",
+      "Dhanādhipa",
+      "Garutmān",
+      "Vṛṣabha",
+      "Nāgas"
+    ],
+    "deity_tokens": [
+      "विष्णु",
+      "प्रजापति",
+      "सोम",
+      "शतक्रतु",
+      "वसुदेव",
+      "मणिभद्र",
+      "मृत्यु",
+      "धनाधिप",
+      "गरुत्मान्",
+      "वृषभ",
+      "नागाः"
+    ],
+    "notes": [
+      "5.17 digital reading of Garaja deity is corrupt; Vasudeva is a provisional normalization, not a verified verbatim witness.",
+      "Kaustubha retained; Kiṃstughna is an external variant, not silently substituted."
+    ],
+    "bava_anchors": [
+      1,
+      8,
+      15,
+      22,
+      29,
+      36,
+      43,
+      50
+    ]
+  },
+  "tithi": {
+    "verses": "6.8–12",
+    "classes": [
+      "Nandā",
+      "Bhadrā",
+      "Jayā",
+      "Riktā",
+      "Pūrṇā"
+    ],
+    "weekday_pairs": [
+      5,
+      3,
+      2,
+      6,
+      4
+    ]
+  },
+  "vara": {
+    "verses": "8.1–8",
+    "lords": [
+      "Āditya",
+      "Soma",
+      "Bhauma",
+      "Budha",
+      "Bṛhaspati",
+      "Bhārgava",
+      "Śanaiścara"
+    ],
+    "weekdays": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "policy": "enclosing sunrise interval; Sunday-first",
+    "max_span_days": "2"
+  },
+  "tara": {
+    "verses": "9.3–11",
+    "triads": [
+      "Janma",
+      "Karma",
+      "Ādhāna"
+    ],
+    "classes": [
+      "Janma",
+      "Sampat",
+      "Vipat",
+      "Kṣema",
+      "Pratvara",
+      "Sādhaka",
+      "Naidhana",
+      "Maitra",
+      "Paramamaitra"
+    ],
+    "basis": "relative 27-sector index; common frame required",
+    "notes": [
+      "Pratvara retained; later Pratyak/Pratyari are not merged. Class 0 is named Janma/Karma/Ādhāna according to triad."
+    ]
+  },
+  "muhurta": {
+    "verses": "1.5–11",
+    "staff_angula": 12,
+    "names": [
+      "Raudra",
+      "Śveta",
+      "Maitra",
+      "Sārabhaṭa",
+      "Sāvitra",
+      "Vairāja",
+      "Viśvāvasu",
+      "Abhijit",
+      "Rauhiṇa",
+      "Bala",
+      "Vijaya",
+      "Nairṛta",
+      "Vāruṇa",
+      "Saumya",
+      "Bhaga"
+    ],
+    "thresholds": [
+      96,
+      60,
+      12,
+      6,
+      5,
+      4,
+      3
+    ],
+    "notes": [
+      "96 at Raudra is queried in the earlier apparatus audit; 96 at Bhaga is symmetry-inferred, not a printed numeric value.",
+      "Threshold events are not intrinsically interval starts; bracket assignment is explicitly reconstructed."
+    ]
+  },
+  "weights": {
+    "verses": "7.21–22",
+    "tithi": 1,
+    "nakshatra": 4,
+    "vara": 8,
+    "karana": 16,
+    "yoga": 32,
+    "tara": 60,
+    "candra": 100
+  },
+  "yoga": {
+    "status": "unavailable",
+    "reason": "no_formula_established_in_source",
+    "traditional_weight": 32
+  }
+}
