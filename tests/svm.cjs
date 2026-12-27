@@ -12,6 +12,7 @@ function checks(model,run,compile,rotors,eq){
  }
  for(let n=-1830n;n<=1830n;n++){const x=run(l,[n,1n]);eq(x.status,0);ratio(x.output,4,n*62n,1830n);}
  eq(run(l,[1,0]).status,1);eq(run(s,["1","9223372036854775807"]).status,2);eq(run(l,[1,1],{limit:1}).status,3);
- eq(compile(["kalachakra.kha"]).version,"svm-ir-0.1");
+ const legacy=compile(["kalachakra.kha"]);eq(legacy.version,"svm-ir-0.1");
+ const k=run(legacy,["30","1","0","1","0","0","0","0","0","1"]);eq(k.status,0);eq(k.output[0],"10");
 }
 let count=0;checks(model,run,compile,rotors,(a,b)=>{assert.equal(a,b);count++});console.log('PASS '+count+' assertions')
