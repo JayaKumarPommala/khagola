@@ -38,7 +38,9 @@ function select(request){
  const fieldMap=multi?scoped(request.ruleFields,ids,'ruleFields'):null
  const inputMap=multi?scoped(request.ruleInputs,ids,'ruleInputs'):null
  const entries=ids.map(id=>{
-  const p=registry[id](),input=(multi?inputMap[id]:request.ruleInputs)??{}
+  const p=registry[id](),rawInput=multi?inputMap[id]:request.ruleInputs
+  if(multi&&Object.hasOwn(inputMap,id))object(rawInput,'ruleInputs')
+  const input=rawInput??{}
   object(input,'ruleInputs')
   if(multi){
    const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise']:[]
@@ -90,12 +92,30 @@ function prepareContext(input,selection){
  if(common)c.sunrise=common
  return {context:cloneFreeze(c),sunrise:common}
 }
+// Compare only explicitly equivalent meanings and explicitly identified inputs.
+// Context and input keys are caller-attested canonical signatures, not guesses
+// based on display names. Different traditions may share one semantic ID.
+function compareRecords(a,b){
+ for(const r of [a,b]){
+  if(!r||['semantic_id','context_key','input_key','rule_id','edition_id'].some(k=>typeof r[k]!=='string'||!r[k])||!['determined','underdetermined','unavailable'].includes(r.status))throw Error('complete comparison identity and certainty required')
+  if(r.status==='determined'&&!['boolean','string','number'].includes(typeof r.value))throw Error('determined comparison value required')
+  if(typeof r.value==='number'&&!Number.isFinite(r.value))throw Error('nonfinite comparison value')
+ }
+ if(a.semantic_id!==b.semantic_id)return 'different_semantics'
+ if(a.context_key!==b.context_key)return 'incompatible_context'
+ if(a.input_key!==b.input_key)return 'input_difference'
+ if(a.rule_id===b.rule_id&&a.edition_id!==b.edition_id)return 'edition_difference'
+ if(a.status==='unavailable'||b.status==='unavailable')return 'unavailable'
+ if(a.status==='underdetermined'||b.status==='underdetermined')return 'underdetermined'
+ return a.value===b.value?'agreement':'disagreement'
+}
 function comparisons(by){
  const a=by.atharvana?.results,b=by['muhurta-cintamani']?.results,y=by['siddhantic-yoga']?.results,out=[]
  if(a?.tithi&&b?.siddha_tithi){
   const av=a.tithi.siddhartha_match,bv=b.siddha_tithi.raw_match
   const ast=a.tithi.siddhartha_match_status??(av==null?a.tithi.status==='underdetermined'?'underdetermined':'unavailable':'determined'),bst=b.siddha_tithi.status
-  const status=ast==='unavailable'||bst==='unavailable'?'unavailable':ast==='underdetermined'||bst==='underdetermined'?'underdetermined':av==null||bv==null?'unavailable':av===bv?'agreement':'disagreement'
+  const identity={semantic_id:'tithi_class_sunrise_weekday_pair',context_key:'same_rule_context',input_key:'same_snapshot'}
+  const status=compareRecords({...identity,rule_id:'atharvana.siddhartha',edition_id:by.atharvana.edition,status:ast,value:av},{...identity,rule_id:'muhurta-cintamani.siddha_tithi',edition_id:by['muhurta-cintamani'].edition,status:bst,value:bv})
   out.push({semantic_id:'tithi_class_sunrise_weekday_pair',left:'atharvana.tithi.siddhartha_match',right:'muhurta-cintamani.siddha_tithi.raw_match',status,left_value:av??null,right_value:bv??null,provenance:['Atharvana 6.11–12','Muhurta Cintamani 1.4']})
  }
  if(a?.yoga&&y?.nitya_yoga)out.push({left:'atharvana.yoga',right:'siddhantic-yoga.nitya_yoga',status:'different_semantics',reason:'no_native_atharvana_formula_established'})
@@ -124,4 +144,4 @@ function apply(result,selection,diag){
  const earth=result.layers.earth,b=result.layers.planets.bodies
  return Object.assign(result,evaluateContext({astronomical_provider:result.model,day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg}},selection,diag))
 }
-module.exports={select,apply,evaluateContext,comparisons}
+module.exports={select,apply,evaluateContext,comparisons,compareRecords}
