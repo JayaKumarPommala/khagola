@@ -40,6 +40,10 @@ function select(request){
  const entries=ids.map(id=>{
   const p=registry[id](),input=(multi?inputMap[id]:request.ruleInputs)??{}
   object(input,'ruleInputs')
+  if(multi){
+   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise']:[]
+   if(Object.keys(input).some(k=>!allowed.includes(k)))throw Error('ruleInputs contains unsupported provider option')
+  }
   const options={...input,fields:multi?fieldMap[id]:request.ruleFields}
   p.fields(options.fields)
   if(multi||shared.sunrise!=null||options.sunrise?.axis!==undefined)validateSunrise(options.sunrise)
@@ -67,10 +71,10 @@ function prepareContext(input,selection){
   // Additional supplied error bounds cannot silently reduce provider bounds.
   c.angular_error_deg=Object.fromEntries(['sun','moon'].map(k=>[k,str(add(q(given?.[k]??'0'),q(extra?.[k]??'0')))]))
   if(c.phase){
-   const e=add(q(c.angular_error_deg.sun),q(c.angular_error_deg.moon))
+   const existing=add(q(given?.sun??'0'),q(given?.moon??'0')),increment=add(q(extra?.sun??'0'),q(extra?.moon??'0'))
    const explicit=q(c.phase.elongation_error_deg??'0')
    if(cmp(explicit,Q(0))<0)throw Error('negative phase error')
-   c.phase={...c.phase,elongation_error_deg:str(cmp(explicit,e)>0?explicit:e)}
+   c.phase={...c.phase,elongation_error_deg:str(add(cmp(explicit,existing)>0?explicit:existing,increment))}
   }
   if(c.nakshatra&&c.longitudes?.moon!=null){
    const {sectors}=require('./rule-certainty.cjs')
@@ -90,7 +94,8 @@ function comparisons(by){
  const a=by.atharvana?.results,b=by['muhurta-cintamani']?.results,y=by['siddhantic-yoga']?.results,out=[]
  if(a?.tithi&&b?.siddha_tithi){
   const av=a.tithi.siddhartha_match,bv=b.siddha_tithi.raw_match
-  const status=a.tithi.status==='unavailable'||b.siddha_tithi.status==='unavailable'?'unavailable':a.tithi.status==='underdetermined'||b.siddha_tithi.status==='underdetermined'?'underdetermined':av==null||bv==null?'unavailable':av===bv?'agreement':'disagreement'
+  const ast=a.tithi.siddhartha_match_status??(av==null?a.tithi.status==='underdetermined'?'underdetermined':'unavailable':'determined'),bst=b.siddha_tithi.status
+  const status=ast==='unavailable'||bst==='unavailable'?'unavailable':ast==='underdetermined'||bst==='underdetermined'?'underdetermined':av==null||bv==null?'unavailable':av===bv?'agreement':'disagreement'
   out.push({semantic_id:'tithi_class_sunrise_weekday_pair',left:'atharvana.tithi.siddhartha_match',right:'muhurta-cintamani.siddha_tithi.raw_match',status,left_value:av??null,right_value:bv??null,provenance:['Atharvana 6.11–12','Muhurta Cintamani 1.4']})
  }
  if(a?.yoga&&y?.nitya_yoga)out.push({left:'atharvana.yoga',right:'siddhantic-yoga.nitya_yoga',status:'different_semantics',reason:'no_native_atharvana_formula_established'})
@@ -106,7 +111,9 @@ function evaluateContext(input,selection,diag){
  for(const e of selection.entries){
   // Keep legacy no-axis sunrise output shape and provenance unchanged.
   const options={...e.options,...(sunrise?{sunrise}: {})}
-  const result=e.p.evaluate(context,options,diag)
+  const before=diag&&selection.multi?diag.report():null
+  const result=e.p.evaluate(context,cloneFreeze(options),diag)
+  if(before){const after=diag.report();diag.event('rule_provider_complete',{provider:e.id,field_count:Object.keys(result.results??{}).length,vm_calls:after.vm_calls-before.vm_calls,vm_steps:after.vm_steps-before.vm_steps,determined:Object.values(result.results??{}).filter(x=>x.status==='determined').length,unavailable:Object.values(result.results??{}).filter(x=>x.status==='unavailable').length,underdetermined:Object.values(result.results??{}).filter(x=>x.status==='underdetermined').length})}
   by[e.id]=selection.multi&&e.id==='atharvana'?{...result,source_tier:'digital_transcription_audit'}:result
  }
  return selection.multi?{rulesByProvider:by,ruleComparisons:comparisons(by)}:{rules:by[selection.entries[0].id]}
