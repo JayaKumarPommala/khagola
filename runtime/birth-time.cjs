@@ -66,9 +66,9 @@ function instant(spec,earth={}){
  }else throw Error('clock must be civil or local_mean')
  return {n,d,calendar,basis,weekday:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][Number(mod(p.jd,7n))],local_jdn:String(p.jd),dateTime:spec.dateTime,timeZone:spec.timeZone??null}
 }
-function resolveBirth(request,configuredEpoch){
+function resolveBirth(request,configuredEpoch,designation='configured ideal conjunction and reference sunrise; not historically certified'){
  const epoch=request.epoch??configuredEpoch
- if(!epoch)throw Error('Lagadha civil-date conversion requires a configured epoch (ideal conjunction/reference sunrise); no historical default is assumed')
+ if(!epoch)throw Error('Civil-date conversion requires a configured model epoch; no historical default is assumed')
  const earth=request.earth??{}
  if(earth.longitude==null||earth.latitude==null)throw Error('birth requires earth.latitude and earth.longitude')
  const [ln,ld]=rational(earth.longitude),[bn,bd]=rational(earth.latitude)
@@ -83,6 +83,6 @@ function resolveBirth(request,configuredEpoch){
  const utcJD=text(2n*b.n-b.d*DAY,2n*b.d*DAY)
  const epochJD=text(2n*e.n-e.d*DAY,2n*e.d*DAY)
  const meanLocalJD=text(360n*ld*(2n*b.n-b.d*DAY)+2n*ln*b.d*DAY,720n*ld*b.d*DAY)
- return {day:elapsed,metadata:{birth:{dateTime:b.dateTime,calendar:b.calendar,timeZone:b.timeZone,clock_basis:b.basis,local_civil_weekday:b.weekday,local_civil_jdn:b.local_jdn},epoch:{dateTime:e.dateTime,calendar:e.calendar,timeZone:e.timeZone,clock_basis:e.basis,designation:'configured ideal conjunction and reference sunrise; not historically certified'},utc_julian_date:utcJD,epoch_julian_date:epochJD,local_mean_julian_date:meanLocalJD,elapsed_civil_days:elapsed}}
+ return {day:elapsed,metadata:{birth:{dateTime:b.dateTime,calendar:b.calendar,timeZone:b.timeZone,clock_basis:b.basis,local_civil_weekday:b.weekday,local_civil_jdn:b.local_jdn},epoch:{dateTime:e.dateTime,calendar:e.calendar,timeZone:e.timeZone,clock_basis:e.basis,designation},utc_julian_date:utcJD,epoch_julian_date:epochJD,local_mean_julian_date:meanLocalJD,elapsed_civil_days:elapsed}}
 }
 module.exports={resolveBirth,instant,jdn}
