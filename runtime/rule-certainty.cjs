@@ -18,7 +18,7 @@ function mask(indices,max=27){
  let m=0;for(const i of indices){if(!Number.isInteger(i)||i<0||i>=max||max>30)throw Error('invalid rule index');m|=1<<i}return m
 }
 function tithis(c){
- const p=c.phase;if(!p)return null
+ const p=c.phase;if(!p||p.status==='unavailable'||p.status==='underdetermined'&&p.elongation_error_deg==null)return null
  if(p.elongation_deg!=null){
   const a=q(p.elongation_deg);if(cmp(a,Q(0))<0||cmp(a,TURN)>=0)throw Error('phase outside full turn')
   const h=Number(floor(div(a,Q(6)))),t=Math.floor(h/2)+1
@@ -39,12 +39,12 @@ function nakshatras(c){
   const a=q(moon);if(cmp(a,Q(0))<0||cmp(a,TURN)>=0)throw Error('lunar longitude outside full turn')
   const r=sectors(str(a),'40/3',c.angular_error_deg?.moon??'0')
   if(n?.index!=null&&n.index!==r.nominal)throw Error('nakshatra index mismatch')
-  if(n?.status==='underdetermined'&&c.angular_error_deg?.moon==null)return null
+  if(n?.status==='underdetermined'&&(c.angular_error_deg?.moon==null||r.indices.length===1))return null
   return r.indices
  }
  if(c.angular_error_deg?.moon!=null&&cmp(q(c.angular_error_deg.moon),Q(0))!==0)return null
  if(n?.status!=null&&n.status!=='determined'||!Number.isInteger(n?.index)||n.index<0||n.index>26)return null
  return [n.index]
 }
-function collapse(values){const unique=[...new Set(values)];return unique.length===1?{status:'determined',value:unique[0]}:{status:'underdetermined',value:null,possible:unique}}
+function collapse(values){const unique=[...new Set(values)];if(!unique.length)throw Error('empty admissible rule set');return unique.length===1?{status:'determined',value:unique[0]}:{status:'underdetermined',value:null,possible:unique}}
 module.exports={sectors,mask,tithis,nakshatras,compatibleFrame,collapse}
