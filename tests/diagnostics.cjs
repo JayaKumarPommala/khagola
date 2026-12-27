@@ -34,6 +34,10 @@ eq(failure(()=>K.chart({day:0,chartType:[,9],diagnostics:true})).diagnostics.vm_
 const d=createDiagnostics(true)
 for(let i=0;i<600;i++)d.event('test')
 eq(d.report().events.length,512);eq(d.report().dropped_events,88)
+d.error(Error('private raw input'));d.finish('error')
+eq(d.report().events.length,512);eq(d.report().dropped_events,90)
+eq(d.report().events.at(-2).event,'error');eq(d.report().events.at(-1).event,'complete')
+eq(JSON.stringify(d.report()).includes('private raw input'),false)
 failure(()=>checkPhase({elongation_deg:'12',half_tithi_index:1,tithi_30:2,tithi_fraction:'0'},'0','12',createDiagnostics(true)))
 // Independent ingress ownership: start belongs to current lunation, end to next.
 const c=(ingresses,eventsComplete=true)=>classifyLunation({start:'0',end:'30',ingresses,eventsComplete})
