@@ -83,6 +83,10 @@ function chart(request,{epoch:configuredEpoch}={}){
   const resolved=resolveBirth(request,configuredEpoch??envEpoch)
   const result=build(request,L.state(resolved.day))
   result.layers.earth.time=resolved.metadata
+  const ic=result.layers.earth.calendar.intercalation,origin=rational(resolved.metadata.epoch_julian_date)
+  ic.lunation_start_julian_date=text(add(origin,rational(ic.lunation_start_day)))
+  ic.lunation_end_julian_date=text(add(origin,rational(ic.lunation_end_day)))
+  ic.solar_ingress_julian_dates=Array.from({length:ic.solar_ingresses},(_,i)=>text(add(origin,rational(L.metrology(ic.solar_boundary_first+i,'solar_month','civil_day')))))
   result.panchanga.vara=resolved.metadata.birth.local_civil_weekday
   result.panchanga.vara_basis='local civil date, not sunrise-based vara'
   return result
