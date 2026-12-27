@@ -7,12 +7,22 @@ function createDiagnostics(enabled,sink){
  const events=[];let sequence=0,vmCalls=0,steps=0,loops=0,dropped=0,sinkErrors=0,current='request'
  function emit(event,data={}){
   const record=Object.freeze({seq:++sequence,event,...data})
-  if(enabled){if(events.length<512)events.push(record);else dropped++}
+  if(enabled){
+   if(events.length<512)events.push(record)
+   else {
+    dropped++
+    // Keep the terminal error and completion even after a long inverse search.
+    if(event==='error'||event==='complete'){
+     const i=events.findLastIndex(e=>e.event!=='error'&&e.event!=='complete')
+     if(i>=0){events.splice(i,1);events.push(record)}
+    }
+   }
+  }
   if(sink)try{sink(record)}catch{sinkErrors++}
  }
  return {
   stage(name){current=name;emit('stage',{stage:name})},
-  vm(program,r){vmCalls++;steps+=r.steps;loops+=r.loops;emit('vm',{program,status:r.status,steps:r.steps,loops:r.loops,...(r.trap?{trap:r.trap}:{})})},
+  vm(program,r){vmCalls++;steps+=r.steps;loops+=r.loops;emit('vm',{program,status:r.status,steps:r.steps,loops:r.loops,...(r.trap?{trap:Object.freeze({...r.trap})}:{})})},
   invariant(name,ok){emit('invariant',{name,ok});if(!ok)throw Object.assign(Error('provider invariant failed: '+name),{code:'PROVIDER_INVARIANT'})},
   event:emit,
   finish(status){emit('complete',{status,vmCalls,steps,loops})},
