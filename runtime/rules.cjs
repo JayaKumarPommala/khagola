@@ -54,7 +54,7 @@ function select(request){
   const input=rawInput??{}
   object(input,'ruleInputs')
   if(multi){
-   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise']:[]
+   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise','applicabilityPolicy']:[]
    if(Object.keys(input).some(k=>!allowed.includes(k)))throw Error('ruleInputs contains unsupported provider option')
   }
   const options={...input,fields:multi?fieldMap[id]:request.ruleFields}
@@ -127,7 +127,7 @@ function comparisons(by,identityKeys){
   const ast=a.tithi.siddhartha_match_status??(av==null?a.tithi.status==='underdetermined'?'underdetermined':'unavailable':'determined'),bst=b.siddha_tithi.status
   const identity={semantic_id:'tithi_class_sunrise_weekday_pair',context_key:identityKeys?.context_key??'same_rule_context',input_key:identityKeys?.input_key??'same_snapshot'}
   const status=compareRecords({...identity,rule_id:'atharvana.siddhartha',edition_id:by.atharvana.edition,status:ast,value:av},{...identity,rule_id:'muhurta-cintamani.siddha_tithi',edition_id:by['muhurta-cintamani'].edition,status:bst,value:bv})
-  out.push({semantic_id:'tithi_class_sunrise_weekday_pair',left:'atharvana.tithi.siddhartha_match',right:'muhurta-cintamani.siddha_tithi.raw_match',status,left_value:av??null,right_value:bv??null,provenance:['Atharvana 6.11–12','Muhurta Cintamani 1.4']})
+  out.push({semantic_id:'tithi_class_sunrise_weekday_pair',left:'atharvana.tithi.siddhartha_match',right:'muhurta-cintamani.siddha_tithi.raw_match',status,...(identityKeys??{}),left_value:av??null,right_value:bv??null,provenance:['Atharvana 6.11–12','Muhurta Cintamani 1.4']})
  }
  if(a?.yoga&&y?.nitya_yoga)out.push({left:'atharvana.yoga',right:'siddhantic-yoga.nitya_yoga',status:'different_semantics',reason:'no_native_atharvana_formula_established'})
  return out
