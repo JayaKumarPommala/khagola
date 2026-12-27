@@ -42,5 +42,44 @@ function extras(start,end,complete=false){const x=interval(start,end),count=comp
 function scan(length,{window=7320,starts=5}={}){if(!Number.isSafeInteger(length)||length<1||!Number.isSafeInteger(window)||window<length||window>100000||!Number.isSafeInteger(starts)||starts<0)throw Error('invalid scan');const out=[];for(let s=0;s<=window-length;s++){const e=s+length,x=interval(s,e);if(x.starts===starts){const a=state(s),b=state(e);let internal=0;for(let k=a.yuga+1;k<=b.yuga;k++)if(Number(event('yuga',k))<e)internal++;out.push({start:s,end:e,extra_starts:x.starts,extra_ends:x.ends,start_yuga:a.yuga,end_yuga:b.yuga,internal_boundaries:internal,start_rtu:a.rtu,start_tithi:a.tithi_30})}}return out}
 function proportional(quantity,result,target){return q(rule('proportional',...rational(quantity),...rational(result),...rational(target)),0)}
 const api={state,event,metrology,parvan,positions,visuva,season,sidereal,ritual,correctedClock,observation,lunarSeason,interval,extras,scan,proportional,parvarasi:(y,m,p)=>n(rule('parvarasi',y,m,p),0),adhikaParvarasi:(s,f)=>n(rule('adhika',s,f),0),javadi:b=>NAK[n(rule('javadi',b),0)],rule}
+
+// Named aliases preserve the reference engine's distinction between exact and shortcut rules.
+const DEITIES='Agni Prajapati Soma Rudra Aditi Brihaspati Sarpas Pitrs Bhaga Aryaman Savitr Tvastr Vayu Indragni Mitra Indra Nirriti Apas Vishvedevas Vishnu Vasus Varuna Aja_Ekapad Ahirbudhnya Pushan Ashvins Yama'.split(' ')
+const SYMBOLS='Jau Drā Gaḥ Khe Śve Hiḥ Ro Śā Cit Mū Śa Nyaḥ Sū Mā Dhāḥ Naḥ Re Mṛ Ghāḥ Svā Paḥ Jaḥ Kṛ Syaḥ Ha Jye Sthāḥ'.split(' ')
+const UGRA=new Set(['Ardra','Chitra','Vishakha','Shravana','Ashvini']),KRURA=new Set(['Magha','Svati','Jyeshtha','Mula','Bharani'])
+Object.assign(api,{
+ anomalies(day){const s=state(day);return {skipped_tithi:s.skipped_tithi,repeated_tithi:s.repeated_tithi,repeated_nak:s.repeated_nak}},
+ daylight(day){return state(day).daylight_muhurta},
+ parvanEnd(P){const p=parvan(P);return {day:p.day,bhaga:p.bhaga,instant:p.instant}},
+ bhamsa(P){const p=parvan(P);return [p.solar_parts,p.lunar_parts]},
+ navaka(P){const p=parvan(P);return {hour_angle_parts:p.hour_angle_parts,rising_parts:p.rising_parts,schematic_lagna_sectors:p.schematic_lagna_sectors}},
+ bhadanakala(P){const p=positions(P);return {shortcut_kala:p.shortcut_kala,exact_start:p.exact_start,exact_day:p.exact_day,exact_kala:p.exact_kala}},
+ tithiNak(P,t){const p=positions(P,t);return {mnemonic:p.mnemonic,exact:p.moon_nak,exact_amsa:p.moon_amsa,nominal_advance_error_amsa:p.nominal_advance_error_amsa}},
+ dailyBhadana(P,t){const p=positions(P,t);return {shortcut_kala:p.shortcut_kala,exact_start:p.exact_start,exact_kala:p.exact_kala}},
+ tithiEndParts(P,t){return positions(P,t).tithi_end_parts},
+ solarNakStart(P,t){return positions(P,t).solar_nak_start},
+ solarEntryShortcut(P,t){return positions(P,t).solar_entry},
+ solarSectorRule(P,t=0){return positions(P,t).sun_sector},
+ seasonalRemainder(P){return parvan(P).seasonal_remainder},
+ seasonalShortcut(P){const p=parvan(P);return {nominal_completed_seasons:p.nominal_completed_seasons,accumulated_half_tithis:p.block_deficit_tithis.toString(),unreduced_remaining:p.unreduced_remaining,remaining_mod_62:p.seasonal_remainder}},
+ quarterAsterism(P){const p=parvan(P);return {P:Number(integer(P)),day_parts:p.bhaga,lunar_parts:p.lunar_parts,quarter_yuga:p.quarter_yuga,elapsed_lunar_sectors:p.elapsed_lunar_sectors,kala_per_day_part:metrology(1,'bhaga','kala')}},
+ rtusesa(P){const p=parvan(P);return {elapsed_parvans:Number(integer(P)),raw_half_tithi_accumulation:p.raw_half_tithi_accumulation,nominal_four_parvan_blocks:p.nominal_completed_seasons,block_deficit_tithis:p.block_deficit_tithis,remaining_parvans:Number((BigInt(integer(P))%4n+4n)%4n),season_remaining_tithis:p.seasonal_remainder,civil_time_inserted:0}},
+ specialDays(){return {ayana:Array.from({length:10},(_,i)=>({ordinal:i+1,...state(event('ayana',i))})),rtu:Array.from({length:30},(_,i)=>({ordinal:i+1,...state(event('rtu',i))})),visuva:Array.from({length:10},(_,i)=>visuva(i+1))}},
+ syzygyOmission(P){if(integer(P)==='0')return null;return ritual(P).omit},
+ nextRitualOmission(P){return ritual(BigInt(integer(P))<1n?1:P).next_omission},
+ completeExtraMonths(start,end){return extras(start,end,true)},
+ upavasatha(tithi,after=null){if(after!==null&&typeof after!=='boolean')throw Error('expected boolean or null');return observation(tithi,after===null?null:after?'just_after':'other').eligible},
+ upavasathaObservation(tithi,relation=null,magha=false){return {...observation(tithi,relation),magha_link:magha?'Shravana/Sravishtha transition; Sastry note 4 proposes optional intercalary day':null}},
+ nakEntryClassification(P){const p=parvan(P);return {P:Number(integer(P)),nak_parts:p.lunar_parts,day_parts:p.bhaga,...positions(P).entry_classification}},
+ daylightExample(P){const a=rule('daylight_example',P);return {P:Number(integer(P)),seasonal_day_argument:q(a,2),exact_daylight_muhurta:q(a,4),integer_day_argument:n(a,6),integer_daylight_muhurta:q(a,7)}},
+ siderealRounding(day){const [num,den]=rational(day);if(BigInt(num)<0n||BigInt(num)>366n*BigInt(den))throw Error('elapsed day within year');const a=rule('sidereal',num,den);return {day:state(day).day,exact_parts:q(a,0),floor_third_plus_step:n(a,2),rounded_third_plus_step:n(a,3),rounded_exact:n(a,4),floor_error:q(a,5),round_error:q(a,7),continuous_identity:q(a,0)}},
+ mnemonicRegister(){return SYMBOLS.map((symbol,i)=>{const nakshatra=api.javadi(i+1),k=(NAK.indexOf(nakshatra)+20)%27;return {index:i+1,symbol,nakshatra,deity:DEITIES[k],classification:UGRA.has(nakshatra)?'ugra':KRURA.has(nakshatra)?'krura':'not listed in Y36'}})},
+ yearName(n){const names=['Samvatsara','Parivatsara','Idavatsara','Anuvatsara','Id_Udvatsara'],i=Number(integer(n));if(i<1||i>5)throw Error('year ordinal');return names[i-1]},
+ clepsydra(){return {adhaka_water_palas:50,drona_adhaka:4,kudava_adhaka:'1/16',nadika_adhaka:'61/16',nadika_water_palas:'1525/8',daily_daylight_increment_prastha:1,daily_daylight_increment_nadika:'4/61'}},
+ yugaConstants(){return {civil_days:1830,solar_years:5,savana_months:61,synodic_months:62,lunar_sidereal_months:67,solar_months:60,parvans:124,tithis:1860,sidereal_risings:1835,lunar_risings:1768,lunar_nakshatra_traversals:1809,solar_nakshatra_traversals:135,lunar_ayanas:134,lunar_rtus:402,solar_rtus:30,solar_ayanas:10,schematic_lagnas:49545}},
+ y14QuarterTable(){return [0,31,62,93,124].map(P=>api.quarterAsterism(P))},
+ y30Relations(){return {solar_nakshatra_traversals:135,lunar_ayanas:134,numerical_pada:31,parvans:124,kasthas_per_kala:124}}
+})
+
 module.exports=api
 if(require.main===module){try{const [cmd='state',...args]=process.argv.slice(2);if(!Object.hasOwn(api,cmd)||cmd==='rule'||cmd==='scan')throw Error('unsupported CLI command');const inputs=args.map((v,i)=>cmd==='correctedClock'&&i===1?v==='true':cmd==='observation'&&v==='null'?null:v);console.log(JSON.stringify(api[cmd](...inputs),null,2))}catch(e){console.error(e.message);process.exitCode=e.status||1}}
