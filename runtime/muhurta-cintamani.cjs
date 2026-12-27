@@ -62,7 +62,7 @@ function evaluate(c={},options={},diag=null){
   }
  }
  if(want('tithi_deity'))out.results.tithi_deity=t?{...C.collapse(t.map(i=>P.tithi_deities[i])),...metadata('tithi_deity'),basis:'paksha-independent tithi ordinal under declared reading'}:unresolved('tithi_deity','compatible_tithi_required')
- for(const k of ['amritasiddhi','vinasa'])if(want(k))out.results[k]=unresolved(k,'edition_collation_pending')
+ for(const k of ['amritasiddhi','vinasa'])if(want(k))out.results[k]={...unresolved(k,'edition_collation_pending'),source_tier:'unresolved'}
  if(diag)diag.event('rules',{provider:P.id,field_count:selected.length,determined:Object.values(out.results).filter(x=>x.status==='determined').length,unavailable:Object.values(out.results).filter(x=>x.status==='unavailable').length,underdetermined:Object.values(out.results).filter(x=>x.status==='underdetermined').length})
  return out
 }
