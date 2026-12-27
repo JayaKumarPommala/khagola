@@ -91,3 +91,11 @@ build/khagola-server: server/main.c server/renderer.S build/renderer.inc build/r
 	$(CC) $(CPPFLAGS) $(CFLAGS) -DKH_SERVER -pthread $(filter %.c %.S,$^) $(LDFLAGS) -lmicrohttpd -lm -o $@
 server-test: server all
 	node tests/server.mjs
+
+# Experimental generic integer SVM target (no C compiler required).
+.PHONY: svm-test svm-demo
+svm-test:
+	node tests/svm.cjs
+svm-demo:
+	node compiler/svm.cjs lagadha 915 62
+	node compiler/svm.cjs surya-siddhanta -1 2
