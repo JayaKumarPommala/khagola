@@ -39,3 +39,7 @@ Each rotor emits a reduced numerator/denominator of a turn in [0,1). Lagadha out
 Sources: [Lagadha exact engine](https://github.com/JayaKumarPommala/lagada-engine/blob/research/lagadha-engine-v1/src/lagadha.py), blob 219f247d2bdce4c16c8eabc36b3d31d1bb3abee3; [native SS epoch audit](https://github.com/JayaKumarPommala/native-ss/blob/feature/native-ss-engine-optimization/research/ss-accuracy/NATIVE_EPOCH_AUDIT_V1.md), blob dec66d568bab43c2732e3da04f27e242c2aab3ae. SS periods 1577917828 and 1577917828000 civil days. Rational grid overflow traps. No historical/physical accuracy claim.
 
 Scope: two mean-motion model slices only; true motion, jyā, geometry, eclipses, general multiword arithmetic, dimension-typed IR, stable binary encoding, independent Python/RTL backends and complete legacy application port remain open. Third contrasting karaṇa and further models required before ISA freeze. No textual/epistemic semantics in VM. Existing compiler C/Wasm regression suite must run in a real checkout.
+
+## Lagadha v0.2
+
+The initial Lagadha mean-motion slice has been extended with the full accessible reference calendar and source-rule calculations without modifying SVM. See [Lagadha model API, ABI and validation](LAGADHA.md). The original state slots 0–7 are preserved; the extended calendar occupies slots 8–45. Sūrya Siddhānta remains mean-motion only.
