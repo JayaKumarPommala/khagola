@@ -1,0 +1,9 @@
+# Wrapped angular sum n/d, exact ordinary yoga index. Large denominators
+# use the explicitly labelled host rational reference rather than truncation.
+engine
+  0 input -> n 1 input -> d
+  n 0 ge d 0 gt and require
+  d 25620477880152155 le require
+  n d 360 * lt require
+  n 3 d 40 * muldiv 0 emit
+end
