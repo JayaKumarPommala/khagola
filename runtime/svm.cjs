@@ -37,7 +37,8 @@ function run(program,input=[],options={}){
   function exec(id,args,depth){
    if(depth>256)fail(3,"call depth");
    const p=program.procs[id],s=args.slice();
-   for(let pc=0;pc<p.code.length;){
+   let pc=0
+   try{for(;pc<p.code.length;){
     if(++steps>limit)fail(3,"instruction budget");
     const x=p.code[pc],op=x.op;
     if(s.length<x.n)fail(1,"stack underflow");
@@ -62,13 +63,13 @@ function run(program,input=[],options={}){
     if(x.m===1)s.push(word(result));else if(x.m!==0)fail(1,"arity");
     if(options.trace&&trace.length<10000)trace.push({procedure:p.name,pc,op,stack:s.map(String)});
     pc=next;
-   }
+   }}catch(e){if(options.diagnostics&&e.status&&!e.trap)e.trap={procedure:p.name,pc,op:p.code[pc]?.op??null};throw e}
    if(s.length!==p.m)fail(1,"return arity");
    if(p.kind==="neuron"&&s[0]!==0n&&s[0]!==1n)fail(1,"non-boolean neuron");
    return s;
   }
   exec(program.entry,[],0);
   return {status:0,output:out.map(String),steps,loops,...(options.trace?{trace}: {})};
- }catch(e){if(!e.status)throw e;return {status:e.status,error:e.message,steps,loops};}
+ }catch(e){if(!e.status)throw e;return {status:e.status,error:e.message,steps,loops,...(options.diagnostics&&e.trap?{trap:e.trap}:{})};}
 }
 module.exports={lower,run}
