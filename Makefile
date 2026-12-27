@@ -121,3 +121,9 @@ shared-test:
 .PHONY: diagnostics-test
 diagnostics-test:
 	node tests/diagnostics.cjs
+
+.PHONY: events-test ss-event-scan
+events-test:
+	node tests/events.cjs
+ss-event-scan:
+	node tools/ss-event-scan.cjs 1900 2100 GRETIL_NUMBER_WORDS
