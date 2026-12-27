@@ -20,7 +20,7 @@ function makeProvider(id,epoch,diag){
 }
 function rulesFor(c,frame,id,diag,natal){
  const phase={half_tithi_index:c.half_tithi.index,elongation_deg:c.elongation_deg,tithi_30:c.tithi.index,elongation_error_deg:c.elongation_error_deg}
- return A.evaluate({astronomical_provider:id,frame,phase,nakshatra:c.nakshatra.status==='determined'?{index:c.nakshatra.index}:null},{fields:['karana','deity','tithi','tara'],natalNakshatra:natal},diag).results
+ return A.evaluate({astronomical_provider:id,frame,phase,nakshatra:{index:c.nakshatra.index,status:c.nakshatra.status}},{fields:['karana','deity','tithi','tara'],natalNakshatra:natal},diag).results
 }
 function study(input,options={}){
  const diag=createDiagnostics(options.diagnostics===true,options.logger)
