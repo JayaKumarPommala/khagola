@@ -1,17 +1,20 @@
 # Native SS source-audit rotors; Kali origin.
+ # input[2]: 0 = full rotor audit (legacy), 1 = only chart mean rotors.
 engine
+  2 input -> meanonly meanonly 0 ge meanonly 1 le and require
   timeinit 1577917828 -> period
   4320000 -> r 0 -> origin 0 emitrotor # Sun
   57753336 -> r 0 -> origin 2 emitrotor # Moon
   2296832 -> r 0 -> origin 4 emitrotor # Mars
   4320000 -> r 0 -> origin 6 emitrotor # Mercury mean
-  17937060 -> r 0 -> origin 8 emitrotor # Mercury sighrocca
+  meanonly not if 17937060 -> r 0 -> origin 8 emitrotor end # Mercury sighrocca
   364220 -> r 0 -> origin 10 emitrotor # Jupiter
   4320000 -> r 0 -> origin 12 emitrotor # Venus mean
-  7022376 -> r 0 -> origin 14 emitrotor # Venus sighrocca
+  meanonly not if 7022376 -> r 0 -> origin 14 emitrotor end # Venus sighrocca
   146568 -> r 0 -> origin 16 emitrotor # Saturn
-  488203 -> r 9000 -> origin 18 emitrotor # Lunar apsis
+  meanonly not if 488203 -> r 9000 -> origin 18 emitrotor end # Lunar apsis
   0 232238 - -> r 18000 -> origin 20 emitrotor # Rahu
+  meanonly not if
   1577917828000 -> period
   387 -> r 7713 -> origin 22 emitrotor # Solar apsis
   204 -> r 12996 -> origin 24 emitrotor # Mars apsis
@@ -24,4 +27,5 @@ engine
   0 174 - -> r 7974 -> origin 38 emitrotor # Jupiter node
   0 903 - -> r 6003 -> origin 40 emitrotor # Venus node
   0 662 - -> r 10062 -> origin 42 emitrotor # Saturn node
+  end
 end
