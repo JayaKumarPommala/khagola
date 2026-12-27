@@ -1,0 +1,14 @@
+# Mean-chart subset of the native SS rotor program.
+# Same slots/constants as the full source-audited program.
+# No unused apsidal, auxiliary-node or sighrocca computations.
+engine
+  timeinit 1577917828 -> period
+  4320000 -> r 0 -> origin 0 emitrotor
+  57753336 -> r 0 -> origin 2 emitrotor
+  2296832 -> r 0 -> origin 4 emitrotor
+  4320000 -> r 0 -> origin 6 emitrotor
+  364220 -> r 0 -> origin 10 emitrotor
+  4320000 -> r 0 -> origin 12 emitrotor
+  146568 -> r 0 -> origin 16 emitrotor
+  0 232238 - -> r 18000 -> origin 20 emitrotor
+end
