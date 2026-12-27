@@ -7,22 +7,26 @@ function ratio(x){
 }
 function cmp(a,b){const [n,d]=ratio(a),[m,e]=ratio(b),v=n*e-m*d;return v<0n?-1:v>0n?1:0}
 function mod(n,d){return (n%d+d)%d}
+function checkPhase(phase,sun,moon,diag){
+ if(!diag||!phase)return
+ const [n,d]=ratio(phase.elongation_deg)
+ diag.invariant('elongation_range',n>=0n&&n<360n*d)
+ if(sun!==undefined&&moon!==undefined){
+  const [a,b]=ratio(sun),[c,e]=ratio(moon)
+  diag.invariant('elongation_matches_positions',n*b*e===mod(c*b-a*e,360n*b*e)*d)
+ }
+ diag.invariant('half_tithi_matches_elongation',BigInt(phase.half_tithi_index)===n/(6n*d))
+ diag.invariant('tithi_matches_elongation',BigInt(phase.tithi_30)===n/(12n*d)+1n)
+ const [u,v]=ratio(phase.tithi_fraction)
+ diag.invariant('tithi_fraction_matches_elongation',u*12n*d===mod(n,12n*d)*v)
+}
 function checkSnapshot(s,day,diag){
  if(!diag)return
  diag.invariant('snapshot_day',cmp(s.day,day)===0)
  for(const p of Object.values(s.positions)){
   diag.invariant('native_longitude_range',cmp(p.longitude,'0')>=0&&cmp(p.longitude,'360')<0)
  }
- if(s.phase){
-  const [n,d]=ratio(s.phase.elongation_deg)
-  diag.invariant('elongation_range',n>=0n&&n<360n*d)
-  if(s.positions.sun&&s.positions.moon){
-   const [a,b]=ratio(s.positions.sun.longitude),[c,e]=ratio(s.positions.moon.longitude)
-   diag.invariant('elongation_matches_positions',n*b*e===mod(c*b-a*e,360n*b*e)*d)
-  }
-  diag.invariant('half_tithi_matches_elongation',BigInt(s.phase.half_tithi_index)===n/(6n*d))
-  diag.invariant('tithi_matches_elongation',BigInt(s.phase.tithi_30)===n/(12n*d)+1n)
- }
+ if(s.phase)checkPhase(s.phase,s.positions.sun?.longitude,s.positions.moon?.longitude,diag)
  const ic=s.calendar?.intercalation
  if(ic){
   diag.invariant('lunation_contains_day',cmp(ic.lunation_start_day,day)<=0&&cmp(day,ic.lunation_end_day)<0)
@@ -48,4 +52,4 @@ function classifyLunation({start,end,ingresses,eventsComplete=false}){
  }
  return {status:'determined',count,kind:count===0?'adhika':count===1?'ordinary':count===2?'two_ingress':'multiple_ingress',policy:'start_inclusive_end_exclusive'}
 }
-module.exports={checkSnapshot,classifyLunation}
+module.exports={checkSnapshot,checkPhase,classifyLunation}
