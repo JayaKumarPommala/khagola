@@ -5,6 +5,8 @@ const S=require('../runtime/synchronization.cjs')
 const A=require('../runtime/atharvana.cjs')
 const {checkPosition}=require('../runtime/provider-audit.cjs')
 const {createDiagnostics}=require('../runtime/diagnostics.cjs')
+const {model,run}=require('../compiler/svm.cjs')
+const sky=model('sky')
 let checks=0
 function eq(a,b){assert.deepEqual(a,b);checks++}
 function fail(f){assert.throws(f);checks++}
@@ -21,11 +23,13 @@ for(let i=0;i<108;i++){
   const d=createDiagnostics(true)
   checkPosition({status:'known',longitude_deg:str(x),nakshatra:{index:Math.floor(k/4),pada:k%4+1,fraction:str(F.div(mod(x,Q(40,3)),Q(40,3)))},vargas:{D9:k%12}},d)
   eq(d.report().events.every(e=>e.ok),true)
+  const v=run(sky,[3,...x.map(String),32]);eq(v.status,0);eq(Number(v.output[3]),Math.floor(k/4));eq(Number(v.output[4]),k%4+1);eq(Number(v.output[12]),k%12)
  }
 }
 for(let h=0;h<60;h++){
  const x=Q(h*6),r=S.classify([Q(0),x])
  eq(r.half_tithi.index,h);eq(r.tithi.index,Math.floor(h/2)+1)
+ for(const angle of [x,mod(sub(x,Q(1,1000000)),Q(360)),mod(add(x,Q(1,1000000)),Q(360))]){const v=run(sky,[1,0,1,...angle.map(String)]),host=S.classify([Q(0),angle]);eq(v.status,0);eq(Number(v.output[2]),host.tithi.index);eq(Number(v.output[3]),host.half_tithi.index)}
  eq(S.boundary(x,Q(6),Q(1,1000000)).status,'underdetermined')
  const a=A.evaluate({phase:{half_tithi_index:h,elongation_deg:str(x),elongation_error_deg:'1/1000000'}},{fields:['karana','deity','tithi']}).results
  eq(a.karana.status,'underdetermined');eq(a.deity.status,'underdetermined');eq(a.tithi.status,h%2?'determined':'underdetermined')
