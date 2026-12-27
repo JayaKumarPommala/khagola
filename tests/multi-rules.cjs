@@ -73,4 +73,13 @@ const jd=R.evaluateContext({...input,epoch_julian_date:'1000'},R.select({rules:'
 eq(jd.rules.results.vara.index,6)
 const r0={semantic_id:'shared',context_key:'frame',input_key:'same',rule_id:'a',edition_id:'v1',status:'determined',value:true}
 for(const [change,status] of [[{},'agreement'],[{value:false},'disagreement'],[{input_key:'other'},'input_difference'],[{context_key:'other'},'incompatible_context'],[{semantic_id:'other'},'different_semantics'],[{status:'underdetermined',value:null},'underdetermined'],[{status:'unavailable',value:null},'unavailable'],[{edition_id:'v2'},'edition_difference'],[{rule_id:'b',edition_id:'v2'},'agreement']])eq(R.compareRecords(r0,{...r0,...change}),status)
+const direct={...ctx(0,1,0),angular_error_deg:{sun:'0',moon:'1/1000'}}
+eq(M.evaluate(direct,{fields:'visa'}).results.visa.status,'determined')
+eq(A.evaluate(direct,{fields:'tithi'}).results.tithi.siddhartha_match,false)
+eq(A.evaluate(direct,{fields:'tithi'}).results.tithi.status,'underdetermined')
+eq(A.evaluate({phase:{half_tithi_index:2,status:'underdetermined'}},{fields:'karana'}).results.karana.status,'underdetermined')
+eq(M.evaluate({...input,day:null},{fields:'visa'}).results.visa.status,'unavailable')
+fail(()=>R.evaluateContext(input,R.select({rules:'atharvana',ruleFields:'vara',ruleContext:{sunrise:sunrise(0)}})))
+eq(R.evaluateContext({...input,day:null,epoch_julian_date:undefined},R.select({rules:'atharvana',ruleFields:'vara',ruleContext:{sunrise:{...sunrise(6),axis:'julian_date_ut'}}})).rules.results.vara.status,'unavailable')
+eq(all.vinasa.source_tier,'unresolved')
 console.log('PASS '+checks+' multi-rule and exact boundary assertions')
