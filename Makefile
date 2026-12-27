@@ -148,3 +148,8 @@ multi-rules-test:
 pending-geometry-test:
 	node tests/pending-geometry.cjs
 	node tests/ss-manda.cjs
+
+.PHONY: ss-planets-test
+ss-planets-test:
+	node tests/ss-planets.cjs
+	node tests/ss-planets-chart.cjs
