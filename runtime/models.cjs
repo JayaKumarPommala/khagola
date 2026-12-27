@@ -7,8 +7,8 @@ const lagadha={
  id:'lagadha',origin:'880/3',epochDesignation:'configured ideal conjunction and reference sunrise; not historically certified',daylightBasis:'Lagadha schematic reference sunrise, not location-specific',
  missing:'not provided by Lagadha',basis:'lagadha_mean_plus_supplied',
  limits:['Lagadha computes Sun and Moon only; other grahas, individual stars and ascendant require supplied positions or a different model.'],
- snapshot(day){
-  const {state:s,intercalation,phase,solarIngressDays}=L.snapshot(day)
+ snapshot(day,observer,diag){
+  const {state:s,intercalation,phase,solarIngressDays}=L.snapshot(day,diag)
   const calendar={yuga:s.yuga,year:s.year,ayana:s.ayana,rtu:s.rtu,amanta:s.amanta,lunar_month_index:s.lunar_month_index,intercalation,daylight_muhurta:s.daylight_muhurta,night_muhurta:s.night_muhurta,skipped_tithi:s.skipped_tithi,repeated_tithi:s.repeated_tithi,repeated_nak:s.repeated_nak}
   return {day:s.day,positions:{sun:{longitude:s.sun_deg_from_epoch,source:'lagadha_mean'},moon:{longitude:s.moon_deg_from_epoch,source:'lagadha_mean'}},calendar,phase,solarIngressDays,moonNak:s.moon_nak}
  },
@@ -16,8 +16,9 @@ const lagadha={
 }
 let ssProgram
 function fraction(n,d){let a=n<0n?-n:n,b=d;while(b)[a,b]=[b,a%b];return d/a===1n?String(n/a):n/a+'/'+d/a}
-function ssSnapshot(day){
- const [n,d='1']=day.split('/'),r=run(ssProgram??=model('surya-siddhanta'),[n,d])
+function ssSnapshot(day,observer,diag){
+ const [n,d='1']=day.split('/'),r=run(ssProgram??=model('surya-siddhanta'),[n,d],diag?{diagnostics:true}:undefined)
+ if(diag)diag.vm('surya-siddhanta',r)
  if(r.status)throw Object.assign(Error(r.error),{status:r.status})
  const slots={sun:0,moon:2,mars:4,mercury:6,jupiter:10,venus:12,saturn:16,rahu:20}
  const positions={}
