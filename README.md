@@ -93,3 +93,7 @@ Configure a Lagadha epoch once with `L.create({epoch: ...})` or set `LAGADHA_EPO
 ### Shared model engine (v0.5)
 
 Use `require('./runtime/sky.cjs').create({model:'lagadha',epoch: ...})` to configure once, then call `birth(request)`. Earth, planets and stars share one model snapshot. The same interface accepts the experimental `surya-siddhanta-mean` profile. See [shared engine architecture and work measurements](docs/SHARED_ENGINE.md); run `make shared-test`.
+
+### Opt-in diagnostics
+
+Set `diagnostics: true` on a chart request for VM work, invariant checks and sanitized trap information. Configure a host `logger` callback for streamed records, or set `KHAGOLA_LOG=1` for the localhost server. See [diagnostics and calendar-boundary audit](docs/DIAGNOSTICS.md); run `make diagnostics-test`.
