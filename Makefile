@@ -103,3 +103,9 @@ svm-demo:
 .PHONY: lagadha-test
 lagadha-test:
 	node tests/lagadha.cjs
+
+.PHONY: sky-test lagadha-api
+sky-test:
+	node tests/sky.cjs
+lagadha-api:
+	node runtime/lagadha-server.cjs
