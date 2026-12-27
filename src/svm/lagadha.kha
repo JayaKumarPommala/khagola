@@ -51,4 +51,22 @@ engine
   67 -> r rotor rn 360 * rd 40 -> fi emitfrac
   62 -> r rotor rn 360 * rd 42 -> fi emitfrac
   tn td 44 -> fi emitfrac
+  # Independent solar/lunar clocks. Solar boundaries in [new moon,next new moon).
+  # At lunar index i, solar boundary count = ceil(30(i+1)/31)-ceil(30i/31).
+  # Use quotient/remainder to avoid a product of a large absolute month index.
+  lm 31 / -> iq lm 31 % -> ir
+  iq 30 * ir 30 * 30 + 31 / + -> sb
+  iq 30 * ir 1 + 30 * 30 + 31 / + -> se
+  se sb - -> ingress
+  ingress 46 emit ingress 0 eq 47 emit
+  sb 48 emit se 49 emit
+  lm 915 * 31 50 -> fi emitfrac
+  lm 1 + 915 * 31 52 -> fi emitfrac
+  tn 915 td * 54 -> fi emitfrac
+  tn 2 * td 61 * 56 -> fi emitfrac
+  tn 31 * td 915 * 58 -> fi emitfrac
+  tn td 915 * / 60 emit
+  tn td 1830 * / 61 emit
+  # Legacy schedule agrees for this epoch. Trap if model policy diverges.
+  ingress 0 eq extra eq require
 end
