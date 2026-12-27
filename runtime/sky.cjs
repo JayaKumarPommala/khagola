@@ -2,6 +2,7 @@
 // Public chart API. All phase/classification arithmetic is executed by SVM.
 // This adapter performs exact input representation, frame translation and presentation.
 const L=require('./lagadha.cjs')
+const {resolveBirth}=require('./birth-time.cjs')
 const {model,run}=require('../compiler/svm.cjs')
 const DIV=[1,2,3,4,7,9,10,12,16,20,24,27,30,40,45,60]
 const NAK='Ashvini Bharani Krittika Rohini Mrigashirsha Ardra Punarvasu Pushya Ashlesha Magha Purva_Phalguni Uttara_Phalguni Hasta Chitra Svati Vishakha Anuradha Jyeshtha Mula Purva_Ashadha Uttara_Ashadha Shravana Dhanishtha Shatabhishaj Purva_Bhadrapada Uttara_Bhadrapada Revati'.split(' ')
@@ -38,7 +39,7 @@ function earthLayer(earth={},state=null){
  if(!earth||typeof earth!=='object'||Array.isArray(earth))throw Error('earth must be an object')
  const coordinate=(x,limit)=>{if(x===undefined||x===null)return null;const a=rational(x);if(a[0]<-BigInt(limit)*a[1]||a[0]>BigInt(limit)*a[1])throw Error('geographic coordinate out of range');return text(a)}
  const longitude=coordinate(earth.longitude,180),latitude=coordinate(earth.latitude,90)
- return {center:'Earth',longitude_deg:longitude,latitude_deg:latitude,local_mean_time_offset_days:longitude===null?null:L.proportional(360,1,longitude),reference_day:state?.day??null,calendar:state?{yuga:state.yuga,year:state.year,ayana:state.ayana,rtu:state.rtu,amanta:state.amanta,lunar_month_index:state.lunar_month_index,daylight_muhurta:state.daylight_muhurta,night_muhurta:state.night_muhurta,skipped_tithi:state.skipped_tithi,repeated_tithi:state.repeated_tithi,repeated_nak:state.repeated_nak}:null,horizon_status:'not_computed',daylight_basis:state?'Lagadha schematic reference sunrise, not location-specific':null}
+ return {center:'Earth',longitude_deg:longitude,latitude_deg:latitude,local_mean_time_offset_days:longitude===null?null:L.proportional(360,1,longitude),reference_day:state?.day??null,calendar:state?{yuga:state.yuga,year:state.year,ayana:state.ayana,rtu:state.rtu,amanta:state.amanta,lunar_month_index:state.lunar_month_index,intercalation:L.intercalation(state.day),daylight_muhurta:state.daylight_muhurta,night_muhurta:state.night_muhurta,skipped_tithi:state.skipped_tithi,repeated_tithi:state.repeated_tithi,repeated_nak:state.repeated_nak}:null,horizon_status:'not_computed',daylight_basis:state?'Lagadha schematic reference sunrise, not location-specific':null}
 }
 function charts(bodies){
  const lagna=bodies.lagna, result={}
@@ -72,9 +73,20 @@ function candidates(longitude,{body='moon',frame='epoch',cycle}={}){
  const indices=cycle===undefined?Array.from({length:rate},(_,i)=>i):[cycle]
  return indices.map(i=>({cycle:i,day:q(execute(2,...a,i,rate,1830),0)}))
 }
-function chart(request){
+function chart(request,{epoch:configuredEpoch}={}){
  if(typeof request==='number'||typeof request==='string'||typeof request==='bigint')request={longitude:request}
  if(!request||typeof request!=='object'||Array.isArray(request))throw Error('chart request required')
+ if(request.birth!==undefined||request.dateTime!==undefined||request.date!==undefined){
+  if(request.day!==undefined||request.longitude!==undefined||request.cycle!==undefined)throw Error('choose birth time or model day/celestial anchor')
+  if(request.birth===undefined){const dateTime=request.dateTime??(request.date+'T'+request.time);request={...request,birth:{dateTime,calendar:request.calendar,timeZone:request.timeZone,clock:request.clock}}}
+  const envEpoch=typeof process!=='undefined'?process.env?.LAGADHA_EPOCH:undefined
+  const resolved=resolveBirth(request,configuredEpoch??envEpoch)
+  const result=build(request,L.state(resolved.day))
+  result.layers.earth.time=resolved.metadata
+  result.panchanga.vara=resolved.metadata.birth.local_civil_weekday
+  result.panchanga.vara_basis='local civil date, not sunrise-based vara'
+  return result
+ }
  if(request.cycle!==undefined&&request.longitude===undefined)throw Error('cycle requires a celestial anchor longitude')
  if(request.longitudes!==undefined&&(!request.longitudes||typeof request.longitudes!=='object'||Array.isArray(request.longitudes)))throw Error('longitudes must be an object')
  if(request.day!==undefined&&request.longitude!==undefined)throw Error('choose day or celestial anchor longitude')
