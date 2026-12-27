@@ -1,0 +1,38 @@
+{
+  "rules": [
+    "atharvana",
+    "muhurta-cintamani",
+    "siddhantic-yoga"
+  ],
+  "ruleFields": {
+    "atharvana": [
+      "karana",
+      "deity",
+      "tithi",
+      "vara",
+      "tara",
+      "yoga"
+    ],
+    "muhurta-cintamani": "all",
+    "siddhantic-yoga": [
+      "nitya_yoga"
+    ]
+  },
+  "ruleInputs": {
+    "atharvana": {
+      "natalNakshatra": {
+        "index": 0,
+        "frame": "lahiri_sidereal"
+      }
+    }
+  },
+  "ruleContext": {
+    "sunrise": {
+      "axis": "julian_date_ut",
+      "start": "1772208764/720",
+      "end": "3544418969/1440",
+      "weekday": 6,
+      "source": "timeanddate.com/sun/usa/irving?month=12; 2026 Dec 26 07:28 CST, Dec 27 07:29 CST, rounded to minute"
+    }
+  }
+}
