@@ -1,0 +1,68 @@
+# Generic chart projection: mode 0 point, 1 elongation, 2 Lagadha anchor inversion.
+# Mode 0: x/y zodiac degrees. Output normalized degree, sign, star, pada, V16.
+# Mode 1: x/y Sun and z/w Moon degrees in the same frame.
+# Mode 2: x/y epoch-relative degrees, z cycle ordinal, w rate (positive),
+# u period in days; v number of degrees per revolution (360).
+stage init
+  0 -> fi
+end
+pair emitfrac
+  -> fd -> fn
+  fd 0 gt require fn fd % fd gcd -> fg
+  fn fg / fi emit fd fg / fi 1 + emit
+end
+map wrap
+  12 %
+end
+engine
+  init 0 input -> mode 1 input -> x 2 input -> y
+  y 0 gt require
+  mode 0 ge mode 2 le and require
+  mode 0 eq if
+    x y 360 * % -> a
+    a y 0 -> fi emitfrac
+    a y 30 * / -> s a y 30 * % -> l
+    s 2 emit
+    a 3 * y 40 * / 3 emit
+    a 3 * y 10 * / 4 % 1 + 4 emit
+    a 3 * y 40 * % y 40 * 5 -> fi emitfrac
+    s 1 and -> parity
+    s 7 emit
+    3 l y 15 * / parity not xor + 8 emit
+    s l 3 * y 30 * / 4 * + wrap 9 emit
+    s l 4 * y 30 * / 3 * + wrap 10 emit
+    s parity 6 * + l 7 * y 30 * / + wrap 11 emit
+    s 9 * l 9 * y 30 * / + wrap 12 emit
+    s parity 8 * + l 10 * y 30 * / + wrap 13 emit
+    s l 12 * y 30 * / + wrap 14 emit
+    s 3 % 4 * l 16 * y 30 * / + wrap 15 emit
+    s 8 * l 20 * y 30 * / + wrap 16 emit
+    4 parity - l 24 * y 30 * / + wrap 17 emit
+    s 3 and 3 * l 27 * y 30 * / + wrap 18 emit
+    l y / -> deg
+    parity if
+      498513 deg 5 ge deg 12 ge + deg 20 ge + deg 25 ge +
+    else
+      403616 deg 5 ge deg 10 ge + deg 18 ge + deg 25 ge +
+    end
+    2 shl shr 15 and 19 emit
+    parity 6 * l 40 * y 30 * / + wrap 20 emit
+    s 3 % 4 * l 45 * y 30 * / + wrap 21 emit
+    s l 60 * y 30 * / + wrap 22 emit
+  end
+  mode 1 eq if
+    3 input -> z 4 input -> w w 0 gt require
+    x y 360 * % -> sx z w 360 * % -> mx
+    y w gcd -> g y g / w * -> d
+    mx d w / * sx d y / * - d 360 * % -> diff
+    diff d 0 -> fi emitfrac
+    diff d 12 * / 1 + 2 emit
+    diff d 6 * / 3 emit
+    diff d 12 * % d 12 * 4 -> fi emitfrac
+  end
+  mode 2 eq if
+    3 input -> z 4 input -> w 5 input -> u
+    w 0 gt u 0 gt and z 0 ge z w lt and and require
+    x y 360 * % z y 360 * * + u * y 360 * w * 0 -> fi emitfrac
+  end
+end
