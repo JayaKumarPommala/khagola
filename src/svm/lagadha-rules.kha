@@ -12,7 +12,7 @@ end
 engine
   fracinit 0 input -> mode 1 input -> x 2 input -> y 3 input -> z 4 input -> w 5 input -> u 6 input -> v
   0 -> un 1 -> ud 0 -> an 1 -> ad
-  mode 0 ge mode 15 le and require
+  mode 0 ge mode 16 le and require
   mode 0 eq if
     x 0 ge x 9 le and require
     x 0 eq if 61 -> un 62 -> ud end
@@ -139,6 +139,8 @@ engine
     x y 183 * / -> corr x y 3 * / corr + 2 emit
     x 2 * y 3 * + y 6 * / corr + 3 emit
     x 248 * y 366 * + y 732 * / 4 emit
+    x y 3 * / corr + y 366 * * x 124 * - y 366 * 5 -> fi emitfrac
+    x 2 * y 3 * + y 6 * / corr + y 366 * * x 124 * - y 366 * 7 -> fi emitfrac
   end
   mode 9 eq if
     x 1 ge require x 94 * 124 % -> bp
@@ -179,5 +181,15 @@ engine
     x 0 ne y 0 gt and w 0 gt and v 0 gt and require
     z u * y * -> pn w v * x * -> pd
     pd 0 lt if 0 pn - -> pn 0 pd - -> pd end pn pd 0 -> fi emitfrac
+  end
+  mode 16 eq if
+    # Exact and integer-argument daylight comparison at elapsed parvan x.
+    x 915 * 62 0 -> fi emitfrac
+    x 915 * 22692 % -> dx
+    dx 22692 dx - gt if 22692 dx - -> dx end
+    dx 62 2 -> fi emitfrac
+    12 3782 * dx 2 * + 3782 4 -> fi emitfrac
+    dx 62 / 6 emit
+    732 dx 62 / 2 * + 61 7 -> fi emitfrac
   end
 end
