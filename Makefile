@@ -99,3 +99,7 @@ svm-test:
 svm-demo:
 	node compiler/svm.cjs lagadha 915 62
 	node compiler/svm.cjs surya-siddhanta -1 2
+
+.PHONY: lagadha-test
+lagadha-test:
+	node tests/lagadha.cjs
