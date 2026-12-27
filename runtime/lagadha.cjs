@@ -16,11 +16,11 @@ function rational(x){
  if(d)return [integer(d[1]+d[2]+d[3]),(10n**BigInt(d[3].length)).toString()]
  throw Error('expected signed rational')
 }
-function execute(p,args){const v=run(p,args);if(v.status)throw Object.assign(Error(v.error),{status:v.status});return v.output}
+function execute(p,args,diag){const v=run(p,args,diag?{diagnostics:true}:undefined);if(diag)diag.vm('lagadha',v);if(v.status)throw Object.assign(Error(v.error),{status:v.status});return v.output}
 function q(a,i){return a[i+1]==='1'?a[i]:a[i]+'/'+a[i+1]}
 function n(a,i){const v=Number(a[i]);if(!Number.isSafeInteger(v))throw Error('integer not representable as JS safe number; use raw SVM words');return v}
 function flag(a,i){return a[i]==='1'}
-function stateWords(day){return execute(sp??=model('lagadha'),rational(day))}
+function stateWords(day,diag){return execute(sp??=model('lagadha'),rational(day),diag)}
 function decodeState(a){
  const month=MONTH[n(a,15)]
  return {day:q(a,44),yuga:n(a,8),year:n(a,9),day_in_yuga:q(a,10),ayana:flag(a,12)?'Dakshina':'Uttara',rtu:RTU[n(a,13)],lunar_month_index:n(a,14),amanta:(flag(a,16)?'Adhika ':'')+month,paksha:flag(a,18)?'Krishna':'Shukla',tithi:n(a,19),tithi_30:n(a,17),tithi_fraction:q(a,20),half_tithi_index:n(a,22),moon_nak:NAK[n(a,23)],moon_nak_fraction:q(a,24),sun_nak:NAK[n(a,26)],sun_nak_fraction:q(a,27),elongation_deg:q(a,42),moon_deg_from_epoch:q(a,40),sun_deg_from_epoch:q(a,38),daylight_muhurta:q(a,29),night_muhurta:q(a,31),skipped_tithi:flag(a,34)?[n(a,35)]:[],repeated_tithi:flag(a,36),repeated_nak:flag(a,37)}
@@ -31,8 +31,8 @@ function decodeIntercalation(a){
  return {policy:'mean_solar_ingress_start_inclusive_end_exclusive',lunar_month_index:n(a,14),amanta:(flag(a,16)?'Adhika ':'')+MONTH[n(a,15)],adhika:flag(a,47),solar_ingresses:n(a,46),solar_boundary_first:n(a,48),solar_boundary_after_last:n(a,49),lunation_start_day:q(a,50),lunation_end_day:q(a,52),lunar_surplus_months:q(a,54),solar_months_elapsed:q(a,56),lunar_months_elapsed:q(a,58),whole_surplus_lunations:n(a,60),yuga:n(a,61),note:'Schematic mean solar month boundaries from the configured model origin; not observed modern sankranti.'}
 }
 function intercalation(day){return decodeIntercalation(stateWords(day))}
-function snapshot(day){
- const a=stateWords(day),s=decodeState(a),ic=decodeIntercalation(a)
+function snapshot(day,diag){
+ const a=stateWords(day,diag),s=decodeState(a),ic=decodeIntercalation(a)
  return {state:s,intercalation:ic,solarIngressDays:ic.solar_ingresses?[q(a,62)]:[],phase:{elongation_deg:s.elongation_deg,tithi_30:s.tithi_30,paksha:s.paksha,tithi:s.tithi,tithi_fraction:s.tithi_fraction,half_tithi_index:n(a,7)}}
 }
 function key(list,name){const i=list.indexOf(name);if(i<0)throw Error('unknown name: '+name);return i}
