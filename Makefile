@@ -143,3 +143,8 @@ multi-rules-test:
 	node tests/multi-rules.cjs
 	node tests/multi-rules-chart.cjs
 	node tests/multi-rules-study.cjs
+
+.PHONY: pending-geometry-test
+pending-geometry-test:
+	node tests/pending-geometry.cjs
+	node tests/ss-manda.cjs
