@@ -24,6 +24,11 @@ function state(day){
  const a=execute(sp??=model('lagadha'),rational(day)),month=MONTH[n(a,15)]
  return {day:q(a,44),yuga:n(a,8),year:n(a,9),day_in_yuga:q(a,10),ayana:flag(a,12)?'Dakshina':'Uttara',rtu:RTU[n(a,13)],lunar_month_index:n(a,14),amanta:(flag(a,16)?'Adhika ':'')+month,paksha:flag(a,18)?'Krishna':'Shukla',tithi:n(a,19),tithi_30:n(a,17),tithi_fraction:q(a,20),half_tithi_index:n(a,22),moon_nak:NAK[n(a,23)],moon_nak_fraction:q(a,24),sun_nak:NAK[n(a,26)],sun_nak_fraction:q(a,27),elongation_deg:q(a,42),moon_deg_from_epoch:q(a,40),sun_deg_from_epoch:q(a,38),daylight_muhurta:q(a,29),night_muhurta:q(a,31),skipped_tithi:flag(a,34)?[n(a,35)]:[],repeated_tithi:flag(a,36),repeated_nak:flag(a,37)}
 }
+// Independent clock accounting. The existing state ABI remains backward compatible.
+function intercalation(day){
+ const a=execute(sp??=model('lagadha'),rational(day))
+ return {policy:'mean_solar_ingress_start_inclusive_end_exclusive',lunar_month_index:n(a,14),amanta:state(day).amanta,adhika:flag(a,47),solar_ingresses:n(a,46),solar_boundary_first:n(a,48),solar_boundary_after_last:n(a,49),lunation_start_day:q(a,50),lunation_end_day:q(a,52),lunar_surplus_months:q(a,54),solar_months_elapsed:q(a,56),lunar_months_elapsed:q(a,58),whole_surplus_lunations:n(a,60),yuga:n(a,61),note:'Schematic mean solar month boundaries from the configured model origin; not observed modern sankranti.'}
+}
 function key(list,name){const i=list.indexOf(name);if(i<0)throw Error('unknown name: '+name);return i}
 function rule(name,...args){return execute(rp??=model('lagadha-rules'),[key(catalog.modes,name),...args.map(integer)])}
 function event(kind,i){return q(rule('event',key(catalog.events,kind),i),0)}
@@ -41,7 +46,7 @@ function interval(start,end){const a=rule('interval',...rational(start),...ratio
 function extras(start,end,complete=false){const x=interval(start,end),count=complete?x.complete:x.starts,first=complete?x.first_complete_index:x.first_start_index;if(count>100000)throw Error('interval expansion limit');return Array.from({length:count},(_,j)=>{const i=BigInt(first)+31n*BigInt(j);return [integer(i),event('month',i),event('month',i+1n)]})}
 function scan(length,{window=7320,starts=5}={}){if(!Number.isSafeInteger(length)||length<1||!Number.isSafeInteger(window)||window<length||window>100000||!Number.isSafeInteger(starts)||starts<0)throw Error('invalid scan');const out=[];for(let s=0;s<=window-length;s++){const e=s+length,x=interval(s,e);if(x.starts===starts){const a=state(s),b=state(e);let internal=0;for(let k=a.yuga+1;k<=b.yuga;k++)if(Number(event('yuga',k))<e)internal++;out.push({start:s,end:e,extra_starts:x.starts,extra_ends:x.ends,start_yuga:a.yuga,end_yuga:b.yuga,internal_boundaries:internal,start_rtu:a.rtu,start_tithi:a.tithi_30})}}return out}
 function proportional(quantity,result,target){return q(rule('proportional',...rational(quantity),...rational(result),...rational(target)),0)}
-const api={state,event,metrology,parvan,positions,visuva,season,sidereal,ritual,correctedClock,observation,lunarSeason,interval,extras,scan,proportional,parvarasi:(y,m,p)=>n(rule('parvarasi',y,m,p),0),adhikaParvarasi:(s,f)=>n(rule('adhika',s,f),0),javadi:b=>NAK[n(rule('javadi',b),0)],rule}
+const api={state,intercalation,event,metrology,parvan,positions,visuva,season,sidereal,ritual,correctedClock,observation,lunarSeason,interval,extras,scan,proportional,parvarasi:(y,m,p)=>n(rule('parvarasi',y,m,p),0),adhikaParvarasi:(s,f)=>n(rule('adhika',s,f),0),javadi:b=>NAK[n(rule('javadi',b),0)],rule}
 
 // Named aliases preserve the reference engine's distinction between exact and shortcut rules.
 const DEITIES='Agni Prajapati Soma Rudra Aditi Brihaspati Sarpas Pitrs Bhaga Aryaman Savitr Tvastr Vayu Indragni Mitra Indra Nirriti Apas Vishvedevas Vishnu Vasus Varuna Aja_Ekapad Ahirbudhnya Pushan Ashvins Yama'.split(' ')
