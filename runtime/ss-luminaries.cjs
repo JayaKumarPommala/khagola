@@ -32,7 +32,17 @@ function createSS(witness){
  const S=speed(bodies.sun),M=speed(bodies.moon),E=[sub(M[0],S[1]),sub(M[1],S[0])]
  if(cmp(S[0],Q(0))<=0||cmp(E[0],Q(0))<=0)throw Error('monotone certificate failed')
  function positions(t){t=parse(t);const s=lum(t,bodies.sun,table),m=lum(t,bodies.moon,table);return {sun:s,moon:m}}
- return {id:'surya-siddhanta-tabular-luminaries',witness,frame:'native_nirayana',axis:'KALI_CIVIL_AHARGANA',positions,
+ function geometry(t,ayanaSign){
+  if(ayanaSign!==1&&ayanaSign!==-1)throw Error('explicit ayana sign required')
+  t=parse(t);const p=positions(t),phase=mod(mul(t,Q(360n*600n,D)),TURN)
+  const bhuja=sub(Q(90),abs(sub(mod(add(phase,Q(90)),TURN),Q(180))))
+  const ayana=mul(bhuja,Q(3*ayanaSign,10)),node=mod(add(Q(180),mul(t,Q(-360n*232238n,D))),TURN)
+  const sun=mod(add(p.sun.trueUnwrapped,ayana),TURN),moon=mod(add(p.moon.trueUnwrapped,ayana),TURN)
+  const beta=mul(jya(sub(p.moon.trueUnwrapped,node),table),Q(270,3438*60))
+  const decl=a=>inverse(mul(jya(a,table),Q(1397,3438)),table)
+  return {sun,moon,moonLatitude:beta,sunDeclination:decl(sun),moonDeclination:add(decl(moon),beta),ayana,node,meanSun:mod(add(p.sun.mean,ayana),TURN),obliquity:inverse(Q(1397),table)}
+ }
+ return {id:'surya-siddhanta-tabular-luminaries',witness,geometry,frame:'native_nirayana',axis:'KALI_CIVIL_AHARGANA',positions,
   streams:{
    ingress:{spacing:Q(30),angle:t=>lum(t,bodies.sun,table).trueUnwrapped,speed:S},
    conjunction:{spacing:TURN,angle:t=>{const p=positions(t);return sub(p.moon.trueUnwrapped,p.sun.trueUnwrapped)},speed:E}
