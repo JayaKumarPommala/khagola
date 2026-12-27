@@ -10,9 +10,10 @@ for(const model of ['lagadha','surya-siddhanta-mean']){
  const req={model,day:'915/62',chartType:'D9',diagnostics:true}
  const base=K.chart(req)
  const result=K.chart({...req,rules,ruleContext:{sunrise},ruleFields:{atharvana:['tithi','vara','yoga'],'muhurta-cintamani':['siddha_tithi','utpata_group'],'siddhantic-yoga':'nitya_yoga'}})
- const {rulesByProvider,ruleComparisons,diagnostics,...body}=result,{diagnostics:oldDiag,...old}=base
+ const {rulesByProvider,ruleComparisons,ruleIdentity,diagnostics,...body}=result,{diagnostics:oldDiag,...old}=base
  eq(body,old)
  eq(Object.keys(rulesByProvider),rules)
+ eq(ruleIdentity.input_key.length,64);eq(ruleIdentity.context_key.length,64)
  eq(rulesByProvider.atharvana.results.vara.index,5)
  eq(rulesByProvider.atharvana.results.tithi.siddhartha_match,model==='lagadha')
  eq(rulesByProvider['muhurta-cintamani'].results.siddha_tithi.raw_match,model==='lagadha')
