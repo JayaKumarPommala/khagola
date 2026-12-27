@@ -1,6 +1,6 @@
 'use strict'
 const assert=require('node:assert/strict'),{model,run,compile}=require('../compiler/svm.cjs')
-const rotors=[["Sun",4320000,0],["Moon",57753336,0],["Mars",2296832,0],["Mercury mean",4320000,0],["Mercury sighrocca",17937060,0],["Jupiter",364220,0],["Venus mean",4320000,0],["Venus sighrocca",7022376,0],["Saturn",146568,0],["Lunar apsis",488203,9000],["Rahu",-232238,18000],["Solar apsis",387,7713],["Mars apsis",204,12996],["Mercury apsis",368,22032],["Jupiter apsis",900,17100],["Venus apsis",535,7965],["Saturn apsis",39,23661],["Mars node",-214,4014],["Mercury node",-488,708],["Jupiter node",-174,7974],["Venus node",-903,6003],["Saturn node",-662,10062]]
+const rotors=[["Sun",4320000,0],["Moon",57753336,0],["Mars",2296832,0],["Mercury mean",4320000,0],["Mercury sighrocca",17937060,0],["Jupiter",364220,0],["Venus mean",4320000,0],["Venus sighrocca",7022376,0],["Saturn",146568,0],["Lunar apsis",488203,9000],["Rahu",-232238,18000],["Solar apsis",387,7713],["Mars apsis",204,12996],["Mercury apsis",368,22032],["Jupiter apsis",900,17100],["Venus apsis",535,7965],["Saturn apsis",39,23661],["Mars node",-214,4014],["Mercury node",-488,2088],["Jupiter node",-174,7974],["Venus node",-903,6003],["Saturn node",-662,10062]]
 function checks(model,run,compile,rotors,eq){
  function ratio(out,i,n,d){const a=BigInt(out[i]),b=BigInt(out[i+1]);eq(a*d,((n%d+d)%d)*b);eq(a>=0n&&a<b,true);}
  const l=model("lagadha"),s=model("surya-siddhanta");
