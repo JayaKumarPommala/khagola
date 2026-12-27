@@ -12,9 +12,9 @@ end
 engine
   fracinit
   timeinit 1830 -> period 0 -> origin
-  5 -> r 0 emitrotor
-  67 -> r 2 emitrotor
-  62 -> r 4 emitrotor
+  5 -> r rotor rn 0 emit rd 1 emit rn 360 * rd 38 -> fi emitfrac
+  67 -> r rotor rn 2 emit rd 3 emit rn 360 * rd 40 -> fi emitfrac
+  62 -> r rotor rn 4 emit rd 5 emit rn 360 * rd 42 -> fi emitfrac
   rn 30 rd muldiv 1 + 6 emit
   rn 60 rd muldiv 7 emit
   # Preserve slots 0..7. Extended calendar, absolute elapsed indices.
@@ -50,10 +50,6 @@ engine
   ti 1 + 30 % 1 + 35 emit
   nt ti eq 36 emit
   tn 603 * td 610 * / tn td + 603 * td 610 * / eq 37 emit
-  # Angular outputs in degrees, derived from canonical turn pairs.
-  0 -> origin 5 -> r rotor rn 360 * rd 38 -> fi emitfrac
-  67 -> r rotor rn 360 * rd 40 -> fi emitfrac
-  62 -> r rotor rn 360 * rd 42 -> fi emitfrac
   tn td 44 -> fi emitfrac
   # Independent solar/lunar clocks. Solar boundaries in [new moon,next new moon).
   # At lunar index i, solar boundary count = ceil(30(i+1)/31)-ceil(30i/31).
@@ -67,4 +63,5 @@ engine
   tn 31 * td 915 * 58 -> fi emitfrac
   tn td 915 * / 60 emit
   tn td 1830 * / 61 emit
+  ingress if sb 61 * 2 62 -> fi emitfrac end
 end
