@@ -4,7 +4,7 @@ const {model,run}=require('../compiler/svm.cjs')
 const P=require('../src/svm/atharvana-profile.json')
 const G=require('./rule-geometry.cjs')
 const F=require('./rational.cjs')
-const {Q,cmp,mul,div,str,floor,mod}=F
+const {Q,cmp,mul,div,str,floor,add,sub}=F
 const FIELDS=['karana','deity','tithi','vara','tara','yoga','weights','metrology','gnomon','muhurta']
 const DEFAULT=['karana','tithi','vara','tara','yoga']
 const FRAME='conventional_equal_sidereal'
@@ -27,14 +27,23 @@ function metrology(value,from='day',to='kala'){
  return {status:'determined',value:str(mul(G.q(value),Q(u[to],u[from]))),from,to,basis:P.metrology.normalization,verses:P.metrology.verse}
 }
 function phaseIndex(context){
- if(context.phase==null)return null
+ if(context.phase==null)return {index:null,status:'unavailable'}
  const p=context.phase,h=index(p.half_tithi_index,59,'monthly half-tithi index')
  if(p.elongation_deg!=null){
   const a=G.q(p.elongation_deg)
   if(cmp(a,Q(0))<0||cmp(a,Q(360))>=0||floor(div(a,Q(6)))!==BigInt(h))throw Error('phase/half-tithi mismatch')
  }
  if(p.tithi_30!=null&&p.tithi_30!==Math.floor(h/2)+1)throw Error('phase/tithi mismatch')
- return h
+ if(p.elongation_error_deg!=null){
+  const e=G.q(p.elongation_error_deg)
+  if(cmp(e,Q(0))<0)throw Error('negative phase uncertainty')
+  if(cmp(e,Q(0))>0){
+   if(p.elongation_deg==null)return {index:null,status:'unavailable',reason:'elongation_required_for_uncertainty'}
+   const a=G.q(p.elongation_deg)
+   if(floor(div(sub(a,e),Q(6)))!==floor(div(add(a,e),Q(6))))return {index:null,status:'underdetermined',reason:'phase_interval_crosses_half_tithi_boundary'}
+  }
+ }
+ return {index:h,status:'determined'}
 }
 function evaluate(context={},options={},diag=null){
  if(!context||typeof context!=='object'||Array.isArray(context)||!options||typeof options!=='object'||Array.isArray(options))throw Error('rule context/options required')
@@ -42,7 +51,8 @@ function evaluate(context={},options={},diag=null){
  const out={provider:P.id,version:P.version,edition:P.edition,astronomical_provider:context.astronomical_provider??'caller_supplied',frame:context.frame??null,results:{}}
  if(!selected.length)return out
  if(diag)diag.stage('rule_provider')
- const phaseNeeded=want('karana')||want('deity')||want('tithi'),h=phaseNeeded?phaseIndex(context):null
+ const phaseNeeded=want('karana')||want('deity')||want('tithi'),phase=phaseNeeded?phaseIndex(context):{index:null,status:'unavailable'},h=phase.index
+ const missingPhase=()=>({status:phase.status,reason:phase.reason??'monthly_half_tithi_required'})
  const vara=want('vara')||want('tithi')?G.enclosingVara(context.day,options.sunrise,P.vara.max_span_days):null
  const current=want('tara')?context.nakshatra:null,natal=want('tara')?options.natalNakshatra:null
  let n=null,b=null,taraReason='natal_reference_required'
@@ -63,9 +73,9 @@ function evaluate(context={},options={},diag=null){
   if(r.status)throw Object.assign(Error(r.error),{status:r.status})
   a=r.output.map(Number)
  }
- if(want('karana'))out.results.karana=h===null?unavailable('monthly_half_tithi_required'):{status:'determined',index:a[3],name:P.karana.names[a[3]],source_token:P.karana.source_tokens[a[3]],type:a[3]<7?'movable':'fixed',half_tithi_index:h,basis:P.karana.basis,verses:P.karana.verses}
- if(want('deity'))out.results.deity=h===null?unavailable('monthly_half_tithi_required'):{status:a[3]===4?'underdetermined':'determined',karana_index:a[3],name:P.karana.deities[a[3]],source_token:a[3]===4?null:P.karana.deity_tokens[a[3]],...(a[3]===4?{reason:'digital_witness_reading_requires_collation',provisional:true}:{}),verses:'5.15–17'}
- if(want('tithi'))out.results.tithi=h===null?unavailable('monthly_half_tithi_required'):{status:'determined',tithi:a[0],tithi_30:a[1],class_index:a[2],class:P.tithi.classes[a[2]],siddhartha_weekday:P.vara.weekdays[a[4]],siddhartha_match:vara?.status==='determined'?Boolean(a[6]):null,verses:P.tithi.verses,basis:'traditional_classification_not_prediction'}
+ if(want('karana'))out.results.karana=h===null?missingPhase():{status:'determined',index:a[3],name:P.karana.names[a[3]],source_token:P.karana.source_tokens[a[3]],type:a[3]<7?'movable':'fixed',half_tithi_index:h,basis:P.karana.basis,verses:P.karana.verses}
+ if(want('deity'))out.results.deity=h===null?missingPhase():{status:a[3]===4?'underdetermined':'determined',karana_index:a[3],name:P.karana.deities[a[3]],source_token:a[3]===4?null:P.karana.deity_tokens[a[3]],...(a[3]===4?{reason:'digital_witness_reading_requires_collation',provisional:true}:{}),verses:'5.15–17'}
+ if(want('tithi'))out.results.tithi=h===null?missingPhase():{status:'determined',tithi:a[0],tithi_30:a[1],class_index:a[2],class:P.tithi.classes[a[2]],siddhartha_weekday:P.vara.weekdays[a[4]],siddhartha_match:vara?.status==='determined'?Boolean(a[6]):null,verses:P.tithi.verses,basis:'traditional_classification_not_prediction'}
  if(want('vara'))out.results.vara=vara.status!=='determined'?vara:{...vara,weekday:P.vara.weekdays[a[5]],lord:P.vara.lords[a[5]],verses:P.vara.verses}
  if(want('tara'))out.results.tara=n===null||b===null?unavailable(taraReason):{status:'determined',offset:a[7],ordinal:a[7]+1,triad_index:a[8],triad:P.tara.triads[a[8]],class_index:a[9],class:a[9]===0?P.tara.triads[a[8]]:P.tara.classes[a[9]],traditional_restriction_flag:Boolean(a[10]),frame:context.frame,verses:P.tara.verses}
  if(want('yoga'))out.results.yoga={...P.yoga}
