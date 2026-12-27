@@ -1,7 +1,7 @@
 'use strict'
 const {parse}=require('./frontend.cjs')
 const {lower,run}=require('../runtime/svm.cjs')
-const models={lagadha:['svm/common.kha','svm/lagadha.kha'],'surya-siddhanta':['svm/common.kha','svm/surya-siddhanta.kha']}
+const models={'lagadha-rules':['svm/lagadha-rules.kha'],lagadha:['svm/common.kha','svm/lagadha.kha'],'surya-siddhanta':['svm/common.kha','svm/surya-siddhanta.kha']}
 function compile(files){return lower(parse(false,files))}
 function model(name){if(!Object.hasOwn(models,name))throw Error('unknown model');return compile(models[name])}
 module.exports={compile,model,run}
