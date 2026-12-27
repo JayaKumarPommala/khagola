@@ -49,3 +49,7 @@ The three layers, tithi/paksha, nakshatra/pada, calendar and sixteen V16 chart p
 ## Validation
 
 2014 new assertions passed in the isolated JavaScript harness against committed code: Gregorian/Julian equivalence, BCE dates, fractional and signed time, named zone and DST folds/gaps, boundary JD, 496 lunations spanning eight yugas and two intercalations per cycle. Existing suites also passed: 31877 Lagadha reference, 11301 SVM, 64838 sky assertions. No new SVM opcodes. The generic execution core was unchanged. Native C/WASM, actual socket service and independent physical ephemeris comparison are not validated by these tests.
+
+## Shared engine v0.5
+
+The civil birth API now evaluates the Lagadha model only once per request. The [shared snapshot architecture](SHARED_ENGINE.md) is the common entry point for additional Siddhantas. Existing request forms and intercalation results are preserved.
