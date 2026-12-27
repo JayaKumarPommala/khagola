@@ -21,6 +21,23 @@ function rawResult(key,code){
  const status=code===2?'underdetermined':'determined',value=code===2?null:code===1
  return {status,raw_match:value,...(status==='underdetermined'?{possible:[false,true]}:{}),applicability:{status:'unavailable',reason:'regional_activity_context_not_evaluated'},exceptions:{status:'unavailable',reason:'cancellation_rules_not_evaluated'},effective_match:null,effective_status:'unavailable',...metadata(key)}
 }
+// Explicit interpretations of the alternatives in 1.31,41–42.
+// No modern geography or lunar/lagna strength is guessed.
+const KUYOGA=new Set(['visa','dagdha','hutasana','yamaghanta','utpata','mrtyu','kana'])
+function effective(key,r,policy){
+ if(!KUYOGA.has(key)||!Object.hasOwn(r,'raw_match')||policy==null)return r
+ const region=policy.region
+ if(!['huna','vanga','khasha','other','unknown'].includes(region))throw Error('explicit textual region class required')
+ const mode=policy.cancellation
+ const modes={strong_moon:'moon_strong',after_first_yama:'after_first_yama',travel_only:'not_travel',good_yoga:'good_yoga_present',pure_lagna:'lagna_pure'}
+ if(mode!=='none'&&!Object.hasOwn(modes,mode))throw Error('select one declared cancellation reading')
+ const field=modes[mode],evidence=policy.evidence??{}
+ if(field&&evidence[field]!=null&&typeof evidence[field]!=='boolean')throw Error('cancellation evidence must be Boolean')
+ const applies=region==='unknown'?null:region!=='other'
+ const canceled=mode==='none'?false:typeof evidence[field]==='boolean'?evidence[field]:null
+ const match=r.raw_match===false||applies===false||canceled===true?false:r.raw_match===true&&applies===true&&canceled===false?true:null
+ return {...r,applicability:{status:applies===null?'unavailable':'determined',value:applies,verses:'1.31',region_class:region},exceptions:{status:canceled===null?'unavailable':'determined',canceled,policy:mode,verses:mode==='none'?null:['good_yoga','pure_lagna'].includes(mode)?'1.42':'1.41'},effective_match:match,effective_status:match!==null?'determined':r.status==='underdetermined'?'underdetermined':'unavailable',qualification:'conditional textual reading; only the selected cancellation policy evaluated; caller-attested evidence'}
+}
 function evaluate(c={},options={},diag=null){
  const selected=fields(options.fields),want=k=>selected.includes(k)
  const out={provider:P.id,version:P.version,edition:P.edition,source_tier:P.source_tier,astronomical_provider:c.astronomical_provider??'caller_supplied',frame:c.frame??null,results:{}}
@@ -63,6 +80,7 @@ function evaluate(c={},options={},diag=null){
  }
  if(want('tithi_deity'))out.results.tithi_deity=t?{...C.collapse(t.map(i=>P.tithi_deities[i])),...metadata('tithi_deity'),basis:'paksha-independent tithi ordinal under declared reading'}:unresolved('tithi_deity','compatible_tithi_required')
  for(const k of ['amritasiddhi','vinasa'])if(want(k))out.results[k]={...unresolved(k,'edition_collation_pending'),source_tier:'unresolved'}
+ if(options.applicabilityPolicy!=null){for(const k of Object.keys(out.results))out.results[k]=effective(k,out.results[k],options.applicabilityPolicy)}
  if(diag)diag.event('rules',{provider:P.id,field_count:selected.length,determined:Object.values(out.results).filter(x=>x.status==='determined').length,unavailable:Object.values(out.results).filter(x=>x.status==='unavailable').length,underdetermined:Object.values(out.results).filter(x=>x.status==='underdetermined').length})
  return out
 }
