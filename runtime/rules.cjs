@@ -1,24 +1,120 @@
 'use strict'
-// Independent rules consume the already projected canonical snapshot.
-const A=require('./atharvana.cjs')
-const registry=Object.freeze({atharvana:A})
+// Ordered, independent rule selection. Providers are loaded only on demand.
+const registry=Object.freeze({
+ atharvana:()=>require('./atharvana.cjs'),
+ 'muhurta-cintamani':()=>require('./muhurta-cintamani.cjs'),
+ 'siddhantic-yoga':()=>require('./siddhantic-yoga.cjs')
+})
+const {q}=require('./rule-geometry.cjs')
+const F=require('./rational.cjs')
+const {Q,cmp,add,sub,str}=F
+function object(v,label){if(!v||typeof v!=='object'||Array.isArray(v))throw Error(label+' must be an object');return v}
+function scoped(v,keys,label){
+ if(v===undefined)return {}
+ const o=object(v,label)
+ for(const k of Object.keys(o))if(!keys.includes(k))throw Error(label+' contains an unselected provider')
+ return o
+}
+function bounds(v){
+ if(v===undefined)return undefined
+ const o=object(v,'angular_error_deg')
+ if(Object.keys(o).some(k=>!['sun','moon'].includes(k)))throw Error('unknown angular error field')
+ return Object.fromEntries(['sun','moon'].map(k=>{const x=q(o[k]??'0');if(cmp(x,Q(0))<0)throw Error('negative angular error');return [k,str(x)]}))
+}
+function validateSunrise(s){
+ if(s==null)return
+ object(s,'sunrise')
+ if(s.axis!==undefined&&!['model_day','julian_date_ut'].includes(s.axis))throw Error('unknown sunrise time axis')
+ if(cmp(q(s.start),q(s.end))>=0||!Number.isInteger(s.weekday)||s.weekday<0||s.weekday>6||typeof s.source!=='string'||!s.source.trim())throw Error('valid sunrise interval, weekday and source required')
+}
 function select(request){
  if(request?.rules===undefined)return null
- if(typeof request.rules!=='string'||!Object.hasOwn(registry,request.rules))throw Error('unknown rule provider')
- const p=registry[request.rules],input=request.ruleInputs??{}
- if(!input||typeof input!=='object'||Array.isArray(input))throw Error('ruleInputs must be an object')
- const options={...input,fields:request.ruleFields}
- p.fields(options.fields)
- return {p,options}
+ const multi=Array.isArray(request.rules),ids=multi?Array.from(request.rules):[request.rules]
+ if(!ids.length||ids.some(k=>typeof k!=='string'||!Object.hasOwn(registry,k))||new Set(ids).size!==ids.length)throw Error('unknown, empty or repeated rule provider')
+ const shared=request.ruleContext===undefined?{}:object(request.ruleContext,'ruleContext')
+ if(Object.keys(shared).some(k=>!['sunrise','angular_error_deg'].includes(k)))throw Error('unknown shared rule context field')
+ validateSunrise(shared.sunrise)
+ const angular_error_deg=bounds(shared.angular_error_deg)
+ const fieldMap=multi?scoped(request.ruleFields,ids,'ruleFields'):null
+ const inputMap=multi?scoped(request.ruleInputs,ids,'ruleInputs'):null
+ const entries=ids.map(id=>{
+  const p=registry[id](),input=(multi?inputMap[id]:request.ruleInputs)??{}
+  object(input,'ruleInputs')
+  const options={...input,fields:multi?fieldMap[id]:request.ruleFields}
+  p.fields(options.fields)
+  if(multi||shared.sunrise!=null||options.sunrise?.axis!==undefined)validateSunrise(options.sunrise)
+  return {id,p,options}
+ })
+ return {multi,entries,shared:{sunrise:shared.sunrise,angular_error_deg}}
+}
+function cloneFreeze(x){
+ if(x===null||typeof x!=='object')return x
+ return Object.freeze(Array.isArray(x)?x.map(cloneFreeze):Object.fromEntries(Object.entries(x).map(([k,v])=>[k,cloneFreeze(v)])))
+}
+function convertSunrise(s,c){
+ if(s==null)return null
+ const axis=s.axis??c.day_axis??'model_day',target=c.day_axis??'model_day'
+ if(axis===target)return {...s,start:str(q(s.start)),end:str(q(s.end)),axis:target}
+ if(c.epoch_julian_date==null)throw Error('sunrise axis conversion requires configured epoch')
+ const e=q(c.epoch_julian_date),convert=axis==='julian_date_ut'&&target==='model_day'?x=>sub(x,e):axis==='model_day'&&target==='julian_date_ut'?x=>add(x,e):null
+ if(!convert)throw Error('incompatible sunrise axis')
+ return {...s,start:str(convert(q(s.start))),end:str(convert(q(s.end))),axis:target}
+}
+function sameSunrise(a,b){return a.start===b.start&&a.end===b.end&&a.weekday===b.weekday&&a.axis===b.axis&&a.source===b.source}
+function prepareContext(input,selection){
+ const c={...input},given=bounds(input.angular_error_deg),extra=selection.shared.angular_error_deg
+ if(given||extra){
+  // Additional supplied error bounds cannot silently reduce provider bounds.
+  c.angular_error_deg=Object.fromEntries(['sun','moon'].map(k=>[k,str(add(q(given?.[k]??'0'),q(extra?.[k]??'0')))]))
+  if(c.phase){
+   const e=add(q(c.angular_error_deg.sun),q(c.angular_error_deg.moon))
+   const explicit=q(c.phase.elongation_error_deg??'0')
+   if(cmp(explicit,Q(0))<0)throw Error('negative phase error')
+   c.phase={...c.phase,elongation_error_deg:str(cmp(explicit,e)>0?explicit:e)}
+  }
+  if(c.nakshatra&&c.longitudes?.moon!=null){
+   const {sectors}=require('./rule-certainty.cjs')
+   const n=sectors(c.longitudes.moon,'40/3',c.angular_error_deg.moon)
+   if(n.nominal!==c.nakshatra.index)throw Error('nakshatra index mismatch')
+   c.nakshatra={...c.nakshatra,status:c.nakshatra.status==='underdetermined'?'underdetermined':n.status}
+  }
+ }
+ const normalized=selection.entries.map(e=>convertSunrise(e.options.sunrise,c))
+ const shared=convertSunrise(selection.shared.sunrise??c.sunrise,c)
+ const common=shared??normalized.find(Boolean)
+ if(common&&normalized.some(s=>s&&!sameSunrise(s,common)))throw Error('conflicting sunrise contexts')
+ if(common)c.sunrise=common
+ return {context:cloneFreeze(c),sunrise:common}
+}
+function comparisons(by){
+ const a=by.atharvana?.results,b=by['muhurta-cintamani']?.results,y=by['siddhantic-yoga']?.results,out=[]
+ if(a?.tithi&&b?.siddha_tithi){
+  const av=a.tithi.siddhartha_match,bv=b.siddha_tithi.raw_match
+  const status=a.tithi.status==='unavailable'||b.siddha_tithi.status==='unavailable'?'unavailable':a.tithi.status==='underdetermined'||b.siddha_tithi.status==='underdetermined'?'underdetermined':av==null||bv==null?'unavailable':av===bv?'agreement':'disagreement'
+  out.push({semantic_id:'tithi_class_sunrise_weekday_pair',left:'atharvana.tithi.siddhartha_match',right:'muhurta-cintamani.siddha_tithi.raw_match',status,left_value:av??null,right_value:bv??null,provenance:['Atharvana 6.11–12','Muhurta Cintamani 1.4']})
+ }
+ if(a?.yoga&&y?.nitya_yoga)out.push({left:'atharvana.yoga',right:'siddhantic-yoga.nitya_yoga',status:'different_semantics',reason:'no_native_atharvana_formula_established'})
+ return out
+}
+function unavailable(selection){
+ const u=()=>({status:'unavailable',reason:'unique_astronomical_snapshot_required'})
+ return selection.multi?{rulesByProvider:Object.fromEntries(selection.entries.map(e=>[e.id,u()])),ruleComparisons:[]}:{rules:u()}
+}
+function evaluateContext(input,selection,diag){
+ if(!selection)return {}
+ const {context,sunrise}=prepareContext(input,selection),by={}
+ for(const e of selection.entries){
+  // Keep legacy no-axis sunrise output shape and provenance unchanged.
+  const options={...e.options,...(sunrise?{sunrise}: {})}
+  const result=e.p.evaluate(context,options,diag)
+  by[e.id]=selection.multi&&e.id==='atharvana'?{...result,source_tier:'digital_transcription_audit'}:result
+ }
+ return selection.multi?{rulesByProvider:by,ruleComparisons:comparisons(by)}:{rules:by[selection.entries[0].id]}
 }
 function apply(result,selection,diag){
  if(!selection)return result
- if(!result.layers){
-  result.rules={status:'unavailable',reason:'unique_astronomical_snapshot_required'}
-  return result
- }
- const {p,options}=selection,earth=result.layers.earth
- result.rules=p.evaluate({astronomical_provider:result.model,day:earth.reference_day,latitude:earth.latitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,nakshatra:result.panchanga.nakshatra},options,diag)
- return result
+ if(!result.layers)return Object.assign(result,unavailable(selection))
+ const earth=result.layers.earth,b=result.layers.planets.bodies
+ return Object.assign(result,evaluateContext({astronomical_provider:result.model,day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg}},selection,diag))
 }
-module.exports={select,apply}
+module.exports={select,apply,evaluateContext,comparisons}
