@@ -80,4 +80,4 @@ This branch ports the [Astro-kalachakra project](https://github.com/JayaKumarPom
 
 ## Experimental Siddhāntic Virtual Machine (SVM)
 
-This branch adds an independent integer execution target for the existing Khagola language. See [SVM architecture, model interfaces and current limits](docs/SVM.md). Run `make svm-test` and `make svm-demo` using Node.js; the existing native and WebAssembly targets remain separate. The initial model programs implement Lagadha and Sūrya Siddhānta mean motion only.
+This branch adds an independent integer execution target for the existing Khagola language. See [SVM architecture, model interfaces and current limits](docs/SVM.md). Run `make svm-test` and `make svm-demo` using Node.js; the existing native and WebAssembly targets remain separate. Lagadha now has the full accessible reference calendar and source-rule port; see [Lagadha on SVM](docs/LAGADHA.md) and run `make lagadha-test`. Sūrya Siddhānta remains mean-motion only.
