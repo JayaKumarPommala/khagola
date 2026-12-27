@@ -57,7 +57,7 @@ function evaluate(context={},options={},diag=null){
  const missingPhase=(tithi=false)=>({status:tithi?phase.tithiStatus:phase.status,reason:phase.reason??(phase.index===null?'monthly_half_tithi_required':tithi?'phase_interval_crosses_tithi_boundary':'phase_interval_crosses_half_tithi_boundary')})
  const vara=want('vara')||want('tithi')?G.enclosingVara(context.day,options.sunrise,P.vara.max_span_days):null
  const current=want('tara')?context.nakshatra:null,natal=want('tara')?options.natalNakshatra:null
- let n=null,b=null,taraReason='natal_reference_required'
+ let n=null,b=null,taraReason='natal_reference_required',taraStatus='unavailable'
  if(natal!=null){
   if(typeof natal!=='object'||Array.isArray(natal))throw Error('natalNakshatra requires index and frame')
   b=index(natal.index,26,'natal nakshatra')
@@ -65,6 +65,8 @@ function evaluate(context={},options={},diag=null){
   else{
    n=index(current.index,26,'current nakshatra')
    if(!context.frame||natal.frame!==context.frame){n=null;taraReason='nakshatra_frame_mismatch'}
+   else if(current.status==='underdetermined'){n=null;taraReason='current_nakshatra_interval_crosses_boundary';taraStatus='underdetermined'}
+   else if(current.status!=null&&current.status!=='determined'){n=null;taraReason='current_nakshatra_unavailable'}
   }
  }
  const mask=(h!==null&&((want('karana')||want('deity'))&&phase.status==='determined'||want('tithi')&&phase.tithiStatus==='determined')?1:0)|(vara?.status==='determined'?2:0)|(n!==null&&b!==null?4:0)
@@ -79,7 +81,7 @@ function evaluate(context={},options={},diag=null){
  if(want('deity'))out.results.deity=phase.status!=='determined'?missingPhase():{status:a[3]===4?'underdetermined':'determined',karana_index:a[3],name:P.karana.deities[a[3]],source_token:a[3]===4?null:P.karana.deity_tokens[a[3]],...(a[3]===4?{reason:'digital_witness_reading_requires_collation',provisional:true}:{}),verses:'5.15–17'}
  if(want('tithi'))out.results.tithi=phase.tithiStatus!=='determined'?missingPhase(true):{status:'determined',tithi:a[0],tithi_30:a[1],class_index:a[2],class:P.tithi.classes[a[2]],siddhartha_weekday:P.vara.weekdays[a[4]],siddhartha_match:vara?.status==='determined'?Boolean(a[6]):null,verses:P.tithi.verses,basis:'traditional_classification_not_prediction'}
  if(want('vara'))out.results.vara=vara.status!=='determined'?vara:{...vara,weekday:P.vara.weekdays[a[5]],lord:P.vara.lords[a[5]],verses:P.vara.verses}
- if(want('tara'))out.results.tara=n===null||b===null?unavailable(taraReason):{status:'determined',offset:a[7],ordinal:a[7]+1,triad_index:a[8],triad:P.tara.triads[a[8]],class_index:a[9],class:a[9]===0?P.tara.triads[a[8]]:P.tara.classes[a[9]],traditional_restriction_flag:Boolean(a[10]),frame:context.frame,verses:P.tara.verses}
+ if(want('tara'))out.results.tara=n===null||b===null?{status:taraStatus,reason:taraReason}:{status:'determined',offset:a[7],ordinal:a[7]+1,triad_index:a[8],triad:P.tara.triads[a[8]],class_index:a[9],class:a[9]===0?P.tara.triads[a[8]]:P.tara.classes[a[9]],traditional_restriction_flag:Boolean(a[10]),frame:context.frame,verses:P.tara.verses}
  if(want('yoga'))out.results.yoga={...P.yoga}
  if(want('weights'))out.results.weights={...P.weights,qualification:'static traditional weights; no composite score'}
  if(want('metrology'))out.results.metrology=options.metrology==null?{status:'determined',...P.metrology,per_day:{...P.metrology.per_day}}:metrology(options.metrology.value,options.metrology.from,options.metrology.to)
