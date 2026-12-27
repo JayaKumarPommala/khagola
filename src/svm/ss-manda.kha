@@ -1,6 +1,9 @@
 # Luminary single manda, 1e6 integer units per degree and jya length.
 # Input 0/1 solar mean/apsis, 2/3 lunar mean/apsis, 4..28 jya table.
 # Quantization is explicit at the host boundary. No new opcodes.
+stage init
+  0 -> mean 0 -> aps 0 -> p
+end
 stage manda
   mean 0 ge mean 360000000 lt and aps 0 ge aps 360000000 lt and and require
   aps mean - 360000000 % -> anomaly
@@ -26,6 +29,6 @@ stage manda
   360000000 % -> result
 end
 engine
-  0 input -> mean 1 input -> aps 14000000 -> p manda result 0 emit
+  init 0 input -> mean 1 input -> aps 14000000 -> p manda result 0 emit
   2 input -> mean 3 input -> aps 32000000 -> p manda result 1 emit
 end
