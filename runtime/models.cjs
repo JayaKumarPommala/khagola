@@ -35,7 +35,14 @@ function trueLuminary(id,witness){
   snapshot(day,observer,diag){return (provider??=require('./ss-manda.cjs').create(witness)).snapshot(day,observer,diag)}
  })
 }
-const registry=Object.freeze({lagadha:Object.freeze(lagadha),'surya-siddhanta-mean':Object.freeze(ss),'ss-true-gretil':trueLuminary('ss-true-gretil','GRETIL_NUMBER_WORDS'),'ss-true-ranganatha':trueLuminary('ss-true-ranganatha','RANGANATHA_RECURRENCE')})
+function fullPlanet(id,witness){
+ let provider
+ return Object.freeze({id,origin:'0',epochDesignation:ss.epochDesignation,daylightBasis:null,missing:'not computed in the full-planet profile',basis:'ss_tabular_four_stage_fixedpoint',witness,
+  limits:['Seven corrected grahas and two mean nodes; latitude is a nominal source approximation. Numerical bounds are relative to the declared native tabular model, not observations. Physical Lagna and native calendar naming are not implemented. Varga positions are nominal.'],
+  snapshot(day,observer,diag){return (provider??=require('./ss-planets.cjs').create(witness)).snapshot(day,observer,diag)}
+ })
+}
+const registry=Object.freeze({'ss-full-gretil':fullPlanet('ss-full-gretil','GRETIL_NUMBER_WORDS'),'ss-full-ranganatha':fullPlanet('ss-full-ranganatha','RANGANATHA_RECURRENCE'),lagadha:Object.freeze(lagadha),'surya-siddhanta-mean':Object.freeze(ss),'ss-true-gretil':trueLuminary('ss-true-gretil','GRETIL_NUMBER_WORDS'),'ss-true-ranganatha':trueLuminary('ss-true-ranganatha','RANGANATHA_RECURRENCE')})
 function getProfile(id='lagadha'){
  if(typeof id!=='string'||!Object.hasOwn(registry,id))throw Error('unknown astronomical model: '+id)
  return registry[id]
