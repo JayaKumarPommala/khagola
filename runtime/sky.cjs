@@ -68,7 +68,7 @@ function build(request,snapshot,profile){
  for(const [id,p] of Object.entries(snapshot?.positions??{}))bodies[id]=position(p.longitude,p.source,'epoch',profile)
  for(const [id,value] of Object.entries(given)){if(value===null)continue;const p=position(value,'supplied',frame,profile);if(snapshot&&(id==='sun'||id==='moon')&&bodies[id].status==='known'){if(!same(rational(p.longitude_deg),rational(bodies[id].longitude_deg)))throw Error('supplied '+id+' disagrees with model day');continue}bodies[id]=p}
  const t=snapshot?.phase??phase(bodies.sun,bodies.moon),calendar=snapshot?.calendar
- return {model:profile.id,schema:'khagola.sky/1',frame:{input:frame,output:'conventional_equal_sidereal',epoch_origin_deg:profile.origin,warning:'conventional zodiac projection; not a historical physical ephemeris'},layers:{earth:earthLayer(request.earth,snapshot,profile),planets:{basis:snapshot?profile.basis:'supplied_longitudes',bodies,phase:t},stars:starLayer(bodies,request.stars??{},frame,profile)},panchanga:{vara:null,tithi:t,nakshatra:bodies.moon.nakshatra??null,month:calendar?.amanta??null,ayana:calendar?.ayana??null,rtu:calendar?.rtu??null},charts:charts(bodies,selectedCharts(request.charts)),status:BODIES.every(id=>bodies[id].status==='known')?'complete_positions':'partial',limitations:['No historical date is inferred from a single longitude.',...profile.limits,'Divisional charts use Khagola V16 conventions as an optional later projection, not a rule attributed to Lagadha.','Geographic coordinates do not change global mean phases; a local horizon and sunrise solver is not implemented.']}
+ return {model:profile.id,schema:'khagola.sky/1',frame:{input:frame,output:'conventional_equal_sidereal',epoch_origin_deg:profile.origin,warning:'conventional zodiac projection; not a historical physical ephemeris'},layers:{earth:earthLayer(request.earth,snapshot,profile),planets:{basis:snapshot?profile.basis:'supplied_longitudes',bodies,phase:t},stars:starLayer(bodies,request.stars??{},frame,profile)},panchanga:{vara:null,tithi:t,nakshatra:bodies.moon.nakshatra??null,month:calendar?.amanta??null,ayana:calendar?.ayana??null,rtu:calendar?.rtu??null},charts:charts(bodies,selectedCharts(request.charts)),status:BODIES.every(id=>bodies[id].status==='known')?'complete_positions':'partial',limitations:['No historical date is inferred from a single longitude.',...profile.limits,'Divisional charts use Khagola V16 conventions as an optional later projection, not claimed as a native rule of the selected model.','Geographic coordinates do not change global mean phases; a local horizon and sunrise solver is not implemented.']}
 }
 function candidates(longitude,{body='moon',frame='epoch',cycle,model:profileId='lagadha'}={}){
  const profile=getProfile(profileId),inverse=profile.inverse
@@ -80,16 +80,17 @@ function candidates(longitude,{body='moon',frame='epoch',cycle,model:profileId='
  const indices=cycle===undefined?Array.from({length:rate},(_,i)=>i):[cycle]
  return indices.map(i=>({cycle:i,day:q(execute(2,...a,i,rate,inverse.period),0)}))
 }
-function chart(request,{epoch:configuredEpoch,model:configuredModel='lagadha'}={}){
+function chart(request,{epoch:configuredEpoch,model:configuredModel}={}){
  if(typeof request==='number'||typeof request==='string'||typeof request==='bigint')request={longitude:request}
  if(!request||typeof request!=='object'||Array.isArray(request))throw Error('chart request required')
- const profile=getProfile(request.model??configuredModel)
+ if(configuredModel&&request.model&&configuredModel!==request.model)throw Error('request model differs from configured model')
+ const profile=getProfile(request.model??configuredModel??'lagadha')
  const snapshot=day=>profile.snapshot(text(rational(day)),request.earth)
  if(request.birth!==undefined||request.dateTime!==undefined||request.date!==undefined){
   if(request.day!==undefined||request.longitude!==undefined||request.cycle!==undefined)throw Error('choose birth time or model day/celestial anchor')
   if(request.birth===undefined){const dateTime=request.dateTime??(request.date+'T'+request.time);request={...request,birth:{dateTime,calendar:request.calendar,timeZone:request.timeZone,clock:request.clock}}}
   const envEpoch=profile.id==='lagadha'&&typeof process!=='undefined'?process.env?.LAGADHA_EPOCH:undefined
-  const resolved=resolveBirth(request,configuredEpoch??envEpoch)
+  const resolved=resolveBirth(request,configuredEpoch??envEpoch,profile.epochDesignation)
   const snap=snapshot(resolved.day),result=build(request,snap,profile)
   result.layers.earth.time=resolved.metadata
   const ic=result.layers.earth.calendar?.intercalation,origin=rational(resolved.metadata.epoch_julian_date)
@@ -111,7 +112,7 @@ function chart(request,{epoch:configuredEpoch,model:configuredModel='lagadha'}={
   for(const id of Object.keys(given))if(!BODIES.includes(id))throw Error('unknown body: '+id)
   if(given.sun!=null||given.moon!=null)found=found.filter(c=>['sun','moon'].every(id=>given[id]==null||same(zodiac(given[id],frame,profile),epochToZodiac(c.snap.positions[id].longitude,profile))))
   if(found.length===1)return {...build(request,found[0].snap,profile),anchor:{body:request.body??'moon',cycle:found[0].cycle}}
-  return {model:profile.id,schema:'khagola.sky/1',status:found.length?'multiple_candidates':'no_exact_match',anchor:{body:request.body??'moon',longitude:text(rational(request.longitude)),frame},candidate_count:found.length,candidates:found.map(({cycle,day,snap})=>({cycle,day,sun_deg_from_epoch:snap.positions.sun.longitude,moon_deg_from_epoch:snap.positions.moon.longitude,tithi_30:snap.phase.tithi_30,moon_nak:position(snap.positions.moon.longitude,'lagadha_mean','epoch',profile).nakshatra.name,amanta:snap.calendar?.amanta??null})),message:found.length?'Select cycle or supply a second exact longitude.':'No exact candidate in the reference yuga.'}
+  return {model:profile.id,schema:'khagola.sky/1',status:found.length?'multiple_candidates':'no_exact_match',anchor:{body:request.body??'moon',longitude:text(rational(request.longitude)),frame},candidate_count:found.length,candidates:found.map(({cycle,day,snap})=>({cycle,day,sun_deg_from_epoch:snap.positions.sun.longitude,moon_deg_from_epoch:snap.positions.moon.longitude,tithi_30:snap.phase.tithi_30,moon_nak:snap.moonNak,amanta:snap.calendar?.amanta??null})),message:found.length?'Select cycle or supply a second exact longitude.':'No exact candidate in the reference yuga.'}
  }
  if(request.day!==undefined)return build(request,snapshot(request.day),profile)
  if(request.longitudes!==undefined)return build(request,null,profile)
