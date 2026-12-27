@@ -1,0 +1,37 @@
+# Atharvana Jyotisa classification library, not an astronomical clock.
+# input[0] = field mask: 1 phase, 2 vara, 4 tara. Unknowns handled by host.
+# input[1] H monthly half-tithi 0..59, [2] weekday Sunday=0..Saturday=6,
+# [3] current nakshatra, [4] natal nakshatra (same 27-sector frame).
+engine
+  0 input -> mask
+  mask 0 ge mask 7 le and require
+  mask 1 and if
+    1 input -> h h 0 ge h 59 le and require
+    h 2 / 15 % 1 + -> t t 0 emit
+    h 2 / 1 + 1 emit
+    t 1 - 5 % -> tc tc 2 emit
+    h 0 eq if 7 else
+      h 57 ge if h 57 - 8 + else h 1 - 7 % end
+    end 3 emit
+    # Sunday-first weekday pairing of 6.12.
+    0 -> v
+    tc 0 eq if 5 -> v end
+    tc 1 eq if 3 -> v end
+    tc 2 eq if 2 -> v end
+    tc 3 eq if 6 -> v end
+    tc 4 eq if 4 -> v end
+    v 4 emit
+  end
+  mask 2 and if
+    2 input -> weekday weekday 0 ge weekday 6 le and require
+    weekday 5 emit
+    mask 1 and if weekday v eq 6 emit end
+  end
+  mask 4 and if
+    3 input -> n 4 input -> b
+    n 0 ge n 26 le and b 0 ge b 26 le and and require
+    n b - 27 % -> off
+    off 7 emit off 9 / 8 emit off 9 % 9 emit
+    off 9 % 2 % 0 eq off 9 % 8 ne and 10 emit
+  end
+end
