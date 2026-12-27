@@ -83,5 +83,7 @@ Object.assign(api,{
  y30Relations(){return {solar_nakshatra_traversals:135,lunar_ayanas:134,numerical_pada:31,parvans:124,kasthas_per_kala:124}}
 })
 
+api.chart = request => require('./sky.cjs').chart(request)
+api.birth = api.chart
 module.exports=api
 if(require.main===module){try{const [cmd='state',...args]=process.argv.slice(2);if(!Object.hasOwn(api,cmd)||cmd==='rule'||cmd==='scan')throw Error('unsupported CLI command');const inputs=args.map((v,i)=>cmd==='correctedClock'&&i===1?v==='true':cmd==='observation'&&v==='null'?null:v);console.log(JSON.stringify(api[cmd](...inputs),null,2))}catch(e){console.error(e.message);process.exitCode=e.status||1}}
