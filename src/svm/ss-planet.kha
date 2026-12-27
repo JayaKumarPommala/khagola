@@ -3,7 +3,7 @@
 # sighra even/odd (integer degrees), 25 jyā knots. Exactly 32 input words.
 stage init
   0 -> pos 0 -> ref 0 -> pe 0 -> po 0 -> kind
-  0 -> arg 0 -> eq 0 -> h 0 -> circ 0 -> bj
+  0 -> arg 0 -> equation 0 -> h 0 -> circ 0 -> bj
 end
 map sine
   360000000 % -> u
@@ -56,7 +56,7 @@ stage correction
   sy magnitude circ 360000000 muldiv -> bj
   sy 0 lt if 0 bj - -> bj end
   kind 0 eq if
-    bj inv -> eq
+    bj inv -> equation
     0 -> h
   else
     cy magnitude circ 360000000 muldiv -> ck
@@ -65,7 +65,7 @@ stage correction
     side side * bj bj * + root -> h h 0 gt require
     bj magnitude 343800000 h muldiv -> argj
     bj 0 lt if 0 argj - -> argj end
-    argj inv -> eq
+    argj inv -> equation
   end
 end
 engine
@@ -75,12 +75,12 @@ engine
   3 input -> me 4 input -> mo 5 input -> se 6 input -> so
   me 1 ge me 75 le and mo 1 ge mo 75 le and and se 1 ge se 262 le and so 1 ge so 262 le and and and require
   L -> pos C -> ref se -> pe so -> po 1 -> kind correction
-  eq 1 emit L eq 2 / + -> l1
+  equation 1 emit L equation 2 / + -> l1
   l1 -> pos A -> ref me -> pe mo -> po 0 -> kind correction
-  eq 2 emit l1 eq 2 / + -> l2
+  equation 2 emit l1 equation 2 / + -> l2
   l2 -> pos correction
-  eq 3 emit L eq + -> l3
+  equation 3 emit L equation + -> l3
   l3 -> pos C -> ref se -> pe so -> po 1 -> kind correction
-  eq 4 emit h 5 emit
-  l3 eq + 360000000 % 0 emit
+  equation 4 emit h 5 emit
+  l3 equation + 360000000 % 0 emit
 end
