@@ -49,4 +49,4 @@ function createSS(witness){
    conjunction:{spacing:TURN,angle:t=>{const p=positions(t);return sub(p.moon.trueUnwrapped,p.sun.trueUnwrapped)},speed:E}
   }}
 }
-module.exports={F,createSS,TABLES}
+module.exports={F,createSS,TABLES,jya,inverse}
