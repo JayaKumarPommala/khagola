@@ -45,7 +45,7 @@ function select(request){
  const shared=request.ruleContext===undefined?{}:object(request.ruleContext,'ruleContext')
  if(Object.keys(shared).some(k=>!['sunrise','angular_error_deg','observerGeometry'].includes(k)))throw Error('unknown shared rule context field')
  validateSunrise(shared.sunrise)
- if(shared.observerGeometry!==undefined){const g=object(shared.observerGeometry,'observerGeometry');if(g.model!=='ss-tabular'||!['GRETIL_NUMBER_WORDS','RANGANATHA_RECURRENCE'].includes(g.witness)||![1,-1].includes(g.ayanaSign))throw Error('explicit SS geometry model, witness and ayana sign required');if(shared.sunrise!=null)throw Error('choose automatic geometry or supplied sunrise')}
+ if(shared.observerGeometry!==undefined){const g=object(shared.observerGeometry,'observerGeometry');if(Object.keys(g).some(k=>!['model','witness','ayanaSign','sine_error_bound','noon_error_days'].includes(k)))throw Error('unknown observer geometry option');if(g.model!=='ss-tabular'||!['GRETIL_NUMBER_WORDS','RANGANATHA_RECURRENCE'].includes(g.witness)||![1,-1].includes(g.ayanaSign))throw Error('explicit SS geometry model, witness and ayana sign required');if(shared.sunrise!=null)throw Error('choose automatic geometry or supplied sunrise')}
  const angular_error_deg=bounds(shared.angular_error_deg)
  const fieldMap=multi?scoped(request.ruleFields,ids,'ruleFields'):null
  const inputMap=multi?scoped(request.ruleInputs,ids,'ruleInputs'):null
@@ -58,6 +58,7 @@ function select(request){
    const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise','applicabilityPolicy']:[]
    if(Object.keys(input).some(k=>!allowed.includes(k)))throw Error('ruleInputs contains unsupported provider option')
   }
+  if(shared.observerGeometry&&['sunrise','daylight','shadowEvents','geometry'].some(k=>input[k]!=null))throw Error('automatic geometry conflicts with supplied rule geometry')
   const options={...input,fields:multi?fieldMap[id]:request.ruleFields}
   p.fields(options.fields)
   if(multi||shared.sunrise!=null||options.sunrise?.axis!==undefined)validateSunrise(options.sunrise)
