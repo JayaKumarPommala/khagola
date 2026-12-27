@@ -23,7 +23,7 @@ engine
   535 -> r 7965 -> origin 30 emitrotor # Venus apsis
   39 -> r 23661 -> origin 32 emitrotor # Saturn apsis
   0 214 - -> r 4014 -> origin 34 emitrotor # Mars node
-  0 488 - -> r 708 -> origin 36 emitrotor # Mercury node
+  0 488 - -> r 2088 -> origin 36 emitrotor # Mercury node
   0 174 - -> r 7974 -> origin 38 emitrotor # Jupiter node
   0 903 - -> r 6003 -> origin 40 emitrotor # Venus node
   0 662 - -> r 10062 -> origin 42 emitrotor # Saturn node
