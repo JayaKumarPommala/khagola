@@ -4,13 +4,13 @@
 const L=require('./lagadha.cjs')
 const {model,run}=require('../compiler/svm.cjs')
 const lagadha={
- id:'lagadha',origin:'880/3',daylightBasis:'Lagadha schematic reference sunrise, not location-specific',
+ id:'lagadha',origin:'880/3',epochDesignation:'configured ideal conjunction and reference sunrise; not historically certified',daylightBasis:'Lagadha schematic reference sunrise, not location-specific',
  missing:'not provided by Lagadha',basis:'lagadha_mean_plus_supplied',
  limits:['Lagadha computes Sun and Moon only; other grahas, individual stars and ascendant require supplied positions or a different model.'],
  snapshot(day){
   const {state:s,intercalation,phase,solarIngressDays}=L.snapshot(day)
   const calendar={yuga:s.yuga,year:s.year,ayana:s.ayana,rtu:s.rtu,amanta:s.amanta,lunar_month_index:s.lunar_month_index,intercalation,daylight_muhurta:s.daylight_muhurta,night_muhurta:s.night_muhurta,skipped_tithi:s.skipped_tithi,repeated_tithi:s.repeated_tithi,repeated_nak:s.repeated_nak}
-  return {day:s.day,positions:{sun:{longitude:s.sun_deg_from_epoch,source:'lagadha_mean'},moon:{longitude:s.moon_deg_from_epoch,source:'lagadha_mean'}},calendar,phase,solarIngressDays}
+  return {day:s.day,positions:{sun:{longitude:s.sun_deg_from_epoch,source:'lagadha_mean'},moon:{longitude:s.moon_deg_from_epoch,source:'lagadha_mean'}},calendar,phase,solarIngressDays,moonNak:s.moon_nak}
  },
  inverse:{period:1830,rates:{sun:5,moon:67}}
 }
@@ -25,7 +25,7 @@ function ssSnapshot(day){
  const rn=BigInt(r.output[20]),rd=BigInt(r.output[21]);positions.ketu={longitude:fraction(180n*((2n*rn+rd)%(2n*rd)),rd),source:'ss_mean_opposite_node'}
  return {day,positions,calendar:null,phase:null,solarIngressDays:[]}
 }
-const ss={id:'surya-siddhanta-mean',origin:'0',daylightBasis:null,missing:'not computed by this SS mean-motion profile',basis:'ss_mean_plus_supplied',snapshot:ssSnapshot,
+const ss={id:'surya-siddhanta-mean',origin:'0',epochDesignation:'configured civil mapping of native Kali origin; not historically certified',daylightBasis:null,missing:'not computed by this SS mean-motion profile',basis:'ss_mean_plus_supplied',snapshot:ssSnapshot,
  limits:['Mean-motion prototype only: true planetary corrections, local ascendant, calendar and star coordinates are not implemented. Mercury/Venus mean rotors are not true planetary positions.']}
 const registry=Object.freeze({lagadha:Object.freeze(lagadha),'surya-siddhanta-mean':Object.freeze(ss)})
 function getProfile(id='lagadha'){
