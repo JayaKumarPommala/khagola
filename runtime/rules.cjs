@@ -143,9 +143,9 @@ function evaluateContext(input,selection,diag){
  let observer=null,prepared=selection
  if(selection.shared.observerGeometry){
   const g=selection.shared.observerGeometry
-  if(input.day_axis!=='model_day'||input.epoch_julian_date==null||input.latitude==null||input.longitude==null||!['surya-siddhanta-mean','ss-true-gretil','ss-true-ranganatha'].includes(input.astronomical_provider))observer={status:'unavailable',reason:'configured_native_ss_day_and_observer_required'}
+  if(input.day_axis!=='model_day'||input.epoch_julian_date==null||input.latitude==null||input.longitude==null||!['surya-siddhanta-mean','ss-true-gretil','ss-true-ranganatha','ss-full-gretil','ss-full-ranganatha'].includes(input.astronomical_provider))observer={status:'unavailable',reason:'configured_native_ss_day_and_observer_required'}
   else{
-   if(input.astronomical_provider==='ss-true-gretil'&&g.witness!=='GRETIL_NUMBER_WORDS'||input.astronomical_provider==='ss-true-ranganatha'&&g.witness!=='RANGANATHA_RECURRENCE')throw Error('observer geometry witness differs from astronomical provider')
+   if(['ss-true-gretil','ss-full-gretil'].includes(input.astronomical_provider)&&g.witness!=='GRETIL_NUMBER_WORDS'||['ss-true-ranganatha','ss-full-ranganatha'].includes(input.astronomical_provider)&&g.witness!=='RANGANATHA_RECURRENCE')throw Error('observer geometry witness differs from astronomical provider')
    if(diag)diag.stage('observer_geometry')
    observer=require('./observer-geometry.cjs').nativeSS({day:input.day,epoch_julian_date:input.epoch_julian_date,latitude:input.latitude,longitude:input.longitude,witness:g.witness,ayanaSign:g.ayanaSign,sine_error_bound:g.sine_error_bound,noon_error_days:g.noon_error_days})
    observer.status='computed'
