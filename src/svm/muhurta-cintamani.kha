@@ -1,0 +1,35 @@
+# Exact set membership: 0 false, 1 true, 2 mixed.
+# Input 0 selection mask; 1 admissible tithi mask, 2 nakshatra mask;
+# 3..8 witness masks, 9 weekday anchor for verse 1.30.
+fn membership
+  -> rm -> am
+  am rm and -> hit
+  hit 0 eq if 0 else hit am eq if 1 else 2 end end
+end
+engine
+  0 input -> selectmask
+  selectmask 0 ge selectmask 127 le and require
+  1 input -> ts 2 input -> ns
+  ts 0 ge ts 32767 le and ns 0 ge ns 134217727 le and and require
+  0 -> i
+  while i 6 lt do
+    selectmask 1 i shl and if
+      i 4 lt if ts else ns end -> active
+      active 0 gt require
+      active i 3 + input membership i emit
+    end
+    i 1 + -> i
+  end
+  selectmask 64 and if
+    ns 0 gt require
+    9 input -> b b 0 ge b 26 le and require
+    0 -> groupmask 0 -> i
+    while i 4 lt do
+      1 b i + 27 % shl -> r
+      groupmask r or -> groupmask
+      ns r membership i 6 + emit
+      i 1 + -> i
+    end
+    ns groupmask membership 10 emit
+  end
+end
