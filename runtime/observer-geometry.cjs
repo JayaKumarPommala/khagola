@@ -75,7 +75,7 @@ function adapt(day,rotations,{axis='model_day',source,weekdayAt}={}){
  }
  return {sunrise,daylight,shadow,ruleInputs,qualification:'Midpoints only supplied to legacy rules after interval membership is stable; no inferred tangencies or missing crossings'}
 }
-function nativeSS({day,epoch_julian_date,latitude,longitude,witness,ayanaSign,sine_error_bound='1/1000000',noon_error_days='0'}){
+function nativeSS({day,epoch_julian_date,latitude,longitude,witness,ayanaSign,sine_error_bound='1/1000000',noon_error_days='1/1000000000'}){
  const t=q(day),epoch=q(epoch_julian_date),lon=q(longitude),lat=q(latitude)
  if(cmp(lon,Q(-180))<0||cmp(lon,Q(180))>0||cmp(lat,Q(-90))<0||cmp(lat,Q(90))>0)throw Error('observer outside range')
  const ss=createSS(witness),offset=div(lon,Q(360)),local=add(add(epoch,t),offset),jdn=floor(add(local,Q(1,2)))
@@ -92,8 +92,8 @@ function nativeSS({day,epoch_julian_date,latitude,longitude,witness,ayanaSign,si
   rotations.push(rotation({noon:str(apparentNoon),latitude:str(lat),declination:str(g.sunDeclination),sine_error_bound,noon_error_days,source,frame}))
  }
  const out=adapt(str(t),rotations,{axis:'model_day',source,weekdayAt:x=>Number(mod(Q(floor(add(add(add(epoch,q(x)),offset),Q(1,2)))+1n),Q(7))[0])})
- const g=ss.geometry(str(t),ayanaSign)
- out.ruleInputs.geometry={latitude:str(lat),declination:str(g.sunDeclination),declination_mode:'frozen_daily',source,frame,sine_error_bound}
+ const active=rotations.reduce((a,b)=>cmp(F.abs(sub(q(a.noon),t)),F.abs(sub(q(b.noon),t)))<=0?a:b)
+ out.ruleInputs.geometry={latitude:str(lat),declination:active.declination_deg,declination_mode:'frozen_daily',source,frame,sine_error_bound}
  return {...out,source,frame,rotations,qualification:'Frozen daily SS reconstruction, not a certified continuous physical sunrise or apparent transit solver'}
 }
 module.exports={rotation,adapt,nativeSS}
