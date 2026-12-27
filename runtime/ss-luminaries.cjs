@@ -7,13 +7,8 @@ const TABLES=Object.freeze({
  GRETIL_NUMBER_WORDS:Object.freeze([0,225,449,671,890,1105,1315,1520,1719,1910,2093,2267,2431,2585,2728,2859,2978,3084,3179,3256,3321,3372,3401,3431,3438]),
  RANGANATHA_RECURRENCE:Object.freeze([0,225,449,671,890,1105,1315,1520,1719,1910,2093,2267,2431,2585,2728,2859,2978,3084,3177,3256,3321,3372,3409,3431,3438])
 })
-function Q(n,d=1n){n=BigInt(n);d=BigInt(d);if(!d)throw Error('zero denominator');if(d<0n){n=-n;d=-d}let a=n<0n?-n:n,b=d;while(b)[a,b]=[b,a%b];return [n/a,d/a]}
-function parse(x){if(Array.isArray(x))return Q(...x);if(typeof x==='number'&&!Number.isSafeInteger(x))throw Error('use exact rational string');const m=String(x).match(/^(-?\d+)(?:\/(\d+))?$/);if(!m)throw Error('expected exact integer or fraction');return Q(m[1],m[2]??1)}
-const add=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),sub=(a,b)=>Q(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>Q(a[0]*b[1],a[1]*b[0])
-const cmp=(a,b)=>{const z=a[0]*b[1]-b[0]*a[1];return z<0n?-1:z>0n?1:0}
-function floor(a){const [n,d]=a;return n/d-(n%d<0n?1n:0n)}
-const mod=(a,b)=>sub(a,mul(Q(floor(div(a,b))),b)),abs=a=>Q(a[0]<0n?-a[0]:a[0],a[1]),str=a=>a[1]===1n?String(a[0]):a.join('/')
-const F={Q,parse,add,sub,mul,div,cmp,floor,mod,abs,str}
+const F=require('./rational.cjs')
+const {Q,parse,add,sub,mul,div,cmp,floor,mod,abs,str}=F
 const STEP=Q(15,4),TURN=Q(360),HALF=Q(180)
 function jya(a,table){const u=mod(a,TURN),v=mod(u,HALF),f=cmp(v,Q(90))>0?sub(HALF,v):v;const i=Math.min(23,Number(floor(div(f,STEP))));const y=add(Q(table[i]),mul(div(sub(f,mul(Q(i),STEP)),STEP),Q(table[i+1]-table[i])));return cmp(u,HALF)>0?Q(-y[0],y[1]):y}
 function inverse(y,table){const a=abs(y);if(cmp(a,Q(R))>0)throw Error('jyā outside radius');const i=table.findIndex((v,k)=>k>0&&cmp(a,Q(v))<=0)-1;const z=mul(STEP,add(Q(i),div(sub(a,Q(table[i])),Q(table[i+1]-table[i]))));return y[0]<0n?Q(-z[0],z[1]):z}
