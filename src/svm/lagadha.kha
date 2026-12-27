@@ -1,0 +1,9 @@
+# Lagadha engine: mean turns measured from Dhanishtha conjunction.
+engine
+  timeinit 1830 -> period 0 -> origin
+  5 -> r 0 emitrotor
+  67 -> r 2 emitrotor
+  62 -> r 4 emitrotor
+  rn 30 rd muldiv 1 + 6 emit
+  rn 60 rd muldiv 7 emit
+end
