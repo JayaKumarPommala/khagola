@@ -82,6 +82,10 @@ function evaluate(context={},options={},diag=null){
  if(want('tithi'))out.results.tithi=phase.tithiStatus!=='determined'?missingPhase(true):{status:'determined',tithi:a[0],tithi_30:a[1],class_index:a[2],class:P.tithi.classes[a[2]],siddhartha_weekday:P.vara.weekdays[a[4]],siddhartha_match:vara?.status==='determined'?Boolean(a[6]):null,verses:P.tithi.verses,basis:'traditional_classification_not_prediction'}
  if(want('vara'))out.results.vara=vara.status!=='determined'?vara:{...vara,weekday:P.vara.weekdays[a[5]],lord:P.vara.lords[a[5]],verses:P.vara.verses}
  if(want('tara'))out.results.tara=n===null||b===null?{status:taraStatus,reason:taraReason}:{status:'determined',offset:a[7],ordinal:a[7]+1,triad_index:a[8],triad:P.tara.triads[a[8]],class_index:a[9],class:a[9]===0?P.tara.triads[a[8]]:P.tara.classes[a[9]],traditional_restriction_flag:Boolean(a[10]),frame:context.frame,verses:P.tara.verses}
+ if(want('tithi')&&out.results.tithi.status==='underdetermined'&&vara?.status==='determined'){
+  const C=require('./rule-certainty.cjs'),indices=C.tithis(context)
+  if(indices){const z=C.collapse(indices.map(i=>P.tithi.weekday_pairs[i%5]===vara.index));out.results.tithi={...out.results.tithi,siddhartha_match:z.value,siddhartha_match_status:z.status}}
+ }
  if(want('yoga'))out.results.yoga={...P.yoga}
  if(want('weights'))out.results.weights={...P.weights,qualification:'static traditional weights; no composite score'}
  if(want('metrology'))out.results.metrology=options.metrology==null?{status:'determined',...P.metrology,per_day:{...P.metrology.per_day}}:metrology(options.metrology.value,options.metrology.from,options.metrology.to)
