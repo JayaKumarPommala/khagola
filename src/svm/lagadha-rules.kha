@@ -1,0 +1,183 @@
+# Rule modes: input[0]=mode, input[1..6]=x,y,z,w,u,v.
+stage fracinit
+  0 -> fi
+end
+pair emitfrac
+  -> fd -> fn
+  fd 0 gt require
+  fn fd % fd gcd -> fg
+  fn fg / fi emit fd fg / fi 1 + emit
+end
+
+engine
+  fracinit 0 input -> mode 1 input -> x 2 input -> y 3 input -> z 4 input -> w 5 input -> u 6 input -> v
+  0 -> un 1 -> ud 0 -> an 1 -> ad
+  mode 0 ge mode 15 le and require
+  mode 0 eq if
+    x 0 ge x 9 le and require
+    x 0 eq if 61 -> un 62 -> ud end
+    x 1 eq if 61 -> un 124 -> ud end
+    x 2 eq if 915 -> un 62 -> ud end
+    x 3 eq if 915 -> un 31 -> ud end
+    x 4 eq if 610 -> un 603 -> ud end
+    x 5 eq if 122 -> un 9 -> ud end
+    x 6 eq if 61 -> un 1 -> ud end
+    x 7 eq if 183 -> un 1 -> ud end
+    x 8 eq if 366 -> un 1 -> ud end
+    x 9 eq if 1830 -> un 1 -> ud end
+    y un * ud 0 -> fi emitfrac
+  end
+  mode 1 eq if
+    y 0 gt z 0 ge z 26 le and w 0 ge w 26 le and and and require
+    z 0 eq if 1 -> un 1 -> ud end
+    z 1 eq if 1 -> un 124 -> ud end
+    z 2 eq if 1 -> un 603 -> ud end
+    z 3 eq if 1 -> un 74772 -> ud end
+    z 4 eq if 1 -> un 747720 -> ud end
+    z 5 eq if 1 -> un 373860 -> ud end
+    z 6 eq if 1 -> un 60 -> ud end
+    z 7 eq if 1 -> un 30 -> ud end
+    z 8 eq if 61 -> un 62 -> ud end
+    z 9 eq if 61 -> un 124 -> ud end
+    z 10 eq if 915 -> un 62 -> ud end
+    z 11 eq if 915 -> un 31 -> ud end
+    z 12 eq if 61 -> un 2 -> ud end
+    z 13 eq if 61 -> un 1 -> ud end
+    z 14 eq if 183 -> un 1 -> ud end
+    z 15 eq if 366 -> un 1 -> ud end
+    z 16 eq if 1830 -> un 1 -> ud end
+    z 17 eq if 366 -> un 367 -> ud end
+    z 18 eq if 610 -> un 603 -> ud end
+    z 19 eq if 122 -> un 9 -> ud end
+    z 20 eq if 30 -> un 1 -> ud end
+    z 21 eq if 1830 -> un 67 -> ud end
+    z 22 eq if 61 -> un 60 -> ud end
+    z 23 eq if 915 -> un 67 -> ud end
+    z 24 eq if 305 -> un 67 -> ud end
+    z 25 eq if 1 -> un 4 -> ud end
+    z 26 eq if 1 -> un 2412 -> ud end
+    un -> an ud -> ad
+    w 0 eq if 1 -> un 1 -> ud end
+    w 1 eq if 1 -> un 124 -> ud end
+    w 2 eq if 1 -> un 603 -> ud end
+    w 3 eq if 1 -> un 74772 -> ud end
+    w 4 eq if 1 -> un 747720 -> ud end
+    w 5 eq if 1 -> un 373860 -> ud end
+    w 6 eq if 1 -> un 60 -> ud end
+    w 7 eq if 1 -> un 30 -> ud end
+    w 8 eq if 61 -> un 62 -> ud end
+    w 9 eq if 61 -> un 124 -> ud end
+    w 10 eq if 915 -> un 62 -> ud end
+    w 11 eq if 915 -> un 31 -> ud end
+    w 12 eq if 61 -> un 2 -> ud end
+    w 13 eq if 61 -> un 1 -> ud end
+    w 14 eq if 183 -> un 1 -> ud end
+    w 15 eq if 366 -> un 1 -> ud end
+    w 16 eq if 1830 -> un 1 -> ud end
+    w 17 eq if 366 -> un 367 -> ud end
+    w 18 eq if 610 -> un 603 -> ud end
+    w 19 eq if 122 -> un 9 -> ud end
+    w 20 eq if 30 -> un 1 -> ud end
+    w 21 eq if 1830 -> un 67 -> ud end
+    w 22 eq if 61 -> un 60 -> ud end
+    w 23 eq if 915 -> un 67 -> ud end
+    w 24 eq if 305 -> un 67 -> ud end
+    w 25 eq if 1 -> un 4 -> ud end
+    w 26 eq if 1 -> un 2412 -> ud end
+    x an * ud * y ad * un * 0 -> fi emitfrac
+  end
+  mode 2 eq if
+    x 0 ge x 5 le and y 0 ge y 11 le and z 0 ge z 1 le and and and require
+    x 24 * y 2 * + z + -> b0 b0 120 le require
+    b0 b0 60 / 2 * + 0 emit
+  end
+  mode 3 eq if
+    x 915 * 62 / 0 emit x 94 * 124 % 1 emit x 915 * 62 2 -> fi emitfrac
+    x 11 * 124 % 4 emit x 73 * 124 % 5 emit
+    x 9 / -> q x 9 % -> rem
+    q rem 7 * + q 2 % 62 * + x 2 % 62 * + 124 % -> ha
+    ha 6 emit ha x 94 * - 124 % -> rise rise 7 emit rise 27 * 124 8 -> fi emitfrac
+    0 x 15 * - 62 % 10 emit
+    x 4 / -> sq sq 11 emit sq 2 * 12 emit sq 2 * x 4 % 15 * - 13 emit
+    x 2 14 -> fi emitfrac x 31 % 0 eq 16 emit x 1809 * 124 17 -> fi emitfrac
+    x 73 * 124 % 1 - 27 % 5 * 5 + 27 % 19 emit
+  end
+  mode 4 eq if
+    y 0 ge y 14 le and require
+    x 15 * y + -> et
+    et 61 * 62 0 -> fi emitfrac et 9 * -> sn et 603 * -> mn
+    sn 124 2 -> fi emitfrac mn 620 4 -> fi emitfrac
+    sn 124 / 27 % 6 emit mn 620 / 27 % 7 emit
+    sn 124 % -> sa mn 620 % -> ma sa 1 8 -> fi emitfrac ma 5 10 -> fi emitfrac
+    x 73 * 124 % -> bm
+    bm y 11 * + 1 - 27 % 5 * 5 + 27 % 12 emit y 17 * 5 13 -> fi emitfrac
+    bm 8 / 19 * bm 8 % 73 * - y 7 * + 603 % 15 emit
+    mn 620 / 610 * -> ms ms 603 16 -> fi emitfrac ms 603 % 18 emit
+    x 94 * y 2 * - 124 % 19 emit
+    sn 124 / 122 * 9 20 -> fi emitfrac ms 603 / 22 emit
+    sa 9 / 23 emit sa 9 % 24 emit sa 9 % 2 * 9 25 -> fi emitfrac
+    sa 2 * 9 27 -> fi emitfrac sa 9 29 -> fi emitfrac
+    bm 62 le 31 emit bm x 94 * 124 % gt 32 emit
+    et 1 - 61 * 603 * ms 62 * le ms 62 * et 61 * 603 * lt and 33 emit
+    ms 603 / et 61 * 62 / - 34 emit ms 62 * et 61 * 603 * eq 35 emit
+  end
+  mode 5 eq if
+    x 1 - 27 % 5 * 5 + 27 % 0 emit
+  end
+  mode 6 eq if
+    x 1 ge x 10 le and require x 2 * 1 - 93 * -> vt
+    vt 61 * 62 0 -> fi emitfrac vt 2 emit vt 15 / 3 emit vt 15 % 4 emit vt 1 - 30 % 1 + 5 emit
+  end
+  mode 7 eq if
+    x 1 ge x 30 le and require x 1 - 62 * -> vt
+    x 1 - 15 / 1 + 0 emit x 1 - 15 % 1 + 1 emit
+    vt 61 * 62 2 -> fi emitfrac vt 4 emit vt 30 % 1 + 5 emit
+    vt 0 eq if 0 else vt 1 - 30 % 1 + end 6 emit
+  end
+  mode 8 eq if
+    y 0 gt require x 124 * y 366 * 0 -> fi emitfrac
+    x y 183 * / -> corr x y 3 * / corr + 2 emit
+    x 2 * y 3 * + y 6 * / corr + 3 emit
+    x 248 * y 366 * + y 732 * / 4 emit
+  end
+  mode 9 eq if
+    x 1 ge require x 94 * 124 % -> bp
+    bp 0 emit bp 31 / 1 + 1 emit bp 31 lt if 1 else bp 31 eq if 2 else 0 end end 2 emit
+    x -> nextp while nextp 94 * 124 % 31 ge do nextp 1 + -> nextp end nextp 3 emit
+  end
+  mode 10 eq if
+    y 0 gt z 0 ge z 1 le and and require
+    x y 1831 * / -> cq x y 1831 * % -> cr
+    z 1 eq cr y 1830 * ge and 0 emit
+    z if cq 1830 * y * cr + y 1 -> fi emitfrac else x y 1 -> fi emitfrac end
+  end
+  mode 11 eq if
+    y 0 gt require
+    x 67 * y 915 * / -> la x 67 * y 305 * / -> lr
+    la 0 emit lr 1 emit la 2 % 2 emit lr 6 % 1 + 3 emit
+  end
+  mode 12 eq if
+    x 1 ge x 2 le and y 0 ge y 1 le and and require
+    x 1 eq if 60 else 122 end y + 0 emit
+  end
+  mode 13 eq if
+    x 1 ge x 30 le and y 0 ge y 3 le and and require
+    x 29 eq if y 0 eq if 2 else y 1 eq end else 0 end 0 emit
+    y 0 eq if 2 else y 2 eq end 1 emit y 0 eq 2 emit
+  end
+  mode 14 eq if
+    y 0 gt w 0 gt and require z w x y below not require
+    x 31 * y 915 * / -> sm z 31 * w 915 * / -> em
+    sm 1 + 31 / -> lo em 1 + 31 / -> hi
+    hi lo - 0 emit lo 31 * 30 + 1 emit
+    sm 31 / -> elo em 31 / -> ehi ehi elo - 2 emit
+    x 31 * y 915 * % 0 eq if sm 1 - else sm end -> before
+    before 1 + 31 / -> clo
+    ehi clo lt if 0 else ehi clo - end 3 emit clo 31 * 30 + 4 emit
+  end
+  mode 15 eq if
+    x 0 ne y 0 gt and w 0 gt and v 0 gt and require
+    z u * y * -> pn w v * x * -> pd
+    pd 0 lt if 0 pn - -> pn 0 pd - -> pd end pn pd 0 -> fi emitfrac
+  end
+end
