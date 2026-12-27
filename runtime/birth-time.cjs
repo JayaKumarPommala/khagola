@@ -6,7 +6,7 @@ function floor(a,b){let q=a/b;if(a%b<0n)q--;return q}
 function mod(a,b){return a-floor(a,b)*b}
 function reduce(n,d){if(d<=0n)throw Error('positive denominator required');let a=mod(n,d),b=d;while(a)[a,b]=[b%a,a];return [n/b,d/b]}
 function text(n,d=1n){const a=reduce(n,d);return a[1]===1n?String(a[0]):a.join('/')}
-function rational(v){if(typeof v!=='number'&&typeof v!=='string'&&typeof v!=='bigint')throw Error('coordinate required');const a=String(v).match(/^(-?)(\d+)(?:\.(\d+)|\/(\d+))?$/);if(!a)throw Error('invalid coordinate');const sign=a[1]?-1n:1n;return reduce(sign*BigInt(a[2]+(a[3]||'')),a[3]?10n**BigInt(a[3].length):BigInt(a[4]||'1'))}
+function rational(v){if(typeof v==='number'&&Number.isInteger(v)&&!Number.isSafeInteger(v))throw Error('unsafe integer; use an exact string');if(typeof v!=='number'&&typeof v!=='string'&&typeof v!=='bigint')throw Error('coordinate required');const a=String(v).match(/^(-?)(\d+)(?:\.(\d+)|\/(\d+))?$/);if(!a)throw Error('invalid coordinate');const sign=a[1]?-1n:1n;return reduce(sign*BigInt(a[2]+(a[3]||'')),a[3]?10n**BigInt(a[3].length):BigInt(a[4]||'1'))}
 function leap(y,c){return y%4n===0n&&(c==='julian'||y%100n!==0n||y%400n===0n)}
 function jdn(y,m,d,calendar='gregorian'){
  if(!['gregorian','julian'].includes(calendar))throw Error('calendar must be gregorian or julian')
