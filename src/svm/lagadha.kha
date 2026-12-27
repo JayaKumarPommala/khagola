@@ -1,9 +1,49 @@
 # Lagadha engine: mean turns measured from Dhanishtha conjunction.
+# Signed reduced rational output: numerator denominator; slot in fi.
+stage fracinit
+  0 -> fi
+end
+pair emitfrac
+  -> fd -> fn
+  fd 0 gt require
+  fn fd % fd gcd -> fg
+  fn fg / fi emit fd fg / fi 1 + emit
+end
 engine
+  fracinit
   timeinit 1830 -> period 0 -> origin
   5 -> r 0 emitrotor
   67 -> r 2 emitrotor
   62 -> r 4 emitrotor
   rn 30 rd muldiv 1 + 6 emit
   rn 60 rd muldiv 7 emit
+  # Preserve slots 0..7. Extended calendar, absolute elapsed indices.
+  tn td 1830 * / 8 emit
+  tn td 366 * / 9 emit
+  tn td 1830 * % td 10 -> fi emitfrac
+  tn td 183 * / 2 % 12 emit
+  tn td 61 * / 6 % 13 emit
+  tn 62 * td 1830 * / -> lm lm 14 emit
+  lm 62 % -> mk
+  mk 30 eq mk 61 eq or -> extra extra 16 emit
+  mk 30 gt if mk 1 - else mk end 12 % 15 emit
+  tn 62 * td 61 * / -> ti ti 30 % 1 + 17 emit
+  ti 30 % 15 / 18 emit
+  ti 15 % 1 + 19 emit
+  tn 62 * td 61 * % td 61 * 20 -> fi emitfrac
+  tn 124 * td 61 * / 22 emit
+  tn 603 * td 610 * / 27 % 23 emit
+  tn 603 * td 610 * % td 610 * 24 -> fi emitfrac
+  tn 9 * td 122 * / 27 % 26 emit
+  tn 9 * td 122 * % td 122 * 27 -> fi emitfrac
+  tn td 366 * % -> dx
+  dx td 366 * dx - gt if td 366 * dx - -> dx end
+  12 td 61 * * dx 2 * + td 61 * 29 -> fi emitfrac
+  18 td 61 * * dx 2 * - td 61 * 31 -> fi emitfrac
+  tn td / 33 emit
+  tn td + 62 * td 61 * / -> nt
+  nt ti - 1 - 34 emit
+  ti 1 + 30 % 1 + 35 emit
+  nt ti eq 36 emit
+  tn 603 * td 610 * / tn td + 603 * td 610 * / eq 37 emit
 end
