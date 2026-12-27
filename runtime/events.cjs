@@ -35,7 +35,7 @@ function stream(provider,kind,start,end,{tolerance='1/86400'}={}){
    if(f[0]<0n){lo=m;fl=f}else{hi=m;fh=f}
   }
   events.push({ordinal:String(k),target_deg:str(F.mod(target,Q(360))),lower:str(lo),upper:str(hi),midpoint:str(div(add(lo,hi),Q(2))),residual_lower_deg:str(fl),residual_upper_deg:str(fh),direction:'increasing'})
-  anchor=hi;value=add(target,fh)
+  anchor=lo;value=add(target,fl)
  }
  return {kind,provider:provider.id,witness:provider.witness,frame:provider.frame,axis:provider.axis,start:str(a),end:str(b),tolerance_days:str(tol),eventsComplete:true,coverage:'all_integer_levels_in_closed_interval_given_monotonicity_certificate',speed_bounds_deg_day:spec.speed.map(str),evaluations,events}
 }
