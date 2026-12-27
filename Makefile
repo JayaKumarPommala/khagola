@@ -117,3 +117,7 @@ birth-test:
 .PHONY: shared-test
 shared-test:
 	node tests/shared-engine.cjs
+
+.PHONY: diagnostics-test
+diagnostics-test:
+	node tests/diagnostics.cjs
