@@ -27,15 +27,16 @@ function metrology(value,from='day',to='kala'){
  return {status:'determined',value:str(mul(G.q(value),Q(u[to],u[from]))),from,to,basis:P.metrology.normalization,verses:P.metrology.verse}
 }
 function phaseIndex(context){
- if(context.phase==null)return {index:null,status:'unavailable',tithiStatus:'unavailable'}
+ if(context.phase==null||context.phase.status==='unavailable')return {index:null,status:'unavailable',tithiStatus:'unavailable'}
  const p=context.phase,h=index(p.half_tithi_index,59,'monthly half-tithi index')
  if(p.elongation_deg!=null){
   const a=G.q(p.elongation_deg)
   if(cmp(a,Q(0))<0||cmp(a,Q(360))>=0||floor(div(a,Q(6)))!==BigInt(h))throw Error('phase/half-tithi mismatch')
  }
  if(p.tithi_30!=null&&p.tithi_30!==Math.floor(h/2)+1)throw Error('phase/tithi mismatch')
- if(p.elongation_error_deg!=null){
-  const e=G.q(p.elongation_error_deg)
+ if(p.elongation_error_deg!=null||context.angular_error_deg!=null||p.status==='underdetermined'){
+  const e=G.q(require('./rule-certainty.cjs').phaseError(context))
+  if(p.status==='underdetermined'&&cmp(e,Q(0))===0)return {index:null,status:'underdetermined',tithiStatus:'underdetermined',reason:'phase_uncertainty_not_quantified'}
   if(cmp(e,Q(0))<0)throw Error('negative phase uncertainty')
   if(cmp(e,Q(0))>0){
    if(p.elongation_deg==null)return {index:null,status:'unavailable',tithiStatus:'unavailable',reason:'elongation_required_for_uncertainty'}
@@ -55,7 +56,7 @@ function evaluate(context={},options={},diag=null){
  if(diag)diag.stage('rule_provider')
  const phaseNeeded=want('karana')||want('deity')||want('tithi'),phase=phaseNeeded?phaseIndex(context):{index:null,status:'unavailable',tithiStatus:'unavailable'},h=phase.index
  const missingPhase=(tithi=false)=>({status:tithi?phase.tithiStatus:phase.status,reason:phase.reason??(phase.index===null?'monthly_half_tithi_required':tithi?'phase_interval_crosses_tithi_boundary':'phase_interval_crosses_half_tithi_boundary')})
- const vara=want('vara')||want('tithi')?G.enclosingVara(context.day,options.sunrise,P.vara.max_span_days):null
+ const vara=want('vara')||want('tithi')?G.enclosingVara(context.day,options.sunrise??context.sunrise,P.vara.max_span_days):null
  const current=want('tara')?context.nakshatra:null,natal=want('tara')?options.natalNakshatra:null
  let n=null,b=null,taraReason='natal_reference_required',taraStatus='unavailable'
  if(natal!=null){
