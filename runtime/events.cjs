@@ -1,6 +1,6 @@
 'use strict'
 // Generic ordered monotone event streams. No model-specific naming rules.
-const {F}=require('./ss-luminaries.cjs')
+const F=require('./rational.cjs')
 const {Q,parse,add,sub,mul,div,cmp,floor,str}=F
 const ceil=a=>-floor(Q(-a[0],a[1]))
 function stream(provider,kind,start,end,{tolerance='1/86400'}={}){
@@ -58,8 +58,8 @@ function classifyBrackets(start,end,ingresses){
 function lunations(conjunctions,ingresses){
  if(conjunctions.kind!=='conjunction'||ingresses.kind!=='ingress')throw Error('incorrect stream kinds')
  for(const k of ['provider','witness','frame','axis','start','end'])if(conjunctions[k]!==ingresses[k])throw Error('incompatible streams: '+k)
- if(!conjunctions.eventsComplete||!ingresses.eventsComplete)return {status:'unavailable',reason:'complete_event_streams_required'}
- const validate=s=>{let last=null;for(const e of s.events){const lo=parse(e.lower),hi=parse(e.upper);if(cmp(lo,hi)>0||cmp(lo,parse(s.start))<0||cmp(hi,parse(s.end))>0||last&&cmp(last,lo)>=0)throw Error('unordered or out-of-coverage events');last=hi}}
+ if(conjunctions.eventsComplete!==true||ingresses.eventsComplete!==true)return {status:'unavailable',reason:'complete_event_streams_required'}
+ const validate=s=>{let last=null,ordinal=null;for(const e of s.events){const lo=parse(e.lower),hi=parse(e.upper);if(cmp(lo,hi)>0||cmp(lo,parse(s.start))<0||cmp(hi,parse(s.end))>0||last&&cmp(last,lo)>=0)throw Error('unordered or out-of-coverage events');const k=BigInt(e.ordinal);if(ordinal!==null&&k!==ordinal+1n)throw Error('missing event level');ordinal=k;last=hi}}
  validate(conjunctions);validate(ingresses)
  const rows=[];let cursor=0
  for(let i=0;i+1<conjunctions.events.length;i++){
