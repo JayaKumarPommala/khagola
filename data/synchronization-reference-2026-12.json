@@ -1,0 +1,52 @@
+{
+  "schema": "khagola.synchronization.fixture/1",
+  "description": "Modern reference longitudes reproduced using Swiss Ephemeris 2.10.03, Moshier, Lahiri sidereal, geocentric, calc_ut. Decimal angles rounded to nine places. Dates are exact nominal JD UT; rounding bounds only, not physical accuracy.",
+  "anchor": {
+    "day": "886098073/360",
+    "frame": "lahiri_sidereal",
+    "axis": "julian_date_ut",
+    "coordinate_origin": "geocentric",
+    "source": "Swiss Ephemeris 2.10.03 Moshier Lahiri",
+    "sun": "232.710727485",
+    "moon": "232.711833030",
+    "angular_error_deg": {
+      "sun": "1/1000000000",
+      "moon": "1/1000000000"
+    }
+  },
+  "target": {
+    "day": "5316627919/2160",
+    "frame": "lahiri_sidereal",
+    "axis": "julian_date_ut",
+    "coordinate_origin": "geocentric",
+    "source": "Swiss Ephemeris 2.10.03 Moshier Lahiri",
+    "sun": "251.308818773",
+    "moon": "116.958763844",
+    "angular_error_deg": {
+      "sun": "1/1000000000",
+      "moon": "1/1000000000"
+    }
+  },
+  "providers": [
+    {
+      "id": "lagadha",
+      "epoch": "886098073/360"
+    },
+    {
+      "id": "surya-siddhanta-mean",
+      "epoch": "1176930579/2000"
+    },
+    {
+      "id": "ss-true-gretil",
+      "epoch": "1176930579/2000"
+    },
+    {
+      "id": "ss-true-ranganatha",
+      "epoch": "1176930579/2000"
+    }
+  ],
+  "natalNakshatra": {
+    "index": 0,
+    "frame": "lahiri_sidereal"
+  }
+}
