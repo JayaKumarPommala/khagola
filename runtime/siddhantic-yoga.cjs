@@ -1,6 +1,8 @@
 'use strict'
 // SS II.65 angular sum; ordinary nitya yoga, not Chapter XI astronomical pata.
 const F=require('./rational.cjs')
+const {model,run}=require('../compiler/svm.cjs')
+let program
 const {q}=require('./rule-geometry.cjs')
 const C=require('./rule-certainty.cjs')
 const {Q,add,mod,sub,mul,cmp,str}=F
@@ -24,7 +26,16 @@ function evaluate(c={},options={},diag=null){
   const se=q(c.angular_error_deg?.sun??'0'),me=q(c.angular_error_deg?.moon??'0')
   if(cmp(se,Q(0))<0||cmp(me,Q(0))<0)throw Error('negative angular error')
   const y=mod(add(sun,moon),Q(360)),e=add(se,me),z=C.sectors(str(y),'40/3',str(e)),i=z.nominal,start=Q(40*i,3),end=Q(40*(i+1),3)
-  r={status:z.status,index:z.status==='determined'?i:null,name:z.status==='determined'?NAMES[i]:null,nominal_index:i,nominal_name:NAMES[i],sum_deg:str(y),error_deg:str(e),elapsed_deg:str(sub(y,start)),remaining_deg:str(sub(end,y)),possible_indices:z.indices,...meta}
+  let execution='host_exact_rational'
+  if(y[1]<=9223372036854775807n/360n){
+   const v=run(program??=model('siddhantic-yoga'),y.map(String),diag?{diagnostics:true}:undefined)
+   if(diag)diag.vm('siddhantic-yoga',v)
+   if(v.status)throw Object.assign(Error(v.error),{status:v.status})
+   if(Number(v.output[0])!==i)throw Object.assign(Error('yoga index invariant failed'),{code:'PROVIDER_INVARIANT'})
+   if(diag)diag.invariant('yoga_index_matches_exact_sum',true)
+   execution='svm_checked_rational'
+  }
+  r={execution,status:z.status,index:z.status==='determined'?i:null,name:z.status==='determined'?NAMES[i]:null,nominal_index:i,nominal_name:NAMES[i],sum_deg:str(y),error_deg:str(e),elapsed_deg:str(sub(y,start)),remaining_deg:str(sub(end,y)),possible_indices:z.indices,...meta}
  }
  out.results.nitya_yoga=r
  if(diag)diag.event('rules',{provider:out.provider,field_count:1,determined:Number(r.status==='determined'),unavailable:Number(r.status==='unavailable'),underdetermined:Number(r.status==='underdetermined')})
