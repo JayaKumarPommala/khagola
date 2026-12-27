@@ -79,14 +79,15 @@ function build(request,snapshot,profile,selected,diag){
  for(const id of Object.keys(given))if(!BODIES.includes(id))throw Error('unknown body: '+id)
  const bodies=Object.fromEntries(BODIES.map(id=>[id,{status:'not_computed',longitude_deg:null,reason:id==='lagna'?'requires supplied ascendant or horizon solver':profile.missing}]))
  for(const [id,p] of Object.entries(snapshot?.positions??{}))bodies[id]=position(p.longitude,p.source,'epoch',profile,selected,diag)
- for(const [id,value] of Object.entries(given)){if(value===null)continue;const p=position(value,'supplied',frame,profile,selected,diag);if(snapshot&&(id==='sun'||id==='moon')&&bodies[id].status==='known'){if(!same(rational(p.longitude_deg),rational(bodies[id].longitude_deg)))throw Error('supplied '+id+' disagrees with model day');continue}bodies[id]=p}
+ for(const [id,value] of Object.entries(given)){if(value===null)continue;const p=position(value,'supplied',frame,profile,selected,diag);if(snapshot&&(id==='sun'||id==='moon'||snapshot.angular_error_deg?.[id]!=null)&&bodies[id].status==='known'){if(!same(rational(p.longitude_deg),rational(bodies[id].longitude_deg)))throw Error('supplied '+id+' disagrees with model day');continue}bodies[id]=p}
  let t=snapshot?.phase??phase(bodies.sun,bodies.moon,diag)
  const calendar=snapshot?.calendar,errors=snapshot?.angular_error_deg
  if(errors){
   const C=require('./rule-certainty.cjs')
-  for(const k of ['sun','moon']){const b=bodies[k],e=errors[k];if(b.status!=='known'||e==null)continue
-   const n=C.sectors(b.longitude_deg,'40/3',e),p=C.sectors(b.longitude_deg,'10/3',e)
-   b.angular_error_deg=e;b.nakshatra={...b.nakshatra,status:n.status,pada_status:p.status};b.angular_certainty={nakshatra:n.status,pada:p.status,divisional_positions:'nominal'}
+  for(const k of Object.keys(errors)){const b=bodies[k],e=errors[k];if(!b||b.status!=='known'||e==null)continue
+   const n=C.sectors(b.longitude_deg,'40/3',e),p=C.sectors(b.longitude_deg,'10/3',e),sign=C.sectors(b.longitude_deg,'30',e)
+   b.angular_error_deg=e;b.nakshatra={...b.nakshatra,status:n.status,pada_status:p.status};b.angular_certainty={sign:sign.status,nakshatra:n.status,pada:p.status,divisional_positions:'nominal'}
+   if(snapshot.planet_details?.[k])b.native_details={...snapshot.planet_details[k]}
   }
   if(t){const e=text(add(rational(errors.sun??'0'),rational(errors.moon??'0')));t={...t,elongation_error_deg:e,half_tithi_status:C.sectors(t.elongation_deg,'6',e).status,tithi_status:C.sectors(t.elongation_deg,'12',e).status}}
  }
