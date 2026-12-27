@@ -132,3 +132,8 @@ ss-event-scan:
 atharvana-test:
 	node tests/atharvana.cjs
 	node tests/atharvana-integration.cjs
+
+.PHONY: synchronization-test
+synchronization-test:
+	node tests/synchronization.cjs
+	node tests/synchronization-study.cjs
