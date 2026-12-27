@@ -9,7 +9,7 @@ const {Q,parse,str,mod,sub,add,abs,cmp}=F
 let checks=0,maxLongitude=0,maxStage=0
 function eq(a,b){assert.deepEqual(a,b);checks++}
 const dist=(a,b)=>abs(sub(mod(add(sub(a,b),Q(180)),Q(360)),Q(180)))
-const num=x=>Number(x[0])/Number(x[1])
+const num=x=>Number(x[0]*1000000000000000n/x[1])/1e15
 const ids=Object.keys(R.PLANETS)
 const points=['0','-1/2','161/86400000','50569286171/27000','181194542453/100000']
 for(let i=0;i<180;i++)points.push(str(Q((i-90)*123456789+137,10000)))
@@ -20,9 +20,10 @@ for(const w of ['GRETIL_NUMBER_WORDS','RANGANATHA_RECURRENCE']){
  for(const day of points){
   const s=p.snapshot(day,null,null)
   for(const b of ids){
-   const exact=r.trace(day,b),e=num(dist(parse(s.positions[b].longitude),exact.longitude))
-   eq(e<=0.002,true);maxLongitude=Math.max(maxLongitude,e)
-   for(let j=0;j<4;j++){const e=num(abs(sub(parse(s.planet_details[b].stages_deg[j]),exact.stages[j])));eq(e<=0.002,true);maxStage=Math.max(maxStage,e)}
+   const exact=r.trace(day,b),delta=dist(parse(s.positions[b].longitude),exact.longitude),e=num(delta)
+   if(cmp(delta,Q(1,500))>0)throw Error('longitude bound '+w+' '+b+' '+day+' '+e)
+   checks++;maxLongitude=Math.max(maxLongitude,e)
+   for(let j=0;j<4;j++){const delta=abs(sub(parse(s.planet_details[b].stages_deg[j]),exact.stages[j])),e=num(delta);if(cmp(delta,Q(1,500))>0)throw Error('stage bound '+w+' '+b+' '+day+' '+j+' '+e);checks++;maxStage=Math.max(maxStage,e)}
   }
   eq(str(dist(parse(s.positions.rahu.longitude),parse(s.positions.ketu.longitude))),'180')
  }
