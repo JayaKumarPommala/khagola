@@ -43,8 +43,9 @@ function select(request){
  const multi=Array.isArray(request.rules),ids=multi?Array.from(request.rules):[request.rules]
  if(!ids.length||ids.some(k=>typeof k!=='string'||!Object.hasOwn(registry,k))||new Set(ids).size!==ids.length)throw Error('unknown, empty or repeated rule provider')
  const shared=request.ruleContext===undefined?{}:object(request.ruleContext,'ruleContext')
- if(Object.keys(shared).some(k=>!['sunrise','angular_error_deg'].includes(k)))throw Error('unknown shared rule context field')
+ if(Object.keys(shared).some(k=>!['sunrise','angular_error_deg','observerGeometry'].includes(k)))throw Error('unknown shared rule context field')
  validateSunrise(shared.sunrise)
+ if(shared.observerGeometry!==undefined){const g=object(shared.observerGeometry,'observerGeometry');if(g.model!=='ss-tabular'||!['GRETIL_NUMBER_WORDS','RANGANATHA_RECURRENCE'].includes(g.witness)||![1,-1].includes(g.ayanaSign))throw Error('explicit SS geometry model, witness and ayana sign required');if(shared.sunrise!=null)throw Error('choose automatic geometry or supplied sunrise')}
  const angular_error_deg=bounds(shared.angular_error_deg)
  const fieldMap=multi?scoped(request.ruleFields,ids,'ruleFields'):null
  const inputMap=multi?scoped(request.ruleInputs,ids,'ruleInputs'):null
@@ -62,7 +63,7 @@ function select(request){
   if(multi||shared.sunrise!=null||options.sunrise?.axis!==undefined)validateSunrise(options.sunrise)
   return {id,p,options}
  })
- return {multi,entries,shared:{sunrise:shared.sunrise,angular_error_deg}}
+ return {multi,entries,shared:{sunrise:shared.sunrise,angular_error_deg,observerGeometry:shared.observerGeometry}}
 }
 function cloneFreeze(x){
  if(x===null||typeof x!=='object')return x
@@ -138,8 +139,23 @@ function unavailable(selection){
 }
 function evaluateContext(input,selection,diag){
  if(!selection)return {}
- const {context,sunrise}=prepareContext(input,selection),by={},identityKeys=selection.multi?identities(context):null
- for(const e of selection.entries){
+ let observer=null,prepared=selection
+ if(selection.shared.observerGeometry){
+  const g=selection.shared.observerGeometry
+  if(input.day_axis!=='model_day'||input.epoch_julian_date==null||input.latitude==null||input.longitude==null||input.astronomical_provider!=='surya-siddhanta-mean')observer={status:'unavailable',reason:'configured_native_ss_day_and_observer_required'}
+  else{
+   if(diag)diag.stage('observer_geometry')
+   observer=require('./observer-geometry.cjs').nativeSS({day:input.day,epoch_julian_date:input.epoch_julian_date,latitude:input.latitude,longitude:input.longitude,witness:g.witness,ayanaSign:g.ayanaSign,sine_error_bound:g.sine_error_bound,noon_error_days:g.noon_error_days})
+   observer.status='computed'
+   if(diag)diag.event('observer_geometry',{provider:'ss-tabular',sunrise_status:observer.sunrise.status,daylight_status:observer.daylight.status,shadow_status:observer.shadow.status})
+   prepared={...selection,shared:{...selection.shared,sunrise:observer.ruleInputs.sunrise},entries:selection.entries.map(e=>{
+    if(['sunrise','daylight','shadowEvents','geometry'].some(k=>e.options[k]!=null))throw Error('automatic geometry conflicts with supplied rule geometry')
+    return e.id==='atharvana'?{...e,options:{...e.options,...observer.ruleInputs}}:e
+   })}
+  }
+ }
+ const {context,sunrise}=prepareContext(input,prepared),by={},identityKeys=selection.multi?identities(context):null
+ for(const e of prepared.entries){
   // Keep legacy no-axis sunrise output shape and provenance unchanged.
   const options={...e.options,...(sunrise?{sunrise}: {})}
   const before=diag&&selection.multi?diag.report():null
@@ -147,7 +163,9 @@ function evaluateContext(input,selection,diag){
   if(before){const after=diag.report();diag.event('rule_provider_complete',{provider:e.id,field_count:Object.keys(result.results??{}).length,vm_calls:after.vm_calls-before.vm_calls,vm_steps:after.vm_steps-before.vm_steps,determined:Object.values(result.results??{}).filter(x=>x.status==='determined').length,unavailable:Object.values(result.results??{}).filter(x=>x.status==='unavailable').length,underdetermined:Object.values(result.results??{}).filter(x=>x.status==='underdetermined').length})}
   by[e.id]=selection.multi&&e.id==='atharvana'?{...result,source_tier:'digital_transcription_audit'}:result
  }
- return selection.multi?{rulesByProvider:by,ruleComparisons:comparisons(by,identityKeys),ruleIdentity:identityKeys}:{rules:by[selection.entries[0].id]}
+ const result=selection.multi?{rulesByProvider:by,ruleComparisons:comparisons(by,identityKeys),ruleIdentity:identityKeys}:{rules:by[selection.entries[0].id]}
+ if(observer)result.observerGeometry=observer
+ return result
 }
 function apply(result,selection,diag){
  if(!selection)return result
