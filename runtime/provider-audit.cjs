@@ -20,6 +20,17 @@ function checkPhase(phase,sun,moon,diag){
  const [u,v]=ratio(phase.tithi_fraction)
  diag.invariant('tithi_fraction_matches_elongation',u*12n*d===mod(n,12n*d)*v)
 }
+function checkPosition(p,diag){
+ if(!diag||p.status!=='known')return
+ const [n,d]=ratio(p.longitude_deg)
+ diag.invariant('projected_longitude_range',n>=0n&&n<360n*d)
+ const globalPada=3n*n/(10n*d)
+ diag.invariant('nakshatra_matches_longitude',BigInt(p.nakshatra.index)===globalPada/4n)
+ diag.invariant('pada_matches_longitude',BigInt(p.nakshatra.pada)===globalPada%4n+1n)
+ const [u,v]=ratio(p.nakshatra.fraction)
+ diag.invariant('nakshatra_fraction_matches_longitude',u*40n*d===mod(3n*n,40n*d)*v)
+ if(p.vargas.D9!==undefined)diag.invariant('d9_matches_global_pada',BigInt(p.vargas.D9)===globalPada%12n)
+}
 function checkSnapshot(s,day,diag){
  if(!diag)return
  diag.invariant('snapshot_day',cmp(s.day,day)===0)
@@ -52,4 +63,4 @@ function classifyLunation({start,end,ingresses,eventsComplete=false}){
  }
  return {status:'determined',count,kind:count===0?'adhika':count===1?'ordinary':count===2?'two_ingress':'multiple_ingress',policy:'start_inclusive_end_exclusive'}
 }
-module.exports={checkSnapshot,checkPhase,classifyLunation}
+module.exports={checkSnapshot,checkPhase,checkPosition,classifyLunation}
