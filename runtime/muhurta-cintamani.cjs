@@ -19,7 +19,7 @@ function metadata(key){return {verses:verses[key]??null,source_tier:P.source_tie
 function unresolved(key,reason,status='unavailable'){return {status,reason,...metadata(key)}}
 function rawResult(key,code){
  const status=code===2?'underdetermined':'determined',value=code===2?null:code===1
- return {status,raw_match:value,...(status==='underdetermined'?{possible:[false,true]}:{}),applicability:{status:'unavailable',reason:'regional_activity_context_not_evaluated',verses:'1.31'},exceptions:{status:'unavailable',reason:'cancellation_rules_not_evaluated',verses:'1.41–42'},effective_match:null,...metadata(key)}
+ return {status,raw_match:value,...(status==='underdetermined'?{possible:[false,true]}:{}),applicability:{status:'unavailable',reason:'regional_activity_context_not_evaluated'},exceptions:{status:'unavailable',reason:'cancellation_rules_not_evaluated'},effective_match:null,effective_status:'unavailable',...metadata(key)}
 }
 function evaluate(c={},options={},diag=null){
  const selected=fields(options.fields),want=k=>selected.includes(k)
