@@ -85,3 +85,7 @@ This branch adds an independent integer execution target for the existing Khagol
 ### Lagadha sky API
 
 Use `require('./runtime/lagadha.cjs').chart({day:'915/62'})` or `make lagadha-api` for a local JSON service. The response contains Earth, planets, stars and all sixteen supported V16 charts, with unavailable positions explicitly marked. See [simple chart API](docs/LAGADHA_API.md); run `make sky-test`.
+
+### Date and time of birth (v0.4)
+
+Configure a Lagadha epoch once with `L.create({epoch: ...})` or set `LAGADHA_EPOCH` before starting `make lagadha-api`. Send birth date/time, UTC offset or IANA timezone, and Earth latitude/longitude. The engine derives model time, intercalation boundaries, Sun/Moon, nakshatras, tithi and chart projections. See [birth API](docs/LAGADHA_BIRTH.md). Run `make birth-test`.
