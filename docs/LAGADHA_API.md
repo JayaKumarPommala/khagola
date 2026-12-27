@@ -50,3 +50,7 @@ POST /chart and /birth use the same API; GET /health returns status. The server 
 `make sky-test`: 64,838 assertions passed in the JavaScript execution harness, including all 1,800 V16 union boundary points and their immediately preceding grid ticks (3,600 cases) against the actual original V16 Khagola source, exact anchor resolution, Sun–Moon phase boundaries, unavailable-body behavior and mock HTTP request handling. Actual socket listening and existing native C/WASM suites were not run in this environment.
 
 Lagadha does not supply planetary true longitudes, lunar nodes, star point coordinates, geographical ascendant, historical birth-time conversion, or modern observational astronomy. A future Sūrya Siddhānta model can feed the same sky projection interface without changing the SVM core.
+
+## v0.4 civil birth-time input
+
+The original day/longitude API remains unchanged. See [civil birth-time API](LAGADHA_BIRTH.md) for the new date/time/location entry point, configured epoch, independent clocks and dynamically derived lunation boundaries. Civil weekday is available for this mode; it is not sunrise-based vara. Physical horizon and unsupported grahas remain unknown.
