@@ -80,9 +80,18 @@ function build(request,snapshot,profile,selected,diag){
  const bodies=Object.fromEntries(BODIES.map(id=>[id,{status:'not_computed',longitude_deg:null,reason:id==='lagna'?'requires supplied ascendant or horizon solver':profile.missing}]))
  for(const [id,p] of Object.entries(snapshot?.positions??{}))bodies[id]=position(p.longitude,p.source,'epoch',profile,selected,diag)
  for(const [id,value] of Object.entries(given)){if(value===null)continue;const p=position(value,'supplied',frame,profile,selected,diag);if(snapshot&&(id==='sun'||id==='moon')&&bodies[id].status==='known'){if(!same(rational(p.longitude_deg),rational(bodies[id].longitude_deg)))throw Error('supplied '+id+' disagrees with model day');continue}bodies[id]=p}
- const t=snapshot?.phase??phase(bodies.sun,bodies.moon,diag),calendar=snapshot?.calendar
+ let t=snapshot?.phase??phase(bodies.sun,bodies.moon,diag)
+ const calendar=snapshot?.calendar,errors=snapshot?.angular_error_deg
+ if(errors){
+  const C=require('./rule-certainty.cjs')
+  for(const k of ['sun','moon']){const b=bodies[k],e=errors[k];if(b.status!=='known'||e==null)continue
+   const n=C.sectors(b.longitude_deg,'40/3',e),p=C.sectors(b.longitude_deg,'10/3',e)
+   b.angular_error_deg=e;b.nakshatra={...b.nakshatra,status:n.status,pada_status:p.status};b.angular_certainty={nakshatra:n.status,pada:p.status,divisional_positions:'nominal'}
+  }
+  if(t){const e=text(add(rational(errors.sun??'0'),rational(errors.moon??'0')));t={...t,elongation_error_deg:e,half_tithi_status:C.sectors(t.elongation_deg,'6',e).status,tithi_status:C.sectors(t.elongation_deg,'12',e).status}}
+ }
  if(diag)checkPhase(t,bodies.sun.longitude_deg,bodies.moon.longitude_deg,diag)
- return {model:profile.id,schema:'khagola.sky/1',frame:{input:frame,output:'conventional_equal_sidereal',epoch_origin_deg:profile.origin,warning:'conventional zodiac projection; not a historical physical ephemeris'},layers:{earth:earthLayer(request.earth,snapshot,profile),planets:{basis:snapshot?profile.basis:'supplied_longitudes',bodies,phase:t},stars:starLayer(bodies,request.stars??{},frame,profile,diag)},panchanga:{vara:null,tithi:t,nakshatra:bodies.moon.nakshatra??null,month:calendar?.amanta??null,ayana:calendar?.ayana??null,rtu:calendar?.rtu??null},charts:charts(bodies,selected),status:BODIES.every(id=>bodies[id].status==='known')?'complete_positions':'partial',limitations:['No historical date is inferred from a single longitude.',...profile.limits,'Divisional charts use Khagola V16 conventions as an optional later projection, not claimed as a native rule of the selected model.','Geographic coordinates do not change global mean phases; a local horizon and sunrise solver is not implemented.']}
+ return {model:profile.id,schema:'khagola.sky/1',frame:{input:frame,output:'conventional_equal_sidereal',epoch_origin_deg:profile.origin,warning:'conventional zodiac projection; not a historical physical ephemeris'},layers:{earth:earthLayer(request.earth,snapshot,profile),planets:{basis:snapshot?profile.basis:'supplied_longitudes',bodies,phase:t,...(errors?{angular_error_deg:{...errors},execution:snapshot.execution}: {})},stars:starLayer(bodies,request.stars??{},frame,profile,diag)},panchanga:{vara:null,tithi:t,nakshatra:bodies.moon.nakshatra??null,month:calendar?.amanta??null,ayana:calendar?.ayana??null,rtu:calendar?.rtu??null},charts:charts(bodies,selected),status:BODIES.every(id=>bodies[id].status==='known')?'complete_positions':'partial',limitations:['No historical date is inferred from a single longitude.',...profile.limits,'Divisional charts use Khagola V16 conventions as an optional later projection, not claimed as a native rule of the selected model.','Geographic coordinates do not change global mean phases; a local horizon and sunrise solver is not implemented.']}
 }
 function candidates(longitude,{body='moon',frame='epoch',cycle,model:profileId='lagadha'}={},diag=null){
  const profile=getProfile(profileId),inverse=profile.inverse
