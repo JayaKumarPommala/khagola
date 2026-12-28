@@ -157,3 +157,7 @@ ss-planets-test:
 .PHONY: continuous-observer-test
 continuous-observer-test:
 	node tests/continuous-observer.cjs
+
+.PHONY: classical-muhurta-test
+classical-muhurta-test:
+	node tests/classical-muhurta.cjs
