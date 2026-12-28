@@ -138,12 +138,12 @@ function unavailable(selection){
  const u=()=>({status:'unavailable',reason:'unique_astronomical_snapshot_required'})
  return selection.multi?{rulesByProvider:Object.fromEntries(selection.entries.map(e=>[e.id,u()])),ruleComparisons:[]}:{rules:u()}
 }
-function evaluateContext(input,selection,diag){
+function evaluateContext(input,selection,diag,precomputedObserver){
  if(!selection)return {}
  let observer=null,prepared=selection
  if(selection.shared.observerGeometry){
   const g=selection.shared.observerGeometry
-  observer=input.precomputedObserver??require('./observer-service.cjs').compute(input,g,diag)
+  observer=precomputedObserver??require('./observer-service.cjs').compute(input,g,diag)
   if(observer.status==='computed'){
    prepared={...selection,shared:{...selection.shared,sunrise:observer.ruleInputs.sunrise},entries:selection.entries.map(e=>{
     if(['sunrise','daylight','shadowEvents','geometry'].some(k=>e.options[k]!=null))throw Error('automatic geometry conflicts with supplied rule geometry')
@@ -168,6 +168,6 @@ function apply(result,selection,diag){
  if(!selection)return result
  if(!result.layers)return Object.assign(result,unavailable(selection))
  const earth=result.layers.earth,b=result.layers.planets.bodies
- return Object.assign(result,evaluateContext({astronomical_provider:result.model,day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,longitude:earth.longitude_deg,precomputedObserver:result.observerGeometry,frame:result.frame.output,phase:result.layers.planets.phase,angular_error_deg:result.layers.planets.angular_error_deg?{sun:result.layers.planets.angular_error_deg.sun,moon:result.layers.planets.angular_error_deg.moon}:undefined,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg}},selection,diag))
+ return Object.assign(result,evaluateContext({astronomical_provider:result.model,day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,longitude:earth.longitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,angular_error_deg:result.layers.planets.angular_error_deg?{sun:result.layers.planets.angular_error_deg.sun,moon:result.layers.planets.angular_error_deg.moon}:undefined,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg}},selection,diag,result.observerGeometry))
 }
 module.exports={select,apply,evaluateContext,comparisons,compareRecords,identities}
