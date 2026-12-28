@@ -63,7 +63,7 @@ eq(vid.evaluate({...ctx(0,8,2),sunrise:null},{fields:'visa_triple'}).results.vis
 eq(dip.evaluate(ctx(0,6,0),{fields:'coronation_rikta_exclusion'}).results.coronation_rikta_exclusion.reason,'activity_required')
 for(const id of ['muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya','muhurta-darpana']){
  const d=createDiagnostics(true),r=C.create(id).evaluate(ctx(0,0,0),{},d)
- for(const [key,x] of Object.entries(r.results)){const field=C.profiles[id].fields[key];if(field.kind==='metadata')eq(x.value,field.value);else eq(x.reason,'edition_collation_pending')}
+ for(const [key,x] of Object.entries(r.results)){const field=C.profiles[id].fields[key];if(field.kind==='metadata')eq(x.value,field.value);else if(field.kind==='kalpadruma_quoted_year')eq(x.reason,'explicit_current_saka_year_required');else eq(x.reason,'edition_collation_pending')}
  eq(d.report().vm_calls,0)
 }
 for(let h=0;h<60;h++){

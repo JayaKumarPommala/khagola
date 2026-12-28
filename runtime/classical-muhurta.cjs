@@ -58,10 +58,11 @@ function create(id){
   const rawMeta={effective_match:null,effective_status:'unavailable',qualification:'Raw traditional rule only; cancellation and full activity suitability not evaluated'}
   const missing=(meta,reason)=>({status:'unavailable',reason,...meta})
   for(const key of selected){
-   const d=p.fields[key],meta={verses:d.verse??null,source_tier:d.kind==='pending'?'unresolved':p.source_tier,source:d.source??p.sources[0],...(d.note?{note:d.note}:{})}
+   const d=p.fields[key],meta={verses:d.verse??null,source_tier:d.kind==='pending'?'unresolved':d.source_tier??p.source_tier,source:d.source??p.sources[0],...(d.note?{note:d.note}:{})}
    if(d.kind==='pending'){out.results[key]=missing(meta,'edition_collation_pending');continue}
    if(d.kind==='metadata'){out.results[key]={status:'determined',value:d.value.slice(),...meta};continue}
    if(d.activity&&act?.id!==d.activity){out.results[key]=missing(meta,act?'activity_not_applicable':'activity_required');continue}
+   if(d.kind==='kalpadruma_quoted_year'){out.results[key]={...require('./kalpadruma-year.cjs').evaluate(o,d),...meta};continue}
    if(d.kind==='martanda_house_math'){out.results[key]={...require('./martanda-house.cjs').evaluate(key,o),...meta};continue}
    if(d.kind==='martanda_visha_interval'){out.results[key]={...require('./martanda-intervals.cjs').visha(c,o,d),...meta};continue}
    if(d.kind==='martanda_lunation'){out.results[key]={...require('./martanda-intervals.cjs').lunation(c,o),...meta};continue}
@@ -122,6 +123,6 @@ function create(id){
   return out
  }
  // Catalog-only providers return explicit pending fields by default.
- return {fields:v=>fields(v===undefined&&keys.every(k=>['pending','metadata'].includes(p.fields[k].kind))?'all':v),evaluate:(c,o={},d)=>evaluate(c,{...o,fields:o.fields===undefined&&keys.every(k=>['pending','metadata'].includes(p.fields[k].kind))?'all':o.fields},d)}
+ return {fields:v=>fields(v===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':v),evaluate:(c,o={},d)=>evaluate(c,{...o,fields:o.fields===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':o.fields},d)}
 }
 module.exports={create,profiles,activity,halfTithis,monthlyTithis,weekday,planetNakshatras,sunNakshatras,dipakaWeekday}

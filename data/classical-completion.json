@@ -24,7 +24,7 @@
       "expected": 22,
       "reviewed": null,
       "status": "blocked_full_text",
-      "note": "Pramāṇa catalogued partial digital text; page open inaccessible. Manuscript excerpt only. NAK 4/985 catalogue gives a first-ten year-name excerpt and manuscript 20th kusuma ending, verse count 609; these differ in scope from the digital catalogue's 22 kusumas. Treat witnesses separately.",
+      "note": "Pramāṇa catalogued partial digital text; page open inaccessible. Manuscript excerpt only. NAK 4/985 catalogue gives a first-ten year-name excerpt and manuscript 20th kusuma ending, verse count 609; these differ in scope from the digital catalogue's 22 kusumas. Treat witnesses separately. Post-colophon fol. 50v–51r explicitly quotes Śrīpati's Ratnamālā year arithmetic; an opt-in attributed operator is implemented, distinct from Viṭṭhala's opening regional verse. Additional BL EAP729/1/2/394 witness (53 images, identity to collate) and 2005 edition leads recorded.",
       "source": "https://indike.org/pramana/in.astro.muhurta.nibandha.madhya.pascima.muhurtakalpadruma"
     },
     "muhurta-mala": {
@@ -32,7 +32,7 @@
       "expected": 9,
       "reviewed": null,
       "status": "blocked_transcription",
-      "note": "1892 print identified, 40-folio manuscript catalogued. Verse text not retrieved.",
+      "note": "1892 print identified, 40-folio manuscript catalogued. Verse text not retrieved. BORI catalogue entry 926 preserves the opening tyājya-prakaraṇa factor list; only metadata extracted, no rule table.",
       "source": "https://ci.nii.ac.jp/ncid/BB28249119?l=en"
     },
     "muhurta-padavi-purushottama": {

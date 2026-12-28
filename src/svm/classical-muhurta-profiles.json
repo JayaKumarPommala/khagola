@@ -1153,7 +1153,10 @@
     "source_tier": "catalog_only",
     "sources": [
       "https://indike.org/pramana/in.astro.muhurta.nibandha.madhya.pascima.muhurtakalpadruma",
-      "https://indology.info/NGMCP-Descriptive-Catalogue/B%20340-35%20Muh%C5%ABrtakalpadruma.html"
+      "https://indology.info/NGMCP-Descriptive-Catalogue/B%20340-35%20Muh%C5%ABrtakalpadruma.html",
+      "https://en.wikisource.org/wiki/Page:Sewell_Dikshit_The_Indian_Calendar_(1896)_proc.djvu/51",
+      "https://searcharchives.bl.uk/catalog/040-003321153",
+      "https://ci.nii.ac.jp/ncid/BA88184921"
     ],
     "fields": {
       "calendar_rules": {
@@ -1169,7 +1172,7 @@
         "kind": "pending",
         "verse": "Opening verse 3, NAK 4/985 fol. 1v",
         "source": "https://indology.info/NGMCP-Descriptive-Catalogue/B%20340-35%20Muh%C5%ABrtakalpadruma.html",
-        "note": "Manuscript catalogue excerpt suggests Śaka plus twelve, remainder modulo sixty, and a regional nine-offset. Transcription flagged uncertain; no era conversion, indexing or northern rule activated."
+        "note": "Manuscript catalogue excerpt suggests Śaka plus twelve, remainder modulo sixty, and a regional nine-offset. Transcription flagged uncertain; no era conversion, indexing or northern rule activated. Retained separately from quoted Ratnamālā calculation; no inference that they are equivalent."
       },
       "samvatsara_opening_names": {
         "kind": "metadata",
@@ -1188,6 +1191,21 @@
           "Dhātā"
         ],
         "note": "First ten explicitly transcribed names only. Catalog excerpt, not full 60-year table or calendar evaluator."
+      },
+      "quoted_ratnamala_year": {
+        "kind": "kalpadruma_quoted_year",
+        "verse": "NAK 4/985 fol. 50v3–51r7, post-colophon Ratnamālā quotation 1",
+        "source": "https://indology.info/NGMCP-Descriptive-Catalogue/B%20340-35%20Muh%C5%ABrtakalpadruma.html",
+        "source_tier": "catalog_excerpt_provisional",
+        "attribution": "Śrīpati, Ratnamālā; quoted after colophon, not asserted to be Viṭṭhala's own rule",
+        "corroboration": "https://en.wikisource.org/wiki/Page:Sewell_Dikshit_The_Indian_Calendar_(1896)_proc.djvu/51",
+        "constants": {
+          "multiplier": 22,
+          "addend": 4291,
+          "divisor": 1875,
+          "cycle": 60
+        },
+        "note": "Explicit current Śaka year supplied by caller. Historical calendar reference corroborates quotient addition. Return raw remainder and explicitly normalized one-based ordinal, not an inferred date or regional calendar. Manuscript/printed collation pending."
       }
     }
   },
@@ -1197,7 +1215,8 @@
     "source_tier": "catalog_only",
     "sources": [
       "https://granthsanjeevani.com/jspui/handle/123456789/16456",
-      "https://ci.nii.ac.jp/ncid/BB28249119?l=en"
+      "https://ci.nii.ac.jp/ncid/BB28249119?l=en",
+      "https://jainqq.org/booktext/Descriptive_Catalogue_Of_Manuscripts_Vol_03_Part_04/018122"
     ],
     "fields": {
       "activity_rules": {
@@ -1211,6 +1230,18 @@
       },
       "nakshatra_rules": {
         "kind": "pending"
+      },
+      "yoga_input_classes": {
+        "kind": "metadata",
+        "verse": "BORI catalogue III.4, entry 926 (MS 873/1887–91), opening of tyājya-prakaraṇa",
+        "source": "https://jainqq.org/booktext/Descriptive_Catalogue_Of_Manuscripts_Vol_03_Part_04/018122",
+        "value": [
+          "tithi",
+          "vara",
+          "nakshatra",
+          "muhurta"
+        ],
+        "note": "Opening catalogue excerpt names these factors; text OCR and syntax need collation. No weights, combination formula, or exclusion table inferred."
       }
     }
   },
