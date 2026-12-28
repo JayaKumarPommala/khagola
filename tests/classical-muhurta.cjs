@@ -19,6 +19,19 @@ for(let n=0;n<27;n++){
   eq(a.raw_match,nature===expected[n])
  }
 }
+eq(mart.evaluate(ctx(0,0,21),{fields:'nakshatra_deity'}).results.nakshatra_deity.value,'Vaikuṇṭha')
+eq(mart.evaluate(ctx(0,0,8),{fields:'nakshatra_deity'}).results.nakshatra_deity.value,'Sarpa')
+const marriage={...ctx(0,0,0),activity:{id:'marriage'}}
+const j=longitude=>({...marriage,planet_positions:{jupiter:{longitude_deg:longitude,source:'supplied',angular_error_deg:'0'}}})
+eq(dip.evaluate(j('125'),{fields:'jupiter_magha_marriage_exclusion'}).results.jupiter_magha_marriage_exclusion.raw_match,true)
+eq(dip.evaluate(j('140'),{fields:'jupiter_magha_marriage_exclusion'}).results.jupiter_magha_marriage_exclusion.raw_match,false)
+eq(dip.evaluate(marriage,{fields:'jupiter_magha_marriage_exclusion'}).results.jupiter_magha_marriage_exclusion.status,'unavailable')
+eq(dip.evaluate({...marriage,planet_positions:{jupiter:{longitude_deg:'125',source:'ss_mean'}}},{fields:'jupiter_magha_marriage_exclusion'}).results.jupiter_magha_marriage_exclusion.status,'unavailable')
+const jp=R.select({rules:'muhurta-dipaka',ruleFields:'jupiter_magha_marriage_exclusion',ruleContext:{ruleIdentities:true,activity:{id:'marriage'}}})
+const jr=x=>R.evaluateContext(j(x),jp).ruleIdentitiesByProvider['muhurta-dipaka'].jupiter_magha_marriage_exclusion
+const j1=jr('125'),j2=jr('126'),j3=jr('140')
+eq(R.compareRecords(j1,j2),'agreement');eq(j1.snapshot_input_key===j2.snapshot_input_key,false);eq(R.compareRecords(j1,j3),'input_difference')
+fail(()=>R.select({rules:'muhurta-dipaka',ruleInputs:{activity:{id:'marriage'}}}))
 for(let w=0;w<7;w++)eq(mart.evaluate(ctx(w,1,0),{fields:'weekday_nature'}).results.weekday_nature.value,['fixed','moving','fierce','mixed','quick','soft','sharp'][w])
 for(let h=0;h<60;h++){
  const c=ctx(0,h,0)
