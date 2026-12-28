@@ -1,0 +1,77 @@
+'use strict'
+// Rule-scoped comparison records. Keys identify precisely the consumed
+// classification sets; snapshot identity remains a separate diagnostic.
+const {createHash}=require('node:crypto')
+const C=require('./rule-certainty.cjs'),M=require('./classical-muhurta.cjs')
+const {q}=require('./rule-geometry.cjs'),F=require('./rational.cjs')
+const {Q,add,mod,str}=F
+const canonical=x=>x===undefined?null:x===null||typeof x!=='object'?x:Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]))
+const hash=x=>createHash('sha256').update(JSON.stringify(canonical(x))).digest('hex')
+const distinct=a=>a==null?null:[...new Set(a)].sort((a,b)=>a-b)
+const rat=x=>x==null?null:str(q(x))
+function records(c,o,p,snapshot){
+ const r=p.results??{},memo={},out={}
+ const get=k=>{
+  if(Object.hasOwn(memo,k))return memo[k]
+  let a
+  switch(k){
+   case 'half_tithi':a=M.halfTithis(c);break
+   case 'tithi30':a=M.monthlyTithis(c);break
+   case 'tithi15':a=C.tithis(c);break
+   case 'tithi_class':a=distinct(get('tithi15')?.map(i=>i%5));break
+   case 'vara':a=M.weekday(c,o);break
+   case 'nakshatra':a=C.nakshatras(c);break
+   case 'natal_nakshatra':a=o.natalNakshatra&&o.natalNakshatra.frame===c.frame?[o.natalNakshatra.index]:null;break
+   case 'activity_id':a=c.activity?.id??null;break
+   case 'activity_nature':a=c.activity?.nature??null;break
+   case 'yoga_index':a=r.nitya_yoga?.possible_indices??null;break
+   default:throw Error('unknown rule identity dimension')
+  }
+  return memo[k]=a??null
+ }
+ function emit(field,semantic,deps,result,status=result.status,value=result.raw_match??result.value??result.name??result.index??null){
+  // Rule IDs, editions and providers are provenance, not input keys.
+  const relevant=Object.fromEntries(deps.map(k=>[k,get(k)]))
+  const needsStar=deps.some(k=>['nakshatra','natal_nakshatra','yoga_index'].includes(k)),needsVara=deps.includes('vara')
+  const ctx={schema:'khagola.rule-context/2',semantic_id:semantic,
+   ...(needsStar?{frame:c.frame??null,coordinate_origin:c.coordinate_origin??'unspecified',nakshatra_basis:'27_equal_sectors'}:{}),
+   ...(needsVara?{weekday_policy:'enclosing_sunrise_sunday_zero',max_span_days:'2',calendar_policy:c.calendar_policy??'unspecified'}:{})}
+  if(deps.some(k=>k.startsWith('tithi')||k==='half_tithi'))ctx.phase_basis='monthly_elongation_half_open'
+  const input_key=hash({schema:'khagola.rule-input/1',semantic_id:semantic,inputs:relevant})
+  const complete=Object.values(relevant).every(x=>x!==null)
+  // An incomplete or nonscalar record cannot pretend to be a determined
+  // comparable classification. Preserve provider result separately.
+  const comparable=complete&&['boolean','string','number'].includes(typeof value)
+  out[field]={semantic_id:semantic,rule_id:p.provider+'.'+field,edition_id:p.edition,source_tier:result.source_tier??p.source_tier??'digital_transcription_audit',
+   context_key:hash(ctx),input_key,rule_input_key:input_key,snapshot_input_key:snapshot.input_key,
+   dependencies:deps.slice(),inputs_complete:complete,status:!complete?'unavailable':status==='determined'&&!comparable?'unavailable':status,value:status==='determined'&&comparable?value:null}
+ }
+ if(p.provider==='atharvana'){
+  if(r.karana)emit('karana','monthly_karana_name',['half_tithi'],r.karana)
+  if(r.deity)emit('deity','karana_deity',['half_tithi'],r.deity)
+  if(r.tithi){
+   emit('tithi','monthly_tithi_ordinal',['tithi30'],r.tithi,r.tithi.status,r.tithi.tithi_30??null)
+   const x=r.tithi,v=x.siddhartha_match
+   emit('tithi.siddhartha_match','tithi_class_sunrise_weekday_pair',['tithi_class','vara'],x,x.siddhartha_match_status??(v==null?x.status==='underdetermined'?'underdetermined':'unavailable':'determined'),v??null)
+  }
+  if(r.vara)emit('vara','sunrise_weekday',['vara'],r.vara,r.vara.status,r.vara.index??null)
+  if(r.tara)emit('tara','relative_nakshatra_offset',['nakshatra','natal_nakshatra'],r.tara,r.tara.status,r.tara.offset??null)
+ }else if(p.provider==='muhurta-cintamani'){
+  for(const k of ['siddha_tithi','visa','dagdha','hutasana','yamaghanta','sarvarthasiddhi','utpata','mrtyu','kana','siddhi','utpata_group','tithi_deity']){
+   if(!r[k])continue
+   const semantic=k==='siddha_tithi'?'tithi_class_sunrise_weekday_pair':k==='visa'?'visa_weekday_tithi':'muhurta_cintamani_'+k
+   const deps=k==='siddha_tithi'?['tithi_class','vara']:['visa','dagdha','hutasana'].includes(k)?['tithi15','vara']:k==='tithi_deity'?['tithi15']:['nakshatra','vara']
+   emit(k,semantic,deps,r[k])
+  }
+ }else if(p.provider==='siddhantic-yoga'&&r.nitya_yoga){
+  emit('nitya_yoga','ordinary_27_yoga_index',['yoga_index'],r.nitya_yoga,r.nitya_yoga.status,r.nitya_yoga.index??null)
+ }else if(Object.hasOwn(M.profiles,p.provider)){
+  for(const [k,d] of Object.entries(M.profiles[p.provider].fields)){
+   if(!r[k]||!d.semantic)continue
+   const deps=d.kind==='triple'?['vara','tithi30','nakshatra']:d.kind==='nature_match'?['nakshatra','activity_nature']:d.activity?[d.input,'activity_id']:[d.input]
+   emit(k,d.semantic,deps,r[k])
+  }
+ }
+ return out
+}
+module.exports={records}
