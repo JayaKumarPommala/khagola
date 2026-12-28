@@ -1,6 +1,8 @@
 'use strict'
 // Ordered, independent rule selection. Providers are loaded only on demand.
+const classicalIds=['muhurta-martanda','muhurta-dipaka','vidyamadhaviya','muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya']
 const registry=Object.freeze({
+ ...Object.fromEntries(classicalIds.map(id=>[id,()=>require('./classical-muhurta.cjs').create(id)])),
  atharvana:()=>require('./atharvana.cjs'),
  'muhurta-cintamani':()=>require('./muhurta-cintamani.cjs'),
  'siddhantic-yoga':()=>require('./siddhantic-yoga.cjs')
@@ -43,7 +45,10 @@ function select(request){
  const multi=Array.isArray(request.rules),ids=multi?Array.from(request.rules):[request.rules]
  if(!ids.length||ids.some(k=>typeof k!=='string'||!Object.hasOwn(registry,k))||new Set(ids).size!==ids.length)throw Error('unknown, empty or repeated rule provider')
  const shared=request.ruleContext===undefined?{}:object(request.ruleContext,'ruleContext')
- if(Object.keys(shared).some(k=>!['sunrise','angular_error_deg','observerGeometry'].includes(k)))throw Error('unknown shared rule context field')
+ if(Object.keys(shared).some(k=>!['sunrise','angular_error_deg','observerGeometry','ruleIdentities','activity','coordinate_origin','calendar_policy'].includes(k)))throw Error('unknown shared rule context field')
+ if(shared.ruleIdentities!==undefined&&typeof shared.ruleIdentities!=='boolean')throw Error('ruleIdentities must be Boolean')
+ const activity=shared.activity===undefined?undefined:require('./classical-muhurta.cjs').activity(shared.activity)
+ for(const k of ['coordinate_origin','calendar_policy'])if(shared[k]!==undefined&&(typeof shared[k]!=='string'||!shared[k].trim()||shared[k].length>128))throw Error('invalid '+k)
  validateSunrise(shared.sunrise)
  if(shared.observerGeometry!==undefined){require('./observer-service.cjs').validate(shared.observerGeometry);if(shared.sunrise!=null)throw Error('choose automatic geometry or supplied sunrise')}
  const angular_error_deg=bounds(shared.angular_error_deg)
@@ -64,7 +69,7 @@ function select(request){
   if(multi||shared.sunrise!=null||options.sunrise?.axis!==undefined)validateSunrise(options.sunrise)
   return {id,p,options}
  })
- return {multi,entries,shared:{sunrise:shared.sunrise,angular_error_deg,observerGeometry:shared.observerGeometry}}
+ return {multi,entries,shared:{sunrise:shared.sunrise,angular_error_deg,observerGeometry:shared.observerGeometry,ruleIdentities:shared.ruleIdentities===true,activity,coordinate_origin:shared.coordinate_origin,calendar_policy:shared.calendar_policy}}
 }
 function cloneFreeze(x){
  if(x===null||typeof x!=='object')return x
@@ -81,7 +86,7 @@ function convertSunrise(s,c){
 }
 function sameSunrise(a,b){return a.start===b.start&&a.end===b.end&&a.weekday===b.weekday&&a.axis===b.axis&&a.source===b.source}
 function prepareContext(input,selection){
- const c={...input},given=bounds(input.angular_error_deg),extra=selection.shared.angular_error_deg
+ const c={...input,...(selection.shared.activity?{activity:selection.shared.activity}:{}),...(selection.shared.coordinate_origin?{coordinate_origin:selection.shared.coordinate_origin}:{}),...(selection.shared.calendar_policy?{calendar_policy:selection.shared.calendar_policy}:{})},given=bounds(input.angular_error_deg),extra=selection.shared.angular_error_deg
  if(given||extra){
   // Additional supplied error bounds cannot silently reduce provider bounds.
   c.angular_error_deg=Object.fromEntries(['sun','moon'].map(k=>[k,str(add(q(given?.[k]??'0'),q(extra?.[k]??'0')))]))
@@ -151,16 +156,18 @@ function evaluateContext(input,selection,diag,precomputedObserver){
    })}
   }
  }
- const {context,sunrise}=prepareContext(input,prepared),by={},identityKeys=selection.multi?identities(context):null
+ const {context,sunrise}=prepareContext(input,prepared),by={},perRule={},identityKeys=selection.multi||selection.shared.ruleIdentities?identities(context):null
  for(const e of prepared.entries){
   // Keep legacy no-axis sunrise output shape and provenance unchanged.
   const options={...e.options,...(sunrise?{sunrise}: {})}
   const before=diag&&selection.multi?diag.report():null
   const result=e.p.evaluate(context,cloneFreeze(options),diag)
   if(before){const after=diag.report();diag.event('rule_provider_complete',{provider:e.id,field_count:Object.keys(result.results??{}).length,vm_calls:after.vm_calls-before.vm_calls,vm_steps:after.vm_steps-before.vm_steps,determined:Object.values(result.results??{}).filter(x=>x.status==='determined').length,unavailable:Object.values(result.results??{}).filter(x=>x.status==='unavailable').length,underdetermined:Object.values(result.results??{}).filter(x=>x.status==='underdetermined').length})}
+  if(selection.shared.ruleIdentities)perRule[e.id]=require('./rule-identities.cjs').records(context,options,result,identityKeys)
   by[e.id]=selection.multi&&e.id==='atharvana'?{...result,source_tier:'digital_transcription_audit'}:result
  }
  const result=selection.multi?{rulesByProvider:by,ruleComparisons:comparisons(by,identityKeys),ruleIdentity:identityKeys}:{rules:by[selection.entries[0].id]}
+ if(selection.shared.ruleIdentities)result.ruleIdentitiesByProvider=perRule
  if(observer)result.observerGeometry=observer
  return result
 }
