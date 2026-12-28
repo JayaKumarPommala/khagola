@@ -11,6 +11,7 @@ const distinct=a=>a==null?null:[...new Set(a)].sort((a,b)=>a-b)
 const rat=x=>x==null?null:str(q(x))
 function records(c,o,p,snapshot){
  const r=p.results??{},memo={},out={}
+ const snapshotKey=hash({schema:'khagola.rule-snapshot/2',context:snapshot.context_key,angular:snapshot.input_key,coordinate_origin:c.coordinate_origin??'unspecified',planets:Object.fromEntries(Object.entries(c.planet_positions??{}).map(([k,v])=>[k,{longitude_deg:rat(v.longitude_deg),angular_error_deg:rat(v.angular_error_deg??'0')}]))})
  const get=k=>{
   if(Object.hasOwn(memo,k))return memo[k]
   let a
@@ -44,7 +45,7 @@ function records(c,o,p,snapshot){
   // comparable classification. Preserve provider result separately.
   const comparable=complete&&['boolean','string','number'].includes(typeof value)
   out[field]={semantic_id:semantic,rule_id:p.provider+'.'+field,edition_id:p.edition,source_tier:result.source_tier??p.source_tier??'digital_transcription_audit',
-   context_key:hash(ctx),input_key,rule_input_key:input_key,snapshot_input_key:snapshot.input_key,
+   context_key:hash(ctx),input_key,rule_input_key:input_key,snapshot_input_key:snapshotKey,
    dependencies:deps.slice(),inputs_complete:complete,status:!complete?'unavailable':status==='determined'&&!comparable?'unavailable':status,value:status==='determined'&&comparable?value:null}
  }
  if(p.provider==='atharvana'){
