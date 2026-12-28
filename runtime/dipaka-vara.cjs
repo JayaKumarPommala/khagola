@@ -29,4 +29,36 @@ function resolve(c,o={}){
  for(let i=1;i<rows.length;i++)if(cmp(t,rows[i-1].b)>=0&&cmp(t,rows[i].b)<0)return {status:'determined',index:rows[i].w,start:str(rows[i-1].b),end:str(rows[i].b),closing_offset_days:str(rows[i].offset),policy:POLICY,source:input.source,source_tier:'digital_transcription_provisional'}
  return unavailable('outside_observed_dipaka_vara_intervals')
 }
-module.exports={resolve,POLICY}
+// Explicit reconstruction: partition the physical day/night, but use the
+// shifted weekday at the requested instant. Never move a sunrise or sunset.
+const INTERVAL_POLICY='physical_partition_shifted_weekday_intersection'
+const PARTS=Object.freeze({varavela_active:{n:8,part:'day'},kulika_day_active:{n:15,part:'day'},kulika_night_active:{n:15,part:'night'}})
+function partitionState(c,o,key){
+ const p=PARTS[key];if(!Object.hasOwn(PARTS,key))throw Error('unknown Dipaka interval')
+ const x=o.dipakaVara
+ if(x?.intervalPolicy==null)return unavailable('explicit_dipaka_interval_policy_required')
+ if(x.intervalPolicy!==INTERVAL_POLICY)throw Error('unknown Dipaka interval policy')
+ const v=resolve(c,o);if(v.status!=='determined')return v
+ // The supplied cycles are point-valued event times, not uncertain brackets.
+ if(x.cycles.some(z=>['sunrise_error_days','sunset_error_days','next_sunrise_error_days'].some(k=>z[k]!=null&&cmp(q(z[k]),Q(0))!==0)))return unavailable('exact_physical_cycle_boundaries_required')
+ const t=q(c.day),row=x.cycles.find(z=>cmp(t,q(z.sunrise))>=0&&cmp(t,q(z.next_sunrise))<0)
+ if(!row)return unavailable('enclosing_physical_cycle_required')
+ const a=q(p.part==='day'?row.sunrise:row.sunset),b=q(p.part==='day'?row.sunset:row.next_sunrise)
+ const width=div(sub(b,a),Q(p.n)),inside=cmp(t,a)>=0&&cmp(t,b)<0
+ const cell=inside?Number(F.floor(div(sub(t,a),width)))+1:'outside_'+p.part
+ return {status:'determined',weekday:v.index,cell,width,a,b,t,v,part:p.part,partitions:p.n}
+}
+function window(c,o,key,d){
+ const z=partitionState(c,o,key);if(z.status!=='determined')return z
+ const slot=d.table[z.weekday]
+ if(!Number.isInteger(slot)||slot<1||slot>z.partitions)throw Error('invalid Dipaka slot ordinal')
+ const a=add(z.a,mul(z.width,Q(slot-1))),b=add(a,z.width)
+ const vs=q(z.v.start),ve=q(z.v.end),lo=cmp(a,vs)>=0?a:vs,hi=cmp(b,ve)<=0?b:ve
+ const overlap=cmp(lo,hi)<0,active=overlap&&cmp(z.t,lo)>=0&&cmp(z.t,hi)<0
+ return {status:'determined',raw_match:active,weekday:z.weekday,slot,physical_slot_at_instant:z.cell,physical_part:z.part,partitions:z.partitions,
+  nominal_window:{start:str(a),end:str(b)},window:overlap?{start:str(lo),end:str(hi),duration_days:str(sub(hi,lo))}:null,
+  physical_interval:{start:str(z.a),end:str(z.b)},shifted_weekday_interval:{start:z.v.start,end:z.v.end},
+  policy:INTERVAL_POLICY,weekday_policy:POLICY,axis:o.dipakaVara.axis,source_event:o.dipakaVara.source,
+  effective_match:null,effective_status:'unavailable',qualification:'Explicit proportional physical partition and shifted weekday intersection; not a printed-collated duration or full suitability judgement'}
+}
+module.exports={resolve,POLICY,INTERVAL_POLICY,partitionState,window}
