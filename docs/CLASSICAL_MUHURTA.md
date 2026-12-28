@@ -1,0 +1,182 @@
+# Classical Muhurta providers, initial source audit
+
+## Scope
+
+This change expands the rule layer without modifying the astronomical
+providers, SS geometry, or SVM ISA. Three independent computational
+subsets are implemented, not complete editions. Digital Sanskrit
+transcriptions have been inspected; no printed-page or manuscript
+collation is claimed. All executable classical fields carry
+digital_transcription_provisional and verse/passage metadata.
+Catalog-only witnesses return edition_collation_pending, and execute
+no VM program. No auspiciousness, medical, causal or predictive claim
+is established by these traditional classifications.
+
+## Provider profiles
+
+- muhurta-martanda: Narayana Daivajna, digital Sanskrit ch. 1–2.
+  2.1 nakshatra_deity; 2.2–3 nakshatra_nature and weekday_nature;
+  2.3 activity_nakshatra_match; 1.2 vishti_avoidance. The 28-star
+  textual sequence includes Abhijit (Vidhi deity, quick nature).
+  This implementation projects the other 27 identities to the existing
+  equal-sector model; it does not invent an angular interval for Abhijit.
+  Vishti membership uses the explicit conventional half-tithi mapping
+  H=7,14,...,56. Solar-relative avoidance, initial yoga ghatis, cancellation
+  rules and day/night muhurta remain pending.
+- muhurta-dipaka: Mahadeva Bhatta, partial digital transcription.
+  Digital passage 2.30 coronation_rikta_exclusion is one raw condition,
+  not full coronation eligibility. 3.5 jupiter_magha_marriage_exclusion
+  is a raw condition within the Simha Jupiter discussion, not an
+  assessment of geographical exceptions or overall marriage suitability.
+  Jupiter must have a supplied or identified non-mean longitude in the
+  common sidereal frame; missing/mean-only planet input is unavailable.
+  Solar dagdha, Siddha and comprehensive activity rules remain pending.
+- vidyamadhaviya: Vidyamadhava with the commentary of Vishnubhatta,
+  Shama Sastry edition partial digital transcription. 2.21 visa_triple
+  uses weekday, tithi and nakshatra jointly. Sunday Panchami/Krittika;
+  Monday Dvitiya/Chitra; Tuesday full moon/Rohini; Wednesday
+  Saptami/Bharani; Thursday Trayodashi/Anuradha; Friday Shashthi/Shravana;
+  Saturday Ashtami/Revati. Tuesday raka is bright full moon only,
+  not Amavasya; other ordinals use an explicitly paksha-independent
+  reading. This is not Cintamani's two-input visa. The six yoga families
+  listed in the passage after 2.15 are retained as metadata; the
+  attribution of adjacent commentary and exact meanings require
+  printed collation. This does not resolve Atharvana's yoga.
+- muhurta-kalpadruma: Vitthalanatha, catalogued 1935 print.
+  The digital text page could not be retrieved beyond the catalog in
+  this audit. All requested rule slots remain pending.
+- muhurta-mala: Raghunatha, manuscript MS_00000322, 40 folios.
+  Catalog only.
+- muhurta-padavi-purushottama and muhurta-padavi-subrahmanya:
+  Separate named works from Kerala, catalog only. Do not alias them
+  to a generic Padavi rule set or presume a solar-month ownership policy
+  for either until a verse/edition establishes it.
+
+The Darpaṇa title is ambiguous; vidyamadhaviya identifies the selected
+witness, not a universal alias for Darpaṇa. Source profiles are deeply
+frozen, data-driven and independent of Cintamani and Atharvana.
+
+## API
+
+```js
+const result = engine.birth({
+  birth: birthDetails,
+  earth: location,
+  chartType: 'D9',
+  rules: ['atharvana','muhurta-cintamani','muhurta-martanda',
+    'muhurta-dipaka','vidyamadhaviya'],
+  ruleFields: {
+    atharvana: ['tithi','karana','vara'],
+    'muhurta-cintamani': ['siddha_tithi','visa'],
+    'muhurta-martanda': 'all',
+    'muhurta-dipaka': 'all',
+    vidyamadhaviya: 'all'
+  },
+  ruleContext: {
+    sunrise: suppliedEnclosingSunrise,
+    ruleIdentities: true,
+    activity: {id:'study',nature:'soft'},
+    coordinate_origin: 'geocentric',
+    calendar_policy: 'caller_declared_policy_id'
+  },
+  diagnostics: true
+})
+```
+
+Activity is an explicit shared string ID with optional traditional
+nature fixed/fierce/moving/quick/soft/mixed/sharp. No historical mapping
+of generic study/marriage/etc to a nature is inferred. There is no
+authenticated shared numeric 1..15 activity taxonomy in this revision.
+Coronation and marriage are recognized only by the corresponding
+Dīpaka field. Activity and nature metadata are not applied to unrelated
+raw rules. Calendar policy and coordinate origin are comparison
+metadata; this version does not calculate a Kerala solar calendar
+or infer historical regional identities. Missing sunrise never falls
+back to civil midnight. Missing Jupiter never falls back to a mean
+rotor. Existing requests, field selection and single-provider output
+remain compatible.
+
+## Rule identity layer
+
+Enable ruleContext.ruleIdentities. Each supported scalar classification
+is returned under ruleIdentitiesByProvider[id][field], with:
+semantic_id, rule_id, edition_id, source_tier, context_key, input_key
+(alias rule_input_key), snapshot_input_key, dependencies,
+inputs_complete, status and value. Compare records with existing
+compareRecords. The snapshot hash includes normalized legacy time,
+angles, observer and known planet longitude/error fields; the
+rule-input hash uses only its admitted input sets and necessary
+activity values. Different raw positions within the same sector can
+produce the same rule key. A new context hash includes only relevant
+frame, coordinate-origin, phase or weekday/calendar conventions.
+Unknown declarations are explicitly unspecified; equality of hashes
+does not independently authenticate their source provenance.
+Hashes are not included in diagnostic events.
+
+Implemented scalar dependency sets:
+- Atharvana karana/deity: half_tithi (0..59).
+- Atharvana tithi: tithi30 (0..29).
+- Atharvana tithi.siddhartha_match and Cintamani siddha_tithi:
+  tithi_class (0..4) and sunrise vara (0..6).
+- Atharvana vara: vara; tara: current and natal nakshatra.
+- Cintamani visa/dagdha/hutasana: tithi15 and vara.
+- Cintamani yamaghanta/sarvarthasiddhi/utpata/mrtyu/kana/siddhi/group:
+  nakshatra and vara. Tithi deity: tithi15.
+- Ordinary nitya yoga index: admitted yoga indices, read only from
+  requested provider result (no SS modification).
+- Martanda nature/deity: nakshatra; weekday nature: vara; Vishti:
+  half_tithi; activity nature match: nakshatra and activity_nature.
+- Dipaka coronation exclusion: tithi15 and activity_id.
+  Jupiter Magha restriction: jupiter_nakshatra and activity_id.
+- Vidyamadhaviya visa_triple: vara, tithi30, nakshatra.
+  Non-Tuesday readings reduce modulo 15 for evaluation; identity
+  retains monthly tithi sets for the single conditional operator.
+
+No records are emitted for unresolved fields, static metadata, or
+unsupported complex metrology, gnomon, muhurta interval and effective
+cancellation comparisons. Cintamani raw_match remains separate from
+effective_match. Context comparison precedes input comparison, which
+precedes same-rule edition comparison. Different semantic IDs (such as
+the two Viṣa definitions) never become rule disagreements. A record
+compares a classification, not every ancillary field in the provider
+response. Uncertain admitted sets are preserved; no false certainty
+from one nominal index. Cross-run comparison requires caller to
+declare a common coordinate/calendar convention where relevant.
+
+## Execution and validation
+
+New generic rule-membership program: up to 15 mask pairs per invocation
+(31 inputs), uses existing bitwise operations, no ISA growth.
+60-bit half-tithi sets fit in signed 64-bit positive words. Categories
+are collapsed on the host; mask membership emits all/none/mixed using
+one SVM invocation per selected classical provider with evaluable raw
+predicates. Triple conjunction uses the Cartesian product of marginal
+admissible sets (safe overapproximation; correlated uncertainties may
+remain underdetermined). No additional astronomy calls. Raw match
+does not imply a complete activity judgement. No universal score
+or weights imposed.
+
+Run make classical-muhurta-test.
+Final execution against committed JS/SVM sources in isolated harness:
+6078 new assertions, including all 7*30*27 Viṣa combinations,
+all 60 half-tithis, 27 nakshatras, seven weekdays, set-valued boundary
+cases, source gating, per-rule comparisons, and shared Lagadha chart
+reuse. Selected regressions: multi-rules 12956, multi-rule chart 51,
+Atharvana 5499, Atharvana integration 19, shared-engine 40, birth-time
+2014. Total 26657. Sample day 915/62, D9, nine selected provider IDs:
+7 VM calls / 2467 instructions. Catalog-only and empty selections add
+zero VM work. Host work not included in VM counts. SHA-256 harness
+checked against standard abc vector; production uses node:crypto.
+No production Node HTTP, native C/WASM, or full CI run.
+
+## Source links
+
+- https://vedicpupil.in/library/books/muhurta-martanda/chapter-1
+- https://vedicpupil.in/library/books/muhurta-martanda/chapter-2
+- https://indike.org/pramana/in.astro.muhurta.nibandha.laghu.muhurtadipaka-mahadeva
+- https://indike.org/pramana/in.astro.muhurta.nibandha.pracina.vidyamadhaviya
+- https://indike.org/pramana/in.astro.muhurta.nibandha.madhya.pascima.muhurtakalpadruma
+- https://granthsanjeevani.com/jspui/handle/123456789/16456
+- K.V. Sarma, Kerala School of Astronomy, bibliography p.153 and
+  discussion of the distinct Padavi works (catalog evidence, not a
+  computational reading).
