@@ -161,3 +161,4 @@ continuous-observer-test:
 .PHONY: classical-muhurta-test
 classical-muhurta-test:
 	node tests/classical-muhurta.cjs
+	node tests/solar-dagdha.cjs
