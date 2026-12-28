@@ -6,9 +6,11 @@ New opt-in profiles: ss-full-gretil and ss-full-ranganatha. Seven grahas use
 source-tabular corrections; Rahu and Ketu are mean nodes 180 degrees apart.
 Existing mean and true-luminary models remain separate. No new SVM opcodes,
 modern fitted corrections, or changes to the source revolution counts.
-Physical Lagna, true node corrections, velocity/station events, physical
-latitude/horizon certification and traditional calendar naming are not
-implemented by these profiles.
+True node corrections, velocity/station events, physical latitude/horizon
+certification and traditional calendar naming are not implemented by these
+profiles. Optional model-geometric Lagna and continuous observer events are
+available through the separate `ss-continuous` observer mode; see
+[CONTINUOUS_OBSERVER.md](CONTINUOUS_OBSERVER.md).
 
 Source implementation: native-ss, feature/native-ss-engine-optimization,
 optimized/ss_accuracy/planet_rules.py (a2e8bbe3fa0c06b768e4605fb75fff6d506fd07f),
