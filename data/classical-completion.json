@@ -8,7 +8,7 @@
       "expected": 162,
       "reviewed": null,
       "status": "partial_selected_passages",
-      "note": "Digital catalogue gives 162, closing verse 12.2 states 160; denominator requires reconciliation. All 12 chapters identified, not all reviewed. Chapter 6 selected arithmetic and star rules extracted; chapter 5 single verse inspected, full planetary clause deferred. Chapter 12 all four digital closing verses inspected, bibliographic/non-rule content; this does not establish full text coverage. 1.2 terminal dark-day rule returned to pending after indexing/ownership audit.",
+      "note": "Digital catalogue gives 162, closing verse 12.2 states 160; denominator requires reconciliation. All 12 chapters identified, not all reviewed. Chapter 6 selected arithmetic and star rules extracted; chapter 5 single verse inspected, full planetary clause deferred. Chapter 12 all four digital closing verses inspected, bibliographic/non-rule content; this does not establish full text coverage. 1.2 terminal dark-day rule returned to pending after indexing/ownership audit. 10.1 independently confirms the modulo-nine natal-star classification; planetary vedha clauses and regional counting origins remain pending.",
       "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-12"
     },
     "muhurta-dipaka": {
@@ -31,8 +31,8 @@
       "unit": "chapter",
       "expected": 9,
       "reviewed": null,
-      "status": "blocked_transcription",
-      "note": "1892 print identified, 40-folio manuscript catalogued. Verse text not retrieved. BORI catalogue entry 926 preserves the opening tyājya-prakaraṇa factor list; only metadata extracted, no rule table.",
+      "status": "partial_secondary_quote",
+      "note": "1892 print identified, 40-folio manuscript catalogued. Verse text not retrieved. BORI catalogue entry 926 preserves the opening tyājya-prakaraṇa factor list; only metadata extracted, no rule table. Kane V pp.701–703 quotes original 1.17–26 from Bhau Daji manuscript; conservative word-numeral lookup and units-first digit decoder implemented. This is numeral encoding, not an electional rule. Independent printed collation and full verse inventory outstanding.",
       "source": "https://ci.nii.ac.jp/ncid/BB28249119?l=en"
     },
     "muhurta-padavi-purushottama": {
@@ -45,18 +45,22 @@
     },
     "muhurta-padavi-subrahmanya": {
       "unit": "verse",
-      "expected": 43,
+      "expected": null,
       "reviewed": null,
       "status": "blocked_transcription",
-      "note": "Independent 43-verse work; NCC Vol. XXXIX identifies Subrahmaṇya of Māttūr and 1531 CE composition, GD 913/215-22A. 1952 edition belongs to Puruṣottama per Sarma p.153. Do not import his rules. Full verse material unavailable.",
-      "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf"
+      "note": "Sarma p.61 reports 43, p.154 reports 44 and proposes a restoration in a commentary verse-count chronogram. Catalogue witnesses retained separately; exact denominator pending. NCC dates composition 1531 CE. No Puruṣottama rule imported.",
+      "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf",
+      "expected_candidates": [
+        43,
+        44
+      ]
     },
     "muhurta-darpana": {
       "unit": "scan",
       "expected": 60,
       "reviewed": null,
       "status": "blocked_sanskrit_access",
-      "note": "Lālamaṇi source catalog and chapter summaries available; page-level Sanskrit not retrieved. First ten pages advertised as free, subsequent pages require sign-in. Machine translation not authoritative.",
+      "note": "Lālamaṇi source catalog and chapter summaries available; page-level Sanskrit not retrieved. First ten pages advertised as free, subsequent pages require sign-in. Machine translation not authoritative. Peterson 1892 extract 544 (p.208) identifies independent Lālamaṇi and chapter 13 Miśrākhya. Alwar colophon date not equated with original composition. Jammu trade chapter preview only in translation; no primary-rule activation.",
       "source": "https://sourcelibrary.org/book/muhurta-darpanam-lalmani-lalmani"
     }
   }

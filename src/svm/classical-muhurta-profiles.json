@@ -1,7 +1,7 @@
 {
   "muhurta-martanda": {
     "author": "Nārāyaṇa Daivajña",
-    "edition": "VedicPupil Sanskrit digital transcription, selected chapters 1–9, 11; printed collation pending",
+    "edition": "VedicPupil Sanskrit digital transcription, selected chapters 1–12; printed collation pending",
     "source_tier": "digital_transcription_provisional",
     "sources": [
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
@@ -13,7 +13,8 @@
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11",
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
-      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-5"
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-5",
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10"
     ],
     "fields": {
       "nakshatra_nature": {
@@ -849,6 +850,31 @@
         "kind": "martanda_house_math",
         "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
         "note": "Explicit area count, vyaya count and name syllable count; raw remainder mod 3. Syllable lookup and zero-class naming not inferred."
+      },
+      "tara_ordinal": {
+        "verse": "10.1",
+        "kind": "relative_cycle_category",
+        "input": "natal_moon_relative",
+        "semantic": "martanda_tara_ordinal_1_to_9",
+        "origin": "natal_nakshatra",
+        "cycle": 9,
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+        "note": "Inclusive natal-star count, reduction by nine; source names remainders 3, 7, 5. One-based ordinal 9 represents remainder 0. Explicit 27-sector projection. No transit-result prediction."
+      },
+      "tara_raw_exclusion": {
+        "verse": "10.1",
+        "kind": "relative_cycle_mask",
+        "input": "natal_moon_relative",
+        "semantic": "martanda_tara_raw_exclusion",
+        "origin": "natal_nakshatra",
+        "cycle": 9,
+        "matches": [
+          2,
+          4,
+          6
+        ],
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+        "note": "Inclusive natal-star count, reduction by nine; source names remainders 3, 7, 5. One-based ordinal 9 represents remainder 0. Explicit 27-sector projection. No transit-result prediction."
       }
     }
   },
@@ -1410,7 +1436,9 @@
     "sources": [
       "https://granthsanjeevani.com/jspui/handle/123456789/16456",
       "https://ci.nii.ac.jp/ncid/BB28249119?l=en",
-      "https://jainqq.org/booktext/Descriptive_Catalogue_Of_Manuscripts_Vol_03_Part_04/018122"
+      "https://jainqq.org/booktext/Descriptive_Catalogue_Of_Manuscripts_Vol_03_Part_04/018122",
+      "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/indo-aryan/india/pramANa-studies/polity/polity_kane-1930/85/",
+      "https://www.academia.edu/9326159/A_Comparison_of_Puranic_and_Other_Number_Representation_Systes"
     ],
     "fields": {
       "activity_rules": {
@@ -1436,6 +1464,157 @@
           "muhurta"
         ],
         "note": "Opening catalogue excerpt names these factors; text OCR and syntax need collation. No weights, combination formula, or exclusion table inferred."
+      },
+      "word_numeral_value": {
+        "verse": "1.17–26, quoted by P. V. Kane, History of Dharmaśāstra V, pp.701–703 n.1107; corroborated by N. Siva Senani (2014), section 4",
+        "kind": "mala_word_numeral",
+        "source": "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/indo-aryan/india/pramANa-studies/polity/polity_kane-1930/85/",
+        "source_tier": "secondary_quote_provisional",
+        "corroboration": "https://www.academia.edu/9326159/A_Comparison_of_Puranic_and_Other_Number_Representation_Systes",
+        "groups": {
+          "1": [
+            "indu",
+            "rūpa"
+          ],
+          "2": [
+            "akṣi",
+            "pakṣa",
+            "yama"
+          ],
+          "3": [
+            "krama",
+            "grāma",
+            "rāma",
+            "pura",
+            "loka",
+            "guṇa",
+            "agni"
+          ],
+          "4": [
+            "abdhi",
+            "śruti",
+            "yuga",
+            "kṛta"
+          ],
+          "5": [
+            "iṣu",
+            "vāyu",
+            "bhūta",
+            "akṣa"
+          ],
+          "6": [
+            "rasa",
+            "aṅga",
+            "ṛtu",
+            "tarka"
+          ],
+          "7": [
+            "ṛṣi",
+            "svara",
+            "turaṅga",
+            "parvata"
+          ],
+          "8": [
+            "vasu",
+            "sarpa",
+            "mataṅgaja"
+          ],
+          "9": [
+            "saṃkhyā",
+            "nanda",
+            "randhra",
+            "nidhi",
+            "aṅka"
+          ],
+          "10": [
+            "āśā"
+          ],
+          "11": [
+            "maheśvara"
+          ],
+          "12": [
+            "arka"
+          ],
+          "13": [
+            "viśve"
+          ],
+          "14": [
+            "manu",
+            "indra",
+            "bhuvana"
+          ],
+          "15": [
+            "tithi"
+          ],
+          "16": [
+            "kalā",
+            "aṣṭi",
+            "rājan"
+          ],
+          "17": [
+            "atyaṣṭi"
+          ],
+          "18": [
+            "dhṛti"
+          ],
+          "19": [
+            "atidhṛti"
+          ],
+          "20": [
+            "kṛti",
+            "nakha",
+            "aṅguli"
+          ],
+          "21": [
+            "prakṛti",
+            "mūrchanā"
+          ],
+          "22": [
+            "jāti",
+            "ākṛti"
+          ],
+          "24": [
+            "jina",
+            "siddha"
+          ],
+          "25": [
+            "tattva"
+          ],
+          "27": [
+            "bha"
+          ],
+          "32": [
+            "daśana",
+            "dvija"
+          ],
+          "33": [
+            "sura"
+          ],
+          "49": [
+            "tāna"
+          ]
+        },
+        "note": "Conservative normalized IAST lemma subset of the directly quoted numerical vocabulary, not Kane's expanded synonym list. Zero synonyms, disputed readings, earth-word variant and ambiguous compounds not assigned. Values 10–49 are whole number labels, not single decimal digits."
+      },
+      "word_digit_sequence": {
+        "verse": "1.17, quoted by Kane, pp.701–703; 1.18–25 numeral list",
+        "kind": "mala_digit_sequence",
+        "source": "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/indo-aryan/india/pramANa-studies/polity/polity_kane-1930/85/",
+        "source_tier": "secondary_quote_provisional",
+        "note": "Right-to-left positional order for explicitly segmented single-digit terms only; numeric literal 0–9 accepted as caller-declared digits, not attributed as lexical mappings. No automatic segmentation, synonym expansion, or multi-digit packing."
+      },
+      "word_numeral_textual_uncertainties": {
+        "verse": "1.21, 1.26 (secondary quoted readings)",
+        "kind": "metadata",
+        "source": "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/indo-aryan/india/pramANa-studies/polity/polity_kane-1930/85/",
+        "source_tier": "secondary_quote_provisional",
+        "value": [
+          "Kane and Senani transcriptions differ near the zero expression; no word-zero synonym activated",
+          "Earth-term reading varies (kṣiti/bhūmi)",
+          "Synonym substitution is described, but unverified synonyms must not be accepted automatically",
+          "Non-single-digit words require explicit packing semantics before composite decoding"
+        ],
+        "note": "No claim of full critical collation."
       }
     }
   },
@@ -1556,11 +1735,13 @@
   },
   "muhurta-padavi-subrahmanya": {
     "author": "Subrahmaṇya of Māttūr",
-    "edition": "43-verse independent Māttūr work; NCC identifies 1531 CE composition; verse witness not retrieved",
+    "edition": "Independent Māttūr work; 43 verses in Sarma p.61, 44 in bibliography p.154; exact witness count unresolved; composition 1531 CE reported",
     "source_tier": "catalog_only",
     "sources": [
       "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf",
-      "https://vmlt.in/ncc/39?page=129"
+      "https://vmlt.in/ncc/39?page=129",
+      "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=76",
+      "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=169"
     ],
     "fields": {
       "calendar_rules": {
@@ -1573,6 +1754,17 @@
       "calendar_boundary": {
         "kind": "pending",
         "note": "No solar-month or transition ownership policy inferred from region."
+      },
+      "witness_count_variants": {
+        "kind": "metadata",
+        "verse": "Sarma 1972 pp.61,154; bibliography entry Muhūrtapadavī III and C I",
+        "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=169",
+        "value": [
+          "43 verses (historical narrative p.61)",
+          "44 verses (bibliography p.154; commentary verse-count restoration proposed)",
+          "P. 913, P. 215 to 22-A; C I MSS 12576, L.865, L.1103-A, L.5352-C, Azhvancheri List 81"
+        ],
+        "note": "No single denominator selected and no numerical rule imported from Puruṣottama."
       }
     }
   },
@@ -1584,7 +1776,9 @@
       "https://indike.org/pramana/in.astro.muhurta.nibandha.pracina.vidyamadhaviya",
       "https://vmlt.in/ncc/21?page=22",
       "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/india/pramANa-studies/polity/polity_kane-1930/18/",
-      "https://sourcelibrary.org/book/muhurta-darpanam-lalmani-lalmani"
+      "https://sourcelibrary.org/book/muhurta-darpanam-lalmani-lalmani",
+      "https://www.scribd.com/document/767861965/Catalogue-of-the-Sanskrit-Manuscripts-In",
+      "https://books.google.com/books/about/Catalogue_of_the_Sanskrit_Manuscripts_in.html?id=AVGDs12nfDkC"
     ],
     "fields": {
       "text_identity": {
@@ -1611,6 +1805,18 @@
       "agriculture_rules": {
         "kind": "pending",
         "note": "Catalogue locates agriculture chapter at scan 56; verse extraction pending."
+      },
+      "ulwar_witness_colophon": {
+        "kind": "metadata",
+        "verse": "Peterson 1892, catalogue no.1904; extract 544, printed p.208, vv.1–2 and 73–77",
+        "source": "https://www.scribd.com/document/767861965/Catalogue-of-the-Sanskrit-Manuscripts-In",
+        "value": [
+          "Lālamaṇi son of Jagadrāma, grandson of Gaṅgārāma",
+          "Alarkapura",
+          "Miśrākhya-prakaraṇa identified as chapter 13",
+          "Colophon transcription saṃvat 1912"
+        ],
+        "note": "Independent Alwar witness; do not treat its colophon date as composition date or merge its chapter numbering with the Jammu manuscript."
       }
     }
   }

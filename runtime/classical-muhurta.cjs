@@ -63,6 +63,7 @@ function create(id){
    if(d.kind==='pending'){out.results[key]=missing(meta,'edition_collation_pending');continue}
    if(d.kind==='metadata'){out.results[key]={status:'determined',value:d.value.slice(),...meta};continue}
    if(d.activity&&act?.id!==d.activity){out.results[key]=missing(meta,act?'activity_not_applicable':'activity_required');continue}
+   if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('./mala-numerals.cjs').evaluate(key,o,p),...meta};continue}
    if(d.kind==='kalpadruma_quoted_year'){out.results[key]={...require('./kalpadruma-year.cjs').evaluate(o,d),...meta};continue}
    if(d.kind==='martanda_house_math'){out.results[key]={...require('./martanda-house.cjs').evaluate(key,o),...meta};continue}
    if(d.kind==='martanda_visha_interval'){out.results[key]={...require('./martanda-intervals.cjs').visha(c,o,d),...meta};continue}
