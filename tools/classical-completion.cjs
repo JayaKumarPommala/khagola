@@ -16,7 +16,7 @@ for(const [id,w] of Object.entries(Q.providers)){
 }
 console.log(JSON.stringify({providers:report,complete:report.every(x=>x.source_coverage.status==='complete'&&x.source_coverage.reviewed===x.source_coverage.expected&&x.pending_fields.length===0)},null,2))
 if(process.argv.includes('--test')){
- for(const file of ['tests/classical-muhurta.cjs','tests/solar-dagdha.cjs','tests/martanda-intervals.cjs','tests/martanda-house.cjs','tests/kalpadruma-year.cjs']){
+ for(const file of ['tests/classical-muhurta.cjs','tests/solar-dagdha.cjs','tests/martanda-intervals.cjs','tests/martanda-house.cjs','tests/kalpadruma-year.cjs','tests/dipaka-cycles.cjs']){
   const r=spawnSync(process.execPath,[file],{stdio:'inherit'});if(r.status!==0)process.exit(r.status??1)
  }
 }

@@ -16,7 +16,7 @@
       "expected": 57,
       "reviewed": null,
       "status": "partial_selected_passages",
-      "note": "Original verse count versus digital passage numbering and commentary require mapping.",
+      "note": "Original verse count versus digital passage numbering and commentary require mapping. Independently inspected commentary 1.13, 1.14, 1.16 and continuous verse 45 in two digital witnesses; cycle and raw tables added. Main/commentary Āḍala qualification differs. Full coverage remains unmapped.",
       "source": "https://indike.org/pramana/in.astro.muhurta.nibandha.laghu.muhurtadipaka-mahadeva"
     },
     "muhurta-kalpadruma": {
@@ -40,7 +40,7 @@
       "expected": 36,
       "reviewed": null,
       "status": "blocked_transcription",
-      "note": "Identify exact 36-verse witness before extraction.",
+      "note": "Identify exact 36-verse witness before extraction. 1952 Malayalam-script edition with C. K. Vasudeva Sharma commentary located at https://artifacts.keraladigitalarchive.org/public/1952-muhurthapadavi/1952-muhurthapadavi.pdf; exact attribution to this 36-verse witness not yet verified. Do not import its rules into either provider.",
       "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf"
     },
     "muhurta-padavi-subrahmanya": {
@@ -48,7 +48,7 @@
       "expected": 43,
       "reviewed": null,
       "status": "blocked_transcription",
-      "note": "Keep 43-verse witness independent.",
+      "note": "Keep 43-verse witness independent. Same 1952 edition acquisition lead; no verified author match to the 43-verse witness.",
       "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf"
     },
     "muhurta-darpana": {

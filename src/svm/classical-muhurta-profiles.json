@@ -1078,6 +1078,200 @@
         ],
         "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
         "note": "Commentary gives Dvādaśī Sunday through Ṣaṣṭhī Saturday; zero-based within pakṣa. Requires explicit Dīpaka weekday."
+      },
+      "tara_ordinal": {
+        "verse": "1.13",
+        "kind": "relative_cycle_category",
+        "input": "natal_moon_relative",
+        "semantic": "dipaka_tara_ordinal_1_to_9",
+        "origin": "natal_nakshatra",
+        "cycle": 9,
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Inclusive count from supplied natal star; zero remainder represents 9. 27 equal sectors explicitly assumed. No outcome prediction."
+      },
+      "tara_raw_exclusion": {
+        "verse": "1.13",
+        "kind": "relative_cycle_mask",
+        "input": "natal_moon_relative",
+        "semantic": "dipaka_tara_raw_exclusion",
+        "origin": "natal_nakshatra",
+        "cycle": 9,
+        "matches": [
+          2,
+          4,
+          6
+        ],
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Third, fifth, seventh ordinal classes; raw traditional classification, not a suitability judgement."
+      },
+      "travel_yoga_remainder": {
+        "verse": "1.13",
+        "kind": "relative_cycle_category",
+        "input": "sun_moon_relative",
+        "semantic": "dipaka_travel_solar_count_mod7",
+        "origin": "sun_nakshatra",
+        "cycle": 7,
+        "ordinal": "raw_remainder",
+        "activity": "travel",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Inclusive solar-to-lunar star count modulo seven. Main verse and commentary differ on Āḍala qualification; no good/bad flag inferred."
+      },
+      "travel_bhrama_adala_labels": {
+        "kind": "metadata",
+        "verse": "1.13 commentary",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "value": [
+          "Bhrama: remainders 3 or 6",
+          "Āḍala: remainders 0 or 2"
+        ],
+        "note": "Names recorded from commentary; main verse and commentary differ on Āḍala qualification. No outcome inferred."
+      },
+      "marriage_nakshatra_match": {
+        "verse": "1.14",
+        "kind": "mask",
+        "input": "nakshatra",
+        "semantic": "dipaka_marriage_nakshatra_raw_match",
+        "matches": [
+          3,
+          4,
+          9,
+          11,
+          12,
+          14,
+          16,
+          18,
+          20,
+          25,
+          26
+        ],
+        "activity": "marriage",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Eleven stars; other restrictions and cancellations separate."
+      },
+      "marriage_rikta_exclusion": {
+        "verse": "1.14",
+        "kind": "mask",
+        "input": "tithi15",
+        "semantic": "dipaka_marriage_rikta_raw",
+        "matches": [
+          3,
+          8,
+          13
+        ],
+        "activity": "marriage",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Raw Riktā membership only; Pratipadā and new-moon adjoining day ownership remain separately unresolved."
+      },
+      "marriage_vishti_exclusion": {
+        "verse": "1.14",
+        "kind": "mask",
+        "input": "half_tithi",
+        "semantic": "dipaka_marriage_vishti_raw",
+        "matches": [
+          7,
+          14,
+          21,
+          28,
+          35,
+          42,
+          49,
+          56
+        ],
+        "activity": "marriage",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Text specifies Viṣṭi; conventional half-tithi index reconstruction, not a numeric sequence in this verse."
+      },
+      "bridal_entry_nakshatra_match": {
+        "verse": "1.16",
+        "kind": "mask",
+        "input": "nakshatra",
+        "semantic": "dipaka_bridal_entry_nakshatra_raw",
+        "matches": [
+          0,
+          3,
+          4,
+          7,
+          9,
+          11,
+          12,
+          13,
+          14,
+          16,
+          18,
+          20,
+          21,
+          22,
+          25,
+          26
+        ],
+        "activity": "bridal_entry",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "27-sector projection of listed fixed, quick and soft groups and separately named stars; Abhijit not projected."
+      },
+      "bridal_entry_rikta_exclusion": {
+        "verse": "1.16",
+        "kind": "mask",
+        "input": "tithi15",
+        "semantic": "dipaka_bridal_entry_rikta_raw",
+        "matches": [
+          3,
+          8,
+          13
+        ],
+        "activity": "bridal_entry",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Only explicit Riktā condition; ambiguous bhadrikā and further restrictions deferred."
+      },
+      "bridal_entry_weekday_exclusion": {
+        "verse": "1.16",
+        "kind": "mask",
+        "input": "dipaka_vara",
+        "semantic": "dipaka_bridal_entry_weekday_raw",
+        "matches": [
+          0,
+          2,
+          3
+        ],
+        "activity": "bridal_entry",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Sunday, Tuesday, Wednesday; explicit Dīpaka weekday policy required."
+      },
+      "horse_cakra_sector": {
+        "verse": "continuous verse 45",
+        "kind": "relative_cycle_category",
+        "input": "sun_moon_relative",
+        "semantic": "dipaka_horse_cakra_sector_27",
+        "origin": "sun_nakshatra",
+        "cycle": 27,
+        "partition": [
+          [
+            "head",
+            3
+          ],
+          [
+            "mouth",
+            3
+          ],
+          [
+            "heart",
+            5
+          ],
+          [
+            "feet",
+            8
+          ],
+          [
+            "tail",
+            4
+          ],
+          [
+            "back",
+            4
+          ]
+        ],
+        "activity": "horse_rite",
+        "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+        "note": "Commentary chooses solar star as inclusive start, while recording an alternative horse-name star origin. Only solar-origin labels implemented; no prediction or alternate origin inferred."
       }
     }
   },

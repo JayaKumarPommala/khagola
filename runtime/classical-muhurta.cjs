@@ -44,6 +44,7 @@ function weekday(c,o={}){const w=G.enclosingVara(c.day,o.sunrise??c.sunrise,'2')
 function mask(a){let m=0n;for(const i of a){if(!Number.isInteger(i)||i<0||i>59)throw Error('invalid membership index');m|=1n<<BigInt(i)}return m}
 function value(code){return code===2?{status:'underdetermined',raw_match:null,possible:[false,true]}:{status:'determined',raw_match:code===1}}
 function groups(indices,table){return C.collapse(indices.map(i=>Object.keys(table).find(k=>table[k].includes(i))??'unclassified'))}
+function natalNakshatra(c,o){const n=o.natalNakshatra;if(n==null)return null;if(!n||typeof n!=='object'||Array.isArray(n)||!Number.isInteger(n.index)||n.index<0||n.index>=27)throw Error('invalid natal nakshatra index');return C.compatibleFrame(c)&&n.frame===c.frame?[n.index]:null}
 function create(id){
  if(!Object.hasOwn(profiles,id))throw Error('unknown classical witness')
  const p=profiles[id],keys=Object.keys(p.fields)
@@ -54,7 +55,7 @@ function create(id){
  function evaluate(c={},o={},diag){
   const selected=fields(o.fields),act=activity(o.activity??c.activity),out={provider:id,version:'0.1',author:p.author,edition:p.edition,source_tier:p.source_tier,sources:p.sources.slice(),results:{},astronomical_provider:c.astronomical_provider??'caller_supplied',frame:c.frame??null}
   const jobs=[],memo={}
-  function get(k){if(!Object.hasOwn(memo,k))memo[k]=k==='solar_rashi'?C.solarRashis(c):k==='sun_nakshatra'?sunNakshatras(c):k==='dipaka_vara'?dipakaWeekday(c,o):k==='nakshatra'?C.nakshatras(c):k==='jupiter_nakshatra'?planetNakshatras(c,'jupiter'):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c);return memo[k]}
+  function get(k){if(!Object.hasOwn(memo,k))memo[k]=k==='natal_nakshatra'?natalNakshatra(c,o):k==='solar_rashi'?C.solarRashis(c):k==='sun_nakshatra'?sunNakshatras(c):k==='dipaka_vara'?dipakaWeekday(c,o):k==='nakshatra'?C.nakshatras(c):k==='jupiter_nakshatra'?planetNakshatras(c,'jupiter'):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c);return memo[k]}
   const rawMeta={effective_match:null,effective_status:'unavailable',qualification:'Raw traditional rule only; cancellation and full activity suitability not evaluated'}
   const missing=(meta,reason)=>({status:'unavailable',reason,...meta})
   for(const key of selected){
@@ -77,6 +78,17 @@ function create(id){
     if(!w||!t){out.results[key]=missing(meta,'dipaka_weekday_and_tithi_required');continue}
     const vals=[...new Set(t.map(i=>Number(d.kind==='dipaka_weekday_pair'?d.by_class[i%5]===w[0]:d.by_weekday[w[0]]===i)))]
     jobs.push({key,meta,admitted:vals,target:[1]});continue
+   }
+   if(d.kind==='relative_cycle_category'||d.kind==='relative_cycle_mask'){
+    const a=get(d.origin),b=get('nakshatra')
+    if(!a||!b){out.results[key]=missing(meta,'compatible_origin_and_lunar_nakshatra_required');continue}
+    if(![7,9,27].includes(d.cycle))throw Error('invalid relative cycle')
+    const offsets=distinct(a.flatMap(i=>b.map(j=>(j-i+27)%27)))
+    if(d.kind==='relative_cycle_mask'){jobs.push({key,meta,admitted:distinct(offsets.map(i=>i%d.cycle)),target:d.matches});continue}
+    let labels
+    if(d.partition){const seq=d.partition.flatMap(([name,n])=>Array(n).fill(name));if(seq.length!==27)throw Error('invalid relative partition');labels=offsets.map(i=>seq[i])}
+    else labels=offsets.map(i=>d.ordinal==='raw_remainder'?(i+1)%d.cycle:i%d.cycle+1)
+    out.results[key]={...C.collapse(labels),...meta};continue
    }
    if(d.kind==='solar_relative'){
     const a=get('sun_nakshatra'),b=get('nakshatra')
