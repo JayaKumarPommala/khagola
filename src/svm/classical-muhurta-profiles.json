@@ -952,7 +952,7 @@
         "verse": "1.2",
         "kind": "dipaka_weekday_pair",
         "input": "tithi15",
-        "semantic": "tithi_class_weekday_pair_dipaka_scaled",
+        "semantic": "tithi_class_sunrise_weekday_pair",
         "by_class": [
           5,
           3,
@@ -961,7 +961,7 @@
           4
         ],
         "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
-        "note": "Sunday zero; requires explicit opt-in scaled Dīpaka weekday geometry. Source pairing established; boundary interpretation provisional."
+        "note": "Sunday zero; requires explicit opt-in scaled Dīpaka weekday geometry. Source pairing established; boundary interpretation provisional. Shared legacy semantic ID describes the same class-weekday pairing; rule context identifies the distinct shifted weekday policy."
       },
       "marriage_rules": {
         "kind": "pending"
