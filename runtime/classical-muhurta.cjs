@@ -48,7 +48,7 @@ function natalNakshatra(c,o){const n=o.natalNakshatra;if(n==null)return null;if(
 function create(id){
  if(!Object.hasOwn(profiles,id))throw Error('unknown classical witness')
  const p=profiles[id],keys=Object.keys(p.fields)
- function fields(v){const a=v===undefined?keys.filter(k=>p.fields[k].kind!=='pending'):v==='all'?keys.slice():typeof v==='string'?[v]:Array.isArray(v)?Array.from(v):null
+ function fields(v){const a=v===undefined?keys.filter(k=>p.fields[k].kind!=='pending'&&!p.fields[k].opt_in):v==='all'?keys.slice():typeof v==='string'?[v]:Array.isArray(v)?Array.from(v):null
   if(!a||a.some(k=>!keys.includes(k))||new Set(a).size!==a.length)throw Error('unknown or repeated classical rule field')
   return a
  }
@@ -70,6 +70,7 @@ function create(id){
    if(d.kind==='martanda_visha_interval'){out.results[key]={...require('./martanda-intervals.cjs').visha(c,o,d),...meta};continue}
    if(d.kind==='martanda_lunation'){out.results[key]={...require('./martanda-intervals.cjs').lunation(c,o),...meta};continue}
    if(d.kind==='dipaka_boundary'){out.results[key]={...DV.resolve(c,o),...meta};continue}
+   if(d.kind==='dipaka_physical_window'){out.results[key]={...DV.window(c,o,key,d),...meta};continue}
    if(d.kind==='dipaka_weekday_slot'){
     const w=get('dipaka_vara')
     if(!w){out.results[key]=missing(meta,'explicit_dipaka_vara_geometry_required');continue}
@@ -102,7 +103,7 @@ function create(id){
     const signs=get('solar_rashi'),t=get(d.input)
     if(!signs||!t){out.results[key]=missing(meta,'compatible_solar_rashi_and_tithi_required');continue}
     const count=d.input==='tithi15'?15:d.input==='tithi30'?30:0
-    if(!count||!Array.isArray(d.by_sign)||d.by_sign.length!==12||d.by_sign.some(a=>!Array.isArray(a)||a.some(i=>!Number.isInteger(i)||i<0||i>=count)))throw Error('invalid rashi tithi profile')
+    if(!count||d.index_basis!=='zero_based_'+d.input+'_with_meṣa_first_solar_sign'||!Array.isArray(d.by_sign)||d.by_sign.length!==12||d.by_sign.some(a=>!Array.isArray(a)||a.some(i=>!Number.isInteger(i)||i<0||i>=count)))throw Error('invalid rashi tithi profile')
     // Cartesian product over marginal sets is a conservative enclosure.
     const vals=[...new Set(signs.flatMap(sign=>t.map(i=>Number(d.by_sign[sign].includes(i)))))]
     jobs.push({key,meta,admitted:vals,target:[1]});continue
