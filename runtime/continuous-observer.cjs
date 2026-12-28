@@ -113,11 +113,11 @@ function crossings(clock,start,end,threshold,o,counter){
  return good?{status:'determined',relation:'intersects',morning:candidates[0],afternoon:candidates[1],candidates,root_cover_complete:true}:{status:'underdetermined',relation:null,candidates,root_cover_complete:true,reason:'crossing_sequence_not_certified'}
 }
 function nativeSS(input){
- const o=validate({...input.config,model:'ss-continuous'}),g=input.config
+ const o=validate(input.config),g=input.config
  const clock=makeClock({...input,witness:g.witness,ayanaSign:g.ayanaSign}),t=q(input.day),p=clock.at(str(t))
  const lagna=ascendant({latitude:input.latitude,theta:p.theta.toFixed(12),obliquity:p.obliquity_deg,ayana:p.ayana_deg,angle_error_deg:o.ae.toFixed(15)})
  const source='SS continuous solar vector; native mean-solar rotation reconstruction',frame='native_ss_sayana'
- const base={status:'computed',mode:'continuous',source,frame,rotation_basis:'native_mean_solar_rotation_not_modern_ut1',lagna,instant:p,qualification:'Continuous spherical geometric reconstruction, conditional numerical bounds; not modern observed sky, UT1 or atmospheric prediction'}
+ const base={status:'computed',mode:'continuous',scope:o.scope,source,frame,rotation_basis:'native_mean_solar_rotation_not_modern_ut1',lagna,instant:p,qualification:'Continuous spherical geometric reconstruction, conditional numerical bounds; not modern observed sky, UT1 or atmospheric prediction'}
  if(o.scope==='lagna')return {...base,sunrise:unavailable('not_requested'),daylight:unavailable('not_requested'),shadow:unavailable('not_requested'),ruleInputs:{},rotations:[],evaluations:clock.cache.size}
  const local=add(add(clock.epoch,t),clock.offset),jdn=floor(add(local,Q(1,2))),noon=sub(sub(Q(jdn),clock.epoch),clock.offset)
  const lows=Array.from({length:4},(_,i)=>transit(clock,add(noon,Q(2*i-3,2)),'lower',o))
