@@ -122,6 +122,6 @@ function create(id){
   return out
  }
  // Catalog-only providers return explicit pending fields by default.
- return {fields:v=>fields(v===undefined&&keys.every(k=>p.fields[k].kind==='pending')?'all':v),evaluate:(c,o={},d)=>evaluate(c,{...o,fields:o.fields===undefined&&keys.every(k=>p.fields[k].kind==='pending')?'all':o.fields},d)}
+ return {fields:v=>fields(v===undefined&&keys.every(k=>['pending','metadata'].includes(p.fields[k].kind))?'all':v),evaluate:(c,o={},d)=>evaluate(c,{...o,fields:o.fields===undefined&&keys.every(k=>['pending','metadata'].includes(p.fields[k].kind))?'all':o.fields},d)}
 }
 module.exports={create,profiles,activity,halfTithis,monthlyTithis,weekday,planetNakshatras,sunNakshatras,dipakaWeekday}

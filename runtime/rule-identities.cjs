@@ -75,7 +75,7 @@ function records(c,o,p,snapshot){
  }else if(Object.hasOwn(M.profiles,p.provider)){
   for(const [k,d] of Object.entries(M.profiles[p.provider].fields)){
    if(!r[k]||!d.semantic)continue
-   const deps=d.kind==='dipaka_weekday_pair'?['tithi_class','dipaka_vara']:d.kind==='dipaka_weekday_tithi'?['tithi15','dipaka_vara']:d.kind==='solar_relative'?['sun_nakshatra','nakshatra']:d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='triple'?['vara','tithi30','nakshatra']:d.kind==='nature_match'?['nakshatra','activity_nature']:d.activity?[d.input,'activity_id']:[d.input]
+   const deps=d.kind==='dipaka_weekday_pair'?['tithi_class','dipaka_vara']:d.kind==='dipaka_weekday_tithi'?['tithi15','dipaka_vara']:d.kind==='solar_relative'?['sun_nakshatra','nakshatra',...(d.activity?['activity_id']:[])]:d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='triple'?['vara','tithi30','nakshatra']:d.kind==='nature_match'?['nakshatra','activity_nature']:d.activity?[d.input,'activity_id']:[d.input]
    emit(k,d.semantic,deps,r[k])
   }
  }
