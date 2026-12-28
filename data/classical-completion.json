@@ -48,7 +48,7 @@
       "expected": null,
       "reviewed": null,
       "status": "blocked_transcription",
-      "note": "Sarma p.61 reports 43, p.154 reports 44 and proposes a restoration in a commentary verse-count chronogram. Catalogue witnesses retained separately; exact denominator pending. NCC dates composition 1531 CE. No Puruṣottama rule imported.",
+      "note": "Sarma p.61 reports 43, p.154 reports 44 and proposes a restoration in a commentary verse-count chronogram. Catalogue witnesses retained separately; exact denominator pending. NCC dates composition 1531 CE. No Puruṣottama rule imported. Sarma pp.61–62 reports the commentary incipit chronogram as Kali day 1691994 and assigns composition to 1531 CE. A research-only fixed-reading Kaṭapayādi check now reproduces this number; proposed vagha = 44 remains editorial, not a resolved denominator. No electional or calendar rules activated.",
       "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf",
       "expected_candidates": [
         43,
@@ -60,7 +60,7 @@
       "expected": 60,
       "reviewed": null,
       "status": "blocked_sanskrit_access",
-      "note": "Lālamaṇi source catalog and chapter summaries available; page-level Sanskrit not retrieved. First ten pages advertised as free, subsequent pages require sign-in. Machine translation not authoritative. Peterson 1892 extract 544 (p.208) identifies independent Lālamaṇi and chapter 13 Miśrākhya. Alwar colophon date not equated with original composition. Jammu trade chapter preview only in translation; no primary-rule activation.",
+      "note": "Lālamaṇi source catalog and chapter summaries available; page-level Sanskrit not retrieved. First ten pages advertised as free, subsequent pages require sign-in. Machine translation not authoritative. Peterson 1892 extract 544 (p.208) identifies independent Lālamaṇi and chapter 13 Miśrākhya. Alwar colophon date not equated with original composition. Jammu trade chapter preview only in translation; no primary-rule activation. Source Library trade preview gives candidate six-star and four-sign subsets in translation; Sanskrit page retrieval failed, so these are metadata only. Additional acquisition leads: RORI Jodhpur 32345, Kota catalogue entry vicinity 4413, NCC Allahabad IV.3741; verify manuscript IDs before merging.",
       "source": "https://sourcelibrary.org/book/muhurta-darpanam-lalmani-lalmani"
     }
   }

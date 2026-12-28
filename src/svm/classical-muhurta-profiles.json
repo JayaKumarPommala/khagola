@@ -1425,7 +1425,8 @@
           "divisor": 1875,
           "cycle": 60
         },
-        "note": "Explicit current Śaka year supplied by caller. Historical calendar reference corroborates quotient addition. Return raw remainder and explicitly normalized one-based ordinal, not an inferred date or regional calendar. Manuscript/printed collation pending."
+        "note": "Explicit current Śaka year supplied by caller. Historical calendar reference corroborates quotient addition. Return raw remainder and explicitly normalized one-based ordinal, not an inferred date or regional calendar. Manuscript/printed collation pending.",
+        "research_only": true
       }
     }
   },
@@ -1594,14 +1595,16 @@
             "tāna"
           ]
         },
-        "note": "Conservative normalized IAST lemma subset of the directly quoted numerical vocabulary, not Kane's expanded synonym list. Zero synonyms, disputed readings, earth-word variant and ambiguous compounds not assigned. Values 10–49 are whole number labels, not single decimal digits."
+        "note": "Conservative normalized IAST lemma subset of the directly quoted numerical vocabulary, not Kane's expanded synonym list. Zero synonyms, disputed readings, earth-word variant and ambiguous compounds not assigned. Values 10–49 are whole number labels, not single decimal digits.",
+        "research_only": true
       },
       "word_digit_sequence": {
         "verse": "1.17, quoted by Kane, pp.701–703; 1.18–25 numeral list",
         "kind": "mala_digit_sequence",
         "source": "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/indo-aryan/india/pramANa-studies/polity/polity_kane-1930/85/",
         "source_tier": "secondary_quote_provisional",
-        "note": "Right-to-left positional order for explicitly segmented single-digit terms only; numeric literal 0–9 accepted as caller-declared digits, not attributed as lexical mappings. No automatic segmentation, synonym expansion, or multi-digit packing."
+        "note": "Right-to-left positional order for explicitly segmented single-digit terms only; numeric literal 0–9 accepted as caller-declared digits, not attributed as lexical mappings. No automatic segmentation, synonym expansion, or multi-digit packing.",
+        "research_only": true
       },
       "word_numeral_textual_uncertainties": {
         "verse": "1.21, 1.26 (secondary quoted readings)",
@@ -1741,7 +1744,9 @@
       "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf",
       "https://vmlt.in/ncc/39?page=129",
       "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=76",
-      "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=169"
+      "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=169",
+      "https://historyofmaths.in/explainers/katapayadi/",
+      "https://www.numdam.org/item/10.24033/rhm.167.pdf#page=5"
     ],
     "fields": {
       "calendar_rules": {
@@ -1765,6 +1770,42 @@
           "P. 913, P. 215 to 22-A; C I MSS 12576, L.865, L.1103-A, L.5352-C, Azhvancheri List 81"
         ],
         "note": "No single denominator selected and no numerical rule imported from Puruṣottama."
+      },
+      "commentary_chronogram": {
+        "kind": "padavi_commentary_chronogram",
+        "verse": "Anonymous commentary C I, introductory verse 1, quoted in Sarma 1972 pp.61–62,154",
+        "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=76",
+        "source_tier": "secondary_quote_provisional",
+        "research_only": true,
+        "notation_reference": "https://historyofmaths.in/explainers/katapayadi/",
+        "readings": {
+          "composition": {
+            "phrase": "vṛddhiṃ dheyād dhitāya",
+            "selected_consonants": [
+              "v",
+              "dh",
+              "dh",
+              "y",
+              "dh",
+              "t",
+              "y"
+            ],
+            "expected": "1691994",
+            "reading_status": "reported_reading",
+            "meaning": "Kali-day number reported by Sarma; date 1531 CE is his attribution, not an independently converted engine date."
+          },
+          "proposed_count": {
+            "phrase": "vagha",
+            "selected_consonants": [
+              "v",
+              "gh"
+            ],
+            "expected": "44",
+            "reading_status": "editorial_restoration_proposal",
+            "meaning": "Sarma's proposed restoration for missing syllables in the commentary; not an attested original verse count."
+          }
+        },
+        "note": "Apply independently attested standard Kaṭapayādi notation only to the supplied fixed witness readings. Final vowel-bearing consonants segmented explicitly; no full Sanskrit parser, no era conversion, and no native electional rule. The reported 43/44 conflict remains unresolved."
       }
     }
   },
@@ -1778,7 +1819,11 @@
       "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/india/pramANa-studies/polity/polity_kane-1930/18/",
       "https://sourcelibrary.org/book/muhurta-darpanam-lalmani-lalmani",
       "https://www.scribd.com/document/767861965/Catalogue-of-the-Sanskrit-Manuscripts-In",
-      "https://books.google.com/books/about/Catalogue_of_the_Sanskrit_Manuscripts_in.html?id=AVGDs12nfDkC"
+      "https://books.google.com/books/about/Catalogue_of_the_Sanskrit_Manuscripts_in.html?id=AVGDs12nfDkC",
+      "https://sourcelibrary.org/book/muhurta-darpanam-lalmani-lalmani/chapter/10-chapter-on-auspicious-timing-for-trade-and-commerce?lang=nl",
+      "https://jainqq.org/booktext/Catalogue_Of_Sanskrit_And_Prakrit_Manuscripts_Part_15_Romanized/018088",
+      "https://jainqq.org/explore/018094/547",
+      "https://vmlt.in/ncc/26?page=101"
     ],
     "fields": {
       "text_identity": {
@@ -1817,6 +1862,29 @@
           "Colophon transcription saṃvat 1912"
         ],
         "note": "Independent Alwar witness; do not treat its colophon date as composition date or merge its chapter numbering with the Jammu manuscript."
+      },
+      "trade_preview_candidates": {
+        "kind": "metadata",
+        "verse": "Jammu witness scan 54, trade chapter opening; modern translation preview only",
+        "source": "https://sourcelibrary.org/book/muhurta-darpanam-lalmani-lalmani/chapter/10-chapter-on-auspicious-timing-for-trade-and-commerce?lang=nl",
+        "source_tier": "translation_preview_unverified",
+        "value": [
+          "Candidate lunar-star subset: Jyeṣṭhā, Viśākhā, Svātī, Punarvasu, Puṣya, Śravaṇa",
+          "Candidate solar signs: Vṛṣabha, Siṃha, Tulā, Mithuna",
+          "Other conditions mention tithi group and planetary ascendance; exact Sanskrit, input definitions and conjunction logic not established"
+        ],
+        "note": "Extraction queue only; not a source-confirmed rule or an executable predicate. Sanskrit scan and independent collation required."
+      },
+      "additional_manuscript_leads": {
+        "kind": "metadata",
+        "verse": "RORI Jodhpur catalogue part XV entry 1735; Kota catalogue part XXV entry 4413 vicinity; NCC XXVI p.240",
+        "source": "https://jainqq.org/booktext/Catalogue_Of_Sanskrit_And_Prakrit_Manuscripts_Part_15_Romanized/018088",
+        "value": [
+          "Jodhpur collection 32345 (Lālamaṇi), catalogue entry 1735",
+          "Kota catalogue lists Muhūrtadarpaṇa by Lālamaṇi son of Jagatrāma; exact shelf identifier needs page collation",
+          "NCC lists additional Allahabad descriptive catalogue IV.3741"
+        ],
+        "note": "Acquisition leads, not verse evidence. Keep catalogues and manuscript witnesses independent."
       }
     }
   }

@@ -60,7 +60,7 @@ function select(request){
   const input=rawInput??{}
   object(input,'ruleInputs')
   if(multi){
-   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise','applicabilityPolicy']:id==='muhurta-dipaka'?['dipakaVara','natalNakshatra']:id==='muhurta-martanda'?['martandaNakshatraInterval','martandaLunation','martandaHouse','natalNakshatra']:id==='muhurta-kalpadruma'?['kalpadrumaYear']:id==='muhurta-mala'?['malaNumerals']:[]
+   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise','applicabilityPolicy']:id==='muhurta-dipaka'?['dipakaVara','natalNakshatra']:id==='muhurta-martanda'?['martandaNakshatraInterval','martandaLunation','martandaHouse','natalNakshatra']:id==='muhurta-kalpadruma'?['kalpadrumaYear']:id==='muhurta-mala'?['malaNumerals']:id==='muhurta-padavi-subrahmanya'?['padaviChronogram']:[]
    if(Object.keys(input).some(k=>!allowed.includes(k)))throw Error('ruleInputs contains unsupported provider option')
   }
   if(shared.observerGeometry&&['sunrise','daylight','shadowEvents','geometry'].some(k=>input[k]!=null))throw Error('automatic geometry conflicts with supplied rule geometry')
