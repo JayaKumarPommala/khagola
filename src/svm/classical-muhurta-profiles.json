@@ -1,0 +1,296 @@
+{
+  "muhurta-martanda": {
+    "author": "Nārāyaṇa Daivajña",
+    "edition": "VedicPupil Sanskrit digital transcription, chapters 1–2; printed collation pending",
+    "source_tier": "digital_transcription_provisional",
+    "sources": [
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-2"
+    ],
+    "fields": {
+      "nakshatra_nature": {
+        "verse": "2.2–3",
+        "kind": "category",
+        "input": "nakshatra",
+        "semantic": "nakshatra_nature_27_projection",
+        "groups": {
+          "fixed": [
+            3,
+            11,
+            20,
+            25
+          ],
+          "fierce": [
+            1,
+            9,
+            10,
+            19,
+            24
+          ],
+          "moving": [
+            6,
+            14,
+            21,
+            22,
+            23
+          ],
+          "quick": [
+            0,
+            7,
+            12
+          ],
+          "soft": [
+            4,
+            13,
+            16,
+            26
+          ],
+          "mixed": [
+            2,
+            15
+          ],
+          "sharp": [
+            5,
+            8,
+            17,
+            18
+          ]
+        },
+        "note": "Abhijit is quick in the source's 28-star list; this field projects only the 27 equal sectors. No Abhijit angular interval inferred."
+      },
+      "weekday_nature": {
+        "verse": "2.3",
+        "kind": "category",
+        "input": "vara",
+        "semantic": "weekday_nature",
+        "groups": {
+          "fixed": [
+            0
+          ],
+          "moving": [
+            1
+          ],
+          "fierce": [
+            2
+          ],
+          "mixed": [
+            3
+          ],
+          "quick": [
+            4
+          ],
+          "soft": [
+            5
+          ],
+          "sharp": [
+            6
+          ]
+        }
+      },
+      "vishti_avoidance": {
+        "verse": "1.2",
+        "kind": "mask",
+        "input": "half_tithi",
+        "semantic": "vishti_raw_avoidance",
+        "matches": [
+          7,
+          14,
+          21,
+          28,
+          35,
+          42,
+          49,
+          56
+        ],
+        "note": "Conventional movable karaṇa sequence is an explicit angular reconstruction, not supplied in 1.2 itself."
+      },
+      "activity_nakshatra_match": {
+        "verse": "2.2–3",
+        "kind": "nature_match",
+        "input": "nakshatra",
+        "semantic": "activity_nature_nakshatra_match",
+        "note": "Matches caller-declared traditional work nature only; not complete activity suitability."
+      },
+      "cancellation_rules": {
+        "kind": "pending"
+      },
+      "solar_relative_avoidance": {
+        "kind": "pending"
+      },
+      "yoga_initial_ghati": {
+        "kind": "pending"
+      },
+      "day_night_muhurta": {
+        "kind": "pending"
+      }
+    }
+  },
+  "muhurta-dipaka": {
+    "author": "Mahādeva Bhaṭṭa",
+    "edition": "Pramāṇa partial transcription of Muhūrtadīpaka with Mohanabodhinī; print collation pending",
+    "source_tier": "digital_transcription_provisional",
+    "sources": [
+      "https://indike.org/pramana/in.astro.muhurta.nibandha.laghu.muhurtadipaka-mahadeva"
+    ],
+    "fields": {
+      "coronation_rikta_exclusion": {
+        "verse": "2.30",
+        "kind": "mask",
+        "input": "tithi15",
+        "semantic": "coronation_rikta_raw_exclusion",
+        "matches": [
+          3,
+          8,
+          13
+        ],
+        "activity": "coronation",
+        "note": "Only Riktā exclusion; not the complete coronation rule."
+      },
+      "solar_dagdha": {
+        "kind": "pending"
+      },
+      "siddha_tithi": {
+        "kind": "pending"
+      },
+      "marriage_rules": {
+        "kind": "pending"
+      },
+      "study_rules": {
+        "kind": "pending"
+      }
+    }
+  },
+  "vidyamadhaviya": {
+    "author": "Vidyāmādhava; commentary by Viṣṇubhaṭṭa",
+    "edition": "Pramāṇa partial digital transcription of Shama Sastry edition; print collation pending",
+    "source_tier": "digital_transcription_provisional",
+    "sources": [
+      "https://indike.org/pramana/in.astro.muhurta.nibandha.pracina.vidyamadhaviya"
+    ],
+    "fields": {
+      "visa_triple": {
+        "verse": "2.21",
+        "kind": "triple",
+        "input": "vara_tithi_nakshatra",
+        "semantic": "visa_weekday_tithi_nakshatra",
+        "weekdays": [
+          [
+            4,
+            2
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            7,
+            26
+          ]
+        ],
+        "note": "Tuesday rākā means full moon (monthly tithi 15), not new moon; other tithis are within-pakṣa ordinals."
+      },
+      "yoga_families": {
+        "verse": "2.15 passage following Viṣṭi discussion",
+        "kind": "metadata",
+        "value": [
+          "nitya",
+          "vara_tithi",
+          "vara_nakshatra",
+          "vara_nakshatra_tithi",
+          "nakshatra_tithi",
+          "rashi_tithi"
+        ],
+        "note": "Six named families in digitized text; tārā interpreted as star in these compounds; attribution of adjacent commentary requires printed collation."
+      },
+      "cancellation_rules": {
+        "kind": "pending"
+      },
+      "pancaka": {
+        "kind": "pending"
+      }
+    }
+  },
+  "muhurta-kalpadruma": {
+    "author": "Viṭṭhalanātha (Viṭṭhala Dīkṣita)",
+    "edition": "1935 Nirṇaya Sāgara print, catalogued partial transcription",
+    "source_tier": "catalog_only",
+    "sources": [
+      "https://indike.org/pramana/in.astro.muhurta.nibandha.madhya.pascima.muhurtakalpadruma"
+    ],
+    "fields": {
+      "calendar_rules": {
+        "kind": "pending"
+      },
+      "activity_rules": {
+        "kind": "pending"
+      },
+      "cancellation_rules": {
+        "kind": "pending"
+      }
+    }
+  },
+  "muhurta-mala": {
+    "author": "Raghunātha",
+    "edition": "MS_00000322, Asiatic Society of Mumbai, 40 folios",
+    "source_tier": "catalog_only",
+    "sources": [
+      "https://granthsanjeevani.com/jspui/handle/123456789/16456"
+    ],
+    "fields": {
+      "activity_rules": {
+        "kind": "pending"
+      },
+      "calendar_rules": {
+        "kind": "pending"
+      }
+    }
+  },
+  "muhurta-padavi-purushottama": {
+    "author": "Puruṣottama of Māttūr",
+    "edition": "36-verse work; 1952 edition catalogued by K. V. Sarma",
+    "source_tier": "catalog_only",
+    "sources": [
+      "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf"
+    ],
+    "fields": {
+      "calendar_rules": {
+        "kind": "pending"
+      },
+      "activity_rules": {
+        "kind": "pending"
+      }
+    }
+  },
+  "muhurta-padavi-subrahmanya": {
+    "author": "Subrahmaṇya of Māttūr",
+    "edition": "Separate work identified in K. V. Sarma bibliography; witness collation pending",
+    "source_tier": "catalog_only",
+    "sources": [
+      "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf"
+    ],
+    "fields": {
+      "calendar_rules": {
+        "kind": "pending"
+      },
+      "activity_rules": {
+        "kind": "pending"
+      }
+    }
+  }
+}
