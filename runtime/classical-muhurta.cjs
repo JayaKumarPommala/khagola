@@ -5,6 +5,9 @@ const profiles=freeze(require('../src/svm/classical-muhurta-profiles.json'))
 const C=require('./rule-certainty.cjs'),G=require('./rule-geometry.cjs'),F=require('./rational.cjs')
 const {model,run}=require('../compiler/svm.cjs')
 const {Q,cmp,floor,div}=F
+const DV=require('./dipaka-vara.cjs')
+function sunNakshatras(c){if(!C.compatibleFrame(c)||c.longitudes?.sun==null)return null;const a=G.q(c.longitudes.sun);if(cmp(a,Q(0))<0||cmp(a,Q(360))>=0)throw Error('solar longitude outside full turn');return C.sectors(c.longitudes.sun,'40/3',c.angular_error_deg?.sun??'0').indices}
+function dipakaWeekday(c,o){const v=DV.resolve(c,o);return v.status==='determined'?[v.index]:null}
 let program
 const NATURES=['fixed','fierce','moving','quick','soft','mixed','sharp']
 function activity(a){
@@ -51,7 +54,7 @@ function create(id){
  function evaluate(c={},o={},diag){
   const selected=fields(o.fields),act=activity(o.activity??c.activity),out={provider:id,version:'0.1',author:p.author,edition:p.edition,source_tier:p.source_tier,sources:p.sources.slice(),results:{},astronomical_provider:c.astronomical_provider??'caller_supplied',frame:c.frame??null}
   const jobs=[],memo={}
-  function get(k){if(!Object.hasOwn(memo,k))memo[k]=k==='solar_rashi'?C.solarRashis(c):k==='nakshatra'?C.nakshatras(c):k==='jupiter_nakshatra'?planetNakshatras(c,'jupiter'):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c);return memo[k]}
+  function get(k){if(!Object.hasOwn(memo,k))memo[k]=k==='solar_rashi'?C.solarRashis(c):k==='sun_nakshatra'?sunNakshatras(c):k==='dipaka_vara'?dipakaWeekday(c,o):k==='nakshatra'?C.nakshatras(c):k==='jupiter_nakshatra'?planetNakshatras(c,'jupiter'):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c);return memo[k]}
   const rawMeta={effective_match:null,effective_status:'unavailable',qualification:'Raw traditional rule only; cancellation and full activity suitability not evaluated'}
   const missing=(meta,reason)=>({status:'unavailable',reason,...meta})
   for(const key of selected){
@@ -59,6 +62,24 @@ function create(id){
    if(d.kind==='pending'){out.results[key]=missing(meta,'edition_collation_pending');continue}
    if(d.kind==='metadata'){out.results[key]={status:'determined',value:d.value.slice(),...meta};continue}
    if(d.activity&&act?.id!==d.activity){out.results[key]=missing(meta,act?'activity_not_applicable':'activity_required');continue}
+   if(d.kind==='dipaka_boundary'){out.results[key]={...DV.resolve(c,o),...meta};continue}
+   if(d.kind==='dipaka_weekday_slot'){
+    const w=get('dipaka_vara')
+    if(!w){out.results[key]=missing(meta,'explicit_dipaka_vara_geometry_required');continue}
+    out.results[key]={status:'determined',value:d.table[w[0]],slot_basis:'one_based_physical_partition_ordinal_only',...meta};continue
+   }
+   if(d.kind==='dipaka_weekday_pair'||d.kind==='dipaka_weekday_tithi'){
+    const w=get('dipaka_vara'),t=get('tithi15')
+    if(!w||!t){out.results[key]=missing(meta,'dipaka_weekday_and_tithi_required');continue}
+    const vals=[...new Set(t.map(i=>Number(d.kind==='dipaka_weekday_pair'?d.by_class[i%5]===w[0]:d.by_weekday[w[0]]===i)))]
+    jobs.push({key,meta,admitted:vals,target:[1]});continue
+   }
+   if(d.kind==='solar_relative'){
+    const a=get('sun_nakshatra'),b=get('nakshatra')
+    if(!a||!b){out.results[key]=missing(meta,'compatible_solar_and_lunar_nakshatra_required');continue}
+    const indices=distinct(a.flatMap(i=>b.map(j=>(j-i+27)%27)))
+    jobs.push({key,meta,admitted:indices,target:d.matches});continue
+   }
    if(d.kind==='rashi_tithi'){
     const signs=get('solar_rashi'),t=get(d.input)
     if(!signs||!t){out.results[key]=missing(meta,'compatible_solar_rashi_and_tithi_required');continue}
@@ -86,12 +107,12 @@ function create(id){
    if(d.kind==='mask'){jobs.push({key,meta,admitted:a,target:d.matches});continue}
    throw Error('unknown classical operator')
   }
-  if(jobs.length){
-   const args=[jobs.length,...jobs.flatMap(j=>[mask(j.admitted).toString(),mask(j.target).toString()])]
+  for(let offset=0;offset<jobs.length;offset+=15){
+   const batch=jobs.slice(offset,offset+15),args=[batch.length,...batch.flatMap(j=>[mask(j.admitted).toString(),mask(j.target).toString()])]
    const r=run(program??=model('rule-membership'),args,diag?{diagnostics:true}:undefined)
    if(diag)diag.vm('rule-membership',r)
    if(r.status)throw Object.assign(Error(r.error),{status:r.status})
-   jobs.forEach((j,i)=>{const code=Number(r.output[i]);if(![0,1,2].includes(code))throw Error('invalid membership result');out.results[j.key]={...value(code),...rawMeta,...j.meta}})
+   batch.forEach((j,i)=>{const code=Number(r.output[i]);if(![0,1,2].includes(code))throw Error('invalid membership result');out.results[j.key]={...value(code),...rawMeta,...j.meta}})
   }
   out.results=Object.fromEntries(selected.map(k=>[k,out.results[k]]))
   if(diag&&selected.length)diag.event('rules',{provider:id,field_count:selected.length,determined:Object.values(out.results).filter(r=>r.status==='determined').length,unavailable:Object.values(out.results).filter(r=>r.status==='unavailable').length,underdetermined:Object.values(out.results).filter(r=>r.status==='underdetermined').length})
@@ -100,4 +121,4 @@ function create(id){
  // Catalog-only providers return explicit pending fields by default.
  return {fields:v=>fields(v===undefined&&keys.every(k=>p.fields[k].kind==='pending')?'all':v),evaluate:(c,o={},d)=>evaluate(c,{...o,fields:o.fields===undefined&&keys.every(k=>p.fields[k].kind==='pending')?'all':o.fields},d)}
 }
-module.exports={create,profiles,activity,halfTithis,monthlyTithis,weekday,planetNakshatras}
+module.exports={create,profiles,activity,halfTithis,monthlyTithis,weekday,planetNakshatras,sunNakshatras,dipakaWeekday}

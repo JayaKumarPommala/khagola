@@ -58,7 +58,20 @@ for(let h=0;h<60;h++){
  eq(r.raw_match,[0,7,13,14].includes(Math.floor(h/2)%15))
 }
 eq(mart.evaluate({...ctx(0,0,0),activity:{id:'study'}},{fields:'vedic_study_core_tithi'}).results.vedic_study_core_tithi.reason,'activity_not_applicable')
-const dnew=dip.evaluate(ctx(0,0,0),{fields:['siddha_tithi','vara_pravritti','varavela','kulika_day','kulika_night']});eq(Object.values(dnew.results).every(x=>x.reason==='edition_collation_pending'),true)
+const dnew=dip.evaluate(ctx(0,0,0),{fields:['siddha_tithi','vara_pravritti','varavela','kulika_day','kulika_night']});eq(Object.values(dnew.results).every(x=>x.status==='unavailable'),true)
+const DV=require('../runtime/dipaka-vara.cjs')
+const dc=(w)=>({policy:DV.POLICY,axis:'model_day',source:'synthetic fixture',cycles:[{sunrise:'-1',sunset:'-1/2',next_sunrise:'0',weekday:(w+6)%7},{sunrise:'0',sunset:'1/2',next_sunrise:'1',weekday:w},{sunrise:'1',sunset:'3/2',next_sunrise:'2',weekday:(w+1)%7}]})
+for(let w=0;w<7;w++)for(let t=0;t<30;t++){
+ const o={dipakaVara:dc(w),fields:['siddha_tithi','krakaca_tithi','varavela','kulika_day','kulika_night']},z=dip.evaluate(ctx(w,2*t,0),o).results
+ eq(z.siddha_tithi.raw_match,[5,3,2,6,4][t%5]===w);eq(z.krakaca_tithi.raw_match,t%15===11-w);eq(z.varavela.value,[4,7,2,5,8,3,6][w]);eq(z.kulika_day.value,14-2*w);eq(z.kulika_night.value,13-2*w)
+}
+const near={...ctx(0,0,0),day:'143/144'};eq(DV.resolve(near,{dipakaVara:dc(0)}).index,1);eq(DV.resolve({...near,day:'79/80'},{dipakaVara:dc(0)}).index,1)
+const nonuniform={policy:DV.POLICY,axis:'model_day',source:'synthetic fixture',cycles:[{sunrise:'-1',sunset:'-1/2',next_sunrise:'0',weekday:6},{sunrise:'0',sunset:'11/24',next_sunrise:'25/24',weekday:0}]};eq(DV.resolve({day:'1/2',day_axis:'model_day'},{dipakaVara:nonuniform}).closing_offset_days,'-17/384')
+fail(()=>DV.resolve(near,{dipakaVara:{...dc(0),axis:'julian_date_ut'}}))
+for(let i=0;i<27;i++)for(let j=0;j<27;j++){
+ const c={frame,longitudes:{sun:str(Q(40*i+1,3)),moon:str(Q(40*j+1,3))}};eq(mart.evaluate(c,{fields:'solar_relative_avoidance'}).results.solar_relative_avoidance.raw_match,[4,6,7,9,13,14,17,18,20,21,22,23,24].includes((j-i+27)%27))
+}
+const ds=R.select({rules:['muhurta-dipaka'],ruleFields:{'muhurta-dipaka':['siddha_tithi','varavela']},ruleInputs:{'muhurta-dipaka':{dipakaVara:dc(0)}},ruleContext:{ruleIdentities:true}});const dr=R.evaluateContext(ctx(0,0,0),ds);eq(dr.rulesByProvider['muhurta-dipaka'].results.varavela.value,4);eq(dr.ruleIdentitiesByProvider['muhurta-dipaka'].siddha_tithi.dependencies,['tithi_class','dipaka_vara'])
 const ids=['atharvana','muhurta-cintamani','muhurta-martanda','muhurta-dipaka','vidyamadhaviya','muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya','muhurta-darpana']
 const selector=R.select({rules:ids,ruleFields:{atharvana:['tithi','karana'],'muhurta-cintamani':['siddha_tithi','visa'],'muhurta-martanda':'all'},ruleContext:{ruleIdentities:true,activity:{id:'coronation',nature:'sharp'},coordinate_origin:'geocentric',calendar_policy:'explicit_test'}})
 const run=c=>R.evaluateContext(c,selector)
