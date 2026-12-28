@@ -21,6 +21,7 @@ function records(c,o,p,snapshot){
    case 'tithi15':a=C.tithis(c);break
    case 'tithi_class':a=distinct(get('tithi15')?.map(i=>i%5));break
    case 'vara':a=M.weekday(c,o);break
+   case 'solar_rashi':a=C.solarRashis(c);break
    case 'nakshatra':a=C.nakshatras(c);break
    case 'jupiter_nakshatra':a=M.planetNakshatras(c,'jupiter');break
    case 'natal_nakshatra':a=o.natalNakshatra&&o.natalNakshatra.frame===c.frame?[o.natalNakshatra.index]:null;break
@@ -38,6 +39,7 @@ function records(c,o,p,snapshot){
   const ctx={schema:'khagola.rule-context/2',semantic_id:semantic,
    ...(needsStar?{frame:c.frame??null,coordinate_origin:c.coordinate_origin??'unspecified',nakshatra_basis:'27_equal_sectors'}:{}),
    ...(needsVara?{weekday_policy:'enclosing_sunrise_sunday_zero',max_span_days:'2',calendar_policy:c.calendar_policy??'unspecified'}:{})}
+  if(deps.includes('solar_rashi')){ctx.frame=c.frame??null;ctx.coordinate_origin=c.coordinate_origin??'unspecified';ctx.solar_rashi_basis='12_equal_sidereal_sectors_half_open'}
   if(deps.some(k=>k.startsWith('tithi')||k==='half_tithi')){ctx.phase_basis='monthly_elongation_half_open';ctx.coordinate_origin=c.coordinate_origin??'unspecified'}
   const input_key=hash({schema:'khagola.rule-input/1',semantic_id:semantic,inputs:relevant})
   const complete=Object.values(relevant).every(x=>x!==null)
@@ -70,7 +72,7 @@ function records(c,o,p,snapshot){
  }else if(Object.hasOwn(M.profiles,p.provider)){
   for(const [k,d] of Object.entries(M.profiles[p.provider].fields)){
    if(!r[k]||!d.semantic)continue
-   const deps=d.kind==='triple'?['vara','tithi30','nakshatra']:d.kind==='nature_match'?['nakshatra','activity_nature']:d.activity?[d.input,'activity_id']:[d.input]
+   const deps=d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='triple'?['vara','tithi30','nakshatra']:d.kind==='nature_match'?['nakshatra','activity_nature']:d.activity?[d.input,'activity_id']:[d.input]
    emit(k,d.semantic,deps,r[k])
   }
  }
