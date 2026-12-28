@@ -39,16 +39,16 @@
       "unit": "verse",
       "expected": 36,
       "reviewed": null,
-      "status": "blocked_transcription",
-      "note": "Identify exact 36-verse witness before extraction. 1952 Malayalam-script edition with C. K. Vasudeva Sharma commentary located at https://artifacts.keraladigitalarchive.org/public/1952-muhurthapadavi/1952-muhurthapadavi.pdf; exact attribution to this 36-verse witness not yet verified. Do not import its rules into either provider.",
-      "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf"
+      "status": "partial_secondary_quote",
+      "note": "Sarma (1972), p.153 identifies 1952 C. K. Vasudeva Sharma edition as Puruṣottama's 36-verse text (IO 8070; verse 2 incipit). Archive metadata confirms edition; full PDF not accessible to extraction in this pass. Tagare Nārada Purāṇa 56.30 n.4 quotes matching incipit as verse 1 of 1955 Kunnamkulam ed., Māthūr Nampūtiri; cross-edition attribution is provisional. Four lunar raw predicates and editor's 21-factor unpacking implemented; no count of fully audited original verses asserted.",
+      "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=168"
     },
     "muhurta-padavi-subrahmanya": {
       "unit": "verse",
       "expected": 43,
       "reviewed": null,
       "status": "blocked_transcription",
-      "note": "Keep 43-verse witness independent. Same 1952 edition acquisition lead; no verified author match to the 43-verse witness.",
+      "note": "Independent 43-verse work; NCC Vol. XXXIX identifies Subrahmaṇya of Māttūr and 1531 CE composition, GD 913/215-22A. 1952 edition belongs to Puruṣottama per Sarma p.153. Do not import his rules. Full verse material unavailable.",
       "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf"
     },
     "muhurta-darpana": {
