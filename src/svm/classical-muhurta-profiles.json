@@ -1298,6 +1298,60 @@
         "activity": "horse_rite",
         "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
         "note": "Commentary chooses solar star as inclusive start, while recording an alternative horse-name star origin. Only solar-origin labels implemented; no prediction or alternate origin inferred."
+      },
+      "varavela_active": {
+        "verse": "1.7",
+        "kind": "dipaka_physical_window",
+        "input": "dipaka_vara",
+        "semantic": "dipaka_varavela_physical_window_raw",
+        "table": [
+          4,
+          7,
+          2,
+          5,
+          8,
+          3,
+          6
+        ],
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Verse 1.7 ordinal; explicit reconstruction partitions physical daylight into 8 (Vāravelā) or 15 (Kulika) equal pieces, night into 15 for night Kulika; intersect with shifted weekday ownership. Night partition and intersection conventions are declared interpretations, not independently printed-collated. Raw time membership only.",
+        "opt_in": true
+      },
+      "kulika_day_active": {
+        "verse": "1.7",
+        "kind": "dipaka_physical_window",
+        "input": "dipaka_vara",
+        "semantic": "dipaka_kulika_day_physical_window_raw",
+        "table": [
+          14,
+          12,
+          10,
+          8,
+          6,
+          4,
+          2
+        ],
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Verse 1.7 ordinal; explicit reconstruction partitions physical daylight into 8 (Vāravelā) or 15 (Kulika) equal pieces, night into 15 for night Kulika; intersect with shifted weekday ownership. Night partition and intersection conventions are declared interpretations, not independently printed-collated. Raw time membership only.",
+        "opt_in": true
+      },
+      "kulika_night_active": {
+        "verse": "1.7",
+        "kind": "dipaka_physical_window",
+        "input": "dipaka_vara",
+        "semantic": "dipaka_kulika_night_physical_window_raw",
+        "table": [
+          13,
+          11,
+          9,
+          7,
+          5,
+          3,
+          1
+        ],
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "note": "Verse 1.7 ordinal; explicit reconstruction partitions physical daylight into 8 (Vāravelā) or 15 (Kulika) equal pieces, night into 15 for night Kulika; intersect with shifted weekday ownership. Night partition and intersection conventions are declared interpretations, not independently printed-collated. Raw time membership only.",
+        "opt_in": true
       }
     }
   },
