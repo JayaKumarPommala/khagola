@@ -21,9 +21,10 @@ function records(c,o,p,snapshot){
    case 'tithi_class':a=distinct(get('tithi15')?.map(i=>i%5));break
    case 'vara':a=M.weekday(c,o);break
    case 'nakshatra':a=C.nakshatras(c);break
+   case 'jupiter_nakshatra':a=M.planetNakshatras(c,'jupiter');break
    case 'natal_nakshatra':a=o.natalNakshatra&&o.natalNakshatra.frame===c.frame?[o.natalNakshatra.index]:null;break
-   case 'activity_id':a=c.activity?.id??null;break
-   case 'activity_nature':a=c.activity?.nature??null;break
+   case 'activity_id':a=(o.activity??c.activity)?.id??null;break
+   case 'activity_nature':a=(o.activity??c.activity)?.nature??null;break
    case 'yoga_index':a=r.nitya_yoga?.possible_indices??null;break
    default:throw Error('unknown rule identity dimension')
   }
@@ -32,11 +33,11 @@ function records(c,o,p,snapshot){
  function emit(field,semantic,deps,result,status=result.status,value=result.raw_match??result.value??result.name??result.index??null){
   // Rule IDs, editions and providers are provenance, not input keys.
   const relevant=Object.fromEntries(deps.map(k=>[k,get(k)]))
-  const needsStar=deps.some(k=>['nakshatra','natal_nakshatra','yoga_index'].includes(k)),needsVara=deps.includes('vara')
+  const needsStar=deps.some(k=>['nakshatra','jupiter_nakshatra','natal_nakshatra','yoga_index'].includes(k)),needsVara=deps.includes('vara')
   const ctx={schema:'khagola.rule-context/2',semantic_id:semantic,
    ...(needsStar?{frame:c.frame??null,coordinate_origin:c.coordinate_origin??'unspecified',nakshatra_basis:'27_equal_sectors'}:{}),
    ...(needsVara?{weekday_policy:'enclosing_sunrise_sunday_zero',max_span_days:'2',calendar_policy:c.calendar_policy??'unspecified'}:{})}
-  if(deps.some(k=>k.startsWith('tithi')||k==='half_tithi'))ctx.phase_basis='monthly_elongation_half_open'
+  if(deps.some(k=>k.startsWith('tithi')||k==='half_tithi')){ctx.phase_basis='monthly_elongation_half_open';ctx.coordinate_origin=c.coordinate_origin??'unspecified'}
   const input_key=hash({schema:'khagola.rule-input/1',semantic_id:semantic,inputs:relevant})
   const complete=Object.values(relevant).every(x=>x!==null)
   // An incomplete or nonscalar record cannot pretend to be a determined
