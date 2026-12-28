@@ -166,3 +166,8 @@ classical-muhurta-test:
 .PHONY: classical-completion
 classical-completion:
 	node tools/classical-completion.cjs --test
+
+.PHONY: dipaka-windows-test
+dipaka-windows-test:
+	node tests/dipaka-windows.cjs
+	node tests/dipaka-cycles.cjs
