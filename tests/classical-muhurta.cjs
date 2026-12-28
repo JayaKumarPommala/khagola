@@ -38,6 +38,19 @@ for(let h=0;h<60;h++){
  eq(mart.evaluate(c,{fields:'vishti_avoidance'}).results.vishti_avoidance.raw_match,h>0&&h<57&&h%7===0)
  eq(dip.evaluate({...c,activity:{id:'coronation'}},{fields:'coronation_rikta_exclusion'}).results.coronation_rikta_exclusion.raw_match,Math.floor(h/2)%5===3)
 }
+for(let t=0;t<30;t++){
+ const c={...ctx(0,2*t,0),activity:{id:'travel'}},z=mart.evaluate(c,{fields:['dark_terminal_tithi_exclusion','travel_tithi_core_exclusion','travel_bright_pratipada_exclusion']}).results
+ eq(z.dark_terminal_tithi_exclusion.raw_match,t>=26);eq(z.travel_tithi_core_exclusion.raw_match,[3,5,7,8,11,13].includes(t%15));eq(z.travel_bright_pratipada_exclusion.raw_match,t===0)
+}
+for(let n=0;n<27;n++){
+ const z=mart.evaluate({...ctx(0,0,n),activity:{id:'travel'}},{fields:['travel_nakshatra_match','travel_nakshatra_exclusion','travel_any_direction_exception_star']}).results
+ eq(z.travel_nakshatra_match.raw_match,[0,4,6,7,12,16,21,22,26].includes(n));eq(z.travel_nakshatra_exclusion.raw_match,[1,2,5,8,9,13,14,15,24].includes(n));eq(z.travel_any_direction_exception_star.raw_match,[0,7,12,16].includes(n))
+ const a=mart.evaluate({...ctx(0,0,n),activity:{id:'new_clothes'}},{fields:'new_clothes_nakshatra_match'}).results.new_clothes_nakshatra_match;eq(a.raw_match,[0,3,6,7,11,12,13,14,15,16,20,22,25,26].includes(n))
+}
+for(let w=0;w<7;w++){
+ eq(mart.evaluate({...ctx(w,0,0),activity:{id:'coronation'}},{fields:'coronation_weekday_exclusion'}).results.coronation_weekday_exclusion.raw_match,w===2)
+ eq(mart.evaluate({...ctx(w,0,0),activity:{id:'new_clothes'}},{fields:'new_clothes_weekday_match'}).results.new_clothes_weekday_match.raw_match,[3,4,5].includes(w))
+}
 const triples=[[4,2],[1,13],[14,3],[6,1],[12,16],[5,21],[7,26]]
 for(let w=0;w<7;w++)for(let t=0;t<30;t++)for(let n=0;n<27;n++){
  const [i,j]=triples[w],r=vid.evaluate(ctx(w,2*t,n),{fields:'visa_triple'}).results.visa_triple

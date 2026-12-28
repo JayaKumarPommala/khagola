@@ -1,14 +1,15 @@
 {
   "muhurta-martanda": {
     "author": "Nārāyaṇa Daivajña",
-    "edition": "VedicPupil Sanskrit digital transcription, selected chapters 1–3, 8–9; printed collation pending",
+    "edition": "VedicPupil Sanskrit digital transcription, selected chapters 1–3, 7–9; printed collation pending",
     "source_tier": "digital_transcription_provisional",
     "sources": [
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-2",
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-9",
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
-      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8"
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7"
     ],
     "fields": {
       "nakshatra_nature": {
@@ -367,6 +368,155 @@
         "activity": "dancing",
         "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
         "note": "Anuradha, Hasta, Revati, Dhanishtha, three Uttaras, Pushya, Shatabhisha, Jyeshtha."
+      },
+      "dark_terminal_tithi_exclusion": {
+        "verse": "1.2",
+        "kind": "mask",
+        "input": "tithi30",
+        "semantic": "martanda_dark_terminal_four_tithi_raw_exclusion",
+        "matches": [
+          26,
+          27,
+          28,
+          29
+        ],
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
+        "note": "Read kṛṣṇānaṅgacaturdinam as four dark-fortnight tithis from Trayodaśī, using conventional monthly phase indices 26–29. Instant classification, not sunrise-day ownership; commentary collation pending."
+      },
+      "travel_nakshatra_match": {
+        "verse": "7.1",
+        "kind": "mask",
+        "input": "nakshatra",
+        "semantic": "martanda_travel_nakshatra_raw_match",
+        "matches": [
+          0,
+          4,
+          6,
+          7,
+          12,
+          16,
+          21,
+          22,
+          26
+        ],
+        "activity": "travel",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+        "note": "Nine named 27-sector identities: Shravana/Dhanishtha, Revati/Ashvini, Punarvasu/Pushya, Mrigashirsha, Anuradha, Hasta. Natal-star and other exclusions separate."
+      },
+      "travel_nakshatra_exclusion": {
+        "verse": "7.1",
+        "kind": "mask",
+        "input": "nakshatra",
+        "semantic": "martanda_travel_nakshatra_raw_exclusion",
+        "matches": [
+          1,
+          2,
+          5,
+          8,
+          9,
+          13,
+          14,
+          15,
+          24
+        ],
+        "activity": "travel",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+        "note": "Nine named identities; birth-star exclusion and cancellations unevaluated."
+      },
+      "travel_tithi_core_exclusion": {
+        "verse": "7.1",
+        "kind": "mask",
+        "input": "tithi15",
+        "semantic": "martanda_travel_tithi_core_raw_exclusion",
+        "matches": [
+          3,
+          5,
+          7,
+          8,
+          11,
+          13
+        ],
+        "activity": "travel",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+        "note": "Core Rikta plus sixth/eighth/twelfth only; parva and bright Pratipada separately documented. No paksha-specific inference beyond this raw subset."
+      },
+      "travel_bright_pratipada_exclusion": {
+        "verse": "7.1",
+        "kind": "mask",
+        "input": "tithi30",
+        "semantic": "martanda_travel_bright_pratipada_raw_exclusion",
+        "matches": [
+          0
+        ],
+        "activity": "travel",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+        "note": "Śukla Pratipadā only; dark Pratipadā is not this rule."
+      },
+      "travel_any_direction_exception_star": {
+        "verse": "7.3",
+        "kind": "mask",
+        "input": "nakshatra",
+        "semantic": "martanda_travel_any_direction_exception_star_raw",
+        "matches": [
+          0,
+          7,
+          12,
+          16
+        ],
+        "activity": "travel",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+        "note": "Ashvini, Pushya, Hasta, Anuradha named for necessary journey; does not automatically cancel any exclusion."
+      },
+      "coronation_weekday_exclusion": {
+        "verse": "8.1",
+        "kind": "mask",
+        "input": "vara",
+        "semantic": "martanda_coronation_weekday_raw_exclusion",
+        "matches": [
+          2
+        ],
+        "activity": "coronation",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+        "note": "Tuesday exclusion only; other conditions pending."
+      },
+      "new_clothes_weekday_match": {
+        "verse": "8.2",
+        "kind": "mask",
+        "input": "vara",
+        "semantic": "martanda_new_clothes_weekday_raw_match",
+        "matches": [
+          3,
+          4,
+          5
+        ],
+        "activity": "new_clothes",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+        "note": "Wednesday, Thursday, Friday; raw traditional activity classification."
+      },
+      "new_clothes_nakshatra_match": {
+        "verse": "8.2",
+        "kind": "mask",
+        "input": "nakshatra",
+        "semantic": "martanda_new_clothes_nakshatra_raw_match",
+        "matches": [
+          0,
+          3,
+          6,
+          7,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          20,
+          22,
+          25,
+          26
+        ],
+        "activity": "new_clothes",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+        "note": "27-sector list; fixed stars plus Dhanishtha, Punarvasu, five from Hasta, Pushya, Ashvini and Revati."
       }
     }
   },
@@ -755,18 +905,19 @@
     }
   },
   "muhurta-darpana": {
-    "author": "Unresolved title identity; possible Vidyāmādhava witness, not assumed",
-    "edition": "Independent Muhūrtadarpaṇa witness not yet identified",
+    "author": "Lālamaṇi (selected independent witness)",
+    "edition": "Jammu manuscript, 60 scans, Source Library / Internet Archive; verse images not yet inspected",
     "source_tier": "catalog_only",
     "sources": [
       "https://indike.org/pramana/in.astro.muhurta.nibandha.pracina.vidyamadhaviya",
       "https://vmlt.in/ncc/21?page=22",
-      "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/india/pramANa-studies/polity/polity_kane-1930/18/"
+      "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/india/pramANa-studies/polity/polity_kane-1930/18/",
+      "https://sourcelibrary.org/book/muhurta-darpanam-lalmani-lalmani"
     ],
     "fields": {
       "text_identity": {
         "kind": "pending",
-        "note": "NCC lists title as Vidyāmādhava synonym; Kane also identifies Lālamaṇi's independent work. No independent witness selected or aliased."
+        "note": "Lālamaṇi witness selected from catalogue; not Vidyāmādhava alias. Manuscript title and colophon collation pending."
       },
       "calendar_rules": {
         "kind": "pending"
@@ -776,6 +927,18 @@
       },
       "cancellation_rules": {
         "kind": "pending"
+      },
+      "travel_rules": {
+        "kind": "pending",
+        "note": "Catalogue locates travel chapter at scan 37; verse extraction pending."
+      },
+      "trade_rules": {
+        "kind": "pending",
+        "note": "Catalogue locates trade chapter at scan 54; verse extraction pending."
+      },
+      "agriculture_rules": {
+        "kind": "pending",
+        "note": "Catalogue locates agriculture chapter at scan 56; verse extraction pending."
       }
     }
   }
