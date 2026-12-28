@@ -1,6 +1,7 @@
 'use strict'
 // Independent named textual profiles. No fallback to another text.
-const profiles=require('../src/svm/classical-muhurta-profiles.json')
+function freeze(x){if(x&&typeof x==='object'){for(const v of Object.values(x))freeze(v);Object.freeze(x)}return x}
+const profiles=freeze(require('../src/svm/classical-muhurta-profiles.json'))
 const C=require('./rule-certainty.cjs'),G=require('./rule-geometry.cjs'),F=require('./rational.cjs')
 const {model,run}=require('../compiler/svm.cjs')
 const {Q,cmp,floor,div}=F
