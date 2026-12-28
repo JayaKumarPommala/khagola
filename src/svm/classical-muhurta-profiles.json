@@ -122,6 +122,96 @@
       },
       "day_night_muhurta": {
         "kind": "pending"
+      },
+      "nakshatra_deity": {
+        "verse": "2.1",
+        "kind": "category",
+        "input": "nakshatra",
+        "semantic": "nakshatra_deity_27_projection",
+        "groups": {
+          "Dasra": [
+            0
+          ],
+          "Yama": [
+            1
+          ],
+          "Agni": [
+            2
+          ],
+          "Ka": [
+            3
+          ],
+          "Indu": [
+            4
+          ],
+          "Giriśa": [
+            5
+          ],
+          "Aditi": [
+            6
+          ],
+          "Aṅgiras": [
+            7
+          ],
+          "Sarpa": [
+            8
+          ],
+          "Kavyabhuj": [
+            9
+          ],
+          "Bhaga": [
+            10
+          ],
+          "Aryaman": [
+            11
+          ],
+          "Ravi": [
+            12
+          ],
+          "Tvaṣṭṛ": [
+            13
+          ],
+          "Samīra": [
+            14
+          ],
+          "Indrāgnī": [
+            15
+          ],
+          "Mitra": [
+            16
+          ],
+          "Indra": [
+            17
+          ],
+          "Nirṛti": [
+            18
+          ],
+          "Nīra": [
+            19
+          ],
+          "Viśve": [
+            20
+          ],
+          "Vaikuṇṭha": [
+            21
+          ],
+          "Vasu": [
+            22
+          ],
+          "Pāśin": [
+            23
+          ],
+          "Ajaikacaraṇa": [
+            24
+          ],
+          "Ahirbudhnya": [
+            25
+          ],
+          "Pūṣan": [
+            26
+          ]
+        },
+        "note": "Source includes Abhijit (Vidhi) after Uttarāṣāḍhā; this is a 27-sector projection and does not invent Abhijit bounds."
       }
     }
   },
@@ -157,6 +247,17 @@
       },
       "study_rules": {
         "kind": "pending"
+      },
+      "jupiter_magha_marriage_exclusion": {
+        "verse": "3.5",
+        "kind": "mask",
+        "input": "jupiter_nakshatra",
+        "semantic": "marriage_jupiter_magha_raw_exclusion",
+        "matches": [
+          9
+        ],
+        "activity": "marriage",
+        "note": "Raw Maghā restriction within the Siṃha Jupiter discussion; geographical qualifications and other conditions remain unevaluated."
       }
     }
   },
