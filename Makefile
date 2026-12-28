@@ -153,3 +153,7 @@ pending-geometry-test:
 ss-planets-test:
 	node tests/ss-planets.cjs
 	node tests/ss-planets-chart.cjs
+
+.PHONY: continuous-observer-test
+continuous-observer-test:
+	node tests/continuous-observer.cjs
