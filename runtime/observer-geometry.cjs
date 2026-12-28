@@ -50,7 +50,7 @@ function adapt(day,rotations,{axis='model_day',source,weekdayAt}={}){
   if(next?.horizon.relation==='intersects'&&contains(t,h.morning,next.horizon.morning)){
    const w=weekdayAt(h.morning.midpoint)
    if(!Number.isInteger(w)||w<0||w>6)throw Error('weekday anchor invalid')
-   if(cmp(sub(q(next.horizon.morning.upper),q(h.morning.lower)),Q(2))<=0){
+   if(weekdayAt(h.morning.lower)===w&&weekdayAt(h.morning.upper)===w&&cmp(sub(q(next.horizon.morning.upper),q(h.morning.lower)),Q(2))<=0){
     Object.assign(sunrise,{status:'determined',weekday:w,start:h.morning,end:next.horizon.morning})
     delete sunrise.reason
     ruleInputs.sunrise={start:h.morning.midpoint,end:next.horizon.morning.midpoint,axis,weekday:w,source}
