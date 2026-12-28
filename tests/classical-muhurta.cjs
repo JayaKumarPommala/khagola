@@ -48,11 +48,18 @@ eq(v.status,'underdetermined')
 eq(vid.evaluate({...ctx(0,0,2),angular_error_deg:{moon:'1/1000000'}},{fields:'visa_triple'}).results.visa_triple.raw_match,false)
 eq(vid.evaluate({...ctx(0,8,2),sunrise:null},{fields:'visa_triple'}).results.visa_triple.status,'unavailable')
 eq(dip.evaluate(ctx(0,6,0),{fields:'coronation_rikta_exclusion'}).results.coronation_rikta_exclusion.reason,'activity_required')
-for(const id of ['muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya']){
+for(const id of ['muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya','muhurta-darpana']){
  const d=createDiagnostics(true),r=C.create(id).evaluate(ctx(0,0,0),{},d)
  eq(Object.values(r.results).every(x=>x.reason==='edition_collation_pending'),true);eq(d.report().vm_calls,0)
 }
-const ids=['atharvana','muhurta-cintamani','muhurta-martanda','muhurta-dipaka','vidyamadhaviya','muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya']
+for(let h=0;h<60;h++){
+ const c={...ctx(0,h,0),activity:{id:'vedic_study'}}
+ const r=mart.evaluate(c,{fields:'vedic_study_core_tithi'}).results.vedic_study_core_tithi
+ eq(r.raw_match,[0,7,13,14].includes(Math.floor(h/2)%15))
+}
+eq(mart.evaluate({...ctx(0,0,0),activity:{id:'study'}},{fields:'vedic_study_core_tithi'}).results.vedic_study_core_tithi.reason,'activity_not_applicable')
+const dnew=dip.evaluate(ctx(0,0,0),{fields:['siddha_tithi','vara_pravritti','varavela','kulika_day','kulika_night']});eq(Object.values(dnew.results).every(x=>x.reason==='edition_collation_pending'),true)
+const ids=['atharvana','muhurta-cintamani','muhurta-martanda','muhurta-dipaka','vidyamadhaviya','muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya','muhurta-darpana']
 const selector=R.select({rules:ids,ruleFields:{atharvana:['tithi','karana'],'muhurta-cintamani':['siddha_tithi','visa'],'muhurta-martanda':'all'},ruleContext:{ruleIdentities:true,activity:{id:'coronation',nature:'sharp'},coordinate_origin:'geocentric',calendar_policy:'explicit_test'}})
 const run=c=>R.evaluateContext(c,selector)
 const a=run(ctx(6,37,8)),b=run({...ctx(6,37,8),longitudes:{sun:'251',moon:'114'}})

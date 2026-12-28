@@ -1,11 +1,12 @@
 {
   "muhurta-martanda": {
     "author": "Nārāyaṇa Daivajña",
-    "edition": "VedicPupil Sanskrit digital transcription, chapters 1–2; printed collation pending",
+    "edition": "VedicPupil Sanskrit digital transcription, selected chapters 1–2 and 9; printed collation pending",
     "source_tier": "digital_transcription_provisional",
     "sources": [
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
-      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-2"
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-2",
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-9"
     ],
     "fields": {
       "nakshatra_nature": {
@@ -212,6 +213,21 @@
           ]
         },
         "note": "Source includes Abhijit (Vidhi) after Uttarāṣāḍhā; this is a 27-sector projection and does not invent Abhijit bounds."
+      },
+      "vedic_study_core_tithi": {
+        "verse": "9.1, 9.3",
+        "kind": "mask",
+        "input": "tithi15",
+        "semantic": "vedic_study_core_tithi_raw_exclusion",
+        "matches": [
+          0,
+          7,
+          13,
+          14
+        ],
+        "activity": "vedic_study",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-9",
+        "note": "Core pakṣa ordinals 1, 8, 14, 15 only; raw instant membership, not whole-day anadhyāya. Month-dependent additions, ingress, adjacent-day sunset/sunrise rules and exceptions unevaluated."
       }
     }
   },
@@ -282,10 +298,13 @@
           ]
         ],
         "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
-        "note": "Main verse and explicit gloss: six even tithis excluding 14, in paired solar signs. Applies to both pakshas as an explicit paksha-independent interpretation (no paksha restriction in this passage). The OCR of an adjacent quoted parallel verse reads Ghata instead of Tauli in the final pair; retain the main text and gloss, not that parallel. Raw restriction for shubhakarya, not full applicability or cancellation. Printed collation pending."
+        "note": "Main verse and explicit gloss: six even tithis excluding 14, in paired solar signs. Applies to both pakshas as an explicit paksha-independent interpretation (no paksha restriction in this passage). The OCR of an adjacent quoted parallel verse reads Ghata instead of Tauli in the final pair; retain the main text and gloss, not that parallel. Raw restriction for shubhakarya, not full applicability or cancellation. Printed collation pending.",
+        "index_basis": "zero_based_tithi15_with_meṣa_first_solar_sign"
       },
       "siddha_tithi": {
-        "kind": "pending"
+        "kind": "pending",
+        "verse": "1.2",
+        "note": "Reported table [5,3,2,6,4], Sunday zero, tithi class (T-1) mod 5. Native weekday boundary not yet activated."
       },
       "marriage_rules": {
         "kind": "pending"
@@ -303,6 +322,26 @@
         ],
         "activity": "marriage",
         "note": "Raw Maghā restriction within the Siṃha Jupiter discussion; geographical qualifications and other conditions remain unevaluated."
+      },
+      "vara_pravritti": {
+        "kind": "pending",
+        "verse": "1.7",
+        "note": "Proposed scaled-span formula b1-r1=D/2-21S/80; D:N=21:19 at zero. Fixed-clock alternative and printed collation pending."
+      },
+      "varavela": {
+        "kind": "pending",
+        "verse": "1.7",
+        "note": "Source table [4,7,2,5,8,3,6] one-based; derived 1+((3W+3) mod 8). Weekday and physical interval semantics pending."
+      },
+      "kulika_day": {
+        "kind": "pending",
+        "verse": "1.7",
+        "note": "One-based 14-2W, Sunday first. Physical daylight partition and weekday policy pending."
+      },
+      "kulika_night": {
+        "kind": "pending",
+        "verse": "1.7",
+        "note": "One-based 13-2W, Sunday first. Physical night partition and weekday policy pending."
       }
     }
   },
@@ -404,6 +443,12 @@
       },
       "calendar_rules": {
         "kind": "pending"
+      },
+      "cancellation_rules": {
+        "kind": "pending"
+      },
+      "nakshatra_rules": {
+        "kind": "pending"
       }
     }
   },
@@ -420,6 +465,10 @@
       },
       "activity_rules": {
         "kind": "pending"
+      },
+      "calendar_boundary": {
+        "kind": "pending",
+        "note": "No solar-month or transition ownership policy inferred from region."
       }
     }
   },
@@ -435,6 +484,33 @@
         "kind": "pending"
       },
       "activity_rules": {
+        "kind": "pending"
+      },
+      "calendar_boundary": {
+        "kind": "pending",
+        "note": "No solar-month or transition ownership policy inferred from region."
+      }
+    }
+  },
+  "muhurta-darpana": {
+    "author": "Unresolved title identity; possible Vidyāmādhava witness, not assumed",
+    "edition": "Independent Muhūrtadarpaṇa witness not yet identified",
+    "source_tier": "catalog_only",
+    "sources": [
+      "https://indike.org/pramana/in.astro.muhurta.nibandha.pracina.vidyamadhaviya"
+    ],
+    "fields": {
+      "text_identity": {
+        "kind": "pending",
+        "note": "Candidate title overlap only; source link is a comparison lead, not evidence of an independent edition."
+      },
+      "calendar_rules": {
+        "kind": "pending"
+      },
+      "activity_rules": {
+        "kind": "pending"
+      },
+      "cancellation_rules": {
         "kind": "pending"
       }
     }

@@ -183,3 +183,11 @@ No production Node HTTP, native C/WASM, or full CI run.
 - K.V. Sarma, Kerala School of Astronomy, bibliography p.153 and
   discussion of the distinct Padavi works (catalog evidence, not a
   computational reading).
+
+## Six-work adapter expansion (28 December 2026)
+
+Existing independent Mārtaṇḍa, Dīpaka, Kalpadruma, Mālā and two Padavī profiles are retained. `muhurta-darpana` is an explicit catalog-only research provider, not an alias of Vidyāmādhavīya. Its source pointer is a bibliographical comparison lead only; independent witness identity remains unresolved. The six named titles thus have seven selectable provider IDs because the Padavī witnesses remain separate. Pending fields execute no VM work.
+
+Mārtaṇḍa 9.1/9.3 (https://vedicpupil.in/library/books/muhurta-martanda/chapter-9) adds `vedic_study_core_tithi`, a raw within-pakṣa membership test for ordinals 1, 8, 14, 15, activity `vedic_study` only. This is not a civil-day prohibition, a general study rule, or a complete anadhyāya decision; month-specific and adjacent-day conditions remain open. It uses the existing mask operator and automatic rule identity dependencies `tithi15`, `activity_id`.
+
+Dīpaka 1.2/1.7 Siddha, Vārapravṛtti, Vāravelā, and day/night Kulika are explicitly pending with research notes; the source array is not replaced by a derived formula and the weekday policy is not silently switched. Existing solar Dagdha remains executable with explicit index basis. No new opcodes, astronomy provider changes, or SS changes. New test fixtures are added; execution of the suite is not claimed by this commit.

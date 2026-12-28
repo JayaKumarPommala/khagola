@@ -1,6 +1,6 @@
 'use strict'
 // Ordered, independent rule selection. Providers are loaded only on demand.
-const classicalIds=['muhurta-martanda','muhurta-dipaka','vidyamadhaviya','muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya']
+const classicalIds=['muhurta-martanda','muhurta-dipaka','vidyamadhaviya','muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya','muhurta-darpana']
 const registry=Object.freeze({
  ...Object.fromEntries(classicalIds.map(id=>[id,()=>require('./classical-muhurta.cjs').create(id)])),
  atharvana:()=>require('./atharvana.cjs'),
