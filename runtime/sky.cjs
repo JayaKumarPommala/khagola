@@ -122,7 +122,7 @@ function chartCore(request,{epoch:configuredEpoch,model:configuredModel}={},diag
   if(lagna?.status==='determined')snap={...snap,positions:{...snap.positions,lagna:{longitude:lagna.longitude_deg,source:'ss_continuous_geometric_ascendant'}},angular_error_deg:{...snap.angular_error_deg,lagna:lagna.angular_error_deg}}
   const result=build(request,snap,profile,selected,diag)
   result.observerGeometry=observer
-  result.layers.earth.horizon_status=observer.status==='computed'?'continuous_model_geometry':'unavailable'
+  result.layers.earth.horizon_status=observer.status==='computed'?(observer.scope==='lagna'?'ascendant_only':'continuous_model_geometry'):'unavailable'
   if(lagna?.status!=='determined')result.layers.planets.bodies.lagna.reason=lagna?.reason??observer.reason??'observer_geometry_unavailable'
   result.limitations=result.limitations.map(x=>x==='Geographic coordinates do not change global mean phases; a local horizon and sunrise solver is not implemented.'?'Geographic coordinates do not change global mean phases. Continuous SS observer geometry is optional and model-dependent, not a modern physical ephemeris.':x)
   return result
