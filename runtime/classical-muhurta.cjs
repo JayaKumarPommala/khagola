@@ -27,6 +27,13 @@ function halfTithis(c){
  if(p.tithi_30!=null&&p.tithi_30!==Math.floor(p.half_tithi_index/2)+1)throw Error('phase index mismatch')
  return [p.half_tithi_index]
 }
+function planetNakshatras(c,id){
+ const p=c.planet_positions?.[id]
+ if(!p||!C.compatibleFrame(c)||typeof p.source!=='string'||!p.source||/mean|rotor/.test(p.source))return null
+ const a=G.q(p.longitude_deg)
+ if(cmp(a,Q(0))<0||cmp(a,Q(360))>=0)throw Error('planet longitude outside full turn')
+ return C.sectors(p.longitude_deg,'40/3',p.angular_error_deg??'0').indices
+}
 const distinct=a=>[...new Set(a)].sort((a,b)=>a-b)
 function monthlyTithis(c){const h=halfTithis(c);return h&&distinct(h.map(i=>Math.floor(i/2)))}
 function weekday(c,o={}){const w=G.enclosingVara(c.day,o.sunrise??c.sunrise,'2');return w.status==='determined'?[w.index]:null}
@@ -43,7 +50,7 @@ function create(id){
  function evaluate(c={},o={},diag){
   const selected=fields(o.fields),act=activity(o.activity??c.activity),out={provider:id,version:'0.1',author:p.author,edition:p.edition,source_tier:p.source_tier,sources:p.sources.slice(),results:{},astronomical_provider:c.astronomical_provider??'caller_supplied',frame:c.frame??null}
   const jobs=[],memo={}
-  function get(k){if(!Object.hasOwn(memo,k))memo[k]=k==='nakshatra'?C.nakshatras(c):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c);return memo[k]}
+  function get(k){if(!Object.hasOwn(memo,k))memo[k]=k==='nakshatra'?C.nakshatras(c):k==='jupiter_nakshatra'?planetNakshatras(c,'jupiter'):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c);return memo[k]}
   const rawMeta={effective_match:null,effective_status:'unavailable',qualification:'Raw traditional rule only; cancellation and full activity suitability not evaluated'}
   const missing=(meta,reason)=>({status:'unavailable',reason,...meta})
   for(const key of selected){
@@ -83,4 +90,4 @@ function create(id){
  // Catalog-only providers return explicit pending fields by default.
  return {fields:v=>fields(v===undefined&&keys.every(k=>p.fields[k].kind==='pending')?'all':v),evaluate:(c,o={},d)=>evaluate(c,{...o,fields:o.fields===undefined&&keys.every(k=>p.fields[k].kind==='pending')?'all':o.fields},d)}
 }
-module.exports={create,profiles,activity,halfTithis,monthlyTithis,weekday}
+module.exports={create,profiles,activity,halfTithis,monthlyTithis,weekday,planetNakshatras}
