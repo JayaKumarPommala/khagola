@@ -49,7 +49,7 @@ function earthLayer(earth={},snapshot=null,profile){
 function charts(bodies,selected){
  const lagna=bodies.lagna, result={}
  for(const d of selected){const key='D'+d,signs=Array.from({length:12},(_,index)=>({index,name:SIGNS[index],bodies:[]}));for(const id of BODIES){const b=bodies[id];if(b.status==='known')signs[b.vargas[key]].bodies.push(id)}
- result[key]={division:d,status:BODIES.every(id=>bodies[id].status==='known')?'complete_positions':'partial',signs,ascendant_sign:lagna.status==='known'?lagna.vargas[key]:null,unknown:BODIES.filter(id=>bodies[id].status!=='known')}}
+ result[key]={division:d,status:BODIES.every(id=>bodies[id].status==='known')?'complete_positions':'partial',signs,ascendant_sign:lagna.status==='known'?lagna.vargas[key]:null,...(lagna.angular_error_deg!=null?{ascendant_sign_status:d===1?lagna.angular_certainty.sign:d===9?lagna.angular_certainty.pada:'nominal'}:{}),unknown:BODIES.filter(id=>bodies[id].status!=='known')}}
  return result
 }
 function starLayer(bodies,stars,frame,profile,diag){
@@ -113,6 +113,20 @@ function chartCore(request,{epoch:configuredEpoch,model:configuredModel}={},diag
  const selected=selectedCharts(request)
  const profile=getProfile(request.model??configuredModel??'lagadha')
  if(diag)diag.event('model',{model:profile.id,chart_count:selected.length})
+ const geometry=request.ruleContext?.observerGeometry,continuous=geometry?.model==='ss-continuous'
+ if(continuous){const service=require('./observer-service.cjs');service.validate(geometry);service.witnessCheck(profile.id,geometry);if(request.longitudes?.lagna!=null)throw Error('choose automatic or supplied Lagna')}
+ const observedBuild=(snap,epoch)=>{
+  if(!continuous)return build(request,snap,profile,selected,diag)
+  const earth=earthLayer(request.earth,snap,profile),observer=require('./observer-service.cjs').compute({astronomical_provider:profile.id,day:snap?.day,day_axis:'model_day',epoch_julian_date:epoch,latitude:earth.latitude_deg,longitude:earth.longitude_deg},geometry,diag)
+  const lagna=observer.lagna
+  if(lagna?.status==='determined')snap={...snap,positions:{...snap.positions,lagna:{longitude:lagna.longitude_deg,source:'ss_continuous_geometric_ascendant'}},angular_error_deg:{...snap.angular_error_deg,lagna:lagna.angular_error_deg}}
+  const result=build(request,snap,profile,selected,diag)
+  result.observerGeometry=observer
+  result.layers.earth.horizon_status=observer.status==='computed'?'continuous_model_geometry':'unavailable'
+  if(lagna?.status!=='determined')result.layers.planets.bodies.lagna.reason=lagna?.reason??observer.reason??'observer_geometry_unavailable'
+  result.limitations=result.limitations.map(x=>x==='Geographic coordinates do not change global mean phases; a local horizon and sunrise solver is not implemented.'?'Geographic coordinates do not change global mean phases. Continuous SS observer geometry is optional and model-dependent, not a modern physical ephemeris.':x)
+  return result
+ }
  const snapshot=day=>{const canonical=text(rational(day));if(diag)diag.stage('astronomical_snapshot');const snap=profile.snapshot(canonical,request.earth,diag);if(diag)checkSnapshot(snap,canonical,diag);return snap}
  if(request.birth!==undefined||request.dateTime!==undefined||request.date!==undefined){
   if(request.day!==undefined||request.longitude!==undefined||request.cycle!==undefined)throw Error('choose birth time or model day/celestial anchor')
@@ -120,7 +134,7 @@ function chartCore(request,{epoch:configuredEpoch,model:configuredModel}={},diag
   const envEpoch=profile.id==='lagadha'&&typeof process!=='undefined'?process.env?.LAGADHA_EPOCH:undefined
   if(diag)diag.stage('time_conversion')
   const resolved=resolveBirth(request,configuredEpoch??envEpoch,profile.epochDesignation)
-  const snap=snapshot(resolved.day),result=build(request,snap,profile,selected,diag)
+  const snap=snapshot(resolved.day),result=observedBuild(snap,resolved.metadata.epoch_julian_date)
   result.layers.earth.time=resolved.metadata
   const ic=result.layers.earth.calendar?.intercalation,origin=rational(resolved.metadata.epoch_julian_date)
   if(ic){
@@ -140,17 +154,27 @@ function chartCore(request,{epoch:configuredEpoch,model:configuredModel}={},diag
   const given=request.longitudes??{},frame=request.frame??'epoch'
   for(const id of Object.keys(given))if(!BODIES.includes(id))throw Error('unknown body: '+id)
   if(given.sun!=null||given.moon!=null)found=found.filter(c=>['sun','moon'].every(id=>given[id]==null||same(zodiac(given[id],frame,profile),epochToZodiac(c.snap.positions[id].longitude,profile))))
-  if(found.length===1)return {...build(request,found[0].snap,profile,selected,diag),anchor:{body:request.body??'moon',cycle:found[0].cycle}}
+  if(found.length===1)return {...observedBuild(found[0].snap),anchor:{body:request.body??'moon',cycle:found[0].cycle}}
   return {model:profile.id,schema:'khagola.sky/1',status:found.length?'multiple_candidates':'no_exact_match',anchor:{body:request.body??'moon',longitude:text(rational(request.longitude)),frame},candidate_count:found.length,candidates:found.map(({cycle,day,snap})=>({cycle,day,sun_deg_from_epoch:snap.positions.sun.longitude,moon_deg_from_epoch:snap.positions.moon.longitude,tithi_30:snap.phase.tithi_30,moon_nak:snap.moonNak,amanta:snap.calendar?.amanta??null})),message:found.length?'Select cycle or supply a second exact longitude.':'No exact candidate in the reference yuga.'}
  }
- if(request.day!==undefined)return build(request,snapshot(request.day),profile,selected,diag)
- if(request.longitudes!==undefined)return build(request,null,profile,selected,diag)
+ if(request.day!==undefined)return observedBuild(snapshot(request.day))
+ if(request.longitudes!==undefined)return observedBuild(null)
  throw Error('supply day, celestial longitude, or longitudes')
 }
 function chart(request,options={}){
  const enabled=request?.diagnostics===true||options.diagnostics===true
  const diag=createDiagnostics(enabled,options.logger)
  const calculate=()=>{
+  if(request?.observerGeometry!==undefined){
+   if(request.ruleContext!==undefined&&(!request.ruleContext||typeof request.ruleContext!=='object'||Array.isArray(request.ruleContext)))throw Error('ruleContext must be an object')
+   if(request.ruleContext?.observerGeometry!==undefined)throw Error('choose one observerGeometry configuration')
+   if(request.observerGeometry?.model!=='ss-continuous')throw Error('top-level observerGeometry requires ss-continuous')
+   request={...request,ruleContext:{...request.ruleContext,observerGeometry:request.observerGeometry}}
+  }
+  if(request?.ruleContext?.observerGeometry?.model==='ss-continuous'){
+   require('./observer-service.cjs').validate(request.ruleContext.observerGeometry)
+   if(request.ruleContext.sunrise!=null)throw Error('choose automatic geometry or supplied sunrise')
+  }
   const rules=request?.rules!==undefined?require('./rules.cjs'):null
   const selected=rules?rules.select(request):null
   const result=chartCore(request,options,diag)
