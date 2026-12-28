@@ -8,7 +8,7 @@
       "expected": 162,
       "reviewed": null,
       "status": "partial_selected_passages",
-      "note": "Digital catalogue gives 162, closing verse 12.2 states 160; denominator requires reconciliation. All 12 chapters identified, not all reviewed.",
+      "note": "Digital catalogue gives 162, closing verse 12.2 states 160; denominator requires reconciliation. All 12 chapters identified, not all reviewed. Chapter 6 selected arithmetic and star rules extracted; chapter 5 single verse inspected, full planetary clause deferred. Chapter 12 all four digital closing verses inspected, bibliographic/non-rule content; this does not establish full text coverage. 1.2 terminal dark-day rule returned to pending after indexing/ownership audit.",
       "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-12"
     },
     "muhurta-dipaka": {
@@ -24,7 +24,7 @@
       "expected": 22,
       "reviewed": null,
       "status": "blocked_full_text",
-      "note": "Pramāṇa catalogued partial digital text; page open inaccessible. Manuscript excerpt only.",
+      "note": "Pramāṇa catalogued partial digital text; page open inaccessible. Manuscript excerpt only. NAK 4/985 catalogue gives a first-ten year-name excerpt and manuscript 20th kusuma ending, verse count 609; these differ in scope from the digital catalogue's 22 kusumas. Treat witnesses separately.",
       "source": "https://indike.org/pramana/in.astro.muhurta.nibandha.madhya.pascima.muhurtakalpadruma"
     },
     "muhurta-mala": {

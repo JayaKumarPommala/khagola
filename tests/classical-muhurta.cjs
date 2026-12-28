@@ -40,7 +40,7 @@ for(let h=0;h<60;h++){
 }
 for(let t=0;t<30;t++){
  const c={...ctx(0,2*t,0),activity:{id:'travel'}},z=mart.evaluate(c,{fields:['dark_terminal_tithi_exclusion','travel_tithi_core_exclusion','travel_bright_pratipada_exclusion']}).results
- eq(z.dark_terminal_tithi_exclusion.raw_match,t>=26);eq(z.travel_tithi_core_exclusion.raw_match,[3,5,7,8,11,13].includes(t%15));eq(z.travel_bright_pratipada_exclusion.raw_match,t===0)
+ eq(z.dark_terminal_tithi_exclusion.reason,'edition_collation_pending');eq(z.travel_tithi_core_exclusion.raw_match,[3,5,7,8,11,13].includes(t%15));eq(z.travel_bright_pratipada_exclusion.raw_match,t===0)
 }
 for(let n=0;n<27;n++){
  const z=mart.evaluate({...ctx(0,0,n),activity:{id:'travel'}},{fields:['travel_nakshatra_match','travel_nakshatra_exclusion','travel_any_direction_exception_star']}).results

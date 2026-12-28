@@ -1,7 +1,7 @@
 {
   "muhurta-martanda": {
     "author": "Nārāyaṇa Daivajña",
-    "edition": "VedicPupil Sanskrit digital transcription, selected chapters 1–4, 7–9, 11; printed collation pending",
+    "edition": "VedicPupil Sanskrit digital transcription, selected chapters 1–9, 11; printed collation pending",
     "source_tier": "digital_transcription_provisional",
     "sources": [
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
@@ -11,7 +11,9 @@
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
-      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11"
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11",
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-5"
     ],
     "fields": {
       "nakshatra_nature": {
@@ -372,18 +374,10 @@
         "note": "Anuradha, Hasta, Revati, Dhanishtha, three Uttaras, Pushya, Shatabhisha, Jyeshtha."
       },
       "dark_terminal_tithi_exclusion": {
+        "kind": "pending",
         "verse": "1.2",
-        "kind": "mask",
-        "input": "tithi30",
-        "semantic": "martanda_dark_terminal_four_tithi_raw_exclusion",
-        "matches": [
-          26,
-          27,
-          28,
-          29
-        ],
         "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
-        "note": "Read kṛṣṇānaṅgacaturdinam as four dark-fortnight tithis from Trayodaśī, using conventional monthly phase indices 26–29. Instant classification, not sunrise-day ownership; commentary collation pending."
+        "note": "kṛṣṇānaṅgacaturdinam. Prior instant mask [26,27,28,29] withdrew: monthly zero-based 26 denotes dark Dvādaśī, not Trayodaśī, and four civil days beginning at dark Trayodaśī may cross the pakṣa boundary. Do not equate dinas with instant tithi labels. Printed commentary and day ownership pending."
       },
       "travel_nakshatra_match": {
         "verse": "7.1",
@@ -681,6 +675,180 @@
         "kind": "martanda_lunation",
         "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11",
         "note": "Amanta lunation with 0/1/2 ingresses: adhika/ordinary/two_ingress (textual kshaya classification). Require attested complete ordered event list, half-open boundary convention declared. Does not assign month names or decide optional rites."
+      },
+      "house_building_nakshatra_match": {
+        "verse": "6.5",
+        "kind": "mask",
+        "input": "nakshatra",
+        "semantic": "martanda_house_building_star_raw",
+        "matches": [
+          3,
+          4,
+          7,
+          11,
+          12,
+          13,
+          14,
+          16,
+          20,
+          22,
+          23,
+          25,
+          26
+        ],
+        "activity": "house_building",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "Soft and fixed groups plus Svati, Shatabhisha, Hasta, Pushya and Dhanishtha; equal 27-sector projection."
+      },
+      "house_pillar_rikta_exclusion": {
+        "verse": "6.6",
+        "kind": "mask",
+        "input": "tithi15",
+        "semantic": "martanda_pillar_rikta_raw",
+        "matches": [
+          3,
+          8,
+          13
+        ],
+        "activity": "pillar_raising",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "Raw tithi condition; does not assign a sunrise day."
+      },
+      "house_pillar_weekday_exclusion": {
+        "verse": "6.6",
+        "kind": "mask",
+        "input": "vara",
+        "semantic": "martanda_pillar_weekday_raw",
+        "matches": [
+          0,
+          2
+        ],
+        "activity": "pillar_raising",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "Sunday and Tuesday only; source navamsha restrictions are separate."
+      },
+      "house_building_solar_relative_exclusion": {
+        "verse": "6.6",
+        "kind": "solar_relative",
+        "input": "sun_moon_nakshatra",
+        "semantic": "martanda_house_building_solar_relative_exclusion",
+        "activity": "house_building",
+        "matches": [
+          3,
+          4,
+          5,
+          6,
+          14,
+          15,
+          16,
+          17,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "Raw inclusive count converted to zero-based relative offsets in a 27-sector projection. Preserve 6.6 and 6.20 separately; no effective combination inferred."
+      },
+      "house_entry_solar_relative_exclusion": {
+        "verse": "6.6",
+        "kind": "solar_relative",
+        "input": "sun_moon_nakshatra",
+        "semantic": "martanda_house_entry_solar_relative_exclusion",
+        "activity": "house_entry",
+        "matches": [
+          3,
+          4,
+          5,
+          6,
+          14,
+          15,
+          16,
+          17,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "Raw inclusive count converted to zero-based relative offsets in a 27-sector projection. Preserve 6.6 and 6.20 separately; no effective combination inferred."
+      },
+      "house_entry_additional_solar_relative_exclusion": {
+        "verse": "6.20",
+        "kind": "solar_relative",
+        "input": "sun_moon_nakshatra",
+        "semantic": "martanda_house_entry_additional_solar_relative_exclusion",
+        "activity": "house_entry",
+        "matches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "Raw inclusive count converted to zero-based relative offsets in a 27-sector projection. Preserve 6.6 and 6.20 separately; no effective combination inferred."
+      },
+      "sacred_fire_nakshatra_match": {
+        "verse": "5.1",
+        "kind": "mask",
+        "input": "nakshatra",
+        "semantic": "martanda_sacred_fire_star_raw",
+        "matches": [
+          2,
+          3,
+          4,
+          7,
+          11,
+          15,
+          17,
+          20,
+          25,
+          26
+        ],
+        "activity": "sacred_fire",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-5",
+        "note": "Only the named star list, including fixed group, in 27-sector projection. Digital witness flags uncertainty in full verse; no planetary or lagna eligibility inferred."
+      },
+      "house_kakini": {
+        "verse": "6.2",
+        "kind": "martanda_house_math",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "For explicitly supplied one-based letter-group ordinals A,B (1..8), raw remainders (2A+B) mod 8 and (2B+A) mod 8. No name-to-group inference or wealth prediction."
+      },
+      "house_area_residues": {
+        "verse": "6.7, 6.10",
+        "kind": "martanda_house_math",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "Positive integer length and breadth in the same caller-declared traditional counting unit. A=length*breadth; raw aya=A mod 8; house-star remainder=(8A) mod 27. Zero residue ownership unresolved: return both candidate vyaya values if needed."
+      },
+      "house_star_sign": {
+        "verse": "6.11",
+        "kind": "martanda_house_math",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "Explicit house-star ordinal 1..27, not current lunar star. Widths [3,2,2,2] repeated three times, sign index Meṣa=0."
+      },
+      "house_hall_code": {
+        "verse": "6.11",
+        "kind": "martanda_house_math",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "Exactly four Boolean hall indicators in source order from house front. Code=1+Σ 2^i h_i; 16 possibilities. No compass orientation inferred."
+      },
+      "house_name_remainder": {
+        "verse": "6.12",
+        "kind": "martanda_house_math",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+        "note": "Explicit area count, vyaya count and name syllable count; raw remainder mod 3. Syllable lookup and zero-class naming not inferred."
       }
     }
   },
@@ -1002,6 +1170,24 @@
         "verse": "Opening verse 3, NAK 4/985 fol. 1v",
         "source": "https://indology.info/NGMCP-Descriptive-Catalogue/B%20340-35%20Muh%C5%ABrtakalpadruma.html",
         "note": "Manuscript catalogue excerpt suggests Śaka plus twelve, remainder modulo sixty, and a regional nine-offset. Transcription flagged uncertain; no era conversion, indexing or northern rule activated."
+      },
+      "samvatsara_opening_names": {
+        "kind": "metadata",
+        "verse": "Opening verse 4, NAK 4/985 fol. 1v",
+        "source": "https://indology.info/NGMCP-Descriptive-Catalogue/B%20340-35%20Muh%C5%ABrtakalpadruma.html",
+        "value": [
+          "Prabhava",
+          "Vibhava",
+          "Śukla",
+          "Pramoda",
+          "Prajāpati",
+          "Aṅgirā",
+          "Śrīmukha",
+          "Bhāva",
+          "Yuvā",
+          "Dhātā"
+        ],
+        "note": "First ten explicitly transcribed names only. Catalog excerpt, not full 60-year table or calendar evaluator."
       }
     }
   },
