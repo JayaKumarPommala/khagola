@@ -4,6 +4,7 @@ const O=require('../runtime/continuous-observer.cjs')
 const F=require('../runtime/rational.cjs')
 const K=require('../runtime/sky.cjs')
 const {Q,parse,str,add,sub,cmp}=F
+const {q}=require('../runtime/rule-geometry.cjs')
 let checks=0
 function eq(a,b){assert.deepEqual(a,b);checks++}
 function ok(x){eq(Boolean(x),true)}
@@ -71,8 +72,8 @@ const ss=require('../runtime/ss-luminaries.cjs').createSS(config.witness)
 let near=null
 for(let i=0;i<365;i++){const t=add(parse(day),Q(i)),g=ss.geometry(str(t),1),d=Math.abs(num(str(g.sunDeclination)));if(d<1){near=t;break}}
 ok(near!==null)
-const local=add(add(parse(epoch),near),F.div(parse(input.longitude),Q(360)))
-const midday=sub(sub(Q(F.floor(add(local,Q(1,2)))),parse(epoch)),F.div(parse(input.longitude),Q(360)))
+const local=add(add(parse(epoch),near),F.div(q(input.longitude),Q(360)))
+const midday=sub(sub(Q(F.floor(add(local,Q(1,2)))),parse(epoch)),F.div(q(input.longitude),Q(360)))
 const equator=O.nativeSS({...input,latitude:'0',day:str(midday)})
 eq(equator.daylight.status,'determined');eq(equator.shadow.eventsComplete,true);eq(equator.ruleInputs.shadowEvents.crossings.length,14)
 // Chart integration: all vargas use the same native lagna; rule providers
