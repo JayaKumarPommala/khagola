@@ -1,0 +1,86 @@
+'use strict'
+// Independent named textual profiles. No fallback to another text.
+const profiles=require('../src/svm/classical-muhurta-profiles.json')
+const C=require('./rule-certainty.cjs'),G=require('./rule-geometry.cjs'),F=require('./rational.cjs')
+const {model,run}=require('../compiler/svm.cjs')
+const {Q,cmp,floor,div}=F
+let program
+const NATURES=['fixed','fierce','moving','quick','soft','mixed','sharp']
+function activity(a){
+ if(a===undefined)return undefined
+ if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).some(k=>!['id','nature'].includes(k))||typeof a.id!=='string'||! /^[a-z][a-z0-9_]{0,63}$/.test(a.id)||a.nature!==undefined&&!NATURES.includes(a.nature))throw Error('explicit activity id and optional traditional nature required')
+ return {id:a.id,...(a.nature?{nature:a.nature}:{})}
+}
+function halfTithis(c){
+ const p=c.phase
+ if(!p||p.status==='unavailable')return null
+ const e=C.phaseError(c)
+ if(p.elongation_deg!=null){
+  const a=G.q(p.elongation_deg)
+  if(cmp(a,Q(0))<0||cmp(a,Q(360))>=0)throw Error('phase outside full turn')
+  const h=Number(floor(div(a,Q(6))))
+  if(p.half_tithi_index!=null&&p.half_tithi_index!==h||p.tithi_30!=null&&p.tithi_30!==Math.floor(h/2)+1)throw Error('phase index mismatch')
+  if(p.status==='underdetermined'&&e==='0')return null
+  return C.sectors(p.elongation_deg,'6',e).indices
+ }
+ if(e!=='0'||p.status==='underdetermined'||!Number.isInteger(p.half_tithi_index)||p.half_tithi_index<0||p.half_tithi_index>59)return null
+ if(p.tithi_30!=null&&p.tithi_30!==Math.floor(p.half_tithi_index/2)+1)throw Error('phase index mismatch')
+ return [p.half_tithi_index]
+}
+const distinct=a=>[...new Set(a)].sort((a,b)=>a-b)
+function monthlyTithis(c){const h=halfTithis(c);return h&&distinct(h.map(i=>Math.floor(i/2)))}
+function weekday(c,o={}){const w=G.enclosingVara(c.day,o.sunrise??c.sunrise,'2');return w.status==='determined'?[w.index]:null}
+function mask(a){let m=0n;for(const i of a){if(!Number.isInteger(i)||i<0||i>59)throw Error('invalid membership index');m|=1n<<BigInt(i)}return m}
+function value(code){return code===2?{status:'underdetermined',raw_match:null,possible:[false,true]}:{status:'determined',raw_match:code===1}}
+function groups(indices,table){return C.collapse(indices.map(i=>Object.keys(table).find(k=>table[k].includes(i))??'unclassified'))}
+function create(id){
+ if(!Object.hasOwn(profiles,id))throw Error('unknown classical witness')
+ const p=profiles[id],keys=Object.keys(p.fields)
+ function fields(v){const a=v===undefined?keys.filter(k=>p.fields[k].kind!=='pending'):v==='all'?keys.slice():typeof v==='string'?[v]:Array.isArray(v)?Array.from(v):null
+  if(!a||a.some(k=>!keys.includes(k))||new Set(a).size!==a.length)throw Error('unknown or repeated classical rule field')
+  return a
+ }
+ function evaluate(c={},o={},diag){
+  const selected=fields(o.fields),act=activity(o.activity??c.activity),out={provider:id,version:'0.1',author:p.author,edition:p.edition,source_tier:p.source_tier,sources:p.sources.slice(),results:{},astronomical_provider:c.astronomical_provider??'caller_supplied',frame:c.frame??null}
+  const jobs=[],memo={}
+  function get(k){if(!Object.hasOwn(memo,k))memo[k]=k==='nakshatra'?C.nakshatras(c):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c);return memo[k]}
+  const rawMeta={effective_match:null,effective_status:'unavailable',qualification:'Raw traditional rule only; cancellation and full activity suitability not evaluated'}
+  const missing=(meta,reason)=>({status:'unavailable',reason,...meta})
+  for(const key of selected){
+   const d=p.fields[key],meta={verses:d.verse??null,source_tier:d.kind==='pending'?'unresolved':p.source_tier,source:p.sources[0],...(d.note?{note:d.note}:{})}
+   if(d.kind==='pending'){out.results[key]=missing(meta,'edition_collation_pending');continue}
+   if(d.kind==='metadata'){out.results[key]={status:'determined',value:d.value.slice(),...meta};continue}
+   if(d.activity&&act?.id!==d.activity){out.results[key]=missing(meta,act?'activity_not_applicable':'activity_required');continue}
+   if(d.kind==='triple'){
+    const w=get('vara'),t=get('tithi30'),n=get('nakshatra')
+    if(!w||!t||!n){out.results[key]=missing(meta,'weekday_tithi_nakshatra_required');continue}
+    const [target,star]=d.weekdays[w[0]],allowed=w[0]===2?[14]:[target,target+15]
+    // Conservative Cartesian product of marginal sets, never narrower than true joint set.
+    const vals=[...new Set(t.flatMap(x=>n.map(y=>allowed.includes(x)&&y===star)))]
+    jobs.push({key,meta,admitted:vals.map(Number),target:[1]});continue
+   }
+   const a=get(d.input)
+   if(!a){out.results[key]=missing(meta,'compatible_'+d.input+'_required');continue}
+   if(d.kind==='category'){out.results[key]={...groups(a,d.groups),...meta};continue}
+   if(d.kind==='nature_match'){
+    if(!act?.nature){out.results[key]=missing(meta,'traditional_activity_nature_required');continue}
+    jobs.push({key,meta,admitted:a,target:p.fields.nakshatra_nature.groups[act.nature]});continue
+   }
+   if(d.kind==='mask'){jobs.push({key,meta,admitted:a,target:d.matches});continue}
+   throw Error('unknown classical operator')
+  }
+  if(jobs.length){
+   const args=[jobs.length,...jobs.flatMap(j=>[mask(j.admitted).toString(),mask(j.target).toString()])]
+   const r=run(program??=model('rule-membership'),args,diag?{diagnostics:true}:undefined)
+   if(diag)diag.vm('rule-membership',r)
+   if(r.status)throw Object.assign(Error(r.error),{status:r.status})
+   jobs.forEach((j,i)=>{const code=Number(r.output[i]);if(![0,1,2].includes(code))throw Error('invalid membership result');out.results[j.key]={...value(code),...rawMeta,...j.meta}})
+  }
+  out.results=Object.fromEntries(selected.map(k=>[k,out.results[k]]))
+  if(diag&&selected.length)diag.event('rules',{provider:id,field_count:selected.length,determined:Object.values(out.results).filter(r=>r.status==='determined').length,unavailable:Object.values(out.results).filter(r=>r.status==='unavailable').length,underdetermined:Object.values(out.results).filter(r=>r.status==='underdetermined').length})
+  return out
+ }
+ // Catalog-only providers return explicit pending fields by default.
+ return {fields:v=>fields(v===undefined&&keys.every(k=>p.fields[k].kind==='pending')?'all':v),evaluate:(c,o={},d)=>evaluate(c,{...o,fields:o.fields===undefined&&keys.every(k=>p.fields[k].kind==='pending')?'all':o.fields},d)}
+}
+module.exports={create,profiles,activity,halfTithis,monthlyTithis,weekday}
