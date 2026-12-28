@@ -1,0 +1,15 @@
+# Generic bounded set membership: 1=all, 0=none, 2=mixed.
+# 0 count (0..15), pairs of positive admissible mask and nonnegative rule mask.
+engine
+  0 input -> n n 0 ge n 15 le and require
+  0 -> i
+  while i n lt do
+    i 2 * 1 + input -> admitted
+    i 2 * 2 + input -> target
+    admitted 0 gt target 0 ge and require
+    admitted target and -> hit
+    hit 0 eq if 0 else hit admitted eq if 1 else 2 end end
+    i emit
+    i 1 + -> i
+  end
+end
