@@ -30,7 +30,9 @@ is established by these traditional classifications.
   assessment of geographical exceptions or overall marriage suitability.
   Jupiter must have a supplied or identified non-mean longitude in the
   common sidereal frame; missing/mean-only planet input is unavailable.
-  Solar dagdha, Siddha and comprehensive activity rules remain pending.
+  Solar dagdha is now implemented from 1.3 and Mahadeva's explicit gloss;
+  see [SOLAR_DAGDHA.md](SOLAR_DAGDHA.md). Siddha and comprehensive activity
+  rules remain pending.
 - vidyamadhaviya: Vidyamadhava with the commentary of Vishnubhatta,
   Shama Sastry edition partial digital transcription. 2.21 visa_triple
   uses weekday, tithi and nakshatra jointly. Sunday Panchami/Krittika;
@@ -128,6 +130,7 @@ Implemented scalar dependency sets:
   half_tithi; activity nature match: nakshatra and activity_nature.
 - Dipaka coronation exclusion: tithi15 and activity_id.
   Jupiter Magha restriction: jupiter_nakshatra and activity_id.
+  Solar Dagdha: solar_rashi and tithi15 (see the separate source audit).
 - Vidyamadhaviya visa_triple: vara, tithi30, nakshatra.
   Non-Tuesday readings reduce modulo 15 for evaluation; identity
   retains monthly tithi sets for the single conditional operator.
