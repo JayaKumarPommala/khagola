@@ -1,0 +1,67 @@
+'use strict'
+const assert=require('node:assert/strict'),F=require('../runtime/rational.cjs'),C=require('../runtime/classical-muhurta.cjs'),R=require('../runtime/rules.cjs')
+const K=require('../runtime/sky.cjs'),{createDiagnostics}=require('../runtime/diagnostics.cjs')
+let checks=0
+function eq(a,b){assert.deepEqual(a,b);checks++}
+function fail(f){assert.throws(f);checks++}
+const {Q,str,mod,sub}=F,frame='conventional_equal_sidereal'
+const sunrise=w=>({start:'0',end:'1',weekday:w,source:'synthetic fixture'})
+const ctx=(w,h,n)=>({day:'1/2',day_axis:'model_day',frame,phase:{half_tithi_index:h,elongation_deg:String(h*6),tithi_30:Math.floor(h/2)+1},nakshatra:{index:n},sunrise:sunrise(w),longitudes:{moon:str(Q(40*n,3)),sun:str(mod(sub(Q(40*n,3),Q(6*h)),Q(360)))}})
+const mart=C.create('muhurta-martanda'),dip=C.create('muhurta-dipaka'),vid=C.create('vidyamadhaviya')
+const expected=['quick','fierce','mixed','fixed','soft','sharp','moving','quick','sharp','fierce','fierce','fixed','quick','soft','moving','mixed','soft','sharp','sharp','fierce','fixed','moving','moving','moving','fierce','fixed','soft']
+for(let n=0;n<27;n++){
+ const c=ctx(0,1,n),r=mart.evaluate(c,{fields:'nakshatra_nature'}).results.nakshatra_nature
+ eq(r.value,expected[n])
+ const u=mart.evaluate({...c,angular_error_deg:{moon:'1/1000000'}},{fields:'nakshatra_nature'}).results.nakshatra_nature
+ eq(u.status,expected[(n+26)%27]===expected[n]?'determined':'underdetermined')
+ for(const nature of ['fixed','fierce','moving','quick','soft','mixed','sharp']){
+  const a=mart.evaluate({...c,activity:{id:'test',nature}},{fields:'activity_nakshatra_match'}).results.activity_nakshatra_match
+  eq(a.raw_match,nature===expected[n])
+ }
+}
+for(let w=0;w<7;w++)eq(mart.evaluate(ctx(w,1,0),{fields:'weekday_nature'}).results.weekday_nature.value,['fixed','moving','fierce','mixed','quick','soft','sharp'][w])
+for(let h=0;h<60;h++){
+ const c=ctx(0,h,0)
+ eq(mart.evaluate(c,{fields:'vishti_avoidance'}).results.vishti_avoidance.raw_match,h>0&&h<57&&h%7===0)
+ eq(dip.evaluate({...c,activity:{id:'coronation'}},{fields:'coronation_rikta_exclusion'}).results.coronation_rikta_exclusion.raw_match,Math.floor(h/2)%5===3)
+}
+const triples=[[4,2],[1,13],[14,3],[6,1],[12,16],[5,21],[7,26]]
+for(let w=0;w<7;w++)for(let t=0;t<30;t++)for(let n=0;n<27;n++){
+ const [i,j]=triples[w],r=vid.evaluate(ctx(w,2*t,n),{fields:'visa_triple'}).results.visa_triple
+ eq(r.raw_match,n===j&&(w===2?t===14:t%15===i))
+}
+const v=vid.evaluate({...ctx(0,8,2),angular_error_deg:{moon:'1/1000000'}},{fields:'visa_triple'}).results.visa_triple
+eq(v.status,'underdetermined')
+eq(vid.evaluate({...ctx(0,0,2),angular_error_deg:{moon:'1/1000000'}},{fields:'visa_triple'}).results.visa_triple.raw_match,false)
+eq(vid.evaluate({...ctx(0,8,2),sunrise:null},{fields:'visa_triple'}).results.visa_triple.status,'unavailable')
+eq(dip.evaluate(ctx(0,6,0),{fields:'coronation_rikta_exclusion'}).results.coronation_rikta_exclusion.reason,'activity_required')
+for(const id of ['muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya']){
+ const d=createDiagnostics(true),r=C.create(id).evaluate(ctx(0,0,0),{},d)
+ eq(Object.values(r.results).every(x=>x.reason==='edition_collation_pending'),true);eq(d.report().vm_calls,0)
+}
+const ids=['atharvana','muhurta-cintamani','muhurta-martanda','muhurta-dipaka','vidyamadhaviya','muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya']
+const selector=R.select({rules:ids,ruleFields:{atharvana:['tithi','karana'],'muhurta-cintamani':['siddha_tithi','visa'],'muhurta-martanda':'all'},ruleContext:{ruleIdentities:true,activity:{id:'coronation',nature:'sharp'},coordinate_origin:'geocentric',calendar_policy:'explicit_test'}})
+const run=c=>R.evaluateContext(c,selector)
+const a=run(ctx(6,37,8)),b=run({...ctx(6,37,8),longitudes:{sun:'251',moon:'114'}})
+const x=a.ruleIdentitiesByProvider,y=b.ruleIdentitiesByProvider
+eq(Object.keys(a.rulesByProvider),ids)
+eq(R.compareRecords(x.atharvana['tithi.siddhartha_match'],x['muhurta-cintamani'].siddha_tithi),'agreement')
+eq(R.compareRecords(x['muhurta-martanda'].nakshatra_nature,y['muhurta-martanda'].nakshatra_nature),'agreement')
+eq(x['muhurta-martanda'].nakshatra_nature.snapshot_input_key===y['muhurta-martanda'].nakshatra_nature.snapshot_input_key,false)
+eq(R.compareRecords(x['muhurta-cintamani'].visa,x.vidyamadhaviya.visa_triple),'different_semantics')
+eq(R.compareRecords(x['muhurta-martanda'].nakshatra_nature,run(ctx(6,37,9)).ruleIdentitiesByProvider['muhurta-martanda'].nakshatra_nature),'input_difference')
+const changed=R.evaluateContext(ctx(6,37,8),R.select({rules:'muhurta-martanda',ruleFields:'activity_nakshatra_match',ruleContext:{ruleIdentities:true,activity:{id:'coronation',nature:'soft'},coordinate_origin:'geocentric'}}))
+eq(R.compareRecords(x['muhurta-martanda'].activity_nakshatra_match,changed.ruleIdentitiesByProvider['muhurta-martanda'].activity_nakshatra_match),'input_difference')
+eq(a.rulesByProvider['muhurta-martanda'].results.nakshatra_nature.value,'sharp')
+eq(a.rulesByProvider['muhurta-dipaka'].results.coronation_rikta_exclusion.raw_match,true)
+eq(a.rulesByProvider.vidyamadhaviya.results.visa_triple.raw_match,false)
+fail(()=>R.select({rules:'muhurta-martanda',ruleContext:{activity:{id:1}}}))
+fail(()=>R.select({rules:'muhurta-dipaka',ruleFields:'unverified'}))
+const chart=K.chart({model:'lagadha',day:'915/62',chartType:'D9',rules:ids,ruleContext:{sunrise:{start:'14',end:'15',weekday:5,source:'synthetic fixture'},ruleIdentities:true,activity:{id:'study',nature:'soft'}},diagnostics:true})
+eq(chart.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+eq(Object.keys(chart.rulesByProvider),ids)
+eq(chart.rulesByProvider['muhurta-dipaka'].results.coronation_rikta_exclusion.reason,'activity_not_applicable')
+const base=K.chart({model:'lagadha',day:'915/62',chartType:'D9',diagnostics:true})
+const empty=K.chart({model:'lagadha',day:'915/62',chartType:'D9',rules:ids,ruleFields:Object.fromEntries(ids.map(id=>[id,[]])),diagnostics:true})
+eq(empty.diagnostics.vm_steps,base.diagnostics.vm_steps)
+console.log('PASS '+checks+' classical rule, identity and shared chart assertions; sample '+chart.diagnostics.vm_calls+' VM calls / '+chart.diagnostics.vm_steps+' steps')
