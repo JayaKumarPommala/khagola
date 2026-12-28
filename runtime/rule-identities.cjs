@@ -22,6 +22,9 @@ function records(c,o,p,snapshot){
    case 'tithi_class':a=distinct(get('tithi15')?.map(i=>i%5));break
    case 'vara':a=M.weekday(c,o);break
    case 'dipaka_vara':a=M.dipakaWeekday(c,o);break
+   case 'dipaka_varavela_active_cell':case 'dipaka_kulika_day_active_cell':case 'dipaka_kulika_night_active_cell':{
+    const z=require('./dipaka-vara.cjs').partitionState(c,o,k.slice(7,-5));a=z.status==='determined'?z.cell:null;break
+   }
    case 'sun_nakshatra':a=M.sunNakshatras(c);break
    case 'solar_rashi':a=C.solarRashis(c);break
    case 'nakshatra':a=C.nakshatras(c);break
@@ -42,6 +45,7 @@ function records(c,o,p,snapshot){
    ...(needsStar?{frame:c.frame??null,coordinate_origin:c.coordinate_origin??'unspecified',nakshatra_basis:'27_equal_sectors'}:{}),
    ...(needsVara?{weekday_policy:'enclosing_sunrise_sunday_zero',max_span_days:'2',calendar_policy:c.calendar_policy??'unspecified'}:{})}
   if(deps.includes('dipaka_vara')){ctx.weekday_policy=require('./dipaka-vara.cjs').POLICY;ctx.max_span_days='2';ctx.calendar_policy=c.calendar_policy??'unspecified'}
+  if(deps.some(k=>k.startsWith('dipaka_')&&k.endsWith('_cell'))){ctx.interval_policy=o.dipakaVara?.intervalPolicy??null;ctx.partition_basis='physical_day_8_or_15_night_15_half_open'}
   if(deps.includes('solar_rashi')){ctx.frame=c.frame??null;ctx.coordinate_origin=c.coordinate_origin??'unspecified';ctx.solar_rashi_basis='12_equal_sidereal_sectors_half_open'}
   if(deps.some(k=>k.startsWith('tithi')||k==='half_tithi')){ctx.phase_basis='monthly_elongation_half_open';ctx.coordinate_origin=c.coordinate_origin??'unspecified'}
   const input_key=hash({schema:'khagola.rule-input/1',semantic_id:semantic,inputs:relevant})
@@ -50,7 +54,7 @@ function records(c,o,p,snapshot){
   // comparable classification. Preserve provider result separately.
   const comparable=complete&&['boolean','string','number'].includes(typeof value)
   out[field]={semantic_id:semantic,rule_id:p.provider+'.'+field,edition_id:p.edition,source_tier:result.source_tier??p.source_tier??'digital_transcription_audit',
-   context_key:hash(ctx),input_key,rule_input_key:input_key,snapshot_input_key:snapshotKey,
+   context_key:hash(ctx),input_key,rule_input_key:input_key,snapshot_input_key:deps.includes('dipaka_vara')&&o.dipakaVara?hash({snapshotKey,policy:o.dipakaVara.policy,axis:o.dipakaVara.axis,cycles:o.dipakaVara.cycles.map(z=>({sunrise:rat(z.sunrise),sunset:rat(z.sunset),next_sunrise:rat(z.next_sunrise),weekday:z.weekday}))}):snapshotKey,
    dependencies:deps.slice(),inputs_complete:complete,status:!complete?'unavailable':status==='determined'&&!comparable?'unavailable':status,value:status==='determined'&&comparable?value:null}
  }
  if(p.provider==='atharvana'){
@@ -75,7 +79,7 @@ function records(c,o,p,snapshot){
  }else if(Object.hasOwn(M.profiles,p.provider)){
   for(const [k,d] of Object.entries(M.profiles[p.provider].fields)){
    if(!r[k]||!d.semantic)continue
-   const deps=['relative_cycle_category','relative_cycle_mask'].includes(d.kind)?[d.origin,'nakshatra',...(d.activity?['activity_id']:[])]:d.kind==='dipaka_weekday_pair'?['tithi_class','dipaka_vara']:d.kind==='dipaka_weekday_tithi'?['tithi15','dipaka_vara']:d.kind==='solar_relative'?['sun_nakshatra','nakshatra',...(d.activity?['activity_id']:[])]:d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='triple'?['vara','tithi30','nakshatra']:d.kind==='nature_match'?['nakshatra','activity_nature']:d.activity?[d.input,'activity_id']:[d.input]
+   const deps=d.kind==='dipaka_physical_window'?['dipaka_vara','dipaka_'+k+'_cell']:['relative_cycle_category','relative_cycle_mask'].includes(d.kind)?[d.origin,'nakshatra',...(d.activity?['activity_id']:[])]:d.kind==='dipaka_weekday_pair'?['tithi_class','dipaka_vara']:d.kind==='dipaka_weekday_tithi'?['tithi15','dipaka_vara']:d.kind==='solar_relative'?['sun_nakshatra','nakshatra',...(d.activity?['activity_id']:[])]:d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='triple'?['vara','tithi30','nakshatra']:d.kind==='nature_match'?['nakshatra','activity_nature']:d.activity?[d.input,'activity_id']:[d.input]
    emit(k,d.semantic,deps,r[k])
   }
  }
