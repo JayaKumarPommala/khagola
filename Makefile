@@ -162,3 +162,7 @@ continuous-observer-test:
 classical-muhurta-test:
 	node tests/classical-muhurta.cjs
 	node tests/solar-dagdha.cjs
+
+.PHONY: classical-completion
+classical-completion:
+	node tools/classical-completion.cjs --test

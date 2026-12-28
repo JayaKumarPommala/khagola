@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "scope": "Six named works; two Padavi witnesses separately",
+  "completion_policy": "All units of an identified edition must be accounted for, independently of registered fields. Transcription and mathematical extraction are separate from interpretation and runtime verification.",
+  "providers": {
+    "muhurta-martanda": {
+      "unit": "digital verse",
+      "expected": 162,
+      "reviewed": null,
+      "status": "partial_selected_passages",
+      "note": "Digital catalogue gives 162, closing verse 12.2 states 160; denominator requires reconciliation. All 12 chapters identified, not all reviewed.",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-12"
+    },
+    "muhurta-dipaka": {
+      "unit": "original verse",
+      "expected": 57,
+      "reviewed": null,
+      "status": "partial_selected_passages",
+      "note": "Original verse count versus digital passage numbering and commentary require mapping.",
+      "source": "https://indike.org/pramana/in.astro.muhurta.nibandha.laghu.muhurtadipaka-mahadeva"
+    },
+    "muhurta-kalpadruma": {
+      "unit": "kusuma",
+      "expected": 22,
+      "reviewed": null,
+      "status": "blocked_full_text",
+      "note": "Pramāṇa catalogued partial digital text; page open inaccessible. Manuscript excerpt only.",
+      "source": "https://indike.org/pramana/in.astro.muhurta.nibandha.madhya.pascima.muhurtakalpadruma"
+    },
+    "muhurta-mala": {
+      "unit": "chapter",
+      "expected": 9,
+      "reviewed": null,
+      "status": "blocked_transcription",
+      "note": "1892 print identified, 40-folio manuscript catalogued. Verse text not retrieved.",
+      "source": "https://ci.nii.ac.jp/ncid/BB28249119?l=en"
+    },
+    "muhurta-padavi-purushottama": {
+      "unit": "verse",
+      "expected": 36,
+      "reviewed": null,
+      "status": "blocked_transcription",
+      "note": "Identify exact 36-verse witness before extraction.",
+      "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf"
+    },
+    "muhurta-padavi-subrahmanya": {
+      "unit": "verse",
+      "expected": 43,
+      "reviewed": null,
+      "status": "blocked_transcription",
+      "note": "Keep 43-verse witness independent.",
+      "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf"
+    },
+    "muhurta-darpana": {
+      "unit": "scan",
+      "expected": 60,
+      "reviewed": null,
+      "status": "blocked_sanskrit_access",
+      "note": "Lālamaṇi source catalog and chapter summaries available; page-level Sanskrit not retrieved. First ten pages advertised as free, subsequent pages require sign-in. Machine translation not authoritative.",
+      "source": "https://sourcelibrary.org/book/muhurta-darpanam-lalmani-lalmani"
+    }
+  }
+}

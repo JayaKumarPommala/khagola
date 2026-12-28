@@ -60,7 +60,7 @@ function select(request){
   const input=rawInput??{}
   object(input,'ruleInputs')
   if(multi){
-   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise','applicabilityPolicy']:id==='muhurta-dipaka'?['dipakaVara']:[]
+   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise','applicabilityPolicy']:id==='muhurta-dipaka'?['dipakaVara']:id==='muhurta-martanda'?['martandaNakshatraInterval','martandaLunation']:[]
    if(Object.keys(input).some(k=>!allowed.includes(k)))throw Error('ruleInputs contains unsupported provider option')
   }
   if(shared.observerGeometry&&['sunrise','daylight','shadowEvents','geometry'].some(k=>input[k]!=null))throw Error('automatic geometry conflicts with supplied rule geometry')

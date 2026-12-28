@@ -1,7 +1,7 @@
 {
   "muhurta-martanda": {
     "author": "Nārāyaṇa Daivajña",
-    "edition": "VedicPupil Sanskrit digital transcription, selected chapters 1–3, 7–9; printed collation pending",
+    "edition": "VedicPupil Sanskrit digital transcription, selected chapters 1–4, 7–9, 11; printed collation pending",
     "source_tier": "digital_transcription_provisional",
     "sources": [
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
@@ -9,7 +9,9 @@
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-9",
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
       "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
-      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7"
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11"
     ],
     "fields": {
       "nakshatra_nature": {
@@ -517,6 +519,168 @@
         "activity": "new_clothes",
         "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
         "note": "27-sector list; fixed stars plus Dhanishtha, Punarvasu, five from Hasta, Pushya, Ashvini and Revati."
+      },
+      "nakshatra_gana": {
+        "verse": "4.5",
+        "kind": "category",
+        "input": "nakshatra",
+        "semantic": "martanda_nakshatra_gana_label",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "groups": {
+          "manushya": [
+            1,
+            3,
+            5,
+            10,
+            11,
+            19,
+            20,
+            24,
+            25
+          ],
+          "deva": [
+            0,
+            4,
+            6,
+            7,
+            12,
+            14,
+            16,
+            21,
+            26
+          ],
+          "rakshasa": [
+            2,
+            8,
+            9,
+            13,
+            15,
+            17,
+            18,
+            22,
+            23
+          ]
+        },
+        "note": "Textual labels only; no compatibility, personal traits or outcome inferred."
+      },
+      "nakshatra_nadi": {
+        "verse": "4.7–8",
+        "kind": "category",
+        "input": "nakshatra",
+        "semantic": "martanda_nakshatra_nadi_label",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "groups": {
+          "first": [
+            0,
+            5,
+            6,
+            11,
+            12,
+            17,
+            18,
+            23,
+            24
+          ],
+          "middle": [
+            1,
+            4,
+            7,
+            10,
+            13,
+            16,
+            19,
+            22,
+            25
+          ],
+          "third": [
+            2,
+            3,
+            8,
+            9,
+            14,
+            15,
+            20,
+            21,
+            26
+          ]
+        },
+        "note": "Three nine-star partitions. Historical label, not a medical or marriage judgement."
+      },
+      "marriage_nakshatra_match": {
+        "verse": "4.14",
+        "kind": "mask",
+        "input": "nakshatra",
+        "semantic": "martanda_marriage_nakshatra_raw_match",
+        "activity": "marriage",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "matches": [
+          3,
+          4,
+          9,
+          11,
+          12,
+          14,
+          16,
+          18,
+          20,
+          25,
+          26
+        ],
+        "note": "Eleven listed star identities; exclusions, vedha and cancellation are separate."
+      },
+      "marriage_solar_relative_exclusion": {
+        "verse": "4.17",
+        "kind": "solar_relative",
+        "input": "sun_moon_nakshatra",
+        "semantic": "martanda_marriage_solar_relative_raw_exclusion",
+        "activity": "marriage",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "matches": [
+          13
+        ],
+        "note": "Fourteenth star counted inclusively from solar star, in 27-sector projection."
+      },
+      "nakshatra_visha_interval": {
+        "verse": "4.22–23",
+        "kind": "martanda_visha_interval",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "table": [
+          50,
+          24,
+          30,
+          40,
+          14,
+          21,
+          30,
+          20,
+          32,
+          30,
+          20,
+          18,
+          21,
+          20,
+          14,
+          14,
+          10,
+          14,
+          56,
+          24,
+          20,
+          10,
+          10,
+          18,
+          16,
+          24,
+          30
+        ],
+        "width_nadika": 4,
+        "note": "Caller supplies actual nakshatra transit [start,end), frame, index, source, same time axis. Onset k/60 and duration 4/60 of transit. Raw timing only; cancellation not computed; exact supplied event times, not inferred angular fraction."
+      },
+      "lunation_ingress_classification": {
+        "verse": "11.2",
+        "kind": "martanda_lunation",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11",
+        "note": "Amanta lunation with 0/1/2 ingresses: adhika/ordinary/two_ingress (textual kshaya classification). Require attested complete ordered event list, half-open boundary convention declared. Does not assign month names or decide optional rites."
       }
     }
   },
