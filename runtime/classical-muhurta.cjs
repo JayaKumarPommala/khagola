@@ -51,14 +51,23 @@ function create(id){
  function evaluate(c={},o={},diag){
   const selected=fields(o.fields),act=activity(o.activity??c.activity),out={provider:id,version:'0.1',author:p.author,edition:p.edition,source_tier:p.source_tier,sources:p.sources.slice(),results:{},astronomical_provider:c.astronomical_provider??'caller_supplied',frame:c.frame??null}
   const jobs=[],memo={}
-  function get(k){if(!Object.hasOwn(memo,k))memo[k]=k==='nakshatra'?C.nakshatras(c):k==='jupiter_nakshatra'?planetNakshatras(c,'jupiter'):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c);return memo[k]}
+  function get(k){if(!Object.hasOwn(memo,k))memo[k]=k==='solar_rashi'?C.solarRashis(c):k==='nakshatra'?C.nakshatras(c):k==='jupiter_nakshatra'?planetNakshatras(c,'jupiter'):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c);return memo[k]}
   const rawMeta={effective_match:null,effective_status:'unavailable',qualification:'Raw traditional rule only; cancellation and full activity suitability not evaluated'}
   const missing=(meta,reason)=>({status:'unavailable',reason,...meta})
   for(const key of selected){
-   const d=p.fields[key],meta={verses:d.verse??null,source_tier:d.kind==='pending'?'unresolved':p.source_tier,source:p.sources[0],...(d.note?{note:d.note}:{})}
+   const d=p.fields[key],meta={verses:d.verse??null,source_tier:d.kind==='pending'?'unresolved':p.source_tier,source:d.source??p.sources[0],...(d.note?{note:d.note}:{})}
    if(d.kind==='pending'){out.results[key]=missing(meta,'edition_collation_pending');continue}
    if(d.kind==='metadata'){out.results[key]={status:'determined',value:d.value.slice(),...meta};continue}
    if(d.activity&&act?.id!==d.activity){out.results[key]=missing(meta,act?'activity_not_applicable':'activity_required');continue}
+   if(d.kind==='rashi_tithi'){
+    const signs=get('solar_rashi'),t=get(d.input)
+    if(!signs||!t){out.results[key]=missing(meta,'compatible_solar_rashi_and_tithi_required');continue}
+    const count=d.input==='tithi15'?15:d.input==='tithi30'?30:0
+    if(!count||!Array.isArray(d.by_sign)||d.by_sign.length!==12||d.by_sign.some(a=>!Array.isArray(a)||a.some(i=>!Number.isInteger(i)||i<0||i>=count)))throw Error('invalid rashi tithi profile')
+    // Cartesian product over marginal sets is a conservative enclosure.
+    const vals=[...new Set(signs.flatMap(sign=>t.map(i=>Number(d.by_sign[sign].includes(i)))))]
+    jobs.push({key,meta,admitted:vals,target:[1]});continue
+   }
    if(d.kind==='triple'){
     const w=get('vara'),t=get('tithi30'),n=get('nakshatra')
     if(!w||!t||!n){out.results[key]=missing(meta,'weekday_tithi_nakshatra_required');continue}
