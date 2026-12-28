@@ -11,7 +11,7 @@ const eq=(a,b)=>{assert.deepEqual(a,b);checks++}
 const fail=f=>{assert.throws(f);checks++}
 const ctx=t=>({day:str(t),day_axis:'model_day',frame:'conventional_equal_sidereal',phase:{half_tithi_index:6,tithi_30:4,elongation_deg:'36'}})
 function geometry(w,d){
- return {policy:DV.POLICY,intervalPolicy:DV.INTERVAL_POLICY,axis:'model_day',source:'synthetic exact cycles',cycles:[-1,0,1].map(i=>({sunrise:String(i),sunset:str(add(Q(i),d)),next_sunrise:String(i+1),weekday:(w+i+7)%7}))}
+ return {policy:DV.POLICY,intervalPolicy:DV.INTERVAL_POLICY,axis:'model_day',source:'synthetic exact cycles',cycles:[-2,-1,0,1].map(i=>({sunrise:String(i),sunset:str(add(Q(i),d)),next_sunrise:String(i+1),weekday:(w+i+7)%7}))}
 }
 function evaluate(t,g,fields=keys){return dip.evaluate(ctx(t),{fields,dipakaVara:g}).results}
 for(let w=0;w<7;w++)for(const d of [Q(1,3),Q(1,2),Q(7,12),Q(21,40)]){
@@ -41,13 +41,13 @@ eq(evaluate(Q(0),equinox,['kulika_night_active']).kulika_night_active.raw_match,
 eq(evaluate(Q(1,4),{...equinox,intervalPolicy:undefined},['varavela_active']).varavela_active.reason,'explicit_dipaka_interval_policy_required')
 eq(dip.evaluate(ctx(Q(1,4)),{fields:'varavela_active'}).results.varavela_active.status,'unavailable')
 eq(dip.fields().includes('varavela_active'),false);eq(dip.fields('all').includes('varavela_active'),true)
-const uncertain={...equinox,cycles:equinox.cycles.map((x,i)=>i===1?{...x,sunset_error_days:'1/86400'}:x)}
+const uncertain={...equinox,cycles:equinox.cycles.map((x,i)=>i===2?{...x,sunset_error_days:'1/86400'}:x)}
 eq(evaluate(Q(1,4),uncertain,['varavela_active']).varavela_active.reason,'exact_physical_cycle_boundaries_required')
 eq(DV.resolve(ctx(Q(1,4)),{dipakaVara:uncertain}).status,'unavailable')
 eq(DV.resolve(ctx(Q(1,4)),{dipakaVara:{...equinox,eventsComplete:false}}).status,'unavailable')
 fail(()=>evaluate(Q(1,4),{...equinox,intervalPolicy:'invalid'},['varavela_active']))
 fail(()=>evaluate(Q(1,4),{...equinox,axis:'julian_date_ut'},['varavela_active']))
-fail(()=>evaluate(Q(1,4),{...equinox,cycles:equinox.cycles.map((x,i)=>i===1?{...x,sunset_error_days:'-1'}:x)},['varavela_active']))
+fail(()=>evaluate(Q(1,4),{...equinox,cycles:equinox.cycles.map((x,i)=>i===2?{...x,sunset_error_days:'-1'}:x)},['varavela_active']))
 fail(()=>dip.evaluate({...ctx(Q(1,4)),sunrise:{start:'0',end:'1',weekday:1,source:'wrong weekday'}},{fields:'varavela_active',dipakaVara:equinox}))
 const selector=R.select({rules:['muhurta-cintamani','muhurta-dipaka'],ruleFields:{'muhurta-cintamani':'siddha_tithi','muhurta-dipaka':['siddha_tithi',...keys]},ruleInputs:{'muhurta-dipaka':{dipakaVara:equinox}},ruleContext:{ruleIdentities:true}})
 const run=t=>R.evaluateContext({...ctx(t),sunrise:{start:'0',end:'1',weekday:0,source:'fixture'}},selector)
