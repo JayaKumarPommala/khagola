@@ -23,7 +23,7 @@ function validate(g){
  if(!['GRETIL_NUMBER_WORDS','RANGANATHA_RECURRENCE'].includes(g.witness)||![1,-1].includes(g.ayanaSign))throw Error('explicit SS witness and ayana sign required')
  const e=real(g.sine_error_bound??'1/100000000'),ae=real(g.angle_error_deg??'1/10000000'),tol=q(g.tolerance_days??'1/86400'),budget=g.budget??50000,alt=real(g.horizon_altitude_deg??'0')
  if(e<0||e>0.01||ae<0||ae>0.1||cmp(tol,Q(1,8640000))<0||cmp(tol,Q(1,144))>0||!Number.isSafeInteger(budget)||budget<100||budget>200000||Math.abs(alt)>5||!['full','lagna'].includes(g.scope??'full'))throw Error('invalid observer numerical envelope or budget')
- return {e:Math.max(e,1e-12),ae:Math.max(ae,1e-10),tol,budget,alt,scope:g.scope??'full'}
+ return {e:Math.max(e,1e-12)+3*Math.max(ae,1e-10)*RAD,ae:Math.max(ae,1e-10),tol,budget,alt,scope:g.scope??'full'}
 }
 // Geometric horizon intersection. Eastward branch is checked explicitly,
 // including at high latitudes where the naive atan2 branch can set.
@@ -115,7 +115,7 @@ function crossings(clock,start,end,threshold,o,counter){
 function nativeSS(input){
  const o=validate({...input.config,model:'ss-continuous'}),g=input.config
  const clock=makeClock({...input,witness:g.witness,ayanaSign:g.ayanaSign}),t=q(input.day),p=clock.at(str(t))
- const lagna=ascendant({latitude:input.latitude,theta:p.theta.toFixed(12),obliquity:p.obliquity_deg,ayana:p.ayana_deg,angle_error_deg:String(o.ae)})
+ const lagna=ascendant({latitude:input.latitude,theta:p.theta.toFixed(12),obliquity:p.obliquity_deg,ayana:p.ayana_deg,angle_error_deg:o.ae.toFixed(15)})
  const source='SS continuous solar vector; native mean-solar rotation reconstruction',frame='native_ss_sayana'
  const base={status:'computed',mode:'continuous',source,frame,rotation_basis:'native_mean_solar_rotation_not_modern_ut1',lagna,instant:p,qualification:'Continuous spherical geometric reconstruction, conditional numerical bounds; not modern observed sky, UT1 or atmospheric prediction'}
  if(o.scope==='lagna')return {...base,sunrise:unavailable('not_requested'),daylight:unavailable('not_requested'),shadow:unavailable('not_requested'),ruleInputs:{},rotations:[],evaluations:clock.cache.size}
