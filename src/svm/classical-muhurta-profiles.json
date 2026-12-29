@@ -150,7 +150,47 @@
         "kind": "pending"
       },
       "day_night_muhurta": {
-        "kind": "pending"
+        "verse": "2.4",
+        "kind": "martanda_day_night",
+        "semantic": "martanda_physical_day_night_muhurta_deity",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-2",
+        "source_tier": "digital_transcription_provisional",
+        "opt_in": true,
+        "day": [
+          "shiva",
+          "serpents",
+          "mitra",
+          "pitrs",
+          "vasus",
+          "waters",
+          "vishvedevas",
+          "abhijit",
+          "brahma",
+          "indra",
+          "indragni",
+          "nirriti",
+          "varuna",
+          "aryaman",
+          "bhaga"
+        ],
+        "night": [
+          "shiva",
+          "ajaikapad",
+          "ahirbudhnya",
+          "pushan",
+          "ashvins",
+          "yama",
+          "agni",
+          "brahma",
+          "soma",
+          "aditi",
+          "brihaspati",
+          "vishnu",
+          "surya",
+          "tvashtri",
+          "vayu"
+        ],
+        "note": "The text gives fifteen fractions each of day and night and a deity sequence. Explicit proportional division of supplied exact physical sunrise/sunset/next sunrise; no Dīpaka shifted weekday involved. Deity labels normalized from the Sanskrit; Abhijit here is a daytime muhūrta, not the angular overlay. No claim of universal suitability or printed collation."
       },
       "nakshatra_deity": {
         "verse": "2.1",
