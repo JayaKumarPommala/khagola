@@ -200,3 +200,7 @@ muhurta-consolidated-test:
 	node tests/muhurta-consolidated.cjs
 muhurta-completion-check:
 	node tools/classical-completion.cjs --require-complete
+
+.PHONY: muhurta-source-recovery-test
+muhurta-source-recovery-test:
+	node tests/muhurta-source-recovery.cjs
