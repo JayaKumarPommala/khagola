@@ -989,7 +989,26 @@ const profile=C.freeze({
         10,
         11
       ],
-      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate.",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gochara_moon_raw_match": {
       "verse": "10.1 root",
@@ -1007,7 +1026,26 @@ const profile=C.freeze({
         10,
         11
       ],
-      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate.",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gochara_mars_raw_match": {
       "verse": "10.1 root",
@@ -1023,7 +1061,26 @@ const profile=C.freeze({
         10,
         11
       ],
-      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate.",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gochara_mercury_raw_match": {
       "verse": "10.1 root",
@@ -1041,7 +1098,26 @@ const profile=C.freeze({
         10,
         11
       ],
-      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate.",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gochara_jupiter_raw_match": {
       "verse": "10.1 root",
@@ -1058,7 +1134,26 @@ const profile=C.freeze({
         9,
         11
       ],
-      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate.",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gochara_venus_raw_match": {
       "verse": "10.1 root",
@@ -1079,7 +1174,26 @@ const profile=C.freeze({
         11,
         12
       ],
-      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate.",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gochara_saturn_raw_match": {
       "verse": "10.1 root",
@@ -1095,7 +1209,26 @@ const profile=C.freeze({
         10,
         11
       ],
-      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate.",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gochara_moon_bright_additional_match": {
       "verse": "10.1 root",
@@ -1208,7 +1341,26 @@ const profile=C.freeze({
           "source_tier": "digital_transcription_provisional",
           "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
         }
-      ]
+      ],
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gochara_moon_vedha_raw": {
       "verse": "10.2–3",
@@ -1316,7 +1468,26 @@ const profile=C.freeze({
           "source_tier": "digital_transcription_provisional",
           "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
         }
-      ]
+      ],
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "sankranti_window_side": {
       "verse": "11.1",
@@ -1705,7 +1876,26 @@ const profile=C.freeze({
           "reading": "Malefic planets other than Sun; normalized root and accompanying translation."
         }
       ],
-      "note": "Mutual listed pairs only. Both explicit 10.3 regional counting policies and seven-body scope retained. No pair assigned to favorable tenth position by inference; missing correspondence is not evidence of full unblocked transit."
+      "note": "Mutual listed pairs only. Both explicit 10.3 regional counting policies and seven-body scope retained. No pair assigned to favorable tenth position by inference; missing correspondence is not evidence of full unblocked transit.",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gochara_saturn_vedha_raw": {
       "verse": "10.2–3",
@@ -1765,7 +1955,26 @@ const profile=C.freeze({
           "reading": "Malefic planets other than Sun; normalized root and accompanying translation."
         }
       ],
-      "note": "Mutual listed pairs only. Both explicit 10.3 regional counting policies and seven-body scope retained. No pair assigned to favorable tenth position by inference; missing correspondence is not evidence of full unblocked transit."
+      "note": "Mutual listed pairs only. Both explicit 10.3 regional counting policies and seven-body scope retained. No pair assigned to favorable tenth position by inference; missing correspondence is not evidence of full unblocked transit.",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "verse": "Gocara prakaraṇa (numbering varies), vv.1–3 and printed Vedha-koṣṭaka",
+        "reading": "Explicit regional counting, Sun/Saturn and Moon/Mercury exemptions; commentary states reversed indications and gives positive and adverse Sun example.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "general_moon_house_core_exclusion": {
       "verse": "3.2",
@@ -2151,6 +2360,175 @@ const profile=C.freeze({
       },
       "activity": "vedic_study",
       "note": "Partial named-month study restrictions from digital root and translation. Raw angular tithi membership only; preceding/following civil-day extension 9.3, parva and other months independent."
+    },
+    "gochara_mercury_vedha_raw": {
+      "verse": "Printed Vedha-koṣṭaka, p.155; Gocara vv.2–3",
+      "kind": "martanda_transit_vedha",
+      "semantic": "martanda_gochara_mercury_directed_vedha_raw",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "printed_passage_checked",
+      "opt_in": true,
+      "body": "mercury",
+      "pairs": [
+        [
+          8,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "relation": "listed_favorable_to_blocker",
+      "exempt": [
+        "moon"
+      ],
+      "reference_basis": "one_based_12_sign_transit_from_natal_moon",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          155
+        ],
+        "pdf_pages": [
+          161
+        ],
+        "verse": "Vedha-koṣṭaka",
+        "reading": "Printed favorable/blocking columns; do not symmetrize overlapping positions.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Forward listed pairs only; if any admitted target sign lacks a listed favorable row, unavailable. No inverse mapping inferred. Seven-body scope declared subset. Jupiter table marked cross-reference to Saṃskāra, not a new root verse."
+    },
+    "gochara_venus_vedha_raw": {
+      "verse": "Printed Vedha-koṣṭaka, p.155; Gocara vv.2–3",
+      "kind": "martanda_transit_vedha",
+      "semantic": "martanda_gochara_venus_directed_vedha_raw",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "printed_passage_checked",
+      "opt_in": true,
+      "body": "venus",
+      "pairs": [
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "relation": "listed_favorable_to_blocker",
+      "exempt": [],
+      "reference_basis": "one_based_12_sign_transit_from_natal_moon",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          155
+        ],
+        "pdf_pages": [
+          161
+        ],
+        "verse": "Vedha-koṣṭaka",
+        "reading": "Printed favorable/blocking columns; do not symmetrize overlapping positions.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Forward listed pairs only; if any admitted target sign lacks a listed favorable row, unavailable. No inverse mapping inferred. Seven-body scope declared subset. Jupiter table marked cross-reference to Saṃskāra, not a new root verse."
+    },
+    "gochara_jupiter_vedha_raw": {
+      "verse": "Printed Vedha-koṣṭaka, p.155; Gocara vv.2–3",
+      "kind": "martanda_transit_vedha",
+      "semantic": "martanda_gochara_jupiter_directed_vedha_raw",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "printed_passage_checked",
+      "opt_in": true,
+      "body": "jupiter",
+      "pairs": [
+        [
+          2,
+          12
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "relation": "listed_favorable_to_blocker",
+      "exempt": [],
+      "reference_basis": "one_based_12_sign_transit_from_natal_moon",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          155
+        ],
+        "pdf_pages": [
+          161
+        ],
+        "verse": "Vedha-koṣṭaka",
+        "reading": "Printed table marks Jupiter with footnote referring back to Saṃskāra chapter; preserve that scope.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Forward listed pairs only; if any admitted target sign lacks a listed favorable row, unavailable. No inverse mapping inferred. Seven-body scope declared subset. Jupiter table marked cross-reference to Saṃskāra, not a new root verse."
     }
   }
 })

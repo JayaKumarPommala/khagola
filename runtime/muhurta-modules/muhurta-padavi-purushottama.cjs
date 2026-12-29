@@ -129,8 +129,21 @@ const profile=C.freeze({
         12
       ],
       "source_witness_id": "tagare_1955_quote",
-      "note": "Editor explicitly names Moon in sixth/eighth/twelfth; current ascendant whole-sign interpretation expressly selected, not natal sign. Raw criterion only; do not claim primary commentary has been collated. Evidence tier is the secondary 1955-edition quotation and Tagare's explanatory note, not a primary Padavī witness transcription. Whole-sign Lagna counting remains a declared computational reconstruction.",
-      "interpretation_tier": "source_based_reconstruction"
+      "note": "Editor explicitly names Moon in sixth/eighth/twelfth; current ascendant whole-sign interpretation expressly selected, not natal sign. Raw criterion only; do not claim primary commentary has been collated. Evidence tier is the secondary 1955-edition quotation and Tagare's explanatory note, not a primary Padavī witness transcription. Whole-sign Lagna counting remains a declared computational reconstruction. Uploaded 1952 commentary p.6 independently corroborates the 6/8/12 reading. The earlier quotation retains its distinct evidence tier; no silent witness merger.",
+      "interpretation_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "padavi_1952",
+        "printed_pages": [
+          6
+        ],
+        "pdf_pages": [
+          18
+        ],
+        "verse": "Nityadoṣa item 5",
+        "reading": "Malayalam commentary explicitly names Moon in 6,8,12 from chosen muhūrta sign. Whole-sign current Lagna reconstruction unchanged.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "visible_eclipse_three_day_core": {
       "verse": "1952 C. K. Vasudeva Sharma annotation, printed p.3, PDF page 15, Uparāga section",
@@ -140,8 +153,21 @@ const profile=C.freeze({
       "source_tier": "digital_transcription_provisional",
       "opt_in": true,
       "source_witness_id": "vasudeva_sharma_1952_indexed_commentary",
-      "note": "Indexed Malayalam commentary describes three days beginning with the day of a visible eclipse and defines sunrise-to-sunrise day ownership. Explicit supplied four sunrise boundaries and visible eclipse time; day of eclipse includes time before event. Raw single-event subset, no other eclipse rule or exception inferred. Full PDF and screenshot retrieval failed; 1952 edition attribution through Sarma, not manuscript collation. Evidence is an indexed 1952 Malayalam commentary excerpt, not an inspected page image or authenticated full transcription. Caller must attest visible:true for the local eclipse; the adapter does not calculate visibility. Missing event or four-boundary array, non-true visibility, incomplete event stream, or nonzero declared timing uncertainty returns unavailable. Malformed or contradictory event data are rejected. Sunrise-day ownership remains an explicit reconstruction.",
-      "interpretation_tier": "source_based_reconstruction"
+      "note": "Indexed Malayalam commentary describes three days beginning with the day of a visible eclipse and defines sunrise-to-sunrise day ownership. Explicit supplied four sunrise boundaries and visible eclipse time; day of eclipse includes time before event. Raw single-event subset, no other eclipse rule or exception inferred. Full PDF and screenshot retrieval failed; 1952 edition attribution through Sarma, not manuscript collation. Evidence is an indexed 1952 Malayalam commentary excerpt, not an inspected page image or authenticated full transcription. Caller must attest visible:true for the local eclipse; the adapter does not calculate visibility. Missing event or four-boundary array, non-true visibility, incomplete event stream, or nonzero declared timing uncertainty returns unavailable. Malformed or contradictory event data are rejected. Sunrise-day ownership remains an explicit reconstruction. Uploaded print p.3 inspected. A lunar-eclipse-day daytime qualification following Viṣṭi is now recorded as unresolved scope; raw three-day result does not decide it.",
+      "interpretation_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "padavi_1952",
+        "printed_pages": [
+          3
+        ],
+        "pdf_pages": [
+          15
+        ],
+        "verse": "Nityadoṣa item 3 Uparāga",
+        "reading": "Visible solar/lunar eclipse three-day rule; following Malayalam discussion includes a lunar-eclipse daytime/Viṣṭi qualification. Core is not full prohibition.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     }
   },
   "source_witnesses": {

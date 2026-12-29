@@ -66,7 +66,7 @@ function create(id,p,adapter={},manifest=null){
   const rawMeta={effective_match:null,effective_status:'unavailable',qualification:'Raw traditional rule only; cancellation and full activity suitability not evaluated'}
   const missing=(meta,reason)=>({status:'unavailable',reason,...meta})
   for(const key of selected){
-   const d=p.fields[key],meta={verses:d.verse??null,source_tier:d.kind==='pending'?'unresolved':d.source_tier??p.source_tier,source:d.source??p.sources[0],...(d.source_witness_id?{source_witness_id:d.source_witness_id}:{}),...(d.note?{note:d.note}:{})}
+   const d=p.fields[key],meta={verses:d.verse??null,source_tier:d.kind==='pending'?'unresolved':d.source_tier??p.source_tier,source:d.source??p.sources[0],...(d.source_witness_id?{source_witness_id:d.source_witness_id}:{}),...(d.printed_evidence?{printed_evidence:d.printed_evidence}:{}),...(d.interpretation_tier?{interpretation_tier:d.interpretation_tier}:{}),...(d.note?{note:d.note}:{})}
    if(d.kind==='pending'){out.results[key]=missing(meta,'edition_collation_pending');continue}
    if(d.kind==='metadata'){out.results[key]={status:'determined',value:d.value.slice(),...meta};continue}
    if(d.activity&&act?.id!==d.activity){out.results[key]=missing(meta,act?'activity_not_applicable':'activity_required');continue}
@@ -83,6 +83,12 @@ function create(id,p,adapter={},manifest=null){
     if(!w||!n){out.results[key]=missing(meta,'explicit_weekday_and_28_star_required');continue}
     if(d.cycle!==28||!Array.isArray(d.origins)||d.origins.length!==7||d.origins.some(i=>!Number.isInteger(i)||i<0||i>=28))throw Error('invalid 28-star cycle origins')
     out.results[key]={...C.collapse(n.map(i=>(i-d.origins[w[0]]+28)%28+1)),...meta};continue
+   }
+   if(d.kind==='weekday_tithi_set'){
+    const w=get('vara'),a=get('tithi15')
+    if(!w||!a){out.results[key]=missing(meta,'enclosing_sunrise_and_tithi_required');continue}
+    if(!Array.isArray(d.by_weekday)||d.by_weekday.length!==7||d.by_weekday.some(x=>!Array.isArray(x)||x.some(i=>!Number.isInteger(i)||i<0||i>=15)))throw Error('invalid weekday tithi table')
+    jobs.push({key,meta,admitted:a,target:d.by_weekday[w[0]]});continue
    }
    if(d.kind==='weekday_star_set'){
     const w=get('vara'),a=get('nakshatra')

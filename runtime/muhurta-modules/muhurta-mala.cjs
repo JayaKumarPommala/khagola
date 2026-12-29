@@ -233,7 +233,20 @@ const profile=C.freeze({
           2411
         ]
       },
-      "reading_note": "Normalized Nandā/Bhadrā/Jayā/Riktā/Pūrṇā; commentary repeats the sequence from Ṣaṣṭhī. Canonical (T−1) mod 5. Independent Mālā rule identity; no Dīpaka borrowing."
+      "reading_note": "Normalized Nandā/Bhadrā/Jayā/Riktā/Pūrṇā; commentary repeats the sequence from Ṣaṣṭhī. Canonical (T−1) mod 5. Independent Mālā rule identity; no Dīpaka borrowing.",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          58
+        ],
+        "verse": "2.3",
+        "reading": "Five repeated classes; lower, middle, upper bright fortnight and reversed dark fortnight.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "paksha_tithi_grade": {
       "verse": "Tyājyātyājya chapter 2, verse after 2 and before 4",
@@ -295,7 +308,20 @@ const profile=C.freeze({
         "madhyama",
         "shreshtha"
       ],
-      "reading_note": "Normalized from damaged root and gloss. Bright first, middle, final groups of five; dark reversed. Printed reading not authenticated."
+      "reading_note": "Normalized from damaged root and gloss. Bright first, middle, final groups of five; dark reversed. Printed reading not authenticated.",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          58
+        ],
+        "verse": "2.3",
+        "reading": "Five repeated classes; lower, middle, upper bright fortnight and reversed dark fortnight.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "karana_nature": {
       "verse": "Tyājyātyājya 2.48 root and gloss",
@@ -384,7 +410,20 @@ const profile=C.freeze({
           2801
         ]
       },
-      "reading_note": "Verse 48: six Bava-led movable types preferred, Vishti lowest; three fixed types restricted and Shakuni sometimes favorable. Index assignment uses declared conventional half-tithi cycle, not a numerical sequence in this verse."
+      "reading_note": "Verse 48: six Bava-led movable types preferred, Vishti lowest; three fixed types restricted and Shakuni sometimes favorable. Index assignment uses declared conventional half-tithi cycle, not a numerical sequence in this verse.",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          40
+        ],
+        "pdf_pages": [
+          71
+        ],
+        "verse": "2.47–48",
+        "reading": "Relative solar-star Ravi condition and explicit six movable plus Viṣṭi, fixed restrictions and Śakuni condition.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "amritasiddhi_weekday_star": {
       "verse": "Tyājyātyājya chapter 2, Amṛtasiddhi passage immediately before śūnya-rāśi (OCR number 14)",
@@ -477,7 +516,20 @@ const profile=C.freeze({
           "certainty": "minor damaged star spelling; normalization"
         }
       ],
-      "reading_note": "All seven readings remain provisional, particularly Monday and Wednesday. Root and commentary are not two independently collated witnesses."
+      "reading_note": "All seven readings remain provisional, particularly Monday and Wednesday. Root and commentary are not two independently collated witnesses.",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          30
+        ],
+        "pdf_pages": [
+          61
+        ],
+        "verse": "2.14",
+        "reading": "Sunday Hasta; Monday Mrga; Tuesday Ashvini; Wednesday Anuradha; Thursday Pushya; Friday Revati; Saturday Rohini.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "paksha_randhra_exclusion": {
       "verse": "2.4 root and gloss",
@@ -503,6 +555,19 @@ const profile=C.freeze({
           1970,
           1976
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          58
+        ],
+        "verse": "2.4",
+        "reading": "Commentary explicitly lists 4,6,8,9,12,14.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
     },
     "amrita_nanda_weekday_match": {
@@ -529,6 +594,19 @@ const profile=C.freeze({
           1978,
           1985
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          58
+        ],
+        "verse": "2.5",
+        "reading": "Nanda Sun/Mars; Bhadra Moon/Venus; Jaya Mercury; Rikta Jupiter; Purna Saturn.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
     },
     "amrita_bhadra_weekday_match": {
@@ -555,6 +633,19 @@ const profile=C.freeze({
           1978,
           1985
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          58
+        ],
+        "verse": "2.5",
+        "reading": "Nanda Sun/Mars; Bhadra Moon/Venus; Jaya Mercury; Rikta Jupiter; Purna Saturn.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
     },
     "ghata_tithi": {
@@ -589,6 +680,19 @@ const profile=C.freeze({
           2063,
           2073
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          32
+        ],
+        "pdf_pages": [
+          63
+        ],
+        "verse": "2.20",
+        "reading": "Explicit class sequence corroborates current vector.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
     },
     "parva_tithi_core_exclusion": {
@@ -670,6 +774,19 @@ const profile=C.freeze({
           2125,
           2134
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          34
+        ],
+        "pdf_pages": [
+          65
+        ],
+        "verse": "2.25",
+        "reading": "Explicit six even-tithi sign-pair list corroborates current vector.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
     },
     "tripushkara_match": {
@@ -705,6 +822,21 @@ const profile=C.freeze({
           2136,
           2145
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          34,
+          35
+        ],
+        "pdf_pages": [
+          65,
+          66
+        ],
+        "verse": "2.26–27",
+        "reading": "Bhadrā on Sun/Mars/Saturn weekdays; respective six or three stars. Traditional threefold/twofold repetition of what occurs, not a physical forecast.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
     },
     "dvipushkara_match": {
@@ -737,6 +869,21 @@ const profile=C.freeze({
           2147,
           2155
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          34,
+          35
+        ],
+        "pdf_pages": [
+          65,
+          66
+        ],
+        "verse": "2.26–27",
+        "reading": "Bhadrā on Sun/Mars/Saturn weekdays; respective six or three stars. Traditional threefold/twofold repetition of what occurs, not a physical forecast.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
     },
     "anandadi_ordinal": {
@@ -764,6 +911,19 @@ const profile=C.freeze({
           2157,
           2184
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          35
+        ],
+        "pdf_pages": [
+          66
+        ],
+        "verse": "2.31",
+        "reading": "Seven inclusive weekday starts, Abhijit counted. The ordinal only is implemented.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
     },
     "yoga_initial_window": {
@@ -813,6 +973,19 @@ const profile=C.freeze({
           2199,
           2208
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          37
+        ],
+        "pdf_pages": [
+          68
+        ],
+        "verse": "2.38",
+        "reading": "Viṣkambha/Vajra 3, Gaṇḍa/Atigaṇḍa 6, Śūla 5, Vyāghāta 9; half Parigha.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
     },
     "ravi_yoga_raw_match": {
@@ -841,6 +1014,19 @@ const profile=C.freeze({
           2304,
           2312
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          40
+        ],
+        "pdf_pages": [
+          71
+        ],
+        "verse": "2.47–48",
+        "reading": "Relative solar-star Ravi condition and explicit six movable plus Viṣṭi, fixed restrictions and Śakuni condition.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
     },
     "sarvartha_siddhi_weekday_star": {
@@ -909,7 +1095,162 @@ const profile=C.freeze({
           2697,
           2711
         ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          53
+        ],
+        "pdf_pages": [
+          84
+        ],
+        "verse": "2.83–84",
+        "reading": "Commentary explicitly lists all seven weekday groups, including Monday Mṛga. Current table matches reading.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
       }
+    },
+    "amrita_jaya_weekday_match": {
+      "verse": "2.5",
+      "kind": "conjunction_mask",
+      "semantic": "mala_amrita_jaya_weekday_match",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "opt_in": true,
+      "factors": {
+        "vara": [
+          3
+        ],
+        "tithi_class": [
+          2
+        ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          58
+        ],
+        "verse": "2.5",
+        "reading": "Nanda Sun/Mars; Bhadra Moon/Venus; Jaya Mercury; Rikta Jupiter; Purna Saturn.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Explicit printed root and commentary; enclosing sunrise convention declared; no automatic override."
+    },
+    "amrita_rikta_weekday_match": {
+      "verse": "2.5",
+      "kind": "conjunction_mask",
+      "semantic": "mala_amrita_rikta_weekday_match",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "opt_in": true,
+      "factors": {
+        "vara": [
+          4
+        ],
+        "tithi_class": [
+          3
+        ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          58
+        ],
+        "verse": "2.5",
+        "reading": "Nanda Sun/Mars; Bhadra Moon/Venus; Jaya Mercury; Rikta Jupiter; Purna Saturn.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Explicit printed root and commentary; enclosing sunrise convention declared; no automatic override."
+    },
+    "amrita_purna_weekday_match": {
+      "verse": "2.5",
+      "kind": "conjunction_mask",
+      "semantic": "mala_amrita_purna_weekday_match",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "opt_in": true,
+      "factors": {
+        "vara": [
+          6
+        ],
+        "tithi_class": [
+          4
+        ]
+      },
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          58
+        ],
+        "verse": "2.5",
+        "reading": "Nanda Sun/Mars; Bhadra Moon/Venus; Jaya Mercury; Rikta Jupiter; Purna Saturn.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Explicit printed root and commentary; enclosing sunrise convention declared; no automatic override."
+    },
+    "krakacha_tithi_match": {
+      "verse": "2.6 root and gloss",
+      "kind": "weekday_tithi_set",
+      "input": "tithi15",
+      "semantic": "mala_krakacha_tithi_match",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "opt_in": true,
+      "by_weekday": [
+        [
+          11
+        ],
+        [
+          10
+        ],
+        [
+          9
+        ],
+        [
+          8
+        ],
+        [
+          7
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ]
+      ],
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          27,
+          28
+        ],
+        "pdf_pages": [
+          58,
+          59
+        ],
+        "verse": "2.6",
+        "reading": "Weekday and tithi ordinal sum 13; Saturday 6, Friday 7, Thursday 8, Wednesday 9, Tuesday 10, Monday 11, Sunday 12.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Both pakṣas under explicit within-fortnight tithi convention; raw predicate, region and precedence in optional judgment."
     }
   },
   "source_witnesses": {
@@ -927,7 +1268,7 @@ const profile=C.freeze({
       "relationship_to_1892": "not established; neither identical edition nor distinct recension proven"
     },
     "nirnayasagara_1892": {
-      "status": "identified_print_not_collated",
+      "status": "selected_printed_passages_checked",
       "edition": "Nirnaya Sagar Press Bombay, 1814 [1892], Raghunatha with Maheshvara Bhatta's Saundaryabodhini, edited by Bhatta Ramachandra Sharma",
       "sources": [
         "https://ci.nii.ac.jp/ncid/BB28249119?l=en",
@@ -946,7 +1287,10 @@ const profile=C.freeze({
           "pagination": "15, 218 p.",
           "format": "PDF catalog record; direct retrieval failed"
         }
-      ]
+      ],
+      "local_evidence_id": "mala_deccan_025268",
+      "sha256": "ac05c0df854162f70a59af0f19965bf2835784fdc7e8aa176c4686408572db6b",
+      "note": "Uploaded Deccan copy, title PDF12, printed p.1 PDF32, terminal p.218 PDF249. Selected rule pages checked, not full sequence collation. The two uploaded DLI 405996 PDFs are byte-identical."
     },
     "mumbai_ms_00000322": {
       "status": "catalogue_only",

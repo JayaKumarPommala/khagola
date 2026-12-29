@@ -502,7 +502,20 @@ const profile=C.freeze({
       "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
       "source_tier": "digital_transcription_provisional",
       "opt_in": true,
-      "note": "Independent raw predicate, Meṣa-first natal rāśi and zero-based target; printed collation pending."
+      "note": "Independent raw predicate, Meṣa-first natal rāśi and zero-based target; printed collation pending.",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "printed_pages": [
+          56
+        ],
+        "pdf_pages": [
+          56
+        ],
+        "verse": "56",
+        "reading": "Printed commentary confirms two consecutive Venus entries, 12 weekday entries, class and star sequences. Existing candidate opt-in policy retained; no automatic activation.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "ghata_vara": {
       "verse": "3.56; digital reading and commentary",
@@ -529,7 +542,20 @@ const profile=C.freeze({
       "source_tier": "digital_transcription_candidate",
       "opt_in": true,
       "candidate_policy": "digital_weekday_candidate",
-      "note": "Candidate entire weekday sequence with consecutive Venus entries, printed alignment pending. Explicit candidate selection and Dīpaka shifted weekday required."
+      "note": "Candidate entire weekday sequence with consecutive Venus entries, printed alignment pending. Explicit candidate selection and Dīpaka shifted weekday required.",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "printed_pages": [
+          56
+        ],
+        "pdf_pages": [
+          56
+        ],
+        "verse": "56",
+        "reading": "Printed commentary confirms two consecutive Venus entries, 12 weekday entries, class and star sequences. Existing candidate opt-in policy retained; no automatic activation.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "ghata_nakshatra": {
       "verse": "3.56; digital reading and commentary",
@@ -555,7 +581,20 @@ const profile=C.freeze({
       "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
       "source_tier": "digital_transcription_provisional",
       "opt_in": true,
-      "note": "27-star projection; Śravaṇa index 21. Printed collation pending."
+      "note": "27-star projection; Śravaṇa index 21. Printed collation pending.",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "printed_pages": [
+          56
+        ],
+        "pdf_pages": [
+          56
+        ],
+        "verse": "56",
+        "reading": "Printed commentary confirms two consecutive Venus entries, 12 weekday entries, class and star sequences. Existing candidate opt-in policy retained; no automatic activation.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "ghata_candra": {
       "verse": "3.56; digital reading and commentary",
@@ -1290,7 +1329,20 @@ const profile=C.freeze({
         "travel": 6,
         "vow": 8
       },
-      "note": "Completed month tithi count plus one-based lagna ordinal modulo 9; month-start and lagna indexing explicitly caller-declared. Commentary specifies 6 for chora and clear residues 0,3,5,7. Does not import weekday or nakshatra factors."
+      "note": "Completed month tithi count plus one-based lagna ordinal modulo 9; month-start and lagna indexing explicitly caller-declared. Commentary specifies 6 for chora and clear residues 0,3,5,7. Does not import weekday or nakshatra factors.",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "printed_pages": [
+          14
+        ],
+        "pdf_pages": [
+          14
+        ],
+        "verse": "10",
+        "reading": "Explicit commentary residues 0,3,5,7 none and five activity-scoped categories; source does not make a universal score.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "pancaka_activity_exclusion": {
       "verse": "1.10–1.10-2 commentary",
@@ -1317,7 +1369,20 @@ const profile=C.freeze({
         "travel": 6,
         "vow": 8
       },
-      "note": "Independent raw activity predicate; unknown activity unavailable. No aggregate auspiciousness."
+      "note": "Independent raw activity predicate; unknown activity unavailable. No aggregate auspiciousness.",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "printed_pages": [
+          14
+        ],
+        "pdf_pages": [
+          14
+        ],
+        "verse": "10",
+        "reading": "Explicit commentary residues 0,3,5,7 none and five activity-scoped categories; source does not make a universal score.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gandanta_nakshatra_active": {
       "verse": "1.20 commentary",
@@ -2260,7 +2325,20 @@ const profile=C.freeze({
         16,
         26
       ],
-      "note": "Ganda 6, Shula 5, Vyaghata 9, Atiganda 9, Vishkambha 3, Vajra 3 nāḍīs; first half Parigha and all named Vyatipata/Vaidhriti. Ordinary 27-fold sum and fixed 60-ghaṭikā day explicit reconstruction, supplied exact transit. Not physical declination pāta."
+      "note": "Ganda 6, Shula 5, Vyaghata 9, Atiganda 9, Vishkambha 3, Vajra 3 nāḍīs; first half Parigha and all named Vyatipata/Vaidhriti. Ordinary 27-fold sum and fixed 60-ghaṭikā day explicit reconstruction, supplied exact transit. Not physical declination pāta.",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "printed_pages": [
+          15
+        ],
+        "pdf_pages": [
+          15
+        ],
+        "verse": "11",
+        "reading": "Six initial durations, half Parigha and named full restrictions. Ordinary-sum convention still reconstruction.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "gochara_sun_raw_match": {
       "verse": "Continuous verse 52 root and gloss",
@@ -2512,7 +2590,20 @@ const profile=C.freeze({
         26
       ],
       "activity": "ear_ornament",
-      "note": "Root's Dasra/Pūṣan/Vasu identify Aśvinī, Revatī, Dhaniṣṭhā, plus the five beginning Hasta. Gloss explicitly gives Revatī; do not normalize Pūṣan to Puṣya."
+      "note": "Root's Dasra/Pūṣan/Vasu identify Aśvinī, Revatī, Dhaniṣṭhā, plus the five beginning Hasta. Gloss explicitly gives Revatī; do not normalize Pūṣan to Puṣya.",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "printed_pages": [
+          28
+        ],
+        "pdf_pages": [
+          28
+        ],
+        "verse": "24",
+        "reading": "Pūṣan = Revatī; five beginning Hasta.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "clothing_additional_male_nakshatra_match": {
       "verse": "Continuous verse 28 root and gloss",
@@ -2531,7 +2622,20 @@ const profile=C.freeze({
         25
       ],
       "activity": "new_clothes_male_source_scope",
-      "note": "Text's additional male-specific Puṣya/Punarvasu/fixed-star clause. Separate declared historical scope, no sex inference, and no modification to existing general clothing set."
+      "note": "Text's additional male-specific Puṣya/Punarvasu/fixed-star clause. Separate declared historical scope, no sex inference, and no modification to existing general clothing set.",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "printed_pages": [
+          30
+        ],
+        "pdf_pages": [
+          30
+        ],
+        "verse": "28",
+        "reading": "Additional Puṣya/Punarvasu/fixed-star clause.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     }
   }
 })
