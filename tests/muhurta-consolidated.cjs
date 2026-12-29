@@ -106,7 +106,10 @@ eq(mr(F.Q(1,4),{...physical(F.Q(1,2)),eventsComplete:false}).status,'unavailable
 eq(mr(F.Q(1,4),{...physical(F.Q(1,2)),sunset_error_days:'1/86400'}).status,'unavailable')
 fail(()=>mr(F.Q(1,4),{...physical(F.Q(1,2)),sunset:'1'}))
 category='integration'
-const p=M.profiles['muhurta-dipaka'],newFields=Object.keys(p.fields).slice(-32)
+const newFields=['nakshatra_deity','weekday_nature','vishti_karana_raw','weekday_star_pair_exclusion',
+'marriage_moon_house_exclusion','marriage_sun_house_exclusion','marriage_mars_house_exclusion','marriage_mercury_house_exclusion','marriage_jupiter_house_exclusion','marriage_venus_house_exclusion','marriage_saturn_house_exclusion',
+'upanayana_moon_house_exclusion','upanayana_venus_house_exclusion','upanayana_lunar_month_match','well_digging_lunar_month_match','ear_piercing_lunar_month_core_exclusion',
+'ear_piercing_nakshatra_match','annaprashana_nakshatra_core_match','annaprashana_weekday_match','annaprashana_tithi_exclusion','vidyarambha_archery_nakshatra_exclusion','clothing_nakshatra_core_match','clothing_weekday_match','clothing_rikta_exclusion','choula_nakshatra_core_match','choula_weekday_exclusion','choula_tithi_core_exclusion','jewellery_cakra_planet','nakshatra_mandala','well_cakra_center_match','well_cakra_east_match','quoted_dipotsava_bridal_return_waiver_factors']
 eq(newFields.length,32)
 for(const k of newFields){eq(D.fields().includes(k),false);eq(D.fields('all').includes(k),true)}
 eq(B.fields().includes('day_night_muhurta'),false)
