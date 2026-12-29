@@ -158,11 +158,12 @@ function evaluateContext(input,selection,diag,precomputedObserver){
   }
  }
  const {context,sunrise}=prepareContext(input,prepared),by={},perRule={},identityKeys=selection.multi||selection.shared.ruleIdentities?identities(context):null
+ const sharedClassifications=new Map()
  for(const e of prepared.entries){
   // Keep legacy no-axis sunrise output shape and provenance unchanged.
   const options={...e.options,...(sunrise?{sunrise}: {})}
   const before=diag&&selection.multi?diag.report():null
-  const result=e.p.evaluate(context,cloneFreeze(options),diag)
+  const result=e.p.evaluate(context,cloneFreeze(options),diag,sharedClassifications)
   if(before){const after=diag.report();diag.event('rule_provider_complete',{provider:e.id,field_count:Object.keys(result.results??{}).length,vm_calls:after.vm_calls-before.vm_calls,vm_steps:after.vm_steps-before.vm_steps,determined:Object.values(result.results??{}).filter(x=>x.status==='determined').length,unavailable:Object.values(result.results??{}).filter(x=>x.status==='unavailable').length,underdetermined:Object.values(result.results??{}).filter(x=>x.status==='underdetermined').length})}
   if(selection.shared.ruleIdentities)perRule[e.id]=require('./rule-identities.cjs').records(context,options,result,identityKeys)
   by[e.id]=selection.multi&&e.id==='atharvana'?{...result,source_tier:'digital_transcription_audit'}:result
