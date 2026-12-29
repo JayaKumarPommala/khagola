@@ -2216,9 +2216,54 @@ const profile=C.freeze({
         "candra_bala"
       ],
       "note": "Reported exception for a bridal return at Dīpotsava under local custom; quoted evidence only. No automatic cancellation, calendar date inference or broad marriage exception."
+    },
+    "yoga_initial_window": {
+      "verse": "1.11 root and Mahādeva gloss",
+      "kind": "named_yoga_window",
+      "semantic": "dipaka_named_yoga_window",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "initial_ghati": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        5,
+        6,
+        0,
+        0,
+        9,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "half_indices": [
+        18
+      ],
+      "full_indices": [
+        16,
+        26
+      ],
+      "note": "Ganda 6, Shula 5, Vyaghata 9, Atiganda 9, Vishkambha 3, Vajra 3 nāḍīs; first half Parigha and all named Vyatipata/Vaidhriti. Ordinary 27-fold sum and fixed 60-ghaṭikā day explicit reconstruction, supplied exact transit. Not physical declination pāta."
     }
   }
 })
-const manifest=C.manifest("muhurta-dipaka","dipaka","mahadeva-mohanabodhini",profile,["dipakaVara","natalNakshatra","janmaRashi","ghataVaraPolicy","vedha28","abhijitPolicy","horaPolicy","dipakaPancaka","dipakaGandanta","housePolicy","lunarMonth"],"active")
+const manifest=C.manifest("muhurta-dipaka","dipaka","mahadeva-mohanabodhini",profile,["dipakaVara","natalNakshatra","janmaRashi","ghataVaraPolicy","vedha28","abhijitPolicy","horaPolicy","dipakaPancaka","dipakaGandanta","housePolicy","lunarMonth","yogaTransit"],"active")
 const adapter=require('./dipaka.cjs')
 module.exports={profile,manifest,adapter}
