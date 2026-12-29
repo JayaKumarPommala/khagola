@@ -2,6 +2,7 @@
 // Independent named textual profiles. No fallback to another text.
 function freeze(x){if(x&&typeof x==='object'){for(const v of Object.values(x))freeze(v);Object.freeze(x)}return x}
 const Contracts=require('./muhurta-contracts.cjs')
+const Operators=require('./muhurta-operators.cjs')
 const C=require('./rule-certainty.cjs'),G=require('./rule-geometry.cjs'),F=require('./rational.cjs')
 const {model,run}=require('../compiler/svm.cjs')
 const {Q,cmp,floor,div}=F
@@ -54,7 +55,7 @@ function create(id,p,adapter={},manifest=null){
   const jobs=[],memo={}
   function compute(k){
    if(Object.hasOwn(adapter.inputs??{},k))return adapter.inputs[k](c,o)
-   switch(k){case 'natal_nakshatra':return natalNakshatra(c,o);case 'solar_rashi':return C.solarRashis(c);case 'sun_nakshatra':return sunNakshatras(c);case 'nakshatra':return C.nakshatras(c);case 'jupiter_nakshatra':return planetNakshatras(c,'jupiter');case 'vara':return weekday(c,o);case 'half_tithi':return halfTithis(c);case 'tithi15':return C.tithis(c);case 'tithi30':return monthlyTithis(c);case 'tithi_class':{const a=get('tithi15');return a&&distinct(a.map(i=>i%5))}default:throw Error('unknown Muhurta classification '+k)}
+   switch(k){case 'natal_nakshatra':return natalNakshatra(c,o);case 'solar_rashi':return C.solarRashis(c);case 'lunar_rashi':return C.lunarRashis(c);case 'sun_nakshatra':return sunNakshatras(c);case 'nakshatra':return C.nakshatras(c);case 'jupiter_nakshatra':return planetNakshatras(c,'jupiter');case 'vara':return weekday(c,o);case 'half_tithi':return halfTithis(c);case 'tithi15':return C.tithis(c);case 'tithi30':return monthlyTithis(c);case 'tithi_class':{const a=get('tithi15');return a&&distinct(a.map(i=>i%5))}default:throw Error('unknown Muhurta classification '+k)}
   }
   // Only exact registered common conventions may enter the request cache.
   function get(k){if(!Object.hasOwn(memo,k)){const contract=manifest?.inputs[k]??(k==='tithi15'&&manifest?.inputs.tithi_class?Contracts.COMMON.tithi15:null);const reusable=shared&&typeof shared.read==='function'&&contract?.reusable===true&&!Object.hasOwn(adapter.inputs??{},k);memo[k]=reusable?shared.read(c,k,contract,()=>compute(k)):compute(k)}return memo[k]}
@@ -66,6 +67,11 @@ function create(id,p,adapter={},manifest=null){
    if(d.kind==='metadata'){out.results[key]={status:'determined',value:d.value.slice(),...meta};continue}
    if(d.activity&&act?.id!==d.activity){out.results[key]=missing(meta,act?'activity_not_applicable':'activity_required');continue}
    if(adapter.evaluate?.({c,o,key,d,p,meta,out,jobs,get,missing}))continue
+   if(d.kind==='indexed_predicate'){
+    const a=get(d.origin),b=get(d.input)
+    if(!a||!b){out.results[key]=missing(meta,'compatible_'+d.origin+'_and_'+d.input+'_required');continue}
+    jobs.push({key,meta,admitted:Operators.indexedMatches(a,b,d.table,d.domain),target:[1]});continue
+   }
    if(d.kind==='relative_cycle_category'||d.kind==='relative_cycle_mask'){
     const a=get(d.origin),b=get('nakshatra')
     if(!a||!b){out.results[key]=missing(meta,'compatible_origin_and_lunar_nakshatra_required');continue}
