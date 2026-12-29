@@ -652,7 +652,243 @@ const profile=C.freeze({
           25
         ]
       ],
-      "note": "Rohiṇī–Abhijit is the explicitly verified pair; all other edges in candidate graph are uncollated reconstruction candidates, not attributed as explicit Mahādeva readings. No secondary or printed profile enabled. Explicit Abhijit-inclusive discrete indices only."
+      "note": "Rohiṇī–Abhijit is the explicitly verified pair; all other edges in candidate graph are uncollated reconstruction candidates, not attributed as explicit Mahādeva readings. No secondary or printed profile enabled. Explicit Abhijit-inclusive discrete indices only. Per-edge evidence separates explicit Dipaka evidence, candidate reconstruction, and comparative five-line or seven-line source support. Comparative evidence does not promote the Dipaka rule.",
+      "edge_evidence": [
+        {
+          "pair": [
+            3,
+            21
+          ],
+          "dipaka_source_tier": "digital_text_attested",
+          "dipaka_source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 54 (digital 6.56), with commentary",
+              "graph": "pancashalaka",
+              "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+              "parallel_transcription": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6"
+            }
+          ]
+        },
+        {
+          "pair": [
+            1,
+            16
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 54 (digital 6.56), with commentary",
+              "graph": "pancashalaka",
+              "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+              "parallel_transcription": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6"
+            }
+          ]
+        },
+        {
+          "pair": [
+            4,
+            20
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 54 (digital 6.56), with commentary",
+              "graph": "pancashalaka",
+              "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+              "parallel_transcription": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6"
+            }
+          ]
+        },
+        {
+          "pair": [
+            9,
+            22
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 54 (digital 6.56), with commentary",
+              "graph": "pancashalaka",
+              "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+              "parallel_transcription": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6"
+            }
+          ]
+        },
+        {
+          "pair": [
+            12,
+            26
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 54 (digital 6.56), with commentary",
+              "graph": "pancashalaka",
+              "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+              "parallel_transcription": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6"
+            }
+          ]
+        },
+        {
+          "pair": [
+            14,
+            24
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 54 (digital 6.56), with commentary",
+              "graph": "pancashalaka",
+              "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+              "parallel_transcription": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6"
+            }
+          ]
+        },
+        {
+          "pair": [
+            6,
+            18
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 54 (digital 6.56), with commentary",
+              "graph": "pancashalaka",
+              "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+              "parallel_transcription": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6"
+            }
+          ]
+        },
+        {
+          "pair": [
+            11,
+            27
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 54 (digital 6.56), with commentary",
+              "graph": "pancashalaka",
+              "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+              "parallel_transcription": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6"
+            }
+          ]
+        },
+        {
+          "pair": [
+            0,
+            10
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 55 (digital 6.57)",
+              "graph": "saptashalaka",
+              "source": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6",
+              "qualification": "Same endpoints in a different graph; not evidence for five-line graph membership."
+            }
+          ]
+        },
+        {
+          "pair": [
+            2,
+            15
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": []
+        },
+        {
+          "pair": [
+            5,
+            19
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 55 (digital 6.57)",
+              "graph": "saptashalaka",
+              "source": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6",
+              "qualification": "Same endpoints in a different graph; not evidence for five-line graph membership."
+            }
+          ]
+        },
+        {
+          "pair": [
+            7,
+            17
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 55 (digital 6.57)",
+              "graph": "saptashalaka",
+              "source": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6",
+              "qualification": "Same endpoints in a different graph; not evidence for five-line graph membership."
+            }
+          ]
+        },
+        {
+          "pair": [
+            8,
+            23
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": []
+        },
+        {
+          "pair": [
+            13,
+            25
+          ],
+          "dipaka_source_tier": "geometric_reconstruction",
+          "dipaka_source": null,
+          "comparative_evidence": [
+            {
+              "source_tier": "secondary_muhurta_literature",
+              "work": "muhurta-cintamani",
+              "verse": "Marriage 55 (digital 6.57)",
+              "graph": "saptashalaka",
+              "source": "https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6",
+              "qualification": "Same endpoints in a different graph; not evidence for five-line graph membership."
+            }
+          ]
+        }
+      ]
     },
     "abhijit_overlay": {
       "verse": "1.12–13 commentary",
