@@ -1,8 +1,60 @@
 'use strict'
 // Dedicated textual adapters. Shared arithmetic lives in muhurta-engine.cjs.
-const DV=require('../dipaka-vara.cjs')
+const DV=require('../dipaka-vara.cjs'),C=require('../rule-certainty.cjs'),O=require('../muhurta-operators.cjs')
+const BASIS='ashvini_first_28_abhijit_after_uttarashadha'
+const OVERLAY='final_quarter_uttarashadha_first_fifteenth_shravana'
+const VARA='digital_weekday_candidate'
+function janmaRashi(c,o){
+ const x=o.janmaRashi
+ if(x==null)return null
+ if(typeof x!=='object'||Array.isArray(x)||!Number.isInteger(x.index)||x.index<0||x.index>11)throw Error('janmaRashi requires index 0..11')
+ if(x.convention!=='equal_sidereal_12_v1'||!C.compatibleFrame(c)||x.frame!==c.frame||typeof x.source!=='string'||!x.source.trim())return null
+ return [x.index]
+}
+function vedhaInput(o){
+ const v=o.vedha28
+ if(v==null)return null
+ if(typeof v!=='object'||Array.isArray(v))throw Error('explicit vedha28 object required')
+ if(v.convention!==BASIS||typeof v.source!=='string'||!v.source.trim())return null
+ if(!['explicit_text_attested','geometric_reconstruction','secondary_completion','printed_diagram_collated'].includes(v.mode))throw Error('unknown vedha provenance mode')
+ if(!Number.isInteger(v.star)||v.star<0||v.star>27)throw Error('star28 index outside domain')
+ if(v.transitStars==null||v.transitsComplete==null)return null
+ if(!Array.isArray(v.transitStars)||v.transitStars.some(i=>!Number.isInteger(i)||i<0||i>27)||typeof v.transitsComplete!=='boolean')throw Error('invalid explicit transit set')
+ return {...v,transitStars:[...new Set(v.transitStars)].sort((a,b)=>a-b)}
+}
+function overlay(c,o,d){
+ if(o.abhijitPolicy!==OVERLAY||!C.compatibleFrame(c)||c.longitudes?.moon==null)return null
+ return O.angularMembership(c.longitudes.moon,c.angular_error_deg?.moon??'0',d.start_deg,d.width_deg)
+}
+function identityDimension(k,c,o,d){
+ switch(k){
+  case 'janma_rashi':return janmaRashi(c,o)
+  case 'ghataVaraPolicy':return o.ghataVaraPolicy===VARA?VARA:null
+  case 'vedha28':{const v=vedhaInput(o);return v?{star:v.star,transits:v.transitStars,complete:v.transitsComplete}:null}
+  case 'abhijitPolicy':return o.abhijitPolicy===OVERLAY?OVERLAY:null
+  case 'abhijit_admitted':return overlay(c,o,d)
+  default:throw Error('unknown Dipaka identity dimension')
+ }
+}
 function weekday(c,o){const v=DV.resolve(c,o);return v.status==='determined'?[v.index]:null}
 function evaluate({c,o,key,d,meta,out,jobs,get,missing}){
+   if(d.kind==='indexed_predicate'&&d.candidate_policy){
+    if(o.ghataVaraPolicy!==VARA){out.results[key]=missing(meta,'explicit_ghata_weekday_candidate_required');return true}
+   }
+   if(d.kind==='dipaka_vedha_graph'){
+    const v=vedhaInput(o)
+    if(!v){out.results[key]=missing(meta,'explicit_28_star_input_required');return true}
+    if(v.mode==='secondary_completion'||v.mode==='printed_diagram_collated'){out.results[key]=missing({...meta,source_tier:'unresolved'},'vedha_profile_not_collated');return true}
+    const complete=v.mode==='geometric_reconstruction',pairs=complete?d.candidate_pairs:d.explicit_pairs
+    out.results[key]={...O.graphMatch(O.graph(pairs,28,complete),v.star,v.transitStars,v.transitsComplete,complete),...meta,source_tier:complete?'geometric_reconstruction':'digital_text_attested',mode:v.mode,reference_star28:v.star,input_source:v.source,star_convention:BASIS,effective_match:null,effective_status:'unavailable'}
+    return true
+   }
+   if(d.kind==='dipaka_angular_overlay'){
+    const a=overlay(c,o,d)
+    if(!a){out.results[key]=missing(meta,'explicit_abhijit_overlay_policy_and_compatible_longitude_required');return true}
+    jobs.push({key,meta:{...meta,policy:OVERLAY,interval_deg:{start:d.start_deg,end:'2528/9',width:d.width_deg},exclusive_star_classification:false},admitted:a,target:[1]})
+    return true
+   }
    if(d.kind==='dipaka_boundary'){out.results[key]={...DV.resolve(c,o),...meta};return true}
    if(d.kind==='dipaka_physical_window'){out.results[key]={...DV.window(c,o,key,d),...meta};return true}
    if(d.kind==='dipaka_weekday_slot'){
@@ -19,4 +71,4 @@ function evaluate({c,o,key,d,meta,out,jobs,get,missing}){
 
  return false
 }
-module.exports={inputs:{dipaka_vara:weekday},evaluate}
+module.exports={inputs:{dipaka_vara:weekday,janma_rashi:janmaRashi},evaluate,identityDimension}
