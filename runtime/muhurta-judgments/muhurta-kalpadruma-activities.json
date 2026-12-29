@@ -1,0 +1,21 @@
+{
+  "activities": {
+    "door_installation": {
+      "scope": "Attributed secondary-source Kalpadruma door-cakra classification only.",
+      "roles": {
+        "restriction": [],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": [
+          "quoted_door_cakra_sector"
+        ]
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "primary_1935_text",
+        "activity_rules",
+        "door_cakra_phala"
+      ]
+    }
+  }
+}

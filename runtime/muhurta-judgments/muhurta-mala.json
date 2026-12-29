@@ -474,5 +474,145 @@
         "phala": []
       }
     ]
+  },
+  "krakaca_lunar_strength_view": {
+    "scope": "Mālā 2.44, explicitly selected alternate authority for Krakaca only; separate from 2.42 precedence and 2.45 regional view. Caller-attested strength and performer-specific transit facts are not computed by this opinion.",
+    "required": [
+      "krakacha_tithi_match"
+    ],
+    "context": [
+      "lunar_bala",
+      "lunar_bala_source",
+      "performer_gochara",
+      "performer_gochara_source"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "mala_deccan_025268",
+          "printed_pages": [
+            38,
+            39
+          ],
+          "pdf_pages": [
+            69,
+            70
+          ],
+          "verse": "2.44 root and Saundaryabodhinī commentary",
+          "source_tier": "printed_passage_checked",
+          "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first muhūrta or travel/war; these are not merged."
+        },
+        "meaning": "Other opinions in 2.44 distinguish the first muhūrta and travel/war. No time or activity boundary reconstructed here. The applicability of 2.43 necessary-activity relief to different yogas is not inferred."
+      }
+    ],
+    "cases": [
+      {
+        "id": "no_krakaca",
+        "when": {
+          "field": "krakacha_tithi_match",
+          "equals": false
+        },
+        "value": "no_listed_krakaca",
+        "meaning": "This raw Krakaca condition does not match.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.44 root and Saundaryabodhinī commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first muhūrta or travel/war; these are not merged."
+          }
+        ],
+        "phala": []
+      },
+      {
+        "id": "44_strength_and_transit",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true
+            },
+            {
+              "context": "lunar_bala",
+              "equals": "strong"
+            },
+            {
+              "context": "performer_gochara",
+              "equals": "favorable"
+            }
+          ]
+        },
+        "value": "not_censured_under_selected_opinion",
+        "meaning": "Under this explicitly selected opinion the active Krakaca condition is not censured when both declared conditions hold. This is not a universal cancellation.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.44 root and Saundaryabodhinī commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first muhūrta or travel/war; these are not merged."
+          }
+        ],
+        "phala": []
+      },
+      {
+        "id": "44_condition_not_met",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true
+            },
+            {
+              "any": [
+                {
+                  "context": "lunar_bala",
+                  "equals": "not_strong"
+                },
+                {
+                  "context": "performer_gochara",
+                  "equals": "not_favorable"
+                }
+              ]
+            }
+          ]
+        },
+        "value": "waiver_not_established",
+        "meaning": "At least one required condition is known not to hold. This opinion does not establish relief; other source rules remain independent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.44 root and Saundaryabodhinī commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first muhūrta or travel/war; these are not merged."
+          }
+        ],
+        "phala": []
+      }
+    ]
   }
 }

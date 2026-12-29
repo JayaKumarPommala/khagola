@@ -1,0 +1,442 @@
+{
+  "activities": {
+    "marriage": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "jupiter_magha_marriage_exclusion",
+          "marriage_rikta_exclusion",
+          "marriage_vishti_exclusion",
+          "marriage_solar_pisces_exclusion",
+          "marriage_new_moon_adjacent_exclusion",
+          "marriage_moon_house_exclusion",
+          "marriage_sun_house_exclusion",
+          "marriage_mars_house_exclusion",
+          "marriage_mercury_house_exclusion",
+          "marriage_jupiter_house_exclusion",
+          "marriage_venus_house_exclusion",
+          "marriage_saturn_house_exclusion"
+        ],
+        "support": [
+          "marriage_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [
+        "pancaka_activity"
+      ],
+      "unresolved_source_conditions": [
+        "marriage_rules",
+        "planet_strength",
+        "full_exception_resolution"
+      ]
+    },
+    "coronation": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "coronation_rikta_exclusion"
+        ],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "travel": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": [
+          "travel_yoga_remainder"
+        ]
+      },
+      "judgments": [
+        "pancaka_activity"
+      ],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "bridal_entry": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "bridal_entry_rikta_exclusion",
+          "bridal_entry_weekday_exclusion"
+        ],
+        "support": [
+          "bridal_entry_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "horse_rite": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": [
+          "horse_cakra_sector"
+        ]
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "vidyarambha": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "vidyarambha_tithi_core_exclusion"
+        ],
+        "support": [
+          "vidyarambha_nakshatra_match",
+          "vidyarambha_weekday_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "study_rules",
+        "adjacent_day_ownership"
+      ]
+    },
+    "upanayana": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "upanayana_moon_house_exclusion",
+          "upanayana_venus_house_exclusion"
+        ],
+        "support": [
+          "upanayana_nakshatra_match",
+          "upanayana_bright_tithi_match",
+          "upanayana_lunar_month_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "naming": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "naming_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "house_building": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "house_building_nakshatra_match",
+          "house_building_weekday_match"
+        ],
+        "waiver_candidate": [],
+        "classification": [
+          "house_building_door_direction"
+        ]
+      },
+      "judgments": [
+        "pancaka_activity"
+      ],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "seed_sowing": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "seed_sowing_nakshatra_match",
+          "seed_sowing_serpent_belly_match"
+        ],
+        "waiver_candidate": [],
+        "classification": [
+          "seed_sowing_serpent_sector"
+        ]
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "well_digging": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "well_digging_tithi_core_exclusion"
+        ],
+        "support": [
+          "well_digging_weekday_match",
+          "well_digging_nakshatra_core_match",
+          "well_digging_lunar_month_match"
+        ],
+        "waiver_candidate": [],
+        "classification": [
+          "well_cakra_center_match",
+          "well_cakra_east_match"
+        ]
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "tree_planting": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "tree_planting_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "pond_rite": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": [
+          "quoted_tadaga_sector"
+        ]
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "ear_piercing": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "ear_piercing_lunar_month_core_exclusion"
+        ],
+        "support": [
+          "ear_piercing_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "annaprashana": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "annaprashana_tithi_exclusion"
+        ],
+        "support": [
+          "annaprashana_nakshatra_core_match",
+          "annaprashana_weekday_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "archery_study": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "vidyarambha_archery_nakshatra_exclusion"
+        ],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "new_clothes": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "clothing_rikta_exclusion"
+        ],
+        "support": [
+          "clothing_nakshatra_core_match",
+          "clothing_weekday_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "choula": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "choula_weekday_exclusion",
+          "choula_tithi_core_exclusion"
+        ],
+        "support": [
+          "choula_nakshatra_core_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "jewellery_rite": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": [
+          "jewellery_cakra_planet"
+        ]
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "boat_travel": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "boat_travel_rikta_exclusion"
+        ],
+        "support": [
+          "boat_travel_weekday_match",
+          "boat_travel_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "trade": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [
+          "trade_weekday_exclusion",
+          "trade_rikta_exclusion"
+        ],
+        "support": [
+          "trade_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "ear_ornament": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "ear_ornament_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "new_clothes_male_source_scope": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "clothing_additional_male_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "service": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [
+        "pancaka_activity"
+      ],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "vow": {
+      "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
+      "roles": {
+        "restriction": [],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [
+        "pancaka_activity"
+      ],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    }
+  }
+}

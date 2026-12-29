@@ -1,0 +1,321 @@
+{
+  "activities": {
+    "vedic_study": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "vedic_study_core_tithi",
+          "vedic_study_pausha_tithi_core_exclusion",
+          "vedic_study_phalguna_tithi_core_exclusion",
+          "vedic_study_magha_tithi_core_exclusion",
+          "vedic_study_kartika_tithi_core_exclusion"
+        ],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "adjacent_day_ownership",
+        "other_study_restrictions"
+      ]
+    },
+    "naming": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "naming_tithi_exclusion",
+          "naming_weekday_exclusion"
+        ],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "cradle_rite": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "cradle_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "ear_rite": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "ear_rite_weekday_exclusion",
+          "ear_rite_tithi_core_exclusion"
+        ],
+        "support": [
+          "ear_rite_nakshatra_core_match",
+          "ear_rite_lunar_month_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "ploughing": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "ploughing_weekday_exclusion"
+        ],
+        "support": [
+          "ploughing_tithi_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "dancing": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "dancing_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "travel": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "travel_nakshatra_exclusion",
+          "travel_tithi_core_exclusion",
+          "travel_bright_pratipada_exclusion"
+        ],
+        "support": [
+          "travel_nakshatra_match"
+        ],
+        "waiver_candidate": [
+          "travel_any_direction_exception_star"
+        ],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "coronation": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "coronation_weekday_exclusion"
+        ],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "new_clothes": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "new_clothes_weekday_match",
+          "new_clothes_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "marriage": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "marriage_solar_relative_exclusion",
+          "marriage_moon_house_core_exclusion",
+          "marriage_venus_house_core_exclusion",
+          "marriage_mercury_house_core_exclusion",
+          "marriage_mars_house_core_exclusion",
+          "marriage_mrityuda_weekday_star"
+        ],
+        "support": [
+          "marriage_nakshatra_match"
+        ],
+        "waiver_candidate": [
+          "visha_moon_house_waiver_match",
+          "marriage_mercury_waiver_house_match",
+          "marriage_venus_waiver_house_match",
+          "marriage_jupiter_waiver_house_match"
+        ],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "cancellation_rules",
+        "planet_strength",
+        "actual_bhava_geometry",
+        "waiver_target_and_applicability"
+      ]
+    },
+    "house_building": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "house_building_solar_relative_exclusion"
+        ],
+        "support": [
+          "house_building_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "pillar_raising": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "house_pillar_rikta_exclusion",
+          "house_pillar_weekday_exclusion"
+        ],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "house_entry": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "house_entry_solar_relative_exclusion",
+          "house_entry_additional_solar_relative_exclusion"
+        ],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "sacred_fire": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "sacred_fire_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "annaprashana": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "annaprashana_tithi_core_exclusion"
+        ],
+        "support": [
+          "annaprashana_nakshatra_core_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "choula": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "choula_tithi_core_exclusion"
+        ],
+        "support": [
+          "choula_lunar_month_core_match",
+          "choula_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "aksharambha": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [],
+        "support": [
+          "aksharambha_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    },
+    "upanayana": {
+      "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
+      "roles": {
+        "restriction": [
+          "upanayana_tithi_core_exclusion",
+          "upanayana_nakshatra_exclusion"
+        ],
+        "support": [
+          "upanayana_bright_paksha_match",
+          "upanayana_lunar_month_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "unresolved_source_conditions": [
+        "full_activity_source_coverage"
+      ]
+    }
+  }
+}

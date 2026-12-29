@@ -1,0 +1,57 @@
+{
+  "general": {
+    "scope": "General electional rules of Mālā for the declared undertaking; not an activity-specific prescription.",
+    "roles": {
+      "restriction": [
+        "paksha_randhra_exclusion",
+        "ghata_tithi",
+        "parva_tithi_core_exclusion",
+        "solar_dagdha",
+        "yoga_initial_window",
+        "krakacha_tithi_match"
+      ],
+      "support": [
+        "amritasiddhi_weekday_star",
+        "amrita_nanda_weekday_match",
+        "amrita_bhadra_weekday_match",
+        "amrita_jaya_weekday_match",
+        "amrita_rikta_weekday_match",
+        "amrita_purna_weekday_match",
+        "sarvartha_siddhi_weekday_star"
+      ],
+      "waiver_candidate": [
+        "ravi_yoga_raw_match"
+      ],
+      "classification": [
+        "tithi_class",
+        "paksha_tithi_grade",
+        "karana_nature",
+        "tripushkara_match",
+        "dvipushkara_match"
+      ]
+    },
+    "judgments": [
+      "yoga_precedence",
+      "pushkara_phala"
+    ],
+    "optional_judgments": [
+      "krakaca_lunar_strength_view"
+    ],
+    "unresolved_source_conditions": [
+      "activity_rules",
+      "cancellation_rules",
+      "other_regional_and_necessity_opinions",
+      "lagna_shuddhi_definition"
+    ],
+    "relations": [
+      {
+        "judgment": "yoga_precedence",
+        "fields": [
+          "krakacha_tithi_match",
+          "sarvartha_siddhi_weekday_star"
+        ],
+        "scope": "Only this pair and declared region; raw indications retained."
+      }
+    ]
+  }
+}

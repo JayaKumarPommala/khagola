@@ -90,7 +90,7 @@ const r=L.muhurta({...base,modules:[{id:'mala',judgments:'all',judgmentInputs:{r
 eq(r.layers,plain.layers);eq(r.panchanga,plain.panchanga)
 eq(r.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
 eq(Object.keys(r.rulesByProvider[mala].results),['krakacha_tithi_match','sarvartha_siddhi_weekday_star','tripushkara_match','dvipushkara_match'])
-eq(Object.keys(r.nirnayaByProvider[mala].results),['yoga_precedence','pushkara_phala'])
+eq(Object.keys(r.nirnayaByProvider[mala].results),['yoga_precedence','pushkara_phala','krakaca_lunar_strength_view'])
 eq(r.nirnayaByProvider[mala].astronomy_snapshot_identity,r.ruleIdentity)
 const empty=L.muhurta({...base,modules:[]});eq(empty.nirnayaByProvider,undefined);eq(empty.diagnostics.vm_steps,plain.diagnostics.vm_steps)
 const multi=L.muhurta({...base,modules:[{id:'mala',judgments:'pushkara_phala'},{id:'dipaka',judgments:'pancaka_activity'}]})

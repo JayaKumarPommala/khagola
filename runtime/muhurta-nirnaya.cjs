@@ -18,6 +18,11 @@ function select(provider,requested,inputs={}){
  if(!object(inputs)||Object.keys(inputs).some(k=>!allowed.has(k)))throw Error('unsupported Nirnaya context')
  if(inputs.region!==undefined&&(!['huna','vanga','khasha','other'].includes(inputs.region)||typeof inputs.region_source!=='string'||!inputs.region_source.trim()))throw Error('explicit traditional region and source required')
  if(inputs.region===undefined&&inputs.region_source!==undefined)throw Error('region evidence without region')
+ for(const [key,values] of [['lunar_bala',['strong','not_strong']],['performer_gochara',['favorable','not_favorable']]]){
+  const src=key+'_source'
+  if(inputs[key]!==undefined&&(!values.includes(inputs[key])||typeof inputs[src]!=='string'||!inputs[src].trim()))throw Error('explicit '+key+' and provenance required')
+  if(inputs[key]===undefined&&inputs[src]!==undefined)throw Error('evidence without '+key)
+ }
  return freeze({provider,ids:ids.slice(),inputs:{...inputs},fields:[...new Set(ids.flatMap(k=>defs[k].required))]})
 }
 const truth=(v,reason=null)=>({v,reason})
@@ -65,4 +70,65 @@ function evaluate(selection,providerResult,identity=null,perRule=null){
  return {provider,astronomy_snapshot_identity:identity??null,rule_input_identities:perRule??null,results}
 }
 function manifest(provider){return freeze({provider,judgments:definitions(provider),cross_witness_reuse:false,empirical_prediction_status:'not_established'})}
-module.exports={list,select,evaluate,manifest}
+// Activity planning belongs to this existing judgment layer. Only the
+// selected witness's catalogue is loaded; no foreign textual authority.
+const activityRegistry=Object.freeze({
+ 'muhurta-dipaka':()=>require('./muhurta-judgments/muhurta-dipaka-activities.json'),
+ 'muhurta-martanda':()=>require('./muhurta-judgments/muhurta-martanda-activities.json'),
+ 'muhurta-mala':()=>require('./muhurta-judgments/muhurta-mala-activities.json'),
+ 'muhurta-padavi-purushottama':()=>require('./muhurta-judgments/muhurta-padavi-purushottama-activities.json'),
+ 'muhurta-kalpadruma':()=>require('./muhurta-judgments/muhurta-kalpadruma-activities.json')
+})
+function activityCatalogue(provider){
+ return Object.hasOwn(activityRegistry,provider)?activityRegistry[provider]():{}
+}
+const ROLES=['restriction','support','waiver_candidate','classification']
+function planActivity(provider,activity,inputs={}){
+ const M=require('./classical-muhurta.cjs')
+ const act=M.activity(activity)
+ if(!act)throw Error('explicit ruleContext.activity required for activity judgment')
+ const cat=activityCatalogue(provider),p=Object.hasOwn(cat.activities??{},act.id)?cat.activities[act.id]:cat.general
+ if(!object(inputs))throw Error('invalid activity judgmentInputs')
+ if(!p){
+  if(Object.keys(inputs).length)throw Error('no activity judgment context for this witness/activity')
+  return freeze({provider,activity:act,fields:[],named:null,plan:null})
+ }
+ const manifest=M.manifest(provider),profile=M.profiles[provider],roles={}
+ for(const r of ROLES){
+  roles[r]=(p.roles[r]??[]).slice()
+  for(const f of roles[r]){
+   const d=profile.fields[f],m=manifest.outputs[f]
+   if(!d||!m||m.availability!=='implemented_subset'||d.activity&&d.activity!==act.id)throw Error('invalid activity dependency '+provider+'.'+f)
+   if(r!=='classification'&&m.type!=='raw_boolean_predicate')throw Error('nonboolean activity indication '+provider+'.'+f)
+  }
+ }
+ const rawFields=Object.values(roles).flat()
+ if(new Set(rawFields).size!==rawFields.length)throw Error('repeated activity field')
+ const ids=p.judgments.slice()
+ // Explicit facts select the alternate opinion; no invisible default.
+ if(p.optional_judgments?.includes('krakaca_lunar_strength_view')&&['lunar_bala','lunar_bala_source','performer_gochara','performer_gochara_source'].some(k=>Object.hasOwn(inputs,k)))ids.push('krakaca_lunar_strength_view')
+ if(!ids.length&&Object.keys(inputs).length)throw Error('unsupported activity judgment context')
+ const named=ids.length?select(provider,ids,inputs):null
+ return freeze({provider,activity:act,fields:[...new Set([...rawFields,...(named?.fields??[])])],named,plan:{...p,roles}})
+}
+function evaluateActivity(selection,providerResult,identity=null,perRule=null){
+ // Rebuild the provider-local plan rather than trust supplied role arrays.
+ const p=planActivity(selection.provider,selection.activity,selection.named?.inputs??{})
+ if(providerResult?.provider&&providerResult.provider!==p.provider)throw Error('cross-witness activity judgment rejected')
+ const raw=providerResult?.provider===p.provider?providerResult.results??{}:{}
+ const named=p.named?evaluate(p.named,providerResult,identity,perRule):{provider:p.provider,astronomy_snapshot_identity:identity??null,rule_input_identities:perRule??null,results:{}}
+ if(!p.plan)return {...named,activity_assessment:{activity:p.activity,status:'unavailable',reason:'no_registered_activity_plan',indications:[],judgment_relations:[],unresolved_source_conditions:['activity_source_coverage'],full_activity_suitability:'not_evaluated',empirical_prediction_status:'not_established'}}
+ const indications=[]
+ for(const r of ROLES)for(const field of p.plan.roles[r]){
+  const result=raw[field]??{status:'unavailable',reason:'rule_not_evaluated'}
+  const state=result.status==='determined'?(r==='classification'?'classified':result.raw_match===true?'matched':result.raw_match===false?'not_matched':'unavailable'):result.status==='underdetermined'?'underdetermined':'unavailable'
+  indications.push({field,role:r,state,result,qualification:r==='waiver_candidate'?'Location or condition only; target, strength and full cancellation not inferred.':r==='support'?'Membership in the stated favorable subset, not sufficient for suitability.':r==='restriction'?'Raw restriction membership, not necessarily an effective prohibition.':'Source-specific classification only.'})
+ }
+ const relations=Object.entries(named.results).map(([judgment,result])=>({judgment,status:result.status,value:result.value,scope:result.scope,traditional_phala:result.traditional_phala,source_references:result.source_references,alternatives:result.alternatives}))
+ const known=indications.filter(x=>['matched','not_matched','classified'].includes(x.state)).length
+ const namedKnown=relations.filter(x=>x.status==='determined').length
+ const status=known+namedKnown===0?'unavailable':known===indications.length&&namedKnown===relations.length?'evaluated_subset':'partial'
+ return {...named,activity_assessment:{activity:p.activity,status,scope:p.plan.scope,indications,judgment_relations:relations,explicit_relation_scope:p.plan.relations??[],unresolved_inputs:indications.filter(x=>['unavailable','underdetermined'].includes(x.state)).map(x=>({field:x.field,state:x.state,reason:x.result.reason??null})),unresolved_judgments:relations.filter(x=>x.status!=='determined').map(x=>({judgment:x.judgment,status:x.status})),unresolved_source_conditions:p.plan.unresolved_source_conditions,full_activity_suitability:'not_evaluated',empirical_prediction_status:'not_established'}}
+}
+function activityManifest(provider){return freeze({provider,catalogue:activityCatalogue(provider),cross_witness_reuse:false,full_activity_suitability:'not_evaluated'})}
+module.exports={list,select,evaluate,manifest,planActivity,evaluateActivity,activityManifest}

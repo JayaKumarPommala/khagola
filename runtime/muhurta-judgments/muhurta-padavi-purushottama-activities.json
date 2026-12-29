@@ -1,0 +1,27 @@
+{
+  "general": {
+    "scope": "General Padavī nityadoṣa subset for the declared undertaking; not a complete activity prescription.",
+    "roles": {
+      "restriction": [
+        "rikta_tithi_exclusion",
+        "ashtami_tithi_exclusion",
+        "vishti_karana_exclusion",
+        "fixed_karana_exclusion",
+        "moon_house_nityadosha_core",
+        "visible_eclipse_three_day_core"
+      ],
+      "support": [],
+      "waiver_candidate": [],
+      "classification": []
+    },
+    "judgments": [
+      "nityadosha_core"
+    ],
+    "unresolved_source_conditions": [
+      "calendar_rules",
+      "activity_rules",
+      "calendar_boundary",
+      "lunar_eclipse_daytime_vishti_qualification"
+    ]
+  }
+}
