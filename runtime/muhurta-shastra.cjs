@@ -27,7 +27,8 @@ function calculate(request,options={}){
  const selected=request.modules.map(resolve),ids=selected.map(x=>x.provider)
  if(new Set(ids).size!==ids.length)throw Error('repeated Muhurta witness')
  const {modules,astronomy_model,engine,...base}=request
- const result=require('./sky.cjs').chart(ids.length?{...base,model,rules:ids,ruleFields:Object.fromEntries(selected.filter(x=>x.fields!==undefined).map(x=>[x.provider,x.fields])),ruleInputs:Object.fromEntries(selected.filter(x=>x.inputs!==undefined).map(x=>[x.provider,x.inputs]))}:{...base,model},options)
+ const astronomy=model==='lagadha'?require('./lagadha.cjs'):require('./sky.cjs')
+ const result=astronomy.chart(ids.length?{...base,model,rules:ids,ruleFields:Object.fromEntries(selected.filter(x=>x.fields!==undefined).map(x=>[x.provider,x.fields])),ruleInputs:Object.fromEntries(selected.filter(x=>x.inputs!==undefined).map(x=>[x.provider,x.inputs]))}:{...base,model},options)
  return {...result,muhurta_engine:{id:'muhurta-shastra',version:'0.2',astronomy_model:model,execution:'independent_shared_snapshot',modules:selected.map(({id,witness,provider})=>({id,...(witness!==undefined?{witness}:{}),provider}))}}
 }
 function create(options={}){return {calculate:request=>calculate(request,options)}}
