@@ -10,7 +10,8 @@ const profile=C.freeze({
     "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=168",
     "https://gpura.org/item/1952-muhurthapadavi",
     "https://artifacts.keraladigitalarchive.org/public/1952-muhurthapadavi/1952-muhurthapadavi.pdf",
-    "https://www.wisdomlib.org/hinduism/book/narada-purana-english/d/doc1597830.html"
+    "https://www.wisdomlib.org/hinduism/book/narada-purana-english/d/doc1597830.html",
+    "https://artifacts.keraladigitalarchive.org/public/1952-muhurthapadavi/1952-muhurthapadavi.pdf#page=15"
   ],
   "fields": {
     "calendar_rules": {
@@ -113,9 +114,46 @@ const profile=C.freeze({
         "ahi_shiras"
       ],
       "note": "Twenty-one factor labels follow the quoting editor's unpacking of the compound verse. Only four lunar raw predicates are executable; no inferred planetary geometry, omen timing, weights, day ownership, or combination/cancellation rule. Attribution is provisional until the primary edition is inspected."
+    },
+    "moon_house_nityadosha_core": {
+      "verse": "1955 v.1 quoted in Tagare, Nārada Purāṇa 56.30 n.4 (editor's explicit unpacking)",
+      "kind": "mask",
+      "semantic": "padavi-purushottama_moon_house_nityadosha_core",
+      "source": "https://www.wisdomlib.org/hinduism/book/narada-purana-english/d/doc1597830.html",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_moon",
+      "matches": [
+        6,
+        8,
+        12
+      ],
+      "source_witness_id": "tagare_1955_quote",
+      "note": "Editor explicitly names Moon in sixth/eighth/twelfth; current ascendant whole-sign interpretation expressly selected, not natal sign. Raw criterion only; do not claim primary commentary has been collated."
+    },
+    "visible_eclipse_three_day_core": {
+      "verse": "1952 C. K. Vasudeva Sharma annotation, printed p.3, PDF page 15, Uparāga section",
+      "kind": "padavi_eclipse_days",
+      "semantic": "padavi-purushottama_visible_eclipse_three_day_core",
+      "source": "https://artifacts.keraladigitalarchive.org/public/1952-muhurthapadavi/1952-muhurthapadavi.pdf#page=15",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "source_witness_id": "vasudeva_sharma_1952_indexed_commentary",
+      "note": "Indexed Malayalam commentary describes three days beginning with the day of a visible eclipse and defines sunrise-to-sunrise day ownership. Explicit supplied four sunrise boundaries and visible eclipse time; day of eclipse includes time before event. Raw single-event subset, no other eclipse rule or exception inferred. Full PDF and screenshot retrieval failed; 1952 edition attribution through Sarma, not manuscript collation."
+    }
+  },
+  "source_witnesses": {
+    "tagare_1955_quote": {
+      "status": "secondary_quote_provisional",
+      "source": "https://www.wisdomlib.org/hinduism/book/narada-purana-english/d/doc1597830.html"
+    },
+    "vasudeva_sharma_1952_indexed_commentary": {
+      "status": "partial_indexed_ocr",
+      "source": "https://artifacts.keraladigitalarchive.org/public/1952-muhurthapadavi/1952-muhurthapadavi.pdf#page=15",
+      "note": "1952 print identified in bibliography; no page image inspection or silent collation with 1955 quote"
     }
   }
 })
-const manifest=C.manifest("muhurta-padavi-purushottama","padavi","purushottama",profile,[],"active")
-const adapter={}
+const manifest=C.manifest("muhurta-padavi-purushottama","padavi","purushottama",profile,["housePolicy","padaviEclipse"],"active")
+const adapter={inputs:{house_moon:(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,'moon')},evaluate:({c,o,key,d,meta,out})=>{if(d.kind==='padavi_eclipse_days'){out.results[key]={...require('./padavi-events.cjs').evaluate(c,o),...meta};return true}return false}}
 module.exports={profile,manifest,adapter}

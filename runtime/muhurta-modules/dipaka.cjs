@@ -7,15 +7,7 @@ const HOUSE='whole_sign_relative_from_declared_ascendant'
 const MONTH_NAMES=['chaitra','vaishakha','jyeshtha','ashadha','shravana','bhadrapada','ashvina','kartika','margashirsha','pausha','magha','phalguna']
 const HOUSE_BODIES=['sun','moon','mars','mercury','jupiter','venus','saturn']
 const relativeHouse=O.relativeHouse
-function lunarMonth(c,o){
- const x=o.lunarMonth
- if(x==null)return null
- if(typeof x!=='object'||Array.isArray(x))throw Error('explicit lunar month object required')
- if(x.status!=null&&x.status!=='determined'||!['amanta','purnimanta'].includes(x.basis)||typeof x.source!=='string'||!x.source.trim())return null
- const i=MONTH_NAMES.indexOf(x.name)
- if(i<0)throw Error('unknown lunar month name')
- return [i]
-}
+const lunarMonth=O.lunarMonth
 const BASIS='ashvini_first_28_abhijit_after_uttarashadha'
 const OVERLAY='final_quarter_uttarashadha_first_fifteenth_shravana'
 const VARA='digital_weekday_candidate'

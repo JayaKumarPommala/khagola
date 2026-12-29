@@ -2492,6 +2492,46 @@ const profile=C.freeze({
       ],
       "activity": "trade",
       "note": "Soft, moving, quick group union in canonical 27-star projection. Abhijit omitted from projection; no actual trade prediction."
+    },
+    "ear_ornament_nakshatra_match": {
+      "verse": "Continuous verse 24 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_ear_ornament_nakshatra_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        0,
+        7,
+        12,
+        13,
+        14,
+        15,
+        16,
+        22
+      ],
+      "activity": "ear_ornament",
+      "note": "Core ear-ornament list from root/gloss: Aśvinī, Puṣya, Dhaniṣṭhā, five beginning Hasta. OCR commentary has an additional Revatī reading; not added to core."
+    },
+    "clothing_additional_male_nakshatra_match": {
+      "verse": "Continuous verse 28 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_clothing_additional_male_nakshatra_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        3,
+        6,
+        7,
+        11,
+        20,
+        25
+      ],
+      "activity": "new_clothes_male_source_scope",
+      "note": "Text's additional male-specific Puṣya/Punarvasu/fixed-star clause. Separate declared historical scope, no sex inference, and no modification to existing general clothing set."
     }
   }
 })

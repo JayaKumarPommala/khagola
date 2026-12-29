@@ -1648,10 +1648,513 @@ const profile=C.freeze({
           "reading": "Normalized from digital root and accompanying translation; printed witness pending."
         }
       ]
+    },
+    "gochara_mars_vedha_raw": {
+      "verse": "10.2–3",
+      "kind": "martanda_transit_vedha",
+      "semantic": "martanda_gochara_mars_vedha_raw",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "body": "mars",
+      "pairs": [
+        [
+          3,
+          12
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "exempt": [],
+      "reference_basis": "one_based_12_sign_transit_from_natal_moon",
+      "pair_evidence": [
+        {
+          "pair": [
+            3,
+            12
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Malefic planets other than Sun; normalized root and accompanying translation."
+        },
+        {
+          "pair": [
+            11,
+            5
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Malefic planets other than Sun; normalized root and accompanying translation."
+        },
+        {
+          "pair": [
+            6,
+            9
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Malefic planets other than Sun; normalized root and accompanying translation."
+        }
+      ],
+      "note": "Mutual listed pairs only. Both explicit 10.3 regional counting policies and seven-body scope retained. No pair assigned to favorable tenth position by inference; missing correspondence is not evidence of full unblocked transit."
+    },
+    "gochara_saturn_vedha_raw": {
+      "verse": "10.2–3",
+      "kind": "martanda_transit_vedha",
+      "semantic": "martanda_gochara_saturn_vedha_raw",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "body": "saturn",
+      "pairs": [
+        [
+          3,
+          12
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "exempt": [
+        "sun"
+      ],
+      "reference_basis": "one_based_12_sign_transit_from_natal_moon",
+      "pair_evidence": [
+        {
+          "pair": [
+            3,
+            12
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Malefic planets other than Sun; normalized root and accompanying translation."
+        },
+        {
+          "pair": [
+            11,
+            5
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Malefic planets other than Sun; normalized root and accompanying translation."
+        },
+        {
+          "pair": [
+            6,
+            9
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Malefic planets other than Sun; normalized root and accompanying translation."
+        }
+      ],
+      "note": "Mutual listed pairs only. Both explicit 10.3 regional counting policies and seven-body scope retained. No pair assigned to favorable tenth position by inference; missing correspondence is not evidence of full unblocked transit."
+    },
+    "general_moon_house_core_exclusion": {
+      "verse": "3.2",
+      "kind": "mask",
+      "semantic": "martanda_general_moon_house_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_moon",
+      "matches": [
+        1,
+        6,
+        8,
+        12
+      ],
+      "note": "General raw Moon-in-house rule from current Lagna; activity-specific exceptions separate. Explicit whole-sign projection."
+    },
+    "ear_rite_nakshatra_core_match": {
+      "verse": "3.7",
+      "kind": "mask",
+      "semantic": "martanda_ear_rite_nakshatra_core_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        0,
+        3,
+        4,
+        6,
+        7,
+        11,
+        12,
+        13,
+        16,
+        20,
+        21,
+        22,
+        25,
+        26
+      ],
+      "activity": "ear_piercing",
+      "note": "Four nature groups with Svati/Shatabhisha excluded; canonical 27-star projection omits Abhijit."
+    },
+    "ear_rite_lunar_month_match": {
+      "verse": "3.7",
+      "kind": "mask",
+      "semantic": "martanda_ear_rite_lunar_month_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "lunar_month_name",
+      "matches": [
+        0,
+        7,
+        9,
+        11
+      ],
+      "activity": "ear_piercing",
+      "note": "Explicit Chaitra, Kartika, Pausha, Phalguna; caller-declared named lunar month; no solar-month conversion."
+    },
+    "ear_rite_tithi_core_exclusion": {
+      "verse": "3.7",
+      "kind": "mask",
+      "semantic": "martanda_ear_rite_tithi_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi15",
+      "matches": [
+        3,
+        7,
+        8,
+        10,
+        13
+      ],
+      "activity": "ear_piercing",
+      "note": "Rikta, eighth, eleventh. Parva meaning/civil-day ownership remains separate."
+    },
+    "annaprashana_nakshatra_core_match": {
+      "verse": "3.8",
+      "kind": "mask",
+      "semantic": "martanda_annaprashana_nakshatra_core_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        0,
+        3,
+        4,
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        16,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26
+      ],
+      "activity": "annaprashana",
+      "note": "Four nature groups, canonical 27-star projection omits Abhijit. No feeding or medical recommendation."
+    },
+    "annaprashana_tithi_core_exclusion": {
+      "verse": "3.8",
+      "kind": "mask",
+      "semantic": "martanda_annaprashana_tithi_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi15",
+      "matches": [
+        0,
+        3,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13
+      ],
+      "activity": "annaprashana",
+      "note": "Nanda, Rikta, eighth and twelfth in both halves; independent raw table."
+    },
+    "choula_lunar_month_core_match": {
+      "verse": "3.10",
+      "kind": "mask",
+      "semantic": "martanda_choula_lunar_month_core_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "lunar_month_name",
+      "matches": [
+        10,
+        11,
+        1,
+        2
+      ],
+      "activity": "choula",
+      "note": "Five months from Magha excluding Chaitra; family-custom clause remains separate."
+    },
+    "choula_nakshatra_match": {
+      "verse": "3.11",
+      "kind": "mask",
+      "semantic": "martanda_choula_nakshatra_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        0,
+        4,
+        6,
+        7,
+        12,
+        13,
+        14,
+        17,
+        21,
+        22,
+        23,
+        26
+      ],
+      "activity": "choula",
+      "note": "Named pairs and three-star groups; no disputed weekday/caste assignments."
+    },
+    "choula_tithi_core_exclusion": {
+      "verse": "3.11",
+      "kind": "mask",
+      "semantic": "martanda_choula_tithi_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi30",
+      "matches": [
+        3,
+        5,
+        8,
+        13,
+        14,
+        18,
+        20,
+        23,
+        28
+      ],
+      "activity": "choula",
+      "note": "Rikta both halves, sixth both halves, full moon as explicit subset; dark terminal rule not inferred."
+    },
+    "aksharambha_nakshatra_match": {
+      "verse": "3.13",
+      "kind": "mask",
+      "semantic": "martanda_aksharambha_nakshatra_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        0,
+        6,
+        12,
+        13,
+        14,
+        16,
+        17,
+        21,
+        26
+      ],
+      "activity": "aksharambha",
+      "note": "Letter-learning ceremony distinct from generic Vedic study; nine named stars."
+    },
+    "upanayana_bright_paksha_match": {
+      "verse": "3.16",
+      "kind": "mask",
+      "semantic": "martanda_upanayana_bright_paksha_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi30",
+      "matches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "activity": "upanayana",
+      "note": "Bright fortnight condition only."
+    },
+    "upanayana_lunar_month_match": {
+      "verse": "3.16",
+      "kind": "mask",
+      "semantic": "martanda_upanayana_lunar_month_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "lunar_month_name",
+      "matches": [
+        10,
+        11,
+        0,
+        1,
+        2
+      ],
+      "activity": "upanayana",
+      "note": "Five named lunar months from Magha; independent named-month convention."
+    },
+    "upanayana_tithi_core_exclusion": {
+      "verse": "3.16",
+      "kind": "mask",
+      "semantic": "martanda_upanayana_tithi_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi15",
+      "matches": [
+        3,
+        6,
+        8,
+        12,
+        13
+      ],
+      "activity": "upanayana",
+      "note": "Rikta, seventh, thirteenth; anadhyaya ownership separate."
+    },
+    "upanayana_nakshatra_exclusion": {
+      "verse": "3.17",
+      "kind": "mask",
+      "semantic": "martanda_upanayana_nakshatra_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        1,
+        2,
+        9,
+        15,
+        17
+      ],
+      "activity": "upanayana",
+      "note": "Five explicit exceptions; false means not in this exclusion set, not complete suitability."
+    },
+    "vedic_study_pausha_tithi_core_exclusion": {
+      "verse": "9.2",
+      "kind": "conjunction_mask",
+      "semantic": "martanda_vedic_study_pausha_tithi_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-9",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "factors": {
+        "lunar_month_name": [
+          9
+        ],
+        "tithi30": [
+          10,
+          16,
+          21,
+          23
+        ]
+      },
+      "activity": "vedic_study",
+      "note": "Partial named-month study restrictions from digital root and translation. Raw angular tithi membership only; preceding/following civil-day extension 9.3, parva and other months independent."
+    },
+    "vedic_study_phalguna_tithi_core_exclusion": {
+      "verse": "9.2",
+      "kind": "conjunction_mask",
+      "semantic": "martanda_vedic_study_phalguna_tithi_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-9",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "factors": {
+        "lunar_month_name": [
+          11
+        ],
+        "tithi30": [
+          16,
+          21,
+          23
+        ]
+      },
+      "activity": "vedic_study",
+      "note": "Partial named-month study restrictions from digital root and translation. Raw angular tithi membership only; preceding/following civil-day extension 9.3, parva and other months independent."
+    },
+    "vedic_study_magha_tithi_core_exclusion": {
+      "verse": "9.2",
+      "kind": "conjunction_mask",
+      "semantic": "martanda_vedic_study_magha_tithi_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-9",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "factors": {
+        "lunar_month_name": [
+          10
+        ],
+        "tithi30": [
+          1,
+          3,
+          6,
+          11,
+          16,
+          21,
+          23
+        ]
+      },
+      "activity": "vedic_study",
+      "note": "Partial named-month study restrictions from digital root and translation. Raw angular tithi membership only; preceding/following civil-day extension 9.3, parva and other months independent."
+    },
+    "vedic_study_kartika_tithi_core_exclusion": {
+      "verse": "9.2",
+      "kind": "conjunction_mask",
+      "semantic": "martanda_vedic_study_kartika_tithi_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-9",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "factors": {
+        "lunar_month_name": [
+          7
+        ],
+        "tithi30": [
+          1,
+          8,
+          10,
+          11,
+          16,
+          26,
+          27
+        ]
+      },
+      "activity": "vedic_study",
+      "note": "Partial named-month study restrictions from digital root and translation. Raw angular tithi membership only; preceding/following civil-day extension 9.3, parva and other months independent."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out})=>{
    if(d.kind==='martanda_transit_vedha'||d.kind==='martanda_ingress_window'){const m=require('./martanda-events.cjs');out.results[key]={...(d.kind==='martanda_transit_vedha'?m.vedha(c,o,d):m.ingressWindow(c,o,d)),...meta};return true}
    if(d.kind==='martanda_day_night'){out.results[key]={...require('../martanda-intervals.cjs').dayNight(c,o,d),...meta};return true}

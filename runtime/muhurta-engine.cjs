@@ -56,6 +56,7 @@ function create(id,p,adapter={},manifest=null){
   function compute(k){
    if(Object.hasOwn(adapter.inputs??{},k))return adapter.inputs[k](c,o)
    if(k.startsWith('natal_house_')&&['sun','moon','mars','mercury','jupiter','venus','saturn'].includes(k.slice(12)))return Operators.natalHouse(c,o,k.slice(12))
+   if(k==='lunar_month_name')return Operators.lunarMonth(c,o)
    if(k==='janma_rashi')return Operators.janmaRashi(c,o)
    if(k==='explicit_star28')return Operators.explicitStar28(c,o)
    switch(k){case 'natal_nakshatra':return natalNakshatra(c,o);case 'solar_rashi':return C.solarRashis(c);case 'lunar_rashi':return C.lunarRashis(c);case 'sun_nakshatra':return sunNakshatras(c);case 'nakshatra':return C.nakshatras(c);case 'jupiter_nakshatra':return planetNakshatras(c,'jupiter');case 'vara':return weekday(c,o);case 'half_tithi':return halfTithis(c);case 'tithi15':return C.tithis(c);case 'tithi30':return monthlyTithis(c);case 'tithi_class':{const a=get('tithi15');return a&&distinct(a.map(i=>i%5))}default:throw Error('unknown Muhurta classification '+k)}

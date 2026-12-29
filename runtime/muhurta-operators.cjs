@@ -99,4 +99,15 @@ function conjunction(factors){
  if(states.includes(null))return null
  return states.every(v=>v.length===1&&v[0]===1)?[1]:[0,1]
 }
-module.exports={indexedMatches,graph,graphMatch,angularMembership,relativeHouses,relativeHouse,HOUSE,janmaRashi,natalHouse,explicitStar28,conjunction,signOfPosition}
+const MONTH_NAMES=['chaitra','vaishakha','jyeshtha','ashadha','shravana','bhadrapada','ashvina','kartika','margashirsha','pausha','magha','phalguna']
+function lunarMonth(c,o){
+ const x=o.lunarMonth
+ if(x==null)return null
+ if(typeof x!=='object'||Array.isArray(x))throw Error('explicit lunar month object required')
+ if(x.status!=null&&x.status!=='determined'||!['amanta','purnimanta'].includes(x.basis)||typeof x.source!=='string'||!x.source.trim())return null
+ const i=MONTH_NAMES.indexOf(x.name)
+ if(i<0)throw Error('unknown lunar month name')
+ return [i]
+}
+
+module.exports={lunarMonth,MONTH_NAMES,indexedMatches,graph,graphMatch,angularMembership,relativeHouses,relativeHouse,HOUSE,janmaRashi,natalHouse,explicitStar28,conjunction,signOfPosition}
