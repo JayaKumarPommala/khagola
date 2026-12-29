@@ -194,3 +194,9 @@ dipaka-activities-test:
 .PHONY: dipaka-temporal-test
 dipaka-temporal-test:
 	node tests/dipaka-temporal.cjs
+
+.PHONY: muhurta-consolidated-test muhurta-completion-check
+muhurta-consolidated-test:
+	node tests/muhurta-consolidated.cjs
+muhurta-completion-check:
+	node tools/classical-completion.cjs --require-complete
