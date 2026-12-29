@@ -50,18 +50,26 @@
       "expected": 9,
       "reviewed": null,
       "status": "partial_transcription",
-      "note": "1892 print identified, 40-folio manuscript catalogued. Verse text not retrieved. BORI catalogue entry 926 preserves the opening tyājya-prakaraṇa factor list; only metadata extracted, no rule table. Kane V pp.701–703 quotes original 1.17–26 from Bhau Daji manuscript; conservative word-numeral lookup and units-first digit decoder implemented. This is numeral encoding, not an electional rule. Independent printed collation and full verse inventory outstanding. Reattempted manuscript catalog link; failed. No new primary fields. New DLI 2015.405996 item located. OCR header identifies Raghunātha and Saundaryabodhinī; OCR is heavily damaged but clear chapter 2 clauses permit four provisional electional fields. Edition identity not authenticated; scan direct access failed. Tokyo holding I6/148/651646 remains collation route.",
+      "note": "1892 print identified, 40-folio manuscript catalogued. Verse text not retrieved. BORI catalogue entry 926 preserves the opening tyājya-prakaraṇa factor list; only metadata extracted, no rule table. Kane V pp.701–703 quotes original 1.17–26 from Bhau Daji manuscript; conservative word-numeral lookup and units-first digit decoder implemented. This is numeral encoding, not an electional rule. Independent printed collation and full verse inventory outstanding. Reattempted manuscript catalog link; failed. No new primary fields. New DLI 2015.405996 item located. OCR header identifies Raghunātha and Saundaryabodhinī; OCR is heavily damaged but clear chapter 2 clauses permit four provisional electional fields. Edition identity not authenticated; scan direct access failed. Tokyo holding I6/148/651646 remains collation route. Follow-up OCR audit: DLI catalogue says 1806, 209 scan pages, OCR Devanagari; preface suggests Ramachandra, but title-page/editor/date unverified. OCR ends on printed p.214 in commentary to closing verse 67; image completeness and relation to 1892 edition unresolved. DLI source recorded separately from 1892, manuscript and Kane excerpt. Four fields retain provisional tier. Deccan College Pune 1892 PDF catalogue record 025268 (15,218 p.) located, direct PDF not retrieved.",
       "source": "https://ci.nii.ac.jp/ncid/BB28249119?l=en",
       "source_access": "digitized_candidate_ocr_accessible_print_page_retrieval_pending",
       "blockers": [
+        "witness_identity_pending",
         "edition_collation_pending",
         "mathematical_extraction_pending"
       ],
-      "next_action": "Verify the digitized print title/colophon and compare Tokyo 1892 copy; transcribe further readable rule passages.",
+      "next_action": "Authenticate DLI print identity and collate the four OCR-derived fields against the identified 1892 Tokyo or Deccan College print; keep source witness keys separate.",
       "additional_sources": [
         "https://archive.org/details/in.ernet.dli.2015.405996",
         "https://archive.org/stream/in.ernet.dli.2015.405996/2015.405996.Muhurt-Mala_djvu.txt",
-        "https://ci.nii.ac.jp/ncid/BB28249119"
+        "https://ci.nii.ac.jp/ncid/BB28249119",
+        "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141"
+      ],
+      "source_witness_ids": [
+        "dli_2015_405996",
+        "nirnayasagara_1892",
+        "mumbai_ms_00000322",
+        "kane_bhau_daji_excerpt"
       ]
     },
     "muhurta-padavi-purushottama": {
