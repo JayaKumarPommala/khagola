@@ -49,4 +49,21 @@ function relativeHouses(ascendantSigns,bodySigns){
  if(!Array.isArray(ascendantSigns)||!Array.isArray(bodySigns)||!ascendantSigns.length||!bodySigns.length)throw Error('nonempty admissible sign sets required')
  return [...new Set(ascendantSigns.flatMap(a=>bodySigns.map(b=>(index(b,12)-index(a,12)+12)%12+1)))].sort((a,b)=>a-b)
 }
-module.exports={indexedMatches,graph,graphMatch,angularMembership,relativeHouses}
+const C=require('./rule-certainty.cjs')
+const HOUSE='whole_sign_relative_from_declared_ascendant'
+function signOfPosition(c,id){
+ if(!C.compatibleFrame(c))return null
+ if(id==='sun')return C.solarRashis(c)
+ if(id==='moon')return C.lunarRashis(c)
+ const p=c.planet_positions?.[id]
+ if(!p||p.longitude_deg==null||typeof p.source!=='string'||!p.source.trim()||/mean|rotor/i.test(p.source)||p.frame!=null&&p.frame!==c.frame||p.status!=null&&!['known','determined'].includes(p.status))return null
+ const x=q(p.longitude_deg)
+ if(cmp(x,Q(0))<0||cmp(x,Q(360))>=0)throw Error('body longitude outside full turn')
+ return C.sectors(p.longitude_deg,'30',p.angular_error_deg??'0').indices
+}
+function relativeHouse(c,o,body){
+ if(o.housePolicy!==HOUSE)return null
+ return relativeHouses(signOfPosition(c,'lagna'),signOfPosition(c,body))
+}
+
+module.exports={indexedMatches,graph,graphMatch,angularMembership,relativeHouses,relativeHouse,HOUSE}
