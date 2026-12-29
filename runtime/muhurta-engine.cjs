@@ -55,6 +55,9 @@ function create(id,p,adapter={},manifest=null){
   const jobs=[],memo={}
   function compute(k){
    if(Object.hasOwn(adapter.inputs??{},k))return adapter.inputs[k](c,o)
+   if(k.startsWith('natal_house_')&&['sun','moon','mars','mercury','jupiter','venus','saturn'].includes(k.slice(12)))return Operators.natalHouse(c,o,k.slice(12))
+   if(k==='janma_rashi')return Operators.janmaRashi(c,o)
+   if(k==='explicit_star28')return Operators.explicitStar28(c,o)
    switch(k){case 'natal_nakshatra':return natalNakshatra(c,o);case 'solar_rashi':return C.solarRashis(c);case 'lunar_rashi':return C.lunarRashis(c);case 'sun_nakshatra':return sunNakshatras(c);case 'nakshatra':return C.nakshatras(c);case 'jupiter_nakshatra':return planetNakshatras(c,'jupiter');case 'vara':return weekday(c,o);case 'half_tithi':return halfTithis(c);case 'tithi15':return C.tithis(c);case 'tithi30':return monthlyTithis(c);case 'tithi_class':{const a=get('tithi15');return a&&distinct(a.map(i=>i%5))}default:throw Error('unknown Muhurta classification '+k)}
   }
   // Only exact registered common conventions may enter the request cache.
@@ -67,6 +70,19 @@ function create(id,p,adapter={},manifest=null){
    if(d.kind==='metadata'){out.results[key]={status:'determined',value:d.value.slice(),...meta};continue}
    if(d.activity&&act?.id!==d.activity){out.results[key]=missing(meta,act?'activity_not_applicable':'activity_required');continue}
    if(d.kind==='named_yoga_window'){out.results[key]={...require('./muhurta-yoga-window.cjs').evaluate(c,o,d),...meta};continue}
+   if(d.kind==='conjunction_mask'){
+    const keys=Object.keys(d.factors)
+    if(keys.length<2||keys.length>8)throw Error('invalid conjunction arity')
+    const a=Operators.conjunction(keys.map(k=>({admitted:get(k),target:d.factors[k]})))
+    if(!a){out.results[key]=missing(meta,'compatible_conjunction_inputs_required');continue}
+    jobs.push({key,meta,admitted:a,target:[1]});continue
+   }
+   if(d.kind==='weekday_relative_ordinal'){
+    const w=get('vara'),n=get('explicit_star28')
+    if(!w||!n){out.results[key]=missing(meta,'explicit_weekday_and_28_star_required');continue}
+    if(d.cycle!==28||!Array.isArray(d.origins)||d.origins.length!==7||d.origins.some(i=>!Number.isInteger(i)||i<0||i>=28))throw Error('invalid 28-star cycle origins')
+    out.results[key]={...C.collapse(n.map(i=>(i-d.origins[w[0]]+28)%28+1)),...meta};continue
+   }
    if(d.kind==='weekday_star_set'){
     const w=get('vara'),a=get('nakshatra')
     if(!w||!a){out.results[key]=missing(meta,'enclosing_sunrise_and_canonical_star_required');continue}
