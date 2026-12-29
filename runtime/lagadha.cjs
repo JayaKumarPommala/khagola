@@ -97,5 +97,8 @@ Object.assign(api,{
 api.chart = (request,options) => require('./sky.cjs').chart(request,options)
 api.create = options => require('./sky.cjs').create({model:'lagadha',...options})
 api.birth = api.chart
+// Optional extension; no Muhurta module loaded by ordinary Lagadha calls.
+api.muhurta = (request,options={}) => require('./muhurta-shastra.cjs').calculate(request,{...options,model:'lagadha'})
+api.createMuhurta = (options={}) => require('./muhurta-shastra.cjs').create({...options,model:'lagadha'})
 module.exports=api
 if(require.main===module){try{const [cmd='state',...args]=process.argv.slice(2);if(!Object.hasOwn(api,cmd)||cmd==='rule'||cmd==='scan')throw Error('unsupported CLI command');const inputs=args.map((v,i)=>cmd==='correctedClock'&&i===1?v==='true':cmd==='observation'&&v==='null'?null:v);console.log(JSON.stringify(api[cmd](...inputs),null,2))}catch(e){console.error(e.message);process.exitCode=e.status||1}}
