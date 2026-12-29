@@ -175,3 +175,10 @@ dipaka-windows-test:
 .PHONY: muhurta-engine-test
 muhurta-engine-test:
 	node tests/muhurta-engine.cjs
+	node tests/muhurta-architecture.cjs
+	node tools/sync-muhurta-profiles.cjs --check
+
+.PHONY: muhurta-architecture-test
+muhurta-architecture-test:
+	node tests/muhurta-architecture.cjs
+	node tools/sync-muhurta-profiles.cjs --check
