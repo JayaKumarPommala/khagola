@@ -8,6 +8,7 @@ const digest=x=>createHash('sha256').update(serialize(x)).digest('hex')
 const frame='declared_compatible_sidereal_frame'
 const common=(semantic_id,convention,domain,coordinate_frame=frame)=>({semantic_id,convention,domain,coordinate_frame,unit:'zero_based_index',type:'admissible_integer_set',uncertainty:'closed_angular_error_half_open_cells',provenance:'prepared_astronomical_snapshot',provenance_tier:'snapshot_declared',scope:'common_snapshot',reusable:true})
 const COMMON=freeze({
+ lunar_rashi:common('moon.rashi12','equal_sidereal_12_v1',[0,11]),
  solar_rashi:common('sun.rashi12','equal_sidereal_12_v1',[0,11]),
  sun_nakshatra:common('sun.nakshatra27','equal_sidereal_27_no_abhijit_v1',[0,26]),
  nakshatra:common('moon.nakshatra27','equal_sidereal_27_no_abhijit_v1',[0,26]),
@@ -19,6 +20,11 @@ const COMMON=freeze({
 })
 const scoped=(semantic_id,convention,unit,coordinate_frame='not_applicable',uncertainty='declared_input_validation')=>({semantic_id,convention,unit,coordinate_frame,type:'module_input',uncertainty,provenance:'caller_or_module_witness',provenance_tier:'witness_or_caller_declared',scope:'witness',reusable:false})
 const LOCAL=freeze({
+ janma_rashi:scoped('natal.rashi12','equal_sidereal_12_v1','zero_based_index',frame),
+ ghataVaraPolicy:scoped('dipaka.ghata_weekday_reading','explicit_digital_candidate','identifier'),
+ vedha28:scoped('dipaka.vedha28_input','ashvini_first_28_abhijit_after_uttarashadha','structured','explicit_discrete_star_order','transit_completeness'),
+ abhijitPolicy:scoped('dipaka.abhijit_overlay_policy','final_quarter_uttarashadha_first_fifteenth_shravana','identifier'),
+ lunar_longitude:scoped('moon.longitude','wrapped_sidereal_degrees','exact_degrees',frame,'closed_angular_error'),
  vara:scoped('weekday.sunrise','enclosing_sunrise_sunday_zero_max2_v1','zero_based_index','local_time_axis','exact_enclosing_events_only'),
  dipaka_vara:scoped('weekday.dipaka','dipaka_vara_pravritti_1_7_scaled_span','zero_based_index','local_time_axis','exact_enclosing_events_only'),
  natal_nakshatra:scoped('natal.nakshatra27','equal_sidereal_27_no_abhijit_v1','zero_based_index',frame),
@@ -32,10 +38,10 @@ const LOCAL=freeze({
  malaNumerals:scoped('mala.numeral_inputs','segmented_word_numerals','structured'),
  padaviChronogram:scoped('padavi.commentary_inputs','fixed_reading_katapayadi','structured')
 })
-const extras={martanda_visha_interval:['nakshatra','martandaNakshatraInterval'],martanda_lunation:['martandaLunation'],martanda_house_math:['martandaHouse'],kalpadruma_quoted_year:['kalpadrumaYear'],mala_word_numeral:['malaNumerals'],mala_digit_sequence:['malaNumerals'],padavi_commentary_chronogram:['padaviChronogram'],dipaka_boundary:['dipakaVara'],dipaka_weekday_slot:['dipaka_vara','dipakaVara'],dipaka_physical_window:['dipaka_vara','dipakaVara'],dipaka_weekday_pair:['tithi_class','dipaka_vara','dipakaVara'],dipaka_weekday_tithi:['tithi15','dipaka_vara','dipakaVara'],triple:['vara','tithi30','nakshatra']}
+const extras={dipaka_vedha_graph:['vedha28'],dipaka_angular_overlay:['lunar_longitude','abhijitPolicy'],martanda_visha_interval:['nakshatra','martandaNakshatraInterval'],martanda_lunation:['martandaLunation'],martanda_house_math:['martandaHouse'],kalpadruma_quoted_year:['kalpadrumaYear'],mala_word_numeral:['malaNumerals'],mala_digit_sequence:['malaNumerals'],padavi_commentary_chronogram:['padaviChronogram'],dipaka_boundary:['dipakaVara'],dipaka_weekday_slot:['dipaka_vara','dipakaVara'],dipaka_physical_window:['dipaka_vara','dipakaVara'],dipaka_weekday_pair:['tithi_class','dipaka_vara','dipakaVara'],dipaka_weekday_tithi:['tithi15','dipaka_vara','dipakaVara'],triple:['vara','tithi30','nakshatra']}
 function dependencies(d){
  if(['pending','metadata'].includes(d.kind))return []
- const a=extras[d.kind]??(['relative_cycle_category','relative_cycle_mask'].includes(d.kind)?[d.origin,'nakshatra']:d.kind==='solar_relative'?['sun_nakshatra','nakshatra']:d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='nature_match'?['nakshatra','activity_nature']:[d.input])
+ const a=extras[d.kind]??(d.kind==='indexed_predicate'?[d.origin,d.input,...(d.candidate_policy?['ghataVaraPolicy','dipakaVara']:[])]:['relative_cycle_category','relative_cycle_mask'].includes(d.kind)?[d.origin,'nakshatra']:d.kind==='solar_relative'?['sun_nakshatra','nakshatra']:d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='nature_match'?['nakshatra','activity_nature']:[d.input])
  return [...new Set([...a,...(d.activity?['activity_id']:[])])]
 }
 function manifest(id,module,witness,profile,options=[],role='active'){
@@ -43,7 +49,7 @@ function manifest(id,module,witness,profile,options=[],role='active'){
  for(const [k,d] of Object.entries(profile.fields)){
   const deps=dependencies(d)
   for(const name of deps){const v=COMMON[name]??LOCAL[name];if(!v)throw Error('undeclared semantic input '+id+'.'+name);inputs[name]=v.scope==='witness'?{...v,witness_id:id}:v}
-  const boolean=['mask','nature_match','relative_cycle_mask','solar_relative','rashi_tithi','triple','dipaka_weekday_pair','dipaka_weekday_tithi','dipaka_physical_window'].includes(d.kind)
+  const boolean=['indexed_predicate','dipaka_vedha_graph','dipaka_angular_overlay','mask','nature_match','relative_cycle_mask','solar_relative','rashi_tithi','triple','dipaka_weekday_pair','dipaka_weekday_tithi','dipaka_physical_window'].includes(d.kind)
   const ordinal=d.kind==='dipaka_weekday_slot'||d.kind==='relative_cycle_category'&&!d.partition
   const category=d.kind==='category'||d.kind==='relative_cycle_category'&&d.partition
   outputs[k]={semantic_id:d.semantic??id+'.'+k,comparison_semantic_id:d.semantic??null,dependencies:deps,unit:boolean?'boolean':ordinal?'ordinal_or_remainder':category?'label':'structured_record',type:boolean?'raw_boolean_predicate':ordinal?'integer_classification':category?'categorical_classification':'typed_record',coordinate_frame:deps.some(x=>COMMON[x]?.coordinate_frame===frame)?frame:'field_specific_or_not_applicable',convention:id+'/'+k+'/1',source_tier:d.kind==='pending'?'unresolved':d.source_tier??profile.source_tier,uncertainty:'status_and_source_tier_separate',reusable:false,availability:d.kind==='pending'?'pending':d.kind==='metadata'?'metadata':d.research_only?'research_only':'implemented_subset',opt_in:d.opt_in===true}
