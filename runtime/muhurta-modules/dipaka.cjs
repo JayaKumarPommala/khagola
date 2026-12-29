@@ -3,6 +3,32 @@
 const DV=require('../dipaka-vara.cjs'),C=require('../rule-certainty.cjs'),O=require('../muhurta-operators.cjs')
 const time=()=>require('./dipaka-time.cjs')
 const F=require('../rational.cjs'),{q}=require('../rule-geometry.cjs')
+const HOUSE='whole_sign_relative_from_declared_ascendant'
+const MONTH_NAMES=['chaitra','vaishakha','jyeshtha','ashadha','shravana','bhadrapada','ashvina','kartika','margashirsha','pausha','magha','phalguna']
+const HOUSE_BODIES=['sun','moon','mars','mercury','jupiter','venus','saturn']
+function signOfPosition(c,id){
+ if(!C.compatibleFrame(c))return null
+ if(id==='sun')return C.solarRashis(c)
+ if(id==='moon')return C.lunarRashis(c)
+ const p=c.planet_positions?.[id]
+ if(!p||p.longitude_deg==null||typeof p.source!=='string'||!p.source.trim()||/mean|rotor/i.test(p.source)||p.frame!=null&&p.frame!==c.frame||p.status!=null&&!['known','determined'].includes(p.status))return null
+ const x=q(p.longitude_deg)
+ if(F.cmp(x,F.Q(0))<0||F.cmp(x,F.Q(360))>=0)throw Error('body longitude outside full turn')
+ return C.sectors(p.longitude_deg,'30',p.angular_error_deg??'0').indices
+}
+function relativeHouse(c,o,body){
+ if(o.housePolicy!==HOUSE)return null
+ return O.relativeHouses(signOfPosition(c,'lagna'),signOfPosition(c,body))
+}
+function lunarMonth(c,o){
+ const x=o.lunarMonth
+ if(x==null)return null
+ if(typeof x!=='object'||Array.isArray(x))throw Error('explicit lunar month object required')
+ if(x.status!=null&&x.status!=='determined'||!['amanta','purnimanta'].includes(x.basis)||typeof x.source!=='string'||!x.source.trim())return null
+ const i=MONTH_NAMES.indexOf(x.name)
+ if(i<0)throw Error('unknown lunar month name')
+ return [i]
+}
 const BASIS='ashvini_first_28_abhijit_after_uttarashadha'
 const OVERLAY='final_quarter_uttarashadha_first_fifteenth_shravana'
 const VARA='digital_weekday_candidate'
@@ -29,7 +55,9 @@ function overlay(c,o,d){
  return O.angularMembership(c.longitudes.moon,c.angular_error_deg?.moon??'0',d.start_deg,d.width_deg)
 }
 function identityDimension(k,c,o,d){
+ if(k.startsWith('house_')&&HOUSE_BODIES.includes(k.slice(6)))return relativeHouse(c,o,k.slice(6))
  switch(k){
+  case 'lunar_month_name':return lunarMonth(c,o)
   case 'janma_rashi':return janmaRashi(c,o)
   case 'ghataVaraPolicy':return o.ghataVaraPolicy===VARA?VARA:null
   case 'vedha28':{const v=vedhaInput(o);return v?{star:v.star,transits:v.transitStars,complete:v.transitsComplete}:null}
@@ -43,6 +71,12 @@ function identityDimension(k,c,o,d){
 }
 function weekday(c,o){const v=DV.resolve(c,o);return v.status==='determined'?[v.index]:null}
 function evaluate({c,o,key,d,meta,out,jobs,get,missing}){
+   if(d.kind==='dipaka_weekday_star_set'){
+    const w=get('dipaka_vara'),a=get('nakshatra')
+    if(!w||!a){out.results[key]=missing(meta,'explicit_dipaka_weekday_and_canonical_star_required');return true}
+    if(!Array.isArray(d.by_weekday)||d.by_weekday.length!==7)throw Error('invalid weekday star table')
+    jobs.push({key,meta,admitted:a,target:d.by_weekday[w[0]]});return true
+   }
    if(d.kind==='dipaka_fixed_hora'){out.results[key]={...time().hora(c,o,d),...meta};return true}
    if(d.kind==='dipaka_gandanta'){out.results[key]={...time().gandantaState(c,o,d),...meta};return true}
    if(d.kind==='dipaka_pancaka'||d.kind==='dipaka_pancaka_activity'){
@@ -89,4 +123,4 @@ function evaluate({c,o,key,d,meta,out,jobs,get,missing}){
 
  return false
 }
-module.exports={inputs:{dipaka_vara:weekday,janma_rashi:janmaRashi},evaluate,identityDimension}
+module.exports={inputs:{dipaka_vara:weekday,janma_rashi:janmaRashi,lunar_month_name:lunarMonth,...Object.fromEntries(HOUSE_BODIES.map(body=>['house_'+body,(c,o)=>relativeHouse(c,o,body)]))},evaluate,identityDimension,HOUSE,MONTH_NAMES}
