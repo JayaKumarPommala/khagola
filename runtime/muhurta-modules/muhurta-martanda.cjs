@@ -974,10 +974,165 @@ const profile=C.freeze({
       "activity": "marriage",
       "opt_in": true,
       "note": "One independently evaluated cancellation criterion: Moon in trine (5/9), setting (7), sky (10), or fourth house (4). Explicit whole-sign reconstruction. Does not itself cancel an active restriction; other clauses, strength and bhava conventions unresolved. False does not mean cancellation is impossible."
+    },
+    "gochara_sun_raw_match": {
+      "verse": "10.1 root",
+      "kind": "mask",
+      "semantic": "martanda_gochara_sun_raw_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_sun",
+      "matches": [
+        3,
+        6,
+        10,
+        11
+      ],
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_moon_raw_match": {
+      "verse": "10.1 root",
+      "kind": "mask",
+      "semantic": "martanda_gochara_moon_raw_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_moon",
+      "matches": [
+        1,
+        3,
+        6,
+        7,
+        10,
+        11
+      ],
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_mars_raw_match": {
+      "verse": "10.1 root",
+      "kind": "mask",
+      "semantic": "martanda_gochara_mars_raw_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_mars",
+      "matches": [
+        3,
+        6,
+        10,
+        11
+      ],
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_mercury_raw_match": {
+      "verse": "10.1 root",
+      "kind": "mask",
+      "semantic": "martanda_gochara_mercury_raw_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_mercury",
+      "matches": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        11
+      ],
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_jupiter_raw_match": {
+      "verse": "10.1 root",
+      "kind": "mask",
+      "semantic": "martanda_gochara_jupiter_raw_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_jupiter",
+      "matches": [
+        2,
+        5,
+        7,
+        9,
+        11
+      ],
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_venus_raw_match": {
+      "verse": "10.1 root",
+      "kind": "mask",
+      "semantic": "martanda_gochara_venus_raw_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_venus",
+      "matches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        11,
+        12
+      ],
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_saturn_raw_match": {
+      "verse": "10.1 root",
+      "kind": "mask",
+      "semantic": "martanda_gochara_saturn_raw_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_saturn",
+      "matches": [
+        3,
+        6,
+        10,
+        11
+      ],
+      "note": "Nārāyaṇa counts from birth Moon sign; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_moon_bright_additional_match": {
+      "verse": "10.1 root",
+      "kind": "conjunction_mask",
+      "semantic": "martanda_gochara_moon_bright_additional_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "factors": {
+        "natal_house_moon": [
+          2,
+          5,
+          9
+        ],
+        "tithi30": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "note": "Additional Moon sign matches in bright fortnight only; separate from baseline Moon table and vedha."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi"],"active")
 const adapter={inputs:{house_moon:(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,'moon')},evaluate:({c,o,key,d,meta,out})=>{
    if(d.kind==='martanda_day_night'){out.results[key]={...require('../martanda-intervals.cjs').dayNight(c,o,d),...meta};return true}
    if(d.kind==='martanda_house_math'){out.results[key]={...require('../martanda-house.cjs').evaluate(key,o),...meta};return true}
