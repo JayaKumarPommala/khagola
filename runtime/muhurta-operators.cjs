@@ -1,0 +1,45 @@
+'use strict'
+// Generic mathematical operators, no textual tables.
+const F=require('./rational.cjs'),{q}=require('./rule-geometry.cjs')
+const {Q,add,sub,div,mul,cmp,floor,mod,str}=F
+function index(i,n){if(!Number.isInteger(i)||i<0||i>=n)throw Error('index outside declared domain');return i}
+function indexedMatches(origins,values,table,domain){
+ if(!Array.isArray(table)||!table.length||table.some(i=>!Number.isInteger(i)||i<0||i>=domain))throw Error('invalid indexed table')
+ if(!origins?.length||!values?.length)throw Error('nonempty admissible index sets required')
+ return [...new Set(origins.flatMap(i=>values.map(v=>Number(table[index(i,table.length)]===index(v,domain)))))]
+}
+function graph(pairs,n,complete=false){
+ if(!Number.isInteger(n)||n<2||n>60||!Array.isArray(pairs))throw Error('invalid graph domain')
+ const partners=Array(n).fill(null)
+ for(const pair of pairs){
+  if(!Array.isArray(pair)||pair.length!==2)throw Error('invalid graph pair')
+  const a=index(pair[0],n),b=index(pair[1],n)
+  if(a===b||partners[a]!==null||partners[b]!==null)throw Error('graph is not a disjoint pairing')
+  partners[a]=b;partners[b]=a
+ }
+ if(complete&&partners.includes(null))throw Error('incomplete pairing')
+ return Object.freeze(partners)
+}
+function graphMatch(partners,star,transits,complete,graphComplete){
+ const n=partners.length,partner=partners[index(star,n)]
+ if(!Array.isArray(transits)||typeof complete!=='boolean')throw Error('explicit transit set and completeness required')
+ const ts=[...new Set(transits.map(i=>index(i,n)))].sort((a,b)=>a-b)
+ const match=partner!==null&&ts.includes(partner)
+ const base={attested_match:match,graph_complete:graphComplete,transits_complete:complete,partner,transit_stars28:ts}
+ if(match||complete&&ts.length===0||complete&&graphComplete)return {...base,status:'determined',raw_match:match}
+ if(!complete)return {...base,status:'underdetermined',raw_match:null,reason:'incomplete_transit_set'}
+ return {...base,status:'unavailable',raw_match:null,reason:'unattested_edge_coverage'}
+}
+// Exact closed error interval vs half-open named angular interval.
+// The interval may wrap at zero; endpoints are normalized, width is explicit.
+function angularMembership(angle,error,start,width){
+ const turn=Q(360),a=q(angle),e=q(error),s=q(start),w=q(width)
+ if(cmp(a,Q(0))<0||cmp(a,turn)>=0||cmp(s,Q(0))<0||cmp(s,turn)>=0||cmp(e,Q(0))<0||cmp(w,Q(0))<=0||cmp(w,turn)>=0)throw Error('invalid angular interval')
+ const x=mod(sub(a,s),turn),lo=sub(x,e),hi=add(x,e)
+ if(cmp(mul(e,Q(2)),turn)>=0)return [0,1]
+ const k=floor(div(lo,turn)),left=mul(Q(k),turn),right=add(left,w),next=add(left,turn)
+ const hit=cmp(lo,right)<0&&cmp(hi,left)>=0||cmp(hi,next)>=0
+ const all=cmp(lo,left)>=0&&cmp(hi,right)<0
+ return all?[1]:hit?[0,1]:[0]
+}
+module.exports={indexedMatches,graph,graphMatch,angularMembership}
