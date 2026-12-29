@@ -42,6 +42,8 @@ function compatibleFrame(c){return FRAMES.includes(c.frame)}
 function nakshatras(c){
  if(!compatibleFrame(c))return null
  const n=c.nakshatra,moon=c.longitudes?.moon
+ // Explicitly incompatible star conventions cannot enter the canonical 27-star classifier.
+ if(n?.convention!=null&&n.convention!=='equal_sidereal_27_no_abhijit_v1'||n?.frame!=null&&n.frame!==c.frame)return null
  if(moon!=null){
   const a=q(moon);if(cmp(a,Q(0))<0||cmp(a,TURN)>=0)throw Error('lunar longitude outside full turn')
   const r=sectors(str(a),'40/3',c.angular_error_deg?.moon??'0')
