@@ -88,11 +88,11 @@ const profile=C.freeze({
     },
     "marriage_rules": {
       "kind": "pending",
-      "note": "Umbrella remains pending: complete marriage conditions and exceptions not implemented; see independent raw predicates."
+      "note": "Umbrella remains pending: complete marriage conditions and exceptions not implemented; see independent raw predicates. Seven individual planet/house raw predicates added under explicit whole-sign projection; complete Lagna, Navamsa, lord, Kartari and cancellations pending."
     },
     "study_rules": {
       "kind": "pending",
-      "note": "Umbrella remains pending: Vidyārambha 2.27 and Mauñjī 2.26 partial raw predicates; preceding-day anadhyāya, age/month, lagna/planet strength and full activity suitability remain unevaluated."
+      "note": "Umbrella remains pending: Vidyārambha 2.27 and Mauñjī 2.26 partial raw predicates; preceding-day anadhyāya, age/month, lagna/planet strength and full activity suitability remain unevaluated. Archery star restriction added independently; purādinayuta/anadhyāya preceding-day ownership remains unresolved."
     },
     "jupiter_magha_marriage_exclusion": {
       "verse": "3.5",
@@ -1475,9 +1475,750 @@ const profile=C.freeze({
       ],
       "activity": "pond_rite",
       "note": "Attributed supplementary quotation, not established Mahādeva root or commentary. Explicit candidate reconstruction: inclusive solar origin, eight directional pairs ordered by the passage's east-first outcome list, then center five and channel six. No water quantity prediction or automatic transfer into the well cakra."
+    },
+    "nakshatra_deity": {
+      "verse": "1.4-2 root and Mahādeva gloss",
+      "kind": "category",
+      "semantic": "dipaka_nakshatra_deity",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "groups": {
+        "ashvins": [
+          0
+        ],
+        "yama": [
+          1
+        ],
+        "agni": [
+          2
+        ],
+        "brahma": [
+          3
+        ],
+        "soma": [
+          4
+        ],
+        "shiva": [
+          5
+        ],
+        "aditi": [
+          6
+        ],
+        "brihaspati": [
+          7
+        ],
+        "serpents": [
+          8
+        ],
+        "pitrs": [
+          9
+        ],
+        "bhaga": [
+          10
+        ],
+        "aryaman": [
+          11
+        ],
+        "surya": [
+          12
+        ],
+        "vishvakarman": [
+          13
+        ],
+        "vayu": [
+          14
+        ],
+        "indragni": [
+          15
+        ],
+        "mitra": [
+          16
+        ],
+        "indra": [
+          17
+        ],
+        "nirriti": [
+          18
+        ],
+        "waters": [
+          19
+        ],
+        "vishvedevas": [
+          20
+        ],
+        "vishnu": [
+          21
+        ],
+        "vasus": [
+          22
+        ],
+        "varuna": [
+          23
+        ],
+        "ajaikapad": [
+          24
+        ],
+        "ahirbudhnya": [
+          25
+        ],
+        "pushan": [
+          26
+        ]
+      },
+      "note": "Canonical 27-star projection of the 28-name list. The separately named Abhijit deity Vidhi is omitted, never merged into a neighboring sector."
+    },
+    "weekday_nature": {
+      "verse": "1.5 commentary",
+      "kind": "category",
+      "semantic": "dipaka_weekday_nature",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "dipaka_vara",
+      "groups": {
+        "fixed": [
+          0
+        ],
+        "moving": [
+          1
+        ],
+        "fierce": [
+          2
+        ],
+        "mixed": [
+          3
+        ],
+        "quick": [
+          4
+        ],
+        "soft": [
+          5
+        ],
+        "sharp": [
+          6
+        ]
+      },
+      "note": "Planetary nature sequence applied to explicitly shifted Dīpaka weekday; no sunrise fallback."
+    },
+    "vishti_karana_raw": {
+      "verse": "1.8 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_vishti_karana_raw",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "half_tithi",
+      "matches": [
+        7,
+        14,
+        21,
+        28,
+        35,
+        42,
+        49,
+        56
+      ],
+      "note": "Eight half-tithis explicitly described, zero-based monthly index. No body-part timing or quoted spatial bhadra residence inferred."
+    },
+    "weekday_star_pair_exclusion": {
+      "verse": "1.6 root and commentary",
+      "kind": "dipaka_weekday_star_set",
+      "semantic": "dipaka_weekday_star_pair_exclusion",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "by_weekday": [
+        [
+          1,
+          9
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          22,
+          18
+        ],
+        [
+          2,
+          23
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          19,
+          20
+        ]
+      ],
+      "note": "Two-star restriction set per Sunday-first shifted weekday. Saturday follows explicit āṣāḍha pair in the commentary; not the alternative Revatī/Hasta reading. Independent of the damaged three-star series."
+    },
+    "marriage_moon_house_exclusion": {
+      "verse": "1.14–15 root and commentary",
+      "kind": "mask",
+      "semantic": "dipaka_marriage_moon_house_exclusion",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_moon",
+      "matches": [
+        1,
+        6,
+        8
+      ],
+      "activity": "marriage",
+      "note": "One-based relative whole-sign house projection, explicitly selected. Raw union of unambiguous clauses for this body only. Moon and Jupiter are not excluded merely by occupying house 7. Does not resolve Lagna lord, nodes, kartari, navamsa, exceptions or full suitability."
+    },
+    "marriage_sun_house_exclusion": {
+      "verse": "1.14–15 root and commentary",
+      "kind": "mask",
+      "semantic": "dipaka_marriage_sun_house_exclusion",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_sun",
+      "matches": [
+        1,
+        7
+      ],
+      "activity": "marriage",
+      "note": "One-based relative whole-sign house projection, explicitly selected. Raw union of unambiguous clauses for this body only. Moon and Jupiter are not excluded merely by occupying house 7. Does not resolve Lagna lord, nodes, kartari, navamsa, exceptions or full suitability."
+    },
+    "marriage_mars_house_exclusion": {
+      "verse": "1.14–15 root and commentary",
+      "kind": "mask",
+      "semantic": "dipaka_marriage_mars_house_exclusion",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_mars",
+      "matches": [
+        1,
+        7,
+        8
+      ],
+      "activity": "marriage",
+      "note": "One-based relative whole-sign house projection, explicitly selected. Raw union of unambiguous clauses for this body only. Moon and Jupiter are not excluded merely by occupying house 7. Does not resolve Lagna lord, nodes, kartari, navamsa, exceptions or full suitability."
+    },
+    "marriage_mercury_house_exclusion": {
+      "verse": "1.14–15 root and commentary",
+      "kind": "mask",
+      "semantic": "dipaka_marriage_mercury_house_exclusion",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_mercury",
+      "matches": [
+        7,
+        8
+      ],
+      "activity": "marriage",
+      "note": "One-based relative whole-sign house projection, explicitly selected. Raw union of unambiguous clauses for this body only. Moon and Jupiter are not excluded merely by occupying house 7. Does not resolve Lagna lord, nodes, kartari, navamsa, exceptions or full suitability."
+    },
+    "marriage_jupiter_house_exclusion": {
+      "verse": "1.14–15 root and commentary",
+      "kind": "mask",
+      "semantic": "dipaka_marriage_jupiter_house_exclusion",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_jupiter",
+      "matches": [
+        8
+      ],
+      "activity": "marriage",
+      "note": "One-based relative whole-sign house projection, explicitly selected. Raw union of unambiguous clauses for this body only. Moon and Jupiter are not excluded merely by occupying house 7. Does not resolve Lagna lord, nodes, kartari, navamsa, exceptions or full suitability."
+    },
+    "marriage_venus_house_exclusion": {
+      "verse": "1.14–15 root and commentary",
+      "kind": "mask",
+      "semantic": "dipaka_marriage_venus_house_exclusion",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_venus",
+      "matches": [
+        6,
+        7,
+        8
+      ],
+      "activity": "marriage",
+      "note": "One-based relative whole-sign house projection, explicitly selected. Raw union of unambiguous clauses for this body only. Moon and Jupiter are not excluded merely by occupying house 7. Does not resolve Lagna lord, nodes, kartari, navamsa, exceptions or full suitability."
+    },
+    "marriage_saturn_house_exclusion": {
+      "verse": "1.14–15 root and commentary",
+      "kind": "mask",
+      "semantic": "dipaka_marriage_saturn_house_exclusion",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_saturn",
+      "matches": [
+        1,
+        7
+      ],
+      "activity": "marriage",
+      "note": "One-based relative whole-sign house projection, explicitly selected. Raw union of unambiguous clauses for this body only. Moon and Jupiter are not excluded merely by occupying house 7. Does not resolve Lagna lord, nodes, kartari, navamsa, exceptions or full suitability."
+    },
+    "upanayana_moon_house_exclusion": {
+      "verse": "continuous verse 26 gloss",
+      "kind": "mask",
+      "semantic": "dipaka_upanayana_moon_house_exclusion",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_moon",
+      "matches": [
+        1,
+        6,
+        8
+      ],
+      "activity": "upanayana",
+      "note": "Raw Moon in ascendant, sixth or eighth; derived from explicit lagna/ṣaṣṭha/randhra clauses using separately selected whole-sign projection."
+    },
+    "upanayana_venus_house_exclusion": {
+      "verse": "continuous verse 26 gloss",
+      "kind": "mask",
+      "semantic": "dipaka_upanayana_venus_house_exclusion",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_venus",
+      "matches": [
+        6,
+        8,
+        12
+      ],
+      "activity": "upanayana",
+      "note": "Venus in sixth/twelfth and general eighth exclusion; separately selected whole-sign interpretation."
+    },
+    "upanayana_lunar_month_match": {
+      "verse": "continuous verse 26 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_upanayana_lunar_month_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "lunar_month_name",
+      "matches": [
+        10,
+        11,
+        0,
+        1,
+        2
+      ],
+      "activity": "upanayana",
+      "note": "Tapas (Māgha) and four following named lunar months through Jyeṣṭha. Explicit month name and month basis required; no mapping from solar rāśi or civil month."
+    },
+    "well_digging_lunar_month_match": {
+      "verse": "continuous verse 47 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_well_digging_lunar_month_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "lunar_month_name",
+      "matches": [
+        11,
+        9,
+        1,
+        4,
+        8
+      ],
+      "activity": "well_digging",
+      "note": "Phālguna, Pauṣa, Vaiśākha, Śrāvaṇa and Mārgaśīrṣa. Explicit named lunar month convention; no solar-month conversion."
+    },
+    "ear_piercing_lunar_month_core_exclusion": {
+      "verse": "continuous verse 24 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_ear_piercing_lunar_month_core_exclusion",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "lunar_month_name",
+      "matches": [
+        0,
+        9
+      ],
+      "activity": "ear_piercing",
+      "note": "Caitra and Pauṣa exclusion only. Birth month, year, weekday, planets and other conditions separate."
+    },
+    "ear_piercing_nakshatra_match": {
+      "verse": "continuous verse 24 gloss",
+      "kind": "mask",
+      "semantic": "dipaka_ear_piercing_nakshatra_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        16,
+        7,
+        4,
+        26,
+        0,
+        21,
+        22,
+        12,
+        13
+      ],
+      "activity": "ear_piercing",
+      "note": "Anurādhā, Puṣya, Mṛgaśīrṣa, the Revatī/Aśvinī pair, Śravaṇa/Dhaniṣṭhā and Hasta/Citrā. Explicit 27-sector projection."
+    },
+    "annaprashana_nakshatra_core_match": {
+      "verse": "continuous verse 23 gloss",
+      "kind": "mask",
+      "semantic": "dipaka_annaprashana_nakshatra_core_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        0,
+        3,
+        4,
+        6,
+        7,
+        11,
+        12,
+        13,
+        20,
+        21,
+        22,
+        25,
+        26
+      ],
+      "activity": "annaprashana",
+      "note": "Revatī, Citrā, quick/fixed groups, Punarvasu, Śravaṇa pair and Mṛgaśīrṣa. Source Abhijit is not included in canonical 27-sector projection."
+    },
+    "annaprashana_weekday_match": {
+      "verse": "continuous verse 23 gloss",
+      "kind": "mask",
+      "semantic": "dipaka_annaprashana_weekday_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "dipaka_vara",
+      "matches": [
+        3,
+        4,
+        5
+      ],
+      "activity": "annaprashana",
+      "note": "Wednesday, Thursday and Friday under explicit Dīpaka weekday."
+    },
+    "annaprashana_tithi_exclusion": {
+      "verse": "continuous verse 23 gloss",
+      "kind": "mask",
+      "semantic": "dipaka_annaprashana_tithi_exclusion",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi30",
+      "matches": [
+        0,
+        5,
+        7,
+        10,
+        11,
+        15,
+        20,
+        22,
+        25,
+        26,
+        29
+      ],
+      "activity": "annaprashana",
+      "note": "Nandā, Aṣṭamī, Dvādaśī in both pakṣas and Amāvāsyā only; full Moon not added. Angular monthly tithi predicate, no civil-day ownership inference."
+    },
+    "vidyarambha_archery_nakshatra_exclusion": {
+      "verse": "continuous verse 27 final clause and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_vidyarambha_archery_nakshatra_exclusion",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        2,
+        4,
+        11,
+        20,
+        25
+      ],
+      "activity": "archery_study",
+      "note": "Mṛgaśīrṣa, Kṛttikā and the three Uttarās; separate from ordinary Vidyārambha. Raw textual restriction, not actual educational outcome."
+    },
+    "clothing_nakshatra_core_match": {
+      "verse": "continuous verse 28 gloss",
+      "kind": "mask",
+      "semantic": "dipaka_clothing_nakshatra_core_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        0,
+        12,
+        13,
+        14,
+        15,
+        16,
+        22,
+        26
+      ],
+      "activity": "new_clothes",
+      "note": "Core star set: Revatī, Aśvinī, five from Hasta, Dhaniṣṭhā. Separate additional male-specific clause not aggregated."
+    },
+    "clothing_weekday_match": {
+      "verse": "continuous verse 28 gloss",
+      "kind": "mask",
+      "semantic": "dipaka_clothing_weekday_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "dipaka_vara",
+      "matches": [
+        3,
+        4,
+        5
+      ],
+      "activity": "new_clothes",
+      "note": "Wednesday through Friday, shifted weekday."
+    },
+    "clothing_rikta_exclusion": {
+      "verse": "continuous verse 28 gloss",
+      "kind": "mask",
+      "semantic": "dipaka_clothing_rikta_exclusion",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi_class",
+      "matches": [
+        3
+      ],
+      "activity": "new_clothes",
+      "note": "Riktā tithi-class membership only."
+    },
+    "choula_nakshatra_core_match": {
+      "verse": "1.22 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_choula_nakshatra_core_match",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        0,
+        4,
+        6,
+        7,
+        12,
+        13,
+        14,
+        21,
+        22,
+        23,
+        26
+      ],
+      "activity": "choula",
+      "note": "Citrā, Revatī, Mṛgaśīrṣa, quick and moving groups. Abhijit omitted from canonical 27-star projection. Separate natal-day/star exclusion remains unresolved."
+    },
+    "choula_weekday_exclusion": {
+      "verse": "1.22 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_choula_weekday_exclusion",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "dipaka_vara",
+      "matches": [
+        0,
+        2,
+        6
+      ],
+      "activity": "choula",
+      "note": "Sunday, Tuesday, Saturday exclusion under shifted weekday."
+    },
+    "choula_tithi_core_exclusion": {
+      "verse": "1.22 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_choula_tithi_core_exclusion",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi15",
+      "matches": [
+        0,
+        3,
+        5,
+        8,
+        13,
+        14
+      ],
+      "activity": "choula",
+      "note": "Pratipadā, Ṣaṣṭhī, Riktā and both full/new moon; no natal-day rule inferred."
+    },
+    "jewellery_cakra_planet": {
+      "verse": "continuous verse 25 root and gloss",
+      "kind": "relative_cycle_category",
+      "semantic": "dipaka_jewellery_cakra_planet",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "sun_moon_relative",
+      "origin": "sun_nakshatra",
+      "cycle": 27,
+      "partition": [
+        [
+          "sun",
+          3
+        ],
+        [
+          "mars",
+          5
+        ],
+        [
+          "venus",
+          3
+        ],
+        [
+          "rahu",
+          2
+        ],
+        [
+          "mercury",
+          7
+        ],
+        [
+          "saturn",
+          2
+        ],
+        [
+          "jupiter",
+          1
+        ],
+        [
+          "moon",
+          3
+        ],
+        [
+          "ketu",
+          1
+        ]
+      ],
+      "activity": "jewellery_rite",
+      "note": "Source enumerates 3+5+3+2+7+2+1+3+1=27. Explicit inclusive solar-star origin; labels only. No claim of planet positions or outcome."
+    },
+    "nakshatra_mandala": {
+      "verse": "continuous verse 55 root and gloss",
+      "kind": "category",
+      "semantic": "dipaka_nakshatra_mandala",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "groups": {
+        "fire": [
+          1,
+          2,
+          9,
+          10,
+          15,
+          24,
+          26
+        ],
+        "wind": [
+          0,
+          4,
+          6,
+          11,
+          12,
+          13,
+          14
+        ],
+        "indra": [
+          3,
+          16,
+          17,
+          20,
+          21,
+          22
+        ],
+        "water": [
+          5,
+          7,
+          8,
+          18,
+          19,
+          23,
+          25
+        ]
+      },
+      "note": "Four seven-star source groups including Abhijit in the Indra group. Canonical projection retains 7+7+6+7=27. Classification only; not a disaster forecast."
+    },
+    "well_cakra_center_match": {
+      "verse": "continuous verse 48 root and gloss",
+      "kind": "relative_cycle_mask",
+      "semantic": "dipaka_well_cakra_center_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "sun_moon_relative",
+      "origin": "sun_nakshatra",
+      "cycle": 27,
+      "matches": [
+        0,
+        1,
+        2
+      ],
+      "activity": "well_digging",
+      "note": "First two groups only from center then Indra/east, three stars per group. Inclusive solar-origin reconstruction; remaining seven directional groups are unresolved. A false result is not a negative overall well judgement."
+    },
+    "well_cakra_east_match": {
+      "verse": "continuous verse 48 root and gloss",
+      "kind": "relative_cycle_mask",
+      "semantic": "dipaka_well_cakra_east_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "sun_moon_relative",
+      "origin": "sun_nakshatra",
+      "cycle": 27,
+      "matches": [
+        3,
+        4,
+        5
+      ],
+      "activity": "well_digging",
+      "note": "First two groups only from center then Indra/east, three stars per group. Inclusive solar-origin reconstruction; remaining seven directional groups are unresolved. A false result is not a negative overall well judgement."
+    },
+    "quoted_dipotsava_bridal_return_waiver_factors": {
+      "verse": "1.16 commentary; regional custom quotation",
+      "kind": "metadata",
+      "semantic": "dipaka_quoted_dipotsava_bridal_return_waiver_factors",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "value": [
+        "venus_dosha",
+        "jupiter_dosha",
+        "tara_bala",
+        "candra_bala"
+      ],
+      "note": "Reported exception for a bridal return at Dīpotsava under local custom; quoted evidence only. No automatic cancellation, calendar date inference or broad marriage exception."
     }
   }
 })
-const manifest=C.manifest("muhurta-dipaka","dipaka","mahadeva-mohanabodhini",profile,["dipakaVara","natalNakshatra","janmaRashi","ghataVaraPolicy","vedha28","abhijitPolicy","horaPolicy","dipakaPancaka","dipakaGandanta"],"active")
+const manifest=C.manifest("muhurta-dipaka","dipaka","mahadeva-mohanabodhini",profile,["dipakaVara","natalNakshatra","janmaRashi","ghataVaraPolicy","vedha28","abhijitPolicy","horaPolicy","dipakaPancaka","dipakaGandanta","housePolicy","lunarMonth"],"active")
 const adapter=require('./dipaka.cjs')
 module.exports={profile,manifest,adapter}
