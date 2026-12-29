@@ -54,11 +54,12 @@ function nakshatras(c){
  return [n.index]
 }
 // Solar rashi uses the declared common sidereal frame, not a calendar month.
-function solarRashis(c){
- if(!compatibleFrame(c)||c.longitudes?.sun==null)return null
- const a=q(c.longitudes.sun)
- if(cmp(a,Q(0))<0||cmp(a,TURN)>=0)throw Error('solar longitude outside full turn')
- return sectors(str(a),'30',c.angular_error_deg?.sun??'0').indices
+function rashis(c,body){
+ if(!compatibleFrame(c)||c.longitudes?.[body]==null)return null
+ const a=q(c.longitudes[body])
+ if(cmp(a,Q(0))<0||cmp(a,TURN)>=0)throw Error((body==='sun'?'solar':'lunar')+' longitude outside full turn')
+ return sectors(str(a),'30',c.angular_error_deg?.[body]??'0').indices
 }
+const solarRashis=c=>rashis(c,'sun'),lunarRashis=c=>rashis(c,'moon')
 function collapse(values){const unique=[...new Set(values)];if(!unique.length)throw Error('empty admissible rule set');return unique.length===1?{status:'determined',value:unique[0]}:{status:'underdetermined',value:null,possible:unique}}
-module.exports={sectors,mask,tithis,nakshatras,compatibleFrame,collapse,phaseError,solarRashis}
+module.exports={sectors,mask,tithis,nakshatras,compatibleFrame,collapse,phaseError,solarRashis,lunarRashis}
