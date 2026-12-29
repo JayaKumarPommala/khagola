@@ -212,3 +212,7 @@ muhurta-corpus-continuation-test:
 .PHONY: muhurta-candidate-closure-test
 muhurta-candidate-closure-test:
 	node tests/muhurta-candidate-closure.cjs
+
+.PHONY: muhurta-extraction-closure-test
+muhurta-extraction-closure-test:
+	node tests/muhurta-extraction-closure.cjs
