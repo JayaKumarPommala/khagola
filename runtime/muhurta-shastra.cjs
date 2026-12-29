@@ -3,7 +3,7 @@
 // is built by sky exactly once; the existing rule dispatcher runs only selected witnesses.
 const registry=Object.freeze({
  martanda:'muhurta-martanda',
- padavi:Object.freeze({purushottama:'muhurta-padavi-purushottama',subrahmanya:'muhurta-padavi-subrahmanya',eap1320:'muhurta-padavi-eap1320'}),
+ padavi:Object.freeze({purushottama:'muhurta-padavi-purushottama',subrahmanya:'muhurta-padavi-subrahmanya',eap1320:'muhurta-padavi-eap1320',eap908:'muhurta-padavi-eap908'}),
  kalpadruma:'muhurta-kalpadruma',mala:'muhurta-mala',dipaka:'muhurta-dipaka',darpana:'muhurta-darpana'
 })
 function object(x,label){if(!x||typeof x!=='object'||Array.isArray(x))throw Error(label+' must be an object');return x}
