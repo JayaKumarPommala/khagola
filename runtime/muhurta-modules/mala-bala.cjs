@@ -1,6 +1,6 @@
 'use strict'
 const F=require('../rational.cjs'),{q}=require('../rule-geometry.cjs'),O=require('../muhurta-operators.cjs'),C=require('../rule-certainty.cjs'),E=require('../muhurta-engine.cjs')
-const {Q,cmp,add,sub,str,mod}=F
+const {Q,cmp,add,sub,str,mod,abs}=F
 const unavailable=reason=>({status:'unavailable',raw_match:null,reason})
 const BODIES=['sun','moon','mars','mercury','jupiter','venus','saturn']
 const AGE='mala_288_visibility_cycle_elapsed_model_days'
@@ -43,14 +43,15 @@ function evaluate(c,o,d){
  const signs=O.signOfPosition(c,body)
  if(!signs)return unavailable('compatible_graha_position_required')
  if(d.component==='dignity'){
-  const [sign,degree]=d.exaltation[body],nadir=(sign+6)%12
-  return finish(signs.map(i=>i===sign?'exaltation_sign':i===nadir?'debilitation_sign':'other_sign'),{body,signs},{body,admitted_signs:signs,exaltation_sign:sign,peak_longitude_deg:String(sign*30+degree),debilitation_sign:nadir,nadir_longitude_deg:String((sign*30+degree+180)%360),qualification:'Sign dignity and source peak/nadir only; no linear uccha-bala or total strength inferred.'})
+  const [sign,degree]=d.exaltation[body],nadir=(sign+6)%12,p=require('../muhurta-bala-operators.cjs').bodyPosition(c,body)
+  const point=longitude=>{const x=mod(sub(p.longitude,Q(longitude)),Q(360)),distance=cmp(x,Q(180))<=0?x:sub(Q(360),x);return {distance_deg:str(distance),match:cmp(distance,p.error)>0?false:cmp(p.error,Q(0))===0?true:null}}
+  return finish(signs.map(i=>i===sign?'exaltation_sign':i===nadir?'debilitation_sign':'other_sign'),{body,signs,longitude_deg:str(p.longitude),angular_error_deg:str(p.error)},{body,position_source:p.source,admitted_signs:signs,peak:point(sign*30+degree),nadir:point((sign*30+degree+180)%360),exaltation_sign:sign,peak_longitude_deg:String(sign*30+degree),debilitation_sign:nadir,nadir_longitude_deg:String((sign*30+degree+180)%360),qualification:'Sign dignity and source peak/nadir only; no linear uccha-bala or total strength inferred.'})
  }
  if(d.component==='aspect'){
   if(!BODIES.includes(x.target_body)||x.target_body===body)return unavailable('distinct_explicit_aspect_target_required')
   const targets=O.signOfPosition(c,x.target_body);if(!targets)return unavailable('compatible_aspect_target_required')
   const houses=O.relativeHouses(signs,targets),special=d.full_special[body]??[]
-  return finish(houses.map(h=>special.includes(h)?'1':d.fractions[h]??'0'),{body,target_body:x.target_body,relative_sign_houses:houses},{body,target_body:x.target_body,relative_sign_houses:houses,unit:'fraction_of_listed_sign_aspect',qualification:'Discrete sign aspect only; zero denotes no listed aspect, not absence of every other aspect system.'})
+  return finish(houses.map(h=>special.includes(h)?'1':d.fractions[h]??'0'),{body,target_body:x.target_body,relative_sign_houses:houses},{body,target_body:x.target_body,relative_sign_houses:houses,position_source:c.planet_positions?.[body]?.source??c.source_provenance?.[body]??'prepared_snapshot',target_position_source:c.planet_positions?.[x.target_body]?.source??c.source_provenance?.[x.target_body]??'prepared_snapshot',unit:'fraction_of_listed_sign_aspect',qualification:'Discrete sign aspect only; zero denotes no listed aspect, not absence of every other aspect system.'})
  }
  throw Error('unknown Mala strength component')
 }
