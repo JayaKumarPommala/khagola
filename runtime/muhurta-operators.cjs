@@ -66,4 +66,37 @@ function relativeHouse(c,o,body){
  return relativeHouses(signOfPosition(c,'lagna'),signOfPosition(c,body))
 }
 
-module.exports={indexedMatches,graph,graphMatch,angularMembership,relativeHouses,relativeHouse,HOUSE}
+// Natal sign and current ascendant are distinct reference points.
+function janmaRashi(c,o){
+ const x=o.janmaRashi
+ if(x==null)return null
+ if(typeof x!=='object'||Array.isArray(x)||!Number.isInteger(x.index)||x.index<0||x.index>11)throw Error('janmaRashi requires index 0..11')
+ if(x.status!=null&&x.status!=='determined'||x.convention!=='equal_sidereal_12_v1'||!C.compatibleFrame(c)||x.frame!==c.frame||typeof x.source!=='string'||!x.source.trim())return null
+ return [x.index]
+}
+function natalHouse(c,o,body){
+ return relativeHouses(janmaRashi(c,o),signOfPosition(c,body))
+}
+// Explicit discrete 28-star ordering. No projection of a canonical 27-star index.
+function explicitStar28(c,o){
+ const x=o.explicitStar28
+ if(x==null)return null
+ if(typeof x!=='object'||Array.isArray(x))throw Error('explicit 28-star input must be an object')
+ if(x.convention!=='ashvini_first_28_abhijit_after_uttarashadha'||x.status!=null&&x.status!=='determined'||typeof x.source!=='string'||!x.source.trim())return null
+ return [index(x.index,28)]
+}
+// Cartesian enclosure of independently admitted memberships, not an additive score.
+// A known false factor proves false; otherwise a missing factor blocks evaluation.
+function conjunction(factors){
+ if(!Array.isArray(factors)||factors.length===0)throw Error('nonempty conjunction required')
+ const states=factors.map(({admitted,target})=>{
+  if(!Array.isArray(target)||!target.length||target.some(v=>!Number.isInteger(v)||v<0||v>59))throw Error('invalid conjunction target')
+  if(admitted==null)return null
+  if(!Array.isArray(admitted)||!admitted.length||admitted.some(v=>!Number.isInteger(v)||v<0||v>59))throw Error('invalid admitted classification')
+  return [...new Set(admitted.map(v=>Number(target.includes(v))))]
+ })
+ if(states.some(v=>v?.length===1&&v[0]===0))return [0]
+ if(states.includes(null))return null
+ return states.every(v=>v.length===1&&v[0]===1)?[1]:[0,1]
+}
+module.exports={indexedMatches,graph,graphMatch,angularMembership,relativeHouses,relativeHouse,HOUSE,janmaRashi,natalHouse,explicitStar28,conjunction}
