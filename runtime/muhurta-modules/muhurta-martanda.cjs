@@ -149,7 +149,45 @@ const profile=C.freeze({
       "note": "Inclusive count from solar nakshatra; ordinals 5,7,8,10,14,15,18,19,21–25. 27 equal-sector reconstruction; 28-star alternative not inferred. Raw exclusion for auspicious actions, not an overall suitability judgement."
     },
     "yoga_initial_ghati": {
-      "kind": "pending"
+      "verse": "1.3; 1.2 Parigha",
+      "kind": "named_yoga_window",
+      "semantic": "martanda_named_yoga_window",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "initial_ghati": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        5,
+        6,
+        0,
+        0,
+        9,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "half_indices": [
+        18
+      ],
+      "note": "Root order Vishkambha, Vyaghata, Shula, Vajra, Ganda, Atiganda with counts 3,9,5,9,6,6. First half Parigha in 1.2. Fixed normalized nāḍī interpretation and ordinary 27 sum explicitly selected. Physical Vyatipata/Vaidhriti not equated to named sectors."
     },
     "day_night_muhurta": {
       "verse": "2.4",
@@ -920,8 +958,9 @@ const profile=C.freeze({
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit"],"active")
 const adapter={evaluate:({c,o,key,d,meta,out})=>{
+   if(d.kind==='named_yoga_window'){out.results[key]={...require('../muhurta-yoga-window.cjs').evaluate(c,o,d),...meta};return true}
    if(d.kind==='martanda_day_night'){out.results[key]={...require('../martanda-intervals.cjs').dayNight(c,o,d),...meta};return true}
    if(d.kind==='martanda_house_math'){out.results[key]={...require('../martanda-house.cjs').evaluate(key,o),...meta};return true}
    if(d.kind==='martanda_visha_interval'){out.results[key]={...require('../martanda-intervals.cjs').visha(c,o,d),...meta};return true}
