@@ -8,7 +8,7 @@ function janmaRashi(c,o){
  const x=o.janmaRashi
  if(x==null)return null
  if(typeof x!=='object'||Array.isArray(x)||!Number.isInteger(x.index)||x.index<0||x.index>11)throw Error('janmaRashi requires index 0..11')
- if(x.convention!=='equal_sidereal_12_v1'||!C.compatibleFrame(c)||x.frame!==c.frame||typeof x.source!=='string'||!x.source.trim())return null
+ if(x.status!=null&&x.status!=='determined'||x.convention!=='equal_sidereal_12_v1'||!C.compatibleFrame(c)||x.frame!==c.frame||typeof x.source!=='string'||!x.source.trim())return null
  return [x.index]
 }
 function vedhaInput(o){
@@ -46,7 +46,7 @@ function evaluate({c,o,key,d,meta,out,jobs,get,missing}){
     if(!v){out.results[key]=missing(meta,'explicit_28_star_input_required');return true}
     if(v.mode==='secondary_completion'||v.mode==='printed_diagram_collated'){out.results[key]=missing({...meta,source_tier:'unresolved'},'vedha_profile_not_collated');return true}
     const complete=v.mode==='geometric_reconstruction',pairs=complete?d.candidate_pairs:d.explicit_pairs
-    out.results[key]={...O.graphMatch(O.graph(pairs,28,complete),v.star,v.transitStars,v.transitsComplete,complete),...meta,source_tier:complete?'geometric_reconstruction':'digital_text_attested',mode:v.mode,reference_star28:v.star,input_source:v.source,star_convention:BASIS,effective_match:null,effective_status:'unavailable'}
+    out.results[key]={...O.graphMatch(O.graph(pairs,28,complete),v.star,v.transitStars,v.transitsComplete,complete),...meta,attested_match:d.explicit_pairs.some(([a,b])=>a===v.star&&v.transitStars.includes(b)||b===v.star&&v.transitStars.includes(a)),source_tier:complete?'geometric_reconstruction':'digital_text_attested',mode:v.mode,reference_star28:v.star,input_source:v.source,star_convention:BASIS,effective_match:null,effective_status:'unavailable'}
     return true
    }
    if(d.kind==='dipaka_angular_overlay'){
