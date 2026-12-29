@@ -41,6 +41,8 @@ function vedhaInputs(c,o,d){
 function vedha(c,o,d){
  const z=vedhaInputs(c,o,d)
  if(!z)return missing('explicit_regional_vedha_and_natal_sign_required')
+ const flat=d.pairs.flat()
+ if(d.pairs.some(p=>!Array.isArray(p)||p.length!==2)||flat.some(i=>!Number.isInteger(i)||i<1||i>12)||new Set(flat).size!==flat.length)throw Error('invalid sign-house pairing')
  const partner=Object.fromEntries(d.pairs.flatMap(([a,b])=>[[a,b],[b,a]])),missingBodies=Object.entries(z.blockers).filter(([,a])=>a==null).map(([k])=>k)
  const possible=new Set()
  let dependsOnMissing=false
@@ -58,6 +60,6 @@ function vedha(c,o,d){
   else{possible.add(false);if(maybe||unknown)possible.add(true);if(unknown)dependsOnMissing=true}
  }
  const values=[...possible].sort((a,b)=>Number(a)-Number(b)),status=values.length===1?'determined':dependsOnMissing?'unavailable':'underdetermined'
- return {status,raw_match:status==='determined'?values[0]:null,possible:values,reference:z.reference,blocker_scope:'seven_classical_bodies',missing_bodies:missingBodies,exempt_bodies:d.exempt, ...(status==='unavailable'?{reason:'missing_eligible_blocker_positions'}:{}),effective_match:null,effective_status:'unavailable'}
+ return {status,raw_match:status==='determined'?values[0]:null,possible:values,reference:z.reference,reference_basis:'one_based_12_sign_transit_from_natal_moon',blocker_scope:'seven_classical_bodies',missing_bodies:missingBodies,exempt_bodies:d.exempt, ...(status==='unavailable'?{reason:'missing_eligible_blocker_positions'}:{}),effective_match:null,effective_status:'unavailable'}
 }
 module.exports={ingressSign,ingressWindow,vedha,vedhaInputs,INGRESS}

@@ -1159,7 +1159,56 @@ const profile=C.freeze({
       "exempt": [
         "saturn"
       ],
-      "note": "Mutual pairs read from digital root and its translation; Saturn exemption. Caller chooses regional reference and seven-classical-body scope. Does not establish all-body vedha or reverse a transit prediction."
+      "note": "Mutual pairs read from digital root and its translation; Saturn exemption. Caller chooses regional reference and seven-classical-body scope. Does not establish all-body vedha or reverse a transit prediction. Sign-based, not a nakshatra graph. False means no matching listed pair within the selected seven-body scope, not a full judgment. The region choice changes blocker origin only. Seven-body scope is a declared subset, not a textual claim that nodes are excluded.",
+      "reference_basis": "one_based_12_sign_transit_from_natal_moon",
+      "regional_reference_evidence": {
+        "verse": "10.3",
+        "both_from_natal": "Elsewhere; both counted from birth sign",
+        "blocker_from_target": "Himalaya–Vindhya region; blocker counted from the target planet's sign",
+        "qualification": "Caller selects convention; no inference from modern location."
+      },
+      "pair_evidence": [
+        {
+          "pair": [
+            6,
+            12
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
+        },
+        {
+          "pair": [
+            10,
+            4
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
+        },
+        {
+          "pair": [
+            5,
+            11
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
+        },
+        {
+          "pair": [
+            3,
+            9
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
+        }
+      ]
     },
     "gochara_moon_vedha_raw": {
       "verse": "10.2–3",
@@ -1198,7 +1247,76 @@ const profile=C.freeze({
       "exempt": [
         "mercury"
       ],
-      "note": "Mutual pairs from digital root and translation; Mercury exemption. Explicit regional reference, seven-body scope. Other planets' pair readings pending."
+      "note": "Mutual pairs from digital root and translation; Mercury exemption. Explicit regional reference, seven-body scope. Other planets' pair readings pending. Sign-based, not a nakshatra graph. False means no matching listed pair within the selected seven-body scope, not a full judgment. The region choice changes blocker origin only. Seven-body scope is a declared subset, not a textual claim that nodes are excluded.",
+      "reference_basis": "one_based_12_sign_transit_from_natal_moon",
+      "regional_reference_evidence": {
+        "verse": "10.3",
+        "both_from_natal": "Elsewhere; both counted from birth sign",
+        "blocker_from_target": "Himalaya–Vindhya region; blocker counted from the target planet's sign",
+        "qualification": "Caller selects convention; no inference from modern location."
+      },
+      "pair_evidence": [
+        {
+          "pair": [
+            3,
+            9
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
+        },
+        {
+          "pair": [
+            1,
+            5
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
+        },
+        {
+          "pair": [
+            10,
+            4
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
+        },
+        {
+          "pair": [
+            8,
+            11
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
+        },
+        {
+          "pair": [
+            2,
+            7
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
+        },
+        {
+          "pair": [
+            6,
+            12
+          ],
+          "verse": "10.2",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Mutual sign-house pair in digital Sanskrit and its accompanying translation; printed commentary not collated."
+        }
+      ]
     },
     "sankranti_window_side": {
       "verse": "11.1",
@@ -1228,7 +1346,7 @@ const profile=C.freeze({
           6
         ]
       },
-      "note": "Entered sign, not current Sun sign; rule-side classification from digital root."
+      "note": "Entered sign, not current Sun sign; rule-side classification from digital root. Source 11.1. Exact attested event and zero supplied error bound required. Fixed elapsed nadi duration is measured from the ingress boundary, not a proportional daylight interval; no solar position or event inferred."
     },
     "sankranti_preferred_part": {
       "verse": "11.1",
@@ -1256,7 +1374,7 @@ const profile=C.freeze({
           10
         ]
       },
-      "note": "Preferred part of physical day for ingress event, not the current part; historical label only."
+      "note": "Preferred part of physical day for ingress event, not the current part; historical label only. Source 11.1. Exact attested event and zero supplied error bound required. Fixed elapsed nadi duration is measured from the ingress boundary, not a proportional daylight interval; no solar position or event inferred."
     },
     "sankranti_single_side_window": {
       "verse": "11.1",
@@ -1293,7 +1411,7 @@ const profile=C.freeze({
         30,
         30
       ],
-      "note": "Fixed 30/60 day on one specified side; Capricorn 40/60. Both-side Aries/Libra allocation unresolved and deliberately unavailable. Exact caller-supplied event; no invented ingress."
+      "note": "Fixed 30/60 day on one specified side; Capricorn 40/60. Both-side Aries/Libra allocation unresolved and deliberately unavailable. Exact caller-supplied event; no invented ingress. Source 11.1. Exact attested event and zero supplied error bound required. Fixed elapsed nadi duration is measured from the ingress boundary, not a proportional daylight interval; no solar position or event inferred."
     },
     "marriage_moon_house_core_exclusion": {
       "verse": "4.24",
@@ -1310,7 +1428,8 @@ const profile=C.freeze({
         12
       ],
       "activity": "marriage",
-      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate."
+      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate. Reference is current Lagna longitude with declared compatible frame/source; never natal rāśi. Independent raw criterion only.",
+      "reference_basis": "current_ascendant_not_natal"
     },
     "marriage_venus_house_core_exclusion": {
       "verse": "4.24",
@@ -1326,7 +1445,8 @@ const profile=C.freeze({
         7
       ],
       "activity": "marriage",
-      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate."
+      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate. Reference is current Lagna longitude with declared compatible frame/source; never natal rāśi. Independent raw criterion only.",
+      "reference_basis": "current_ascendant_not_natal"
     },
     "marriage_mercury_house_core_exclusion": {
       "verse": "4.24",
@@ -1341,7 +1461,8 @@ const profile=C.freeze({
         10
       ],
       "activity": "marriage",
-      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate."
+      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate. Reference is current Lagna longitude with declared compatible frame/source; never natal rāśi. Independent raw criterion only.",
+      "reference_basis": "current_ascendant_not_natal"
     },
     "marriage_mars_house_core_exclusion": {
       "verse": "4.24",
@@ -1356,7 +1477,8 @@ const profile=C.freeze({
         8
       ],
       "activity": "marriage",
-      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate."
+      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate. Reference is current Lagna longitude with declared compatible frame/source; never natal rāśi. Independent raw criterion only.",
+      "reference_basis": "current_ascendant_not_natal"
     },
     "marriage_mercury_waiver_house_match": {
       "verse": "4.26",
@@ -1376,7 +1498,8 @@ const profile=C.freeze({
       ],
       "activity": "marriage",
       "textual_waiver_count": 100,
-      "note": "Kendra/trikona location criterion only; textual count 100 recorded as source metadata, not added as a score. Weakness and bhava geometry clauses unresolved; no automatic cancellation."
+      "note": "Kendra/trikona location criterion only; textual count 100 recorded as source metadata, not added as a score. Weakness and bhava geometry clauses unresolved; no automatic cancellation. Reference is current Lagna longitude with declared compatible frame/source; never natal rāśi. Independent raw criterion only.",
+      "reference_basis": "current_ascendant_not_natal"
     },
     "marriage_venus_waiver_house_match": {
       "verse": "4.26",
@@ -1396,7 +1519,8 @@ const profile=C.freeze({
       ],
       "activity": "marriage",
       "textual_waiver_count": 200,
-      "note": "Kendra/trikona location criterion only; textual count 200 recorded as source metadata, not added as a score. Weakness and bhava geometry clauses unresolved; no automatic cancellation."
+      "note": "Kendra/trikona location criterion only; textual count 200 recorded as source metadata, not added as a score. Weakness and bhava geometry clauses unresolved; no automatic cancellation. Reference is current Lagna longitude with declared compatible frame/source; never natal rāśi. Independent raw criterion only.",
+      "reference_basis": "current_ascendant_not_natal"
     },
     "marriage_jupiter_waiver_house_match": {
       "verse": "4.26",
@@ -1416,7 +1540,8 @@ const profile=C.freeze({
       ],
       "activity": "marriage",
       "textual_waiver_count": 100000,
-      "note": "Kendra/trikona location criterion only; textual count 100000 recorded as source metadata, not added as a score. Weakness and bhava geometry clauses unresolved; no automatic cancellation."
+      "note": "Kendra/trikona location criterion only; textual count 100000 recorded as source metadata, not added as a score. Weakness and bhava geometry clauses unresolved; no automatic cancellation. Reference is current Lagna longitude with declared compatible frame/source; never natal rāśi. Independent raw criterion only.",
+      "reference_basis": "current_ascendant_not_natal"
     },
     "marriage_mrityuda_weekday_star": {
       "verse": "4.21",
@@ -1450,7 +1575,79 @@ const profile=C.freeze({
         ]
       ],
       "activity": "marriage",
-      "note": "Seven weekday–star pairs, normalized from the digital root's deity/number terms using its translation; provisional. Enclosing sunrise convention, not Dīpaka's shifted weekday. Raw traditional label only."
+      "note": "Seven weekday–star pairs, normalized from the digital root's deity/number terms using its translation; provisional. Enclosing sunrise convention, not Dīpaka's shifted weekday. Raw traditional label only. Distinct from Mālā Amṛtasiddhi. Each pair is tied to the corresponding term in the final compound of 4.21.",
+      "pair_evidence": [
+        {
+          "weekday": "Sunday",
+          "index": 16,
+          "name": "Anuradha",
+          "token": "anu",
+          "verse": "4.21",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Normalized from digital root and accompanying translation; printed witness pending."
+        },
+        {
+          "weekday": "Monday",
+          "index": 20,
+          "name": "Uttara Ashadha",
+          "token": "vishva",
+          "verse": "4.21",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Normalized from digital root and accompanying translation; printed witness pending."
+        },
+        {
+          "weekday": "Tuesday",
+          "index": 23,
+          "name": "Shatabhisha",
+          "token": "pashi",
+          "verse": "4.21",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Normalized from digital root and accompanying translation; printed witness pending."
+        },
+        {
+          "weekday": "Wednesday",
+          "index": 0,
+          "name": "Ashvini",
+          "token": "yamala",
+          "verse": "4.21",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Normalized from digital root and accompanying translation; printed witness pending."
+        },
+        {
+          "weekday": "Thursday",
+          "index": 4,
+          "name": "Mrigashirsha",
+          "token": "indu",
+          "verse": "4.21",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Normalized from digital root and accompanying translation; printed witness pending."
+        },
+        {
+          "weekday": "Friday",
+          "index": 8,
+          "name": "Ashlesha",
+          "token": "ahi",
+          "verse": "4.21",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Normalized from digital root and accompanying translation; printed witness pending."
+        },
+        {
+          "weekday": "Saturday",
+          "index": 12,
+          "name": "Hasta",
+          "token": "arka",
+          "verse": "4.21",
+          "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Normalized from digital root and accompanying translation; printed witness pending."
+        }
+      ]
     }
   }
 })

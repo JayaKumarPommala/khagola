@@ -98,7 +98,8 @@ const profile=C.freeze({
       ],
       "activity": "door_installation",
       "source_witness_id": "uou_dvs104_attributed_excerpt",
-      "note": "Secondary teaching-text table explicitly gives 4+8+8+3+4; inclusive solar-origin order and canonical 27-star projection declared reconstruction. PDF page image retrieval failed; indexed table only, not authenticated 1935 print or actual construction advice."
+      "note": "Secondary teaching-text table explicitly gives 4+8+8+3+4; inclusive solar-origin order and canonical 27-star projection declared reconstruction. PDF page image retrieval failed; indexed table only, not authenticated 1935 print or actual construction advice. Sector sequence in UOU DVS-104 printed page 116 is head, corners, frame, threshold, center. Source attributes this passage to Kalpadruma but does not identify a primary verse. Inclusive count from Sun, no compass orientation or result prediction inferred. No cross-cakra label borrowing.",
+      "attribution": "Uttarakhand Open University DVS-104 (2021), attributed quotation, printed p.116; primary edition uncollated."
     }
   }
 })
