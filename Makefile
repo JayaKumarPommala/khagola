@@ -204,3 +204,7 @@ muhurta-completion-check:
 .PHONY: muhurta-source-recovery-test
 muhurta-source-recovery-test:
 	node tests/muhurta-source-recovery.cjs
+
+.PHONY: muhurta-corpus-continuation-test
+muhurta-corpus-continuation-test:
+	node tests/muhurta-corpus-continuation.cjs
