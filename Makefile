@@ -186,3 +186,7 @@ muhurta-architecture-test:
 .PHONY: dipaka-ghata-test
 dipaka-ghata-test:
 	node tests/dipaka-ghata-vedha.cjs
+
+.PHONY: dipaka-activities-test
+dipaka-activities-test:
+	node tests/dipaka-activities.cjs
