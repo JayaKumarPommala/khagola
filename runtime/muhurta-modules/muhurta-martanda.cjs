@@ -124,7 +124,7 @@ const profile=C.freeze({
     },
     "cancellation_rules": {
       "kind": "pending",
-      "note": "4.23 Moon house clause separately executable under explicit whole-sign policy. Full cancellation rules, strength and other 4.23 clauses remain pending."
+      "note": "4.23 Moon house clause separately executable under explicit whole-sign policy. Full cancellation rules, strength and other 4.23 clauses remain pending. Independent 4.26 location criteria added; no aggregate cancellation without strength and bhava interpretation."
     },
     "solar_relative_avoidance": {
       "verse": "1.5",
@@ -1129,11 +1129,334 @@ const profile=C.freeze({
         ]
       },
       "note": "Additional Moon sign matches in bright fortnight only; separate from baseline Moon table and vedha."
+    },
+    "gochara_sun_vedha_raw": {
+      "verse": "10.2–3",
+      "kind": "martanda_transit_vedha",
+      "semantic": "martanda_gochara_sun_vedha_raw",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "body": "sun",
+      "pairs": [
+        [
+          6,
+          12
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          3,
+          9
+        ]
+      ],
+      "exempt": [
+        "saturn"
+      ],
+      "note": "Mutual pairs read from digital root and its translation; Saturn exemption. Caller chooses regional reference and seven-classical-body scope. Does not establish all-body vedha or reverse a transit prediction."
+    },
+    "gochara_moon_vedha_raw": {
+      "verse": "10.2–3",
+      "kind": "martanda_transit_vedha",
+      "semantic": "martanda_gochara_moon_vedha_raw",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "body": "moon",
+      "pairs": [
+        [
+          3,
+          9
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "exempt": [
+        "mercury"
+      ],
+      "note": "Mutual pairs from digital root and translation; Mercury exemption. Explicit regional reference, seven-body scope. Other planets' pair readings pending."
+    },
+    "sankranti_window_side": {
+      "verse": "11.1",
+      "kind": "category",
+      "semantic": "martanda_sankranti_window_side",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "martanda_ingress_sign",
+      "groups": {
+        "after": [
+          2,
+          5,
+          8,
+          9,
+          11
+        ],
+        "before": [
+          1,
+          3,
+          4,
+          7,
+          10
+        ],
+        "both": [
+          0,
+          6
+        ]
+      },
+      "note": "Entered sign, not current Sun sign; rule-side classification from digital root."
+    },
+    "sankranti_preferred_part": {
+      "verse": "11.1",
+      "kind": "category",
+      "semantic": "martanda_sankranti_preferred_part",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "martanda_ingress_sign",
+      "groups": {
+        "night": [
+          0,
+          1,
+          3,
+          9,
+          11
+        ],
+        "day": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ]
+      },
+      "note": "Preferred part of physical day for ingress event, not the current part; historical label only."
+    },
+    "sankranti_single_side_window": {
+      "verse": "11.1",
+      "kind": "martanda_ingress_window",
+      "semantic": "martanda_sankranti_single_side_window",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "side_by_sign": [
+        "both",
+        "before",
+        "after",
+        "before",
+        "before",
+        "after",
+        "both",
+        "before",
+        "after",
+        "after",
+        "before",
+        "after"
+      ],
+      "duration_by_sign": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        40,
+        30,
+        30
+      ],
+      "note": "Fixed 30/60 day on one specified side; Capricorn 40/60. Both-side Aries/Libra allocation unresolved and deliberately unavailable. Exact caller-supplied event; no invented ingress."
+    },
+    "marriage_moon_house_core_exclusion": {
+      "verse": "4.24",
+      "kind": "mask",
+      "semantic": "martanda_marriage_moon_house_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_moon",
+      "matches": [
+        1,
+        6,
+        7,
+        12
+      ],
+      "activity": "marriage",
+      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate."
+    },
+    "marriage_venus_house_core_exclusion": {
+      "verse": "4.24",
+      "kind": "mask",
+      "semantic": "martanda_marriage_venus_house_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_venus",
+      "matches": [
+        3,
+        6,
+        7
+      ],
+      "activity": "marriage",
+      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate."
+    },
+    "marriage_mercury_house_core_exclusion": {
+      "verse": "4.24",
+      "kind": "mask",
+      "semantic": "martanda_marriage_mercury_house_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_mercury",
+      "matches": [
+        7,
+        10
+      ],
+      "activity": "marriage",
+      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate."
+    },
+    "marriage_mars_house_core_exclusion": {
+      "verse": "4.24",
+      "kind": "mask",
+      "semantic": "martanda_marriage_mars_house_core_exclusion",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_mars",
+      "matches": [
+        7,
+        8
+      ],
+      "activity": "marriage",
+      "note": "Unambiguous body-specific and all-body seventh clauses only; explicit relative whole-sign projection. Other malefic/benefic clauses and exceptions not collapsed into this predicate."
+    },
+    "marriage_mercury_waiver_house_match": {
+      "verse": "4.26",
+      "kind": "mask",
+      "semantic": "martanda_marriage_mercury_waiver_house_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_mercury",
+      "matches": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "activity": "marriage",
+      "textual_waiver_count": 100,
+      "note": "Kendra/trikona location criterion only; textual count 100 recorded as source metadata, not added as a score. Weakness and bhava geometry clauses unresolved; no automatic cancellation."
+    },
+    "marriage_venus_waiver_house_match": {
+      "verse": "4.26",
+      "kind": "mask",
+      "semantic": "martanda_marriage_venus_waiver_house_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_venus",
+      "matches": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "activity": "marriage",
+      "textual_waiver_count": 200,
+      "note": "Kendra/trikona location criterion only; textual count 200 recorded as source metadata, not added as a score. Weakness and bhava geometry clauses unresolved; no automatic cancellation."
+    },
+    "marriage_jupiter_waiver_house_match": {
+      "verse": "4.26",
+      "kind": "mask",
+      "semantic": "martanda_marriage_jupiter_waiver_house_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "house_jupiter",
+      "matches": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "activity": "marriage",
+      "textual_waiver_count": 100000,
+      "note": "Kendra/trikona location criterion only; textual count 100000 recorded as source metadata, not added as a score. Weakness and bhava geometry clauses unresolved; no automatic cancellation."
+    },
+    "marriage_mrityuda_weekday_star": {
+      "verse": "4.21",
+      "kind": "weekday_star_set",
+      "semantic": "martanda_marriage_mrityuda_weekday_star",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "by_weekday": [
+        [
+          16
+        ],
+        [
+          20
+        ],
+        [
+          23
+        ],
+        [
+          0
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ],
+        [
+          12
+        ]
+      ],
+      "activity": "marriage",
+      "note": "Seven weekday–star pairs, normalized from the digital root's deity/number terms using its translation; provisional. Enclosing sunrise convention, not Dīpaka's shifted weekday. Raw traditional label only."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi"],"active")
-const adapter={inputs:{house_moon:(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,'moon')},evaluate:({c,o,key,d,meta,out})=>{
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha"],"active")
+const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out})=>{
+   if(d.kind==='martanda_transit_vedha'||d.kind==='martanda_ingress_window'){const m=require('./martanda-events.cjs');out.results[key]={...(d.kind==='martanda_transit_vedha'?m.vedha(c,o,d):m.ingressWindow(c,o,d)),...meta};return true}
    if(d.kind==='martanda_day_night'){out.results[key]={...require('../martanda-intervals.cjs').dayNight(c,o,d),...meta};return true}
    if(d.kind==='martanda_house_math'){out.results[key]={...require('../martanda-house.cjs').evaluate(key,o),...meta};return true}
    if(d.kind==='martanda_visha_interval'){out.results[key]={...require('../martanda-intervals.cjs').visha(c,o,d),...meta};return true}

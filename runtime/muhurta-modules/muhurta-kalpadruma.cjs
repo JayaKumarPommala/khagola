@@ -10,14 +10,16 @@ const profile=C.freeze({
     "https://indology.info/NGMCP-Descriptive-Catalogue/B%20340-35%20Muh%C5%ABrtakalpadruma.html",
     "https://en.wikisource.org/wiki/Page:Sewell_Dikshit_The_Indian_Calendar_(1896)_proc.djvu/51",
     "https://searcharchives.bl.uk/catalog/040-003321153",
-    "https://ci.nii.ac.jp/ncid/BA88184921"
+    "https://ci.nii.ac.jp/ncid/BA88184921",
+    "https://www.uou.ac.in/sites/default/files/slm/DVS-104.pdf#page=120"
   ],
   "fields": {
     "calendar_rules": {
       "kind": "pending"
     },
     "activity_rules": {
-      "kind": "pending"
+      "kind": "pending",
+      "note": "Attributed door-cakra subset from secondary UOU table; complete primary electional rules pending."
     },
     "cancellation_rules": {
       "kind": "pending"
@@ -61,6 +63,42 @@ const profile=C.freeze({
       },
       "note": "Explicit current Śaka year supplied by caller. Historical calendar reference corroborates quotient addition. Return raw remainder and explicitly normalized one-based ordinal, not an inferred date or regional calendar. Manuscript/printed collation pending.",
       "research_only": true
+    },
+    "quoted_door_cakra_sector": {
+      "verse": "Attributed Muhūrtakalpadruma passage in UOU DVS-104, printed p.116, kapāṭacakra table",
+      "kind": "relative_cycle_category",
+      "semantic": "kalpadruma_quoted_door_cakra_sector",
+      "source": "https://www.uou.ac.in/sites/default/files/slm/DVS-104.pdf#page=120",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "sun_moon_relative",
+      "origin": "sun_nakshatra",
+      "cycle": 27,
+      "partition": [
+        [
+          "head",
+          4
+        ],
+        [
+          "corners",
+          8
+        ],
+        [
+          "door_frame",
+          8
+        ],
+        [
+          "threshold",
+          3
+        ],
+        [
+          "center",
+          4
+        ]
+      ],
+      "activity": "door_installation",
+      "source_witness_id": "uou_dvs104_attributed_excerpt",
+      "note": "Secondary teaching-text table explicitly gives 4+8+8+3+4; inclusive solar-origin order and canonical 27-star projection declared reconstruction. PDF page image retrieval failed; indexed table only, not authenticated 1935 print or actual construction advice."
     }
   }
 })

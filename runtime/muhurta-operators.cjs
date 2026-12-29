@@ -99,4 +99,4 @@ function conjunction(factors){
  if(states.includes(null))return null
  return states.every(v=>v.length===1&&v[0]===1)?[1]:[0,1]
 }
-module.exports={indexedMatches,graph,graphMatch,angularMembership,relativeHouses,relativeHouse,HOUSE,janmaRashi,natalHouse,explicitStar28,conjunction}
+module.exports={indexedMatches,graph,graphMatch,angularMembership,relativeHouses,relativeHouse,HOUSE,janmaRashi,natalHouse,explicitStar28,conjunction,signOfPosition}
