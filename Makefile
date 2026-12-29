@@ -220,3 +220,7 @@ muhurta-extraction-closure-test:
 .PHONY: muhurta-nirnaya-test
 muhurta-nirnaya-test:
 	node tests/muhurta-nirnaya.cjs
+
+.PHONY: muhurta-activity-knowledge-test
+muhurta-activity-knowledge-test:
+	node tests/muhurta-activity-knowledge.cjs
