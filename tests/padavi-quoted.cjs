@@ -27,5 +27,11 @@ eq(r.rulesByProvider[id].results.rikta_tithi_exclusion.raw_match,true)
 eq(r.rulesByProvider[id].results.vishti_karana_exclusion.raw_match,true)
 eq(r.ruleIdentitiesByProvider[id].rikta_tithi_exclusion.dependencies,['tithi15'])
 eq(r.ruleIdentitiesByProvider[id].fixed_karana_exclusion.dependencies,['half_tithi'])
-eq(Object.values(r.rulesByProvider['muhurta-padavi-subrahmanya'].results).every(x=>x.reason==='edition_collation_pending'),true)
+const sr=r.rulesByProvider['muhurta-padavi-subrahmanya'].results
+// The independent witness gained metadata and a gated research-only
+// chronogram after this fixture was first written. Neither imports rules.
+for(const k of fields)eq(Object.hasOwn(sr,k),false)
+for(const k of ['calendar_rules','activity_rules','calendar_boundary'])eq(sr[k].reason,'edition_collation_pending')
+eq(sr.witness_count_variants.status,'determined')
+eq(sr.commentary_chronogram.reason,'explicit_padavi_chronogram_policy_required')
 console.log('PASS '+checks+' Padavi quoted lunar membership and independence checks')
