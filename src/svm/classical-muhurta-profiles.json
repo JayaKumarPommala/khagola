@@ -1941,5 +1941,24 @@
         "note": "Acquisition leads, not verse evidence. Keep catalogues and manuscript witnesses independent."
       }
     }
+  },
+  "muhurta-padavi-eap1320": {
+    "author": "Unidentified in current audit",
+    "edition": "British Library EAP1320/1/41/1, reported 35-verse Malayalam-script witness; identity/transcription pending",
+    "source_tier": "catalog_only",
+    "sources": [
+      "https://eap.bl.uk/archive-file/EAP1320-1-41-1"
+    ],
+    "fields": {
+      "text_identity": {
+        "kind": "pending"
+      },
+      "calendar_rules": {
+        "kind": "pending"
+      },
+      "activity_rules": {
+        "kind": "pending"
+      }
+    }
   }
 }
