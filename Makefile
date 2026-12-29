@@ -171,3 +171,7 @@ classical-completion:
 dipaka-windows-test:
 	node tests/dipaka-windows.cjs
 	node tests/dipaka-cycles.cjs
+
+.PHONY: muhurta-engine-test
+muhurta-engine-test:
+	node tests/muhurta-engine.cjs
