@@ -1807,7 +1807,7 @@ const profile=C.freeze({
         25,
         26
       ],
-      "activity": "ear_piercing",
+      "activity": "ear_rite",
       "note": "Four nature groups with Svati/Shatabhisha excluded; canonical 27-star projection omits Abhijit."
     },
     "ear_rite_lunar_month_match": {
@@ -1824,7 +1824,7 @@ const profile=C.freeze({
         9,
         11
       ],
-      "activity": "ear_piercing",
+      "activity": "ear_rite",
       "note": "Explicit Chaitra, Kartika, Pausha, Phalguna; caller-declared named lunar month; no solar-month conversion."
     },
     "ear_rite_tithi_core_exclusion": {
@@ -1842,7 +1842,7 @@ const profile=C.freeze({
         10,
         13
       ],
-      "activity": "ear_piercing",
+      "activity": "ear_rite",
       "note": "Rikta, eighth, eleventh. Parva meaning/civil-day ownership remains separate."
     },
     "annaprashana_nakshatra_core_match": {

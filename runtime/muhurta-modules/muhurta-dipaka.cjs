@@ -2503,16 +2503,16 @@ const profile=C.freeze({
       "input": "nakshatra",
       "matches": [
         0,
-        7,
         12,
         13,
         14,
         15,
         16,
-        22
+        22,
+        26
       ],
       "activity": "ear_ornament",
-      "note": "Core ear-ornament list from root/gloss: Aśvinī, Puṣya, Dhaniṣṭhā, five beginning Hasta. OCR commentary has an additional Revatī reading; not added to core."
+      "note": "Root's Dasra/Pūṣan/Vasu identify Aśvinī, Revatī, Dhaniṣṭhā, plus the five beginning Hasta. Gloss explicitly gives Revatī; do not normalize Pūṣan to Puṣya."
     },
     "clothing_additional_male_nakshatra_match": {
       "verse": "Continuous verse 28 root and gloss",
