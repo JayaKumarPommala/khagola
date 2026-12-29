@@ -1,0 +1,534 @@
+{
+  "scope": "Targeted source-backed Bala requirement inventory; not exhaustive occurrence or verse coverage. The source classification, computational interpretation and actual evaluation certainty are separate.",
+  "full_occurrence_survey_complete": false,
+  "complete_shadbala_imported": false,
+  "rows": [
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "1.77–78",
+        "printed_pages": [
+          20
+        ],
+        "pdf_pages": [
+          51
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional_or_classificatory",
+      "framework": "graha_nature",
+      "inputs": [
+        "body",
+        "tithi30 for Moon",
+        "caller-attested Mercury association"
+      ],
+      "existing_or_new_fields": [
+        "graha_nature"
+      ],
+      "status": "implemented_subset",
+      "qualification": "Nature is not strength. No Mercury association orb inferred."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "1.93–94",
+        "printed_pages": [
+          24,
+          25
+        ],
+        "pdf_pages": [
+          55,
+          56
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional",
+      "framework": "graha_dignity",
+      "inputs": [
+        "body",
+        "compatible longitude",
+        "angular uncertainty"
+      ],
+      "existing_or_new_fields": [
+        "graha_dignity"
+      ],
+      "status": "implemented_subset",
+      "qualification": "Peak degrees and opposite nadirs; gradation is named but no linear 0–60 score established."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "1.95–96",
+        "printed_pages": [
+          25
+        ],
+        "pdf_pages": [
+          56
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_relational_and_fractional",
+      "framework": "sign_aspects",
+      "inputs": [
+        "source and target graha positions"
+      ],
+      "existing_or_new_fields": [
+        "graha_aspect_fraction"
+      ],
+      "status": "implemented_subset",
+      "qualification": "Quarter/half/three-quarter/full sign-aspect fractions and special full aspects. Not complete Drk Bala."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.42",
+        "printed_pages": [
+          38
+        ],
+        "pdf_pages": [
+          69
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "named_condition_without_definition",
+      "framework": "lagna_shuddhi",
+      "inputs": [
+        "independently attested Lagna purification under selected authority"
+      ],
+      "existing_or_new_fields": [
+        "krakaca_lagna_shuddhi_view"
+      ],
+      "status": "caller_attested_definition_unresolved",
+      "qualification": "Separate alternate view, not Mārtaṇḍa's general placement pattern."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.44",
+        "printed_pages": [
+          38,
+          39
+        ],
+        "pdf_pages": [
+          69,
+          70
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "named_condition_without_definition",
+      "framework": "candra_bala",
+      "inputs": [
+        "strong Moon under authorizing source"
+      ],
+      "existing_or_new_fields": [
+        "krakaca_lunar_strength_view"
+      ],
+      "status": "caller_attested_definition_unresolved",
+      "qualification": "The passage does not specify a complete lunar-strength computation. Nature, dignity, age and aspects do not by themselves establish it."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.44",
+        "printed_pages": [
+          38,
+          39
+        ],
+        "pdf_pages": [
+          69,
+          70
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "named_condition_without_definition",
+      "framework": "performer_gochara",
+      "inputs": [
+        "independently attested favorable performer transit"
+      ],
+      "existing_or_new_fields": [
+        "krakaca_lunar_strength_view"
+      ],
+      "status": "caller_attested_definition_unresolved",
+      "qualification": "No automatic substitution of Mārtaṇḍa or Dīpaka transit results. Full same-work survey pending."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.88",
+        "printed_pages": [
+          54
+        ],
+        "pdf_pages": [
+          85
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_temporal_condition",
+      "framework": "lunar_age",
+      "inputs": [
+        "complete attested visibility cycle",
+        "exact events",
+        "explicit elapsed-day convention"
+      ],
+      "existing_or_new_fields": [
+        "lunar_age_core",
+        "lunar_age_primary_view"
+      ],
+      "status": "implemented_reconstruction",
+      "qualification": "Three days before asta, one after udaya; other authority favors young Moon. Visibility and elapsed-day interpretation declared; not overall Bala."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Saṃskāra 2",
+        "printed_pages": [
+          12
+        ],
+        "pdf_pages": [
+          18
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional",
+      "framework": "general_lagna_bala",
+      "inputs": [
+        "current Lagna and tenth center",
+        "body longitude",
+        "caller-attested nature"
+      ],
+      "existing_or_new_fields": [
+        "general_lagna_bhava_support",
+        "general_moon_house_core_exclusion"
+      ],
+      "status": "implemented_subset",
+      "qualification": "Saumya kendra/trikona, anya 3/6/11; chapter-specific qualifications and other general conditions unresolved."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_selected_digital",
+        "verse": "Saṃskāra 17",
+        "source_tier": "digital_transcription_provisional"
+      },
+      "classification": "named_condition_plus_positional_requirements",
+      "framework": "graha_bala_upanayana",
+      "inputs": [
+        "Veda lord and Mercury strength",
+        "specified dignity and house conditions"
+      ],
+      "existing_or_new_fields": [],
+      "status": "full_extraction_pending",
+      "qualification": "Source reference lead, not authenticated complete strength formula; no new rite prediction."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 26–27",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_geometry_and_proportion",
+      "framework": "bhava_phala",
+      "inputs": [
+        "current Lagna",
+        "same-frame same-time tenth center",
+        "body longitude",
+        "exact declared uncertainties"
+      ],
+      "existing_or_new_fields": [
+        "bhava_effect_fraction"
+      ],
+      "status": "implemented_reconstruction",
+      "qualification": "Cardinal trisection, midpoint junction, zero-to-full proportional effect. This is not an independently computed astronomical MC or full Bhava Bala."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 26–27",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional_plus_named_condition",
+      "framework": "graha_bala_waiver",
+      "inputs": [
+        "actual bhava location",
+        "nonzero effect fraction",
+        "independently attested mercury strength"
+      ],
+      "existing_or_new_fields": [
+        "marriage_mercury_bhava_waiver_location",
+        "marriage_mercury_strength_criterion"
+      ],
+      "status": "partial_criterion_implemented",
+      "qualification": "No effective cancellation without defect-specific scope and full textual strength conditions."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 26–27",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional_plus_named_condition",
+      "framework": "graha_bala_waiver",
+      "inputs": [
+        "actual bhava location",
+        "nonzero effect fraction",
+        "independently attested venus strength"
+      ],
+      "existing_or_new_fields": [
+        "marriage_venus_bhava_waiver_location",
+        "marriage_venus_strength_criterion"
+      ],
+      "status": "partial_criterion_implemented",
+      "qualification": "No effective cancellation without defect-specific scope and full textual strength conditions."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 26–27",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional_plus_named_condition",
+      "framework": "graha_bala_waiver",
+      "inputs": [
+        "actual bhava location",
+        "nonzero effect fraction",
+        "independently attested jupiter strength"
+      ],
+      "existing_or_new_fields": [
+        "marriage_jupiter_bhava_waiver_location",
+        "marriage_jupiter_strength_criterion"
+      ],
+      "status": "partial_criterion_implemented",
+      "qualification": "No effective cancellation without defect-specific scope and full textual strength conditions."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Gocara vv.1–3",
+        "printed_pages": [
+          152,
+          153,
+          154,
+          155
+        ],
+        "pdf_pages": [
+          158,
+          159,
+          160,
+          161
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_relational",
+      "framework": "gochara",
+      "inputs": [
+        "natal Moon sign",
+        "framed current planetary positions",
+        "paksha",
+        "regional Vedha context for existing Vedha"
+      ],
+      "existing_or_new_fields": [
+        "gochara_moon_raw_match",
+        "gochara_moon_bright_additional_match",
+        "moon_gochara_core",
+        "sun_transit_phala"
+      ],
+      "status": "reused_subset",
+      "qualification": "Moon position judgment is raw listed favorability; not total performer gochara or strong Moon."
+    },
+    {
+      "provider": "muhurta-dipaka",
+      "locator": {
+        "witness": "dipaka_1937",
+        "verse": "13 commentary",
+        "printed_pages": [
+          17
+        ],
+        "pdf_pages": [
+          17
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_relational",
+      "framework": "tara_bala",
+      "inputs": [
+        "natal and current canonical 27-star indices"
+      ],
+      "existing_or_new_fields": [
+        "tara_ordinal",
+        "tara_raw_exclusion",
+        "tara_day_indication"
+      ],
+      "status": "reused_and_interpreted",
+      "qualification": "No duplicate strength number. Event-relative chain Tara → Moon → Sun at ingress → graha at ingress requires independently attested historical snapshots."
+    },
+    {
+      "provider": "muhurta-dipaka",
+      "locator": {
+        "witness": "dipaka_wikisource",
+        "verse": "16 commentary, Dīpotsava quoted custom",
+        "source_tier": "digital_transcription_provisional"
+      },
+      "classification": "named_condition_in_exception",
+      "framework": "tara_candra_bala",
+      "inputs": [
+        "specific bridal-return activity",
+        "local custom evidence"
+      ],
+      "existing_or_new_fields": [
+        "quoted_dipotsava_bridal_return_waiver_factors"
+      ],
+      "status": "existing_metadata_only",
+      "qualification": "No automatic cancellation or general Bala requirement inferred."
+    },
+    {
+      "provider": "muhurta-dipaka",
+      "locator": {
+        "witness": "dipaka_wikisource",
+        "verse": "26,31,41 commentary",
+        "source_tier": "digital_transcription_provisional"
+      },
+      "classification": "named_condition_and_referenced_opinion",
+      "framework": "graha_and_candra_bala",
+      "inputs": [
+        "source-scoped planetary strength and relevant lunar condition"
+      ],
+      "existing_or_new_fields": [],
+      "status": "full_extraction_pending",
+      "qualification": "v.41 quoted Ratnamālā commentary describes deficient natural Moon strength as diminished Moon in its own scope. No quantitative threshold authorized."
+    },
+    {
+      "provider": "muhurta-padavi-purushottama",
+      "locator": {
+        "witness": "padavi_1952",
+        "verse": "Nityadoṣa item 5",
+        "printed_pages": [
+          6
+        ],
+        "pdf_pages": [
+          18
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional",
+      "framework": "moon_house_condition",
+      "inputs": [
+        "current chosen muhūrta sign / declared Lagna"
+      ],
+      "existing_or_new_fields": [
+        "moon_house_nityadosha_core"
+      ],
+      "status": "reused_subset",
+      "qualification": "This establishes a Moon-house restriction, not a formula for total Candra Bala. Full Malayalam strength-reference survey pending."
+    },
+    {
+      "provider": "muhurta-padavi-subrahmanya",
+      "locator": {
+        "witness": "independent_43_44_verse_witness",
+        "source_tier": "catalog_only"
+      },
+      "classification": "source_identity_and_transcription_pending",
+      "framework": "unresolved",
+      "inputs": [],
+      "existing_or_new_fields": [],
+      "status": "blocked",
+      "qualification": "No Puruṣottama definitions imported."
+    },
+    {
+      "provider": "muhurta-padavi-eap1320",
+      "locator": {
+        "witness": "EAP1320/1/41/1",
+        "source_tier": "catalog_only"
+      },
+      "classification": "transcription_pending",
+      "framework": "unresolved",
+      "inputs": [],
+      "existing_or_new_fields": [],
+      "status": "blocked",
+      "qualification": "Located Malayalam-script images, independent transcription needed."
+    },
+    {
+      "provider": "muhurta-padavi-eap908",
+      "locator": {
+        "witness": "EAP908/1/5/19",
+        "source_tier": "catalog_only"
+      },
+      "classification": "transcription_pending",
+      "framework": "unresolved",
+      "inputs": [],
+      "existing_or_new_fields": [],
+      "status": "blocked",
+      "qualification": "Located commentary images, base text identity unresolved."
+    },
+    {
+      "provider": "muhurta-kalpadruma",
+      "locator": {
+        "witness": "1935_print",
+        "source_tier": "catalog_only"
+      },
+      "classification": "full_primary_transcription_pending",
+      "framework": "unresolved",
+      "inputs": [],
+      "existing_or_new_fields": [],
+      "status": "blocked",
+      "qualification": "Primary source not uploaded; attributed year and door-cakra evidence is not a Bala definition."
+    },
+    {
+      "provider": "muhurta-darpana",
+      "locator": {
+        "witness": "lalmani_jammu",
+        "source_tier": "catalog_only"
+      },
+      "classification": "witness_identity_pending",
+      "framework": "unresolved",
+      "inputs": [],
+      "existing_or_new_fields": [],
+      "status": "blocked",
+      "qualification": "Primary Sanskrit pages not uploaded; no merger with Vidyamadhaviya."
+    }
+  ]
+}

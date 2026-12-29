@@ -224,3 +224,7 @@ muhurta-nirnaya-test:
 .PHONY: muhurta-activity-knowledge-test
 muhurta-activity-knowledge-test:
 	node tests/muhurta-activity-knowledge.cjs
+
+.PHONY: muhurta-bala-test
+muhurta-bala-test:
+	node tests/muhurta-bala.cjs
