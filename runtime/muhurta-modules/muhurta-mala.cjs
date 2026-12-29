@@ -13,23 +13,26 @@ const profile=C.freeze({
     "https://www.academia.edu/9326159/A_Comparison_of_Puranic_and_Other_Number_Representation_Systes",
     "https://archive.org/stream/in.ernet.dli.2015.405996/2015.405996.Muhurt-Mala_djvu.txt",
     "https://archive.org/details/in.ernet.dli.2015.405996",
-    "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141"
+    "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+    "https://archive.org/details/in.ernet.dli.2015.312413",
+    "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt"
   ],
   "fields": {
     "activity_rules": {
       "kind": "pending",
-      "note": "Amṛtasiddhi partial raw combination recovered from independent OCR witness; comprehensive activity and exception rules pending."
+      "note": "Amṛtasiddhi partial raw combination recovered from independent OCR witness; comprehensive activity and exception rules pending. Alternate DLI OCR selected 2.4–47, 2.83–84 subsets added. Comprehensive original coverage remains pending."
     },
     "calendar_rules": {
       "kind": "pending",
-      "note": "Tithi classes and three-part pakṣa grading recovered; remaining calendar rules pending."
+      "note": "Tithi classes and three-part pakṣa grading recovered; remaining calendar rules pending. Alternate DLI OCR selected 2.4–47, 2.83–84 subsets added. Comprehensive original coverage remains pending."
     },
     "cancellation_rules": {
-      "kind": "pending"
+      "kind": "pending",
+      "note": " Alternate DLI OCR selected 2.4–47, 2.83–84 subsets added. Comprehensive original coverage remains pending."
     },
     "nakshatra_rules": {
       "kind": "pending",
-      "note": "Amṛtasiddhi star-weekday pairs recovered; full nakshatra chapter pending."
+      "note": "Amṛtasiddhi star-weekday pairs recovered; full nakshatra chapter pending. Alternate DLI OCR selected 2.4–47, 2.83–84 subsets added. Comprehensive original coverage remains pending."
     },
     "yoga_input_classes": {
       "kind": "metadata",
@@ -475,6 +478,438 @@ const profile=C.freeze({
         }
       ],
       "reading_note": "All seven readings remain provisional, particularly Monday and Wednesday. Root and commentary are not two independently collated witnesses."
+    },
+    "paksha_randhra_exclusion": {
+      "verse": "2.4 root and gloss",
+      "kind": "mask",
+      "semantic": "mala_paksha_randhra_exclusion",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi15",
+      "matches": [
+        3,
+        5,
+        7,
+        8,
+        11,
+        13
+      ],
+      "note": "Fourth, sixth, eighth, ninth, twelfth and fourteenth in either fortnight; ninth is the named odd exception. Raw membership, necessary-activity exception not evaluated.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          1970,
+          1976
+        ]
+      }
+    },
+    "amrita_nanda_weekday_match": {
+      "verse": "2.5 root and gloss",
+      "kind": "conjunction_mask",
+      "semantic": "mala_amrita_nanda_weekday_match",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "factors": {
+        "vara": [
+          0,
+          2
+        ],
+        "tithi_class": [
+          0
+        ]
+      },
+      "note": "Nandā on Sunday or Tuesday. Partial Amṛta-tithi predicate only; other classes have separate evidence and no automatic aggregate.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          1978,
+          1985
+        ]
+      }
+    },
+    "amrita_bhadra_weekday_match": {
+      "verse": "2.5 root and gloss",
+      "kind": "conjunction_mask",
+      "semantic": "mala_amrita_bhadra_weekday_match",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "factors": {
+        "vara": [
+          1,
+          5
+        ],
+        "tithi_class": [
+          1
+        ]
+      },
+      "note": "Bhadrā on Monday or Friday. Partial Amṛta-tithi predicate only; remaining three assignments pending printed collation.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          1978,
+          1985
+        ]
+      }
+    },
+    "ghata_tithi": {
+      "verse": "2.20 root and gloss",
+      "kind": "indexed_predicate",
+      "semantic": "mala_ghata_tithi",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "origin": "janma_rashi",
+      "input": "tithi_class",
+      "domain": 5,
+      "table": [
+        0,
+        4,
+        1,
+        1,
+        2,
+        4,
+        3,
+        0,
+        2,
+        3,
+        2,
+        4
+      ],
+      "note": "Independently read class sequence, Aries-first natal rashi. Final Pūrṇā normalized from damaged OCR using root abbreviation and gloss. Raw classification, no other Ghāta vector inferred.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          2063,
+          2073
+        ]
+      }
+    },
+    "parva_tithi_core_exclusion": {
+      "verse": "2.23 root",
+      "kind": "mask",
+      "semantic": "mala_parva_tithi_core_exclusion",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi30",
+      "matches": [
+        14,
+        22,
+        28,
+        29
+      ],
+      "note": "Full Moon, New Moon, dark eighth and dark fourteenth; solar ingress is a separate event condition, not folded into this mask. Raw angular tithi membership.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          2099,
+          2106
+        ]
+      }
+    },
+    "solar_dagdha": {
+      "verse": "2.25 root and gloss",
+      "kind": "rashi_tithi",
+      "semantic": "mala_solar_dagdha",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi15",
+      "index_basis": "zero_based_tithi15_with_meṣa_first_solar_sign",
+      "by_sign": [
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          5
+        ],
+        [
+          9
+        ],
+        [
+          7
+        ],
+        [
+          11
+        ],
+        [
+          9
+        ],
+        [
+          1
+        ],
+        [
+          11
+        ],
+        [
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "note": "Six pairs from root and explicit commentary; same independently attested table as Dīpaka. Both pakṣas. Damaged OCR names normalized; no automatic cancellation.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          2125,
+          2134
+        ]
+      }
+    },
+    "tripushkara_match": {
+      "verse": "2.26 root and gloss",
+      "kind": "conjunction_mask",
+      "semantic": "mala_tripushkara_match",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "factors": {
+        "vara": [
+          0,
+          2,
+          6
+        ],
+        "tithi_class": [
+          1
+        ],
+        "nakshatra": [
+          2,
+          6,
+          11,
+          15,
+          20,
+          24
+        ]
+      },
+      "note": "Sunday/Tuesday/Saturday, Bhadrā, six named stars; normalized from deity names. Raw combination only, no threefold outcome claim.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          2136,
+          2145
+        ]
+      }
+    },
+    "dvipushkara_match": {
+      "verse": "2.27 root and gloss",
+      "kind": "conjunction_mask",
+      "semantic": "mala_dvipushkara_match",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "factors": {
+        "vara": [
+          0,
+          2,
+          6
+        ],
+        "tithi_class": [
+          1
+        ],
+        "nakshatra": [
+          4,
+          13,
+          22
+        ]
+      },
+      "note": "Same weekdays and tithi class; Mṛgaśīrṣa, Citrā, Dhaniṣṭhā. Raw combination only, no twofold outcome claim.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          2147,
+          2155
+        ]
+      }
+    },
+    "anandadi_ordinal": {
+      "verse": "2.28–31; origin calculation in 2.31 gloss",
+      "kind": "weekday_relative_ordinal",
+      "semantic": "mala_anandadi_ordinal",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "cycle": 28,
+      "origins": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "note": "Inclusive 28-star count from Aśvinī, Mṛgaśīrṣa, Āśleṣā, Hasta, Anurādhā, Uttarāṣāḍhā, Śatabhiṣaj for Sunday-first weekdays. Explicit discrete 28-star order including Abhijit. Ordinal only; damaged label sequence not activated.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          2157,
+          2184
+        ]
+      }
+    },
+    "yoga_initial_window": {
+      "verse": "2.38 root and gloss",
+      "kind": "named_yoga_window",
+      "semantic": "mala_yoga_initial_window",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "initial_ghati": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        5,
+        6,
+        0,
+        0,
+        9,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "half_indices": [
+        18
+      ],
+      "note": "Viṣkambha/Vajra 3, Gaṇḍa/Atigaṇḍa 6, Śūla 5, Vyāghāta 9, first half Parigha. Fixed normalized 60-nāḍī day and ordinary 27 sum are explicit reconstructed input convention. Not a physical pāta rule.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          2199,
+          2208
+        ]
+      }
+    },
+    "ravi_yoga_raw_match": {
+      "verse": "2.47 root and gloss",
+      "kind": "relative_cycle_mask",
+      "semantic": "mala_ravi_yoga_raw_match",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "origin": "sun_nakshatra",
+      "input": "sun_moon_relative",
+      "cycle": 27,
+      "matches": [
+        3,
+        5,
+        8,
+        9,
+        12,
+        19
+      ],
+      "note": "Inclusive 4th, 6th, 9th, 10th, 13th, 20th lunar star from solar star. Independent waiver criterion only; no unconditional cancellation.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          2304,
+          2312
+        ]
+      }
+    },
+    "sarvartha_siddhi_weekday_star": {
+      "verse": "2.83–84 root and gloss",
+      "kind": "weekday_star_set",
+      "semantic": "mala_sarvartha_siddhi_weekday_star",
+      "source": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "by_weekday": [
+        [
+          0,
+          7,
+          11,
+          12,
+          18,
+          20,
+          25
+        ],
+        [
+          3,
+          4,
+          7,
+          16,
+          21
+        ],
+        [
+          0,
+          2,
+          8,
+          25
+        ],
+        [
+          2,
+          3,
+          4,
+          12,
+          16
+        ],
+        [
+          0,
+          6,
+          7,
+          16,
+          26
+        ],
+        [
+          0,
+          6,
+          16,
+          21,
+          26
+        ],
+        [
+          3,
+          14,
+          21
+        ]
+      ],
+      "note": "Read from gloss. Monday's compressed Puṣya/Rohiṇī/Mṛgaśīrṣa/Anurādhā/Śravaṇa sequence is OCR-damaged; see source note; do not assume a complete negative for uncollated entries.",
+      "source_witness_id": "dli_2015_312413",
+      "ocr_locator": {
+        "format": "Archive.org web full-text rendering",
+        "lines": [
+          2697,
+          2711
+        ]
+      }
     }
   },
   "source_witnesses": {
@@ -521,9 +956,18 @@ const profile=C.freeze({
     "kane_bhau_daji_excerpt": {
       "status": "secondary_quote_only",
       "source": "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/indo-aryan/india/pramANa-studies/polity/polity_kane-1930/85/"
+    },
+    "dli_2015_312413": {
+      "source": "https://archive.org/details/in.ernet.dli.2015.312413",
+      "ocr": "https://archive.org/stream/in.ernet.dli.2015.312413/2015.312413.Muhurt-Mala_djvu.txt",
+      "status": "edition_identity_pending",
+      "catalogued_scan_pages": 209,
+      "catalogued_date": "1806 (era unverified)",
+      "relationship_to_dli_2015_405996": "Same library and scan metadata; alternate archive record, not assumed an independent edition",
+      "completeness": "OCR readable in selected passages; printed collation and complete coverage unverified"
     }
   }
 })
-const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals"],"active")
+const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit"],"active")
 const adapter={evaluate:({o,d,meta,out,key,p})=>{if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
 module.exports={profile,manifest,adapter}
