@@ -1,0 +1,71 @@
+'use strict'
+const {createHash}=require('node:crypto')
+const {q}=require('./rule-geometry.cjs'),{str}=require('./rational.cjs')
+function freeze(x){if(x&&typeof x==='object'&&!Object.isFrozen(x)){for(const v of Object.values(x))freeze(v);Object.freeze(x)}return x}
+function stable(x){return x===undefined?null:x===null||typeof x!=='object'?x:Array.isArray(x)?x.map(stable):Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])]))}
+const serialize=x=>JSON.stringify(stable(x))
+const digest=x=>createHash('sha256').update(serialize(x)).digest('hex')
+const frame='declared_compatible_sidereal_frame'
+const common=(semantic_id,convention,domain,coordinate_frame=frame)=>({semantic_id,convention,domain,coordinate_frame,unit:'zero_based_index',type:'admissible_integer_set',uncertainty:'closed_angular_error_half_open_cells',provenance:'prepared_astronomical_snapshot',scope:'common_snapshot',reusable:true})
+const COMMON=freeze({
+ solar_rashi:common('sun.rashi12','equal_sidereal_12_v1',[0,11]),
+ sun_nakshatra:common('sun.nakshatra27','equal_sidereal_27_no_abhijit_v1',[0,26]),
+ nakshatra:common('moon.nakshatra27','equal_sidereal_27_no_abhijit_v1',[0,26]),
+ jupiter_nakshatra:common('jupiter.nakshatra27','equal_sidereal_27_no_abhijit_attested_planet_v1',[0,26]),
+ half_tithi:common('moon_sun.half_tithi60','elongation_6deg_v1',[0,59],'common_sun_moon_frame'),
+ tithi15:common('moon_sun.tithi15','elongation_12deg_mod15_v1',[0,14],'common_sun_moon_frame'),
+ tithi30:common('moon_sun.tithi30','elongation_12deg_v1',[0,29],'common_sun_moon_frame'),
+ tithi_class:common('moon_sun.tithi_class5','elongation_12deg_mod5_v1',[0,4],'common_sun_moon_frame')
+})
+const scoped=(semantic_id,convention,unit,coordinate_frame='not_applicable',uncertainty='declared_input_validation')=>({semantic_id,convention,unit,coordinate_frame,type:'module_input',uncertainty,provenance:'caller_or_module_witness',scope:'witness',reusable:false})
+const LOCAL=freeze({
+ vara:scoped('weekday.sunrise','enclosing_sunrise_sunday_zero_max2_v1','zero_based_index','local_time_axis','exact_enclosing_events_only'),
+ dipaka_vara:scoped('weekday.dipaka','dipaka_vara_pravritti_1_7_scaled_span','zero_based_index','local_time_axis','exact_enclosing_events_only'),
+ natal_nakshatra:scoped('natal.nakshatra27','equal_sidereal_27_no_abhijit_v1','zero_based_index',frame),
+ activity_id:scoped('activity.id','caller_activity_v1','identifier'),
+ activity_nature:scoped('activity.nature','traditional_nature_v1','identifier'),
+ dipakaVara:scoped('dipaka.physical_cycles','dipaka_vara_pravritti_1_7_scaled_span','exact_days','same_snapshot_time_axis','exact_events_only'),
+ martandaNakshatraInterval:scoped('martanda.nakshatra_transit','supplied_transit_scaled_sixtieths','exact_days','same_snapshot_time_axis','complete_event_interval'),
+ martandaLunation:scoped('martanda.lunation','amanta_half_open_ingresses','exact_days','same_snapshot_time_axis','complete_event_stream'),
+ martandaHouse:scoped('martanda.house_inputs','caller_declared_traditional_units','structured'),
+ kalpadrumaYear:scoped('kalpadruma.quoted_year_inputs','explicit_saka_year','structured'),
+ malaNumerals:scoped('mala.numeral_inputs','segmented_word_numerals','structured'),
+ padaviChronogram:scoped('padavi.commentary_inputs','fixed_reading_katapayadi','structured')
+})
+const extras={martanda_visha_interval:['nakshatra','martandaNakshatraInterval'],martanda_lunation:['martandaLunation'],martanda_house_math:['martandaHouse'],kalpadruma_quoted_year:['kalpadrumaYear'],mala_word_numeral:['malaNumerals'],mala_digit_sequence:['malaNumerals'],padavi_commentary_chronogram:['padaviChronogram'],dipaka_boundary:['dipakaVara'],dipaka_weekday_slot:['dipaka_vara','dipakaVara'],dipaka_physical_window:['dipaka_vara','dipakaVara'],dipaka_weekday_pair:['tithi_class','dipaka_vara','dipakaVara'],dipaka_weekday_tithi:['tithi15','dipaka_vara','dipakaVara'],triple:['vara','tithi30','nakshatra']}
+function dependencies(d){
+ if(['pending','metadata'].includes(d.kind))return []
+ const a=extras[d.kind]??(['relative_cycle_category','relative_cycle_mask'].includes(d.kind)?[d.origin,'nakshatra']:d.kind==='solar_relative'?['sun_nakshatra','nakshatra']:d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='nature_match'?['nakshatra','activity_nature']:[d.input])
+ return [...new Set([...a,...(d.activity?['activity_id']:[])])]
+}
+function manifest(id,module,witness,profile,options=[],role='active'){
+ const inputs={},outputs={}
+ for(const [k,d] of Object.entries(profile.fields)){
+  const deps=dependencies(d)
+  for(const name of deps){const v=COMMON[name]??LOCAL[name];if(!v)throw Error('undeclared semantic input '+id+'.'+name);inputs[name]=v}
+  const boolean=['mask','nature_match','relative_cycle_mask','solar_relative','rashi_tithi','triple','dipaka_weekday_pair','dipaka_weekday_tithi','dipaka_physical_window'].includes(d.kind)
+  outputs[k]={semantic_id:d.semantic??id+'.'+k,comparison_semantic_id:d.semantic??null,dependencies:deps,unit:boolean?'boolean':'field_defined',type:boolean?'raw_boolean_predicate':'typed_record',coordinate_frame:deps.some(x=>COMMON[x]?.coordinate_frame===frame)?frame:'field_specific_or_not_applicable',convention:id+'/'+k+'/1',source_tier:d.kind==='pending'?'unresolved':d.source_tier??profile.source_tier,uncertainty:'status_and_source_tier_separate',reusable:false,availability:d.kind==='pending'?'pending':d.kind==='metadata'?'metadata':d.research_only?'research_only':'implemented_subset',opt_in:d.opt_in===true}
+ }
+ return freeze({schema:'khagola.muhurta.manifest/1',version:'1.0.0',id,module,witness,role,edition:profile.edition,source_tier:profile.source_tier,sources:profile.sources.slice(),availability:profile.source_tier==='catalog_only'?'catalog_or_research_subset':'implemented_subset',options:options.slice(),inputs,outputs,pipeline:{enabled:false}})
+}
+// Per-request cache is bound to the actual immutable prepared snapshot.
+// The contract names the convention and dimensions. Common keys deliberately
+// omit witness identity only for the exact registered common contract.
+function cacheKey(c,d,witness=null){
+ if(!d||typeof d.semantic_id!=='string'||typeof d.convention!=='string')throw Error('explicit classification contract required')
+ const normal=x=>x==null?null:str(q(x))
+ return digest({schema:'khagola.muhurta.cache/1',contract:d,scope:d.scope==='common_snapshot'?'shared_astronomy':witness,frame:c.frame??null,coordinate_origin:c.coordinate_origin??null,calendar_policy:c.calendar_policy??null,astronomical_provider:c.astronomical_provider??null,source_tier:c.source_tier??null,uncertainty:{sun:normal(c.angular_error_deg?.sun??'0'),moon:normal(c.angular_error_deg?.moon??'0'),phase:normal(c.phase?.elongation_error_deg??'0')},planet:c.planet_positions?.jupiter??null})
+}
+const immutable=x=>x===null||typeof x!=='object'||Object.isFrozen(x)&&Object.values(x).every(immutable)
+function createCache(context){
+ if(!context||!immutable(context))throw Error('immutable prepared snapshot required')
+ const values=new Map()
+ return Object.freeze({read(c,name,contract,compute){
+  // Reject custom or differently versioned contracts, including 28-star/overlay.
+  if(c!==context||!Object.hasOwn(COMMON,name)||serialize(contract)!==serialize(COMMON[name]))return compute()
+  const key=cacheKey(c,contract)
+  if(!values.has(key)){const v=compute();values.set(key,v==null?null:freeze(v))}
+  return values.get(key)
+ },size:()=>values.size})
+}
+module.exports={freeze,COMMON,LOCAL,manifest,dependencies,cacheKey,createCache,serialize}
