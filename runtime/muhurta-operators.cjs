@@ -42,4 +42,11 @@ function angularMembership(angle,error,start,width){
  const all=cmp(lo,left)>=0&&cmp(hi,right)<0
  return all?[1]:hit?[0,1]:[0]
 }
-module.exports={indexedMatches,graph,graphMatch,angularMembership}
+// Relative houses for explicit whole-sign convention. Cartesian enclosure
+// over admissible sign sets is conservative when errors are correlated.
+function relativeHouses(ascendantSigns,bodySigns){
+ if(ascendantSigns==null||bodySigns==null)return null
+ if(!Array.isArray(ascendantSigns)||!Array.isArray(bodySigns)||!ascendantSigns.length||!bodySigns.length)throw Error('nonempty admissible sign sets required')
+ return [...new Set(ascendantSigns.flatMap(a=>bodySigns.map(b=>(index(b,12)-index(a,12)+12)%12+1)))].sort((a,b)=>a-b)
+}
+module.exports={indexedMatches,graph,graphMatch,angularMembership,relativeHouses}
