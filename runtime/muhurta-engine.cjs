@@ -65,7 +65,7 @@ function create(id,p,adapter={},manifest=null){
   const rawMeta={effective_match:null,effective_status:'unavailable',qualification:'Raw traditional rule only; cancellation and full activity suitability not evaluated'}
   const missing=(meta,reason)=>({status:'unavailable',reason,...meta})
   for(const key of selected){
-   const d=p.fields[key],meta={verses:d.verse??null,source_tier:d.kind==='pending'?'unresolved':d.source_tier??p.source_tier,source:d.source??p.sources[0],...(d.note?{note:d.note}:{})}
+   const d=p.fields[key],meta={verses:d.verse??null,source_tier:d.kind==='pending'?'unresolved':d.source_tier??p.source_tier,source:d.source??p.sources[0],...(d.source_witness_id?{source_witness_id:d.source_witness_id}:{}),...(d.note?{note:d.note}:{})}
    if(d.kind==='pending'){out.results[key]=missing(meta,'edition_collation_pending');continue}
    if(d.kind==='metadata'){out.results[key]={status:'determined',value:d.value.slice(),...meta};continue}
    if(d.activity&&act?.id!==d.activity){out.results[key]=missing(meta,act?'activity_not_applicable':'activity_required');continue}
