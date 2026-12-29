@@ -1,6 +1,7 @@
 'use strict'
 // Dedicated textual adapters. Shared arithmetic lives in muhurta-engine.cjs.
 const DV=require('../dipaka-vara.cjs'),C=require('../rule-certainty.cjs'),O=require('../muhurta-operators.cjs')
+const T=require('./dipaka-time.cjs'),F=require('../rational.cjs'),{q}=require('../rule-geometry.cjs')
 const BASIS='ashvini_first_28_abhijit_after_uttarashadha'
 const OVERLAY='final_quarter_uttarashadha_first_fifteenth_shravana'
 const VARA='digital_weekday_candidate'
@@ -33,11 +34,25 @@ function identityDimension(k,c,o,d){
   case 'vedha28':{const v=vedhaInput(o);return v?{star:v.star,transits:v.transitStars,complete:v.transitsComplete}:null}
   case 'abhijitPolicy':return o.abhijitPolicy===OVERLAY?OVERLAY:null
   case 'abhijit_admitted':return overlay(c,o,d)
+  case 'dipaka_hora_slot':{const z=T.horaState(c,o);return z.status==='determined'?z.index:null}
+  case 'dipaka_pancaka_input':return T.pancakaInput(c,o)
+  case 'dipaka_gandanta_transit':{const z=T.gandantaState(c,o,d);if(z.status!=='determined')return null;const x=o.dipakaGandanta;return {star:x.index,elapsed_days:F.str(F.sub(q(c.day),q(x.start))),span_days:F.str(F.sub(q(x.end),q(x.start)))}}
   default:throw Error('unknown Dipaka identity dimension')
  }
 }
 function weekday(c,o){const v=DV.resolve(c,o);return v.status==='determined'?[v.index]:null}
 function evaluate({c,o,key,d,meta,out,jobs,get,missing}){
+   if(d.kind==='dipaka_fixed_hora'){out.results[key]={...T.hora(c,o,d),...meta};return true}
+   if(d.kind==='dipaka_gandanta'){out.results[key]={...T.gandantaState(c,o,d),...meta};return true}
+   if(d.kind==='dipaka_pancaka'||d.kind==='dipaka_pancaka_activity'){
+    const z=T.pancaka(c,o,d)
+    if(z.status!=='determined'){out.results[key]={...z,...meta};return true}
+    const {activity,activity_raw_exclusion,activity_status,...category}=z
+    if(d.kind==='dipaka_pancaka'){out.results[key]={...category,...meta};return true}
+    const {value,...detail}=category
+    out.results[key]={...detail,...meta,category:value,activity,status:activity_status,raw_match:activity_raw_exclusion,...(activity_status==='unavailable'?{reason:'explicit_supported_activity_required'}:{})}
+    return true
+   }
    if(d.kind==='indexed_predicate'&&d.candidate_policy){
     if(o.ghataVaraPolicy!==VARA){out.results[key]=missing(meta,'explicit_ghata_weekday_candidate_required');return true}
    }
