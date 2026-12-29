@@ -43,10 +43,12 @@ function evaluate({c,o,key,d,meta,out,jobs,get,missing}){
    }
    if(d.kind==='dipaka_vedha_graph'){
     const v=vedhaInput(o)
-    if(!v){out.results[key]=missing(meta,'explicit_28_star_input_required');return true}
-    if(v.mode==='secondary_completion'||v.mode==='printed_diagram_collated'){out.results[key]=missing({...meta,source_tier:'unresolved'},'vedha_profile_not_collated');return true}
+    if(!v){out.results[key]={...missing(meta,'explicit_28_star_input_required'),raw_match:null,attested_match:null,graph_complete:null,transits_complete:null};return true}
+    if(v.mode==='secondary_completion'||v.mode==='printed_diagram_collated'){out.results[key]={...missing({...meta,source_tier:'unresolved'},'vedha_profile_not_collated'),raw_match:null,attested_match:null,graph_complete:null,transits_complete:v.transitsComplete};return true}
     const complete=v.mode==='geometric_reconstruction',pairs=complete?d.candidate_pairs:d.explicit_pairs
-    out.results[key]={...O.graphMatch(O.graph(pairs,28,complete),v.star,v.transitStars,v.transitsComplete,complete),...meta,attested_match:d.explicit_pairs.some(([a,b])=>a===v.star&&v.transitStars.includes(b)||b===v.star&&v.transitStars.includes(a)),source_tier:complete?'geometric_reconstruction':'digital_text_attested',mode:v.mode,reference_star28:v.star,input_source:v.source,star_convention:BASIS,effective_match:null,effective_status:'unavailable'}
+    const match=O.graphMatch(O.graph(pairs,28,complete),v.star,v.transitStars,v.transitsComplete,complete)
+    const evidence=match.partner===null?null:d.edge_evidence.find(e=>e.pair.includes(v.star)&&e.pair.includes(match.partner))??null
+    out.results[key]={...match,...meta,partner_evidence:evidence,attested_match:d.explicit_pairs.some(([a,b])=>a===v.star&&v.transitStars.includes(b)||b===v.star&&v.transitStars.includes(a)),source_tier:complete?'geometric_reconstruction':'digital_text_attested',mode:v.mode,reference_star28:v.star,input_source:v.source,star_convention:BASIS,effective_match:null,effective_status:'unavailable'}
     return true
    }
    if(d.kind==='dipaka_angular_overlay'){
