@@ -2261,6 +2261,237 @@ const profile=C.freeze({
         26
       ],
       "note": "Ganda 6, Shula 5, Vyaghata 9, Atiganda 9, Vishkambha 3, Vajra 3 nāḍīs; first half Parigha and all named Vyatipata/Vaidhriti. Ordinary 27-fold sum and fixed 60-ghaṭikā day explicit reconstruction, supplied exact transit. Not physical declination pāta."
+    },
+    "gochara_sun_raw_match": {
+      "verse": "Continuous verse 52 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_gochara_sun_raw_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_sun",
+      "matches": [
+        3,
+        6,
+        10,
+        11
+      ],
+      "note": "Mahādeva explicitly counts from janma rāśi; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_moon_raw_match": {
+      "verse": "Continuous verse 52 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_gochara_moon_raw_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_moon",
+      "matches": [
+        1,
+        3,
+        6,
+        7,
+        10,
+        11
+      ],
+      "note": "Mahādeva explicitly counts from janma rāśi; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_mars_raw_match": {
+      "verse": "Continuous verse 52 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_gochara_mars_raw_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_mars",
+      "matches": [
+        3,
+        6,
+        11
+      ],
+      "note": "Mahādeva explicitly counts from janma rāśi; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_mercury_raw_match": {
+      "verse": "Continuous verse 52 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_gochara_mercury_raw_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_mercury",
+      "matches": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        11
+      ],
+      "note": "Mahādeva explicitly counts from janma rāśi; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_jupiter_raw_match": {
+      "verse": "Continuous verse 52 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_gochara_jupiter_raw_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_jupiter",
+      "matches": [
+        2,
+        5,
+        7,
+        9,
+        11
+      ],
+      "note": "Mahādeva explicitly counts from janma rāśi; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_venus_raw_match": {
+      "verse": "Continuous verse 52 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_gochara_venus_raw_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_venus",
+      "matches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        11,
+        12
+      ],
+      "note": "Mahādeva explicitly counts from janma rāśi; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "gochara_saturn_raw_match": {
+      "verse": "Continuous verse 52 root and gloss",
+      "kind": "mask",
+      "semantic": "dipaka_gochara_saturn_raw_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "input": "natal_house_saturn",
+      "matches": [
+        3,
+        6,
+        11
+      ],
+      "note": "Mahādeva explicitly counts from janma rāśi; one-based relative sign, independently sourced natal classification required. Raw sign membership only, not effective outcome; vedha and special clauses separate."
+    },
+    "boat_travel_weekday_match": {
+      "verse": "Continuous verse 53 commentary",
+      "kind": "mask",
+      "semantic": "dipaka_boat_travel_weekday_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "dipaka_vara",
+      "matches": [
+        0,
+        4,
+        5
+      ],
+      "activity": "boat_travel",
+      "note": "Sunday, Thursday, Friday according to explicit gloss; traditional raw classification, not maritime safety advice."
+    },
+    "boat_travel_nakshatra_match": {
+      "verse": "Continuous verse 53 commentary",
+      "kind": "mask",
+      "semantic": "dipaka_boat_travel_nakshatra_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        0,
+        4,
+        6,
+        7,
+        10,
+        12,
+        13,
+        16,
+        19,
+        21,
+        22,
+        24,
+        26
+      ],
+      "activity": "boat_travel",
+      "note": "Three Pūrvā stars, Śravaṇa/Dhaniṣṭhā, soft/quick groups, Punarvasu. Canonical 27-star projection excludes Abhijit. No navigation advice."
+    },
+    "boat_travel_rikta_exclusion": {
+      "verse": "Continuous verse 53 commentary",
+      "kind": "mask",
+      "semantic": "dipaka_boat_travel_rikta_exclusion",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi_class",
+      "matches": [
+        3
+      ],
+      "activity": "boat_travel",
+      "note": "Raw Riktā membership only; not actual travel safety."
+    },
+    "trade_weekday_exclusion": {
+      "verse": "Continuous verse 53 commentary",
+      "kind": "mask",
+      "semantic": "dipaka_trade_weekday_exclusion",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "dipaka_vara",
+      "matches": [
+        0,
+        2,
+        6
+      ],
+      "activity": "trade",
+      "note": "Sunday, Tuesday and Saturday under Dīpaka's shifted weekday; traditional raw classification only."
+    },
+    "trade_rikta_exclusion": {
+      "verse": "Continuous verse 53 commentary",
+      "kind": "mask",
+      "semantic": "dipaka_trade_rikta_exclusion",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "tithi_class",
+      "matches": [
+        3
+      ],
+      "activity": "trade",
+      "note": "Raw Riktā classification for the stated trade scope; no financial recommendation."
+    },
+    "trade_nakshatra_match": {
+      "verse": "Continuous verse 53 commentary",
+      "kind": "mask",
+      "semantic": "dipaka_trade_nakshatra_match",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "input": "nakshatra",
+      "matches": [
+        0,
+        4,
+        6,
+        7,
+        12,
+        13,
+        14,
+        16,
+        21,
+        22,
+        23,
+        26
+      ],
+      "activity": "trade",
+      "note": "Soft, moving, quick group union in canonical 27-star projection. Abhijit omitted from projection; no actual trade prediction."
     }
   }
 })
