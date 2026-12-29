@@ -1,6 +1,6 @@
 'use strict'
 // Ordered, independent rule selection. Providers are loaded only on demand.
-const classicalIds=['muhurta-martanda','muhurta-dipaka','vidyamadhaviya','muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya','muhurta-darpana']
+const classicalIds=['muhurta-martanda','muhurta-dipaka','vidyamadhaviya','muhurta-kalpadruma','muhurta-mala','muhurta-padavi-purushottama','muhurta-padavi-subrahmanya','muhurta-darpana','muhurta-padavi-eap1320']
 const registry=Object.freeze({
  ...Object.fromEntries(classicalIds.map(id=>[id,()=>require('./classical-muhurta.cjs').create(id)])),
  atharvana:()=>require('./atharvana.cjs'),
@@ -60,7 +60,7 @@ function select(request){
   const input=rawInput??{}
   object(input,'ruleInputs')
   if(multi){
-   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise','applicabilityPolicy']:id==='muhurta-dipaka'?['dipakaVara','natalNakshatra']:id==='muhurta-martanda'?['martandaNakshatraInterval','martandaLunation','martandaHouse','natalNakshatra']:id==='muhurta-kalpadruma'?['kalpadrumaYear']:id==='muhurta-mala'?['malaNumerals']:id==='muhurta-padavi-subrahmanya'?['padaviChronogram']:[]
+   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise','applicabilityPolicy']:p.manifest?.options??[]
    if(Object.keys(input).some(k=>!allowed.includes(k)))throw Error('ruleInputs contains unsupported provider option')
   }
   if(shared.observerGeometry&&['sunrise','daylight','shadowEvents','geometry'].some(k=>input[k]!=null))throw Error('automatic geometry conflicts with supplied rule geometry')
@@ -158,7 +158,7 @@ function evaluateContext(input,selection,diag,precomputedObserver){
   }
  }
  const {context,sunrise}=prepareContext(input,prepared),by={},perRule={},identityKeys=selection.multi||selection.shared.ruleIdentities?identities(context):null
- const sharedClassifications=new Map()
+ const sharedClassifications=prepared.entries.some(e=>classicalIds.includes(e.id))?require('./muhurta-contracts.cjs').createCache(context):null
  for(const e of prepared.entries){
   // Keep legacy no-axis sunrise output shape and provenance unchanged.
   const options={...e.options,...(sunrise?{sunrise}: {})}
