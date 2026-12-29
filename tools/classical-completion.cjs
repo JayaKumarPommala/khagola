@@ -18,7 +18,7 @@ for(const [id,w] of Object.entries(Q.providers)){
 }
 console.log(JSON.stringify({providers:report,complete:report.every(complete)},null,2))
 if(process.argv.includes('--test')){
- for(const file of ['tests/classical-muhurta.cjs','tests/solar-dagdha.cjs','tests/martanda-intervals.cjs','tests/martanda-house.cjs','tests/kalpadruma-year.cjs','tests/dipaka-cycles.cjs','tests/dipaka-windows.cjs','tests/dipaka-ghata-vedha.cjs','tests/padavi-quoted.cjs','tests/mala-numerals.cjs','tests/padavi-chronogram.cjs']){
+ for(const file of ['tests/classical-muhurta.cjs','tests/solar-dagdha.cjs','tests/martanda-intervals.cjs','tests/martanda-house.cjs','tests/kalpadruma-year.cjs','tests/dipaka-cycles.cjs','tests/dipaka-windows.cjs','tests/dipaka-ghata-vedha.cjs','tests/dipaka-activities.cjs','tests/padavi-quoted.cjs','tests/mala-numerals.cjs','tests/padavi-chronogram.cjs']){
   const r=spawnSync(process.execPath,[file],{stdio:'inherit'});if(r.status!==0)process.exit(r.status??1)
  }
 }
