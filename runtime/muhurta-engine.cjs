@@ -48,10 +48,13 @@ function create(id,p,adapter={}){
   if(!a||a.some(k=>!keys.includes(k))||new Set(a).size!==a.length)throw Error('unknown or repeated classical rule field')
   return a
  }
- function evaluate(c={},o={},diag){
+ function evaluate(c={},o={},diag,shared){
   const selected=fields(o.fields),act=activity(o.activity??c.activity),out={provider:id,version:'0.1',author:p.author,edition:p.edition,source_tier:p.source_tier,sources:p.sources.slice(),results:{},astronomical_provider:c.astronomical_provider??'caller_supplied',frame:c.frame??null}
   const jobs=[],memo={}
-  function get(k){if(!Object.hasOwn(memo,k))memo[k]=k==='natal_nakshatra'?natalNakshatra(c,o):k==='solar_rashi'?C.solarRashis(c):k==='sun_nakshatra'?sunNakshatras(c):Object.hasOwn(adapter.inputs??{},k)?adapter.inputs[k](c,o):k==='nakshatra'?C.nakshatras(c):k==='jupiter_nakshatra'?planetNakshatras(c,'jupiter'):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c);return memo[k]}
+  function compute(k){return k==='natal_nakshatra'?natalNakshatra(c,o):k==='solar_rashi'?C.solarRashis(c):k==='sun_nakshatra'?sunNakshatras(c):Object.hasOwn(adapter.inputs??{},k)?adapter.inputs[k](c,o):k==='nakshatra'?C.nakshatras(c):k==='jupiter_nakshatra'?planetNakshatras(c,'jupiter'):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c)}
+  // Only snapshot-dependent common classifications may be reused across witnesses.
+  const sharedKeys=['solar_rashi','sun_nakshatra','nakshatra','jupiter_nakshatra','half_tithi','tithi15','tithi30']
+  function get(k){if(!Object.hasOwn(memo,k)){const reusable=shared instanceof Map&&sharedKeys.includes(k)&&!Object.hasOwn(adapter.inputs??{},k);if(reusable&&shared.has(k))memo[k]=shared.get(k);else{memo[k]=compute(k);if(reusable)shared.set(k,memo[k])}}return memo[k]}
   const rawMeta={effective_match:null,effective_status:'unavailable',qualification:'Raw traditional rule only; cancellation and full activity suitability not evaluated'}
   const missing=(meta,reason)=>({status:'unavailable',reason,...meta})
   for(const key of selected){
@@ -108,6 +111,6 @@ function create(id,p,adapter={}){
   return out
  }
  // Catalog-only providers return explicit pending fields by default.
- return {fields:v=>fields(v===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':v),evaluate:(c,o={},d)=>evaluate(c,{...o,fields:o.fields===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':o.fields},d)}
+ return {fields:v=>fields(v===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':v),evaluate:(c,o={},d,shared)=>evaluate(c,{...o,fields:o.fields===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':o.fields},d,shared)}
 }
 module.exports={create,freeze,activity,halfTithis,monthlyTithis,weekday,planetNakshatras,sunNakshatras,natalNakshatra}
