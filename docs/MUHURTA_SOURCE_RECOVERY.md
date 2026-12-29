@@ -177,3 +177,59 @@ Native checkout, cold-loading verification, production CI, HTTP,
 C/WASM and printed-edition collation not claimed. Reproduce with
 make muhurta-source-recovery-test and make classical-completion
 on a real checkout. SS remains parked.
+
+## Follow-up provenance audit
+
+Use only the actual Internet Archive DLI item and full-text OCR link
+for the four new Mala electional fields; unrelated visual/search
+results are not evidence. The DLI catalogue reports 1806 (calendar
+era not established), 209 scan pages, Sanskrit, OCR-detected
+Devanagari, and Bharatiya Vidya Bhavan Library Mumbai as source.
+The OCR preface suggests Ramachandra but cannot authenticate editor
+or edition. Its text ends at printed page 214 in the commentary on
+closing verse 67; the OCR is incomplete, and physical scan completeness
+is unknown. Do not equate 209 scans with 209 printed pages. The 1892
+Nirnaya Sagar edition is independently catalogued at Tokyo (2,218 p.)
+and Deccan College Pune (15,218 p., accession 025268, PDF catalogue
+record https://virasat.dcpune.ac.in/jspui/handle/123456789/51141).
+Neither the DLI PDF nor Pune direct page was retrieved for visual
+collation. No confirmed edition equivalence or different recension.
+
+The existing Mala family profile now has distinct source-witness
+keys dli_2015_405996, nirnayasagara_1892, mumbai_ms_00000322 and
+kane_bhau_daji_excerpt. The four fields individually identify the
+DLI key and web OCR line locators. These are distinct evidence
+records, not additional independently selectable runtime profiles.
+Do not interpret the legacy manifest edition label as a claim
+that the four OCR rules belong to the Mumbai manuscript. If an
+independently authenticated variant is obtained, give it a separate
+runtime witness profile before exposing conflicting rules.
+
+Web OCR lines 2401–2411: repeated Nanda/Bhadra/Jaya/Rikta/Purna
+class pattern (T-1) mod 5 and bright/dark five-tithi groups.
+Normalized grade vocabulary adhama, madhyama, shreshtha; OCR
+root numeral and words damaged. Lines 2794–2801: verse 48
+six movable types, Vishti, three restricted fixed types and
+conditionally favorable Shakuni; conventional sector placement
+is computational reconstruction. Lines 2445–2447: seven Amritasiddhi
+pairs; per-edge evidence notes in profile distinguish legible
+star names from restored readings. Monday Mrgashirsha and Wednesday
+Anuradha especially need print collation. Root's Mrga and Mitra
+support these normalizations but are not independent witnesses.
+All four remain digital_transcription_provisional.
+
+Mārtaṇḍa 4.23 waiver uses Moon's whole-sign house counted from
+current ascendant, never natal sign or nakshatra. The digital
+compound names trines, setting, sky and fourth; allocation of
+the clause to Moon rather than Lagna lord still requires commentary
+collation. Existing field is an opt-in candidate predicate, not
+authenticated cancellation. No numerical rule change in this audit.
+
+Field accounting: Dīpaka yoga_initial_window +1 registered/executable;
+Mārtaṇḍa yoga_initial_ghati promoted from pending and
+visha_moon_house_waiver_match newly registered; Mālā +4; EAP908
++3 pending. Total 182 = 141 executable + 10 metadata + 31 pending.
+The 18th suite is tests/muhurta-source-recovery.cjs. Previous
+91,557 assertions remain reported harness results; no new runtime
+regression or printed collation executed in this provenance-only
+follow-up. Strict completion remains false.
