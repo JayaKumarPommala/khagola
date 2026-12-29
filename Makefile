@@ -182,3 +182,7 @@ muhurta-engine-test:
 muhurta-architecture-test:
 	node tests/muhurta-architecture.cjs
 	node tools/sync-muhurta-profiles.cjs --check
+
+.PHONY: dipaka-ghata-test
+dipaka-ghata-test:
+	node tests/dipaka-ghata-vedha.cjs
