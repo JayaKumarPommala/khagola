@@ -19,13 +19,7 @@ function lunarMonth(c,o){
 const BASIS='ashvini_first_28_abhijit_after_uttarashadha'
 const OVERLAY='final_quarter_uttarashadha_first_fifteenth_shravana'
 const VARA='digital_weekday_candidate'
-function janmaRashi(c,o){
- const x=o.janmaRashi
- if(x==null)return null
- if(typeof x!=='object'||Array.isArray(x)||!Number.isInteger(x.index)||x.index<0||x.index>11)throw Error('janmaRashi requires index 0..11')
- if(x.status!=null&&x.status!=='determined'||x.convention!=='equal_sidereal_12_v1'||!C.compatibleFrame(c)||x.frame!==c.frame||typeof x.source!=='string'||!x.source.trim())return null
- return [x.index]
-}
+const janmaRashi=O.janmaRashi
 function vedhaInput(o){
  const v=o.vedha28
  if(v==null)return null
