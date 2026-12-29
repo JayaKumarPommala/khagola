@@ -1251,6 +1251,174 @@ const profile=C.freeze({
         "full_edition_collation": false
       },
       "note": "Both pakṣas under explicit within-fortnight tithi convention; raw predicate, region and precedence in optional judgment."
+    },
+    "graha_nature": {
+      "verse": "1.77–78",
+      "kind": "mala_bala_component",
+      "component": "nature",
+      "semantic": "mala_graha_nature",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          20
+        ],
+        "pdf_pages": [
+          51
+        ],
+        "verse": "1.77–78",
+        "reading": "Jupiter/Venus saumya; Sun/Mars/Saturn papa; Moon varies with paksha; Mercury becomes papa through association.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "fixed_nature": {
+        "sun": "papa",
+        "mars": "papa",
+        "saturn": "papa",
+        "jupiter": "saumya",
+        "venus": "saumya"
+      },
+      "moon_paksha": [
+        "saumya",
+        "papa"
+      ],
+      "mercury_association": {
+        "with_malefic": "papa",
+        "without_malefic": "saumya"
+      },
+      "note": "Seven classical bodies only; Mercury association requires explicit evidence. Nature is not a numerical strength or Mālā 2.44's unspecified lunar Bala."
+    },
+    "graha_dignity": {
+      "verse": "1.93–94",
+      "kind": "mala_bala_component",
+      "component": "dignity",
+      "semantic": "mala_graha_dignity",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          24,
+          25
+        ],
+        "pdf_pages": [
+          55,
+          56
+        ],
+        "verse": "1.93–94",
+        "reading": "Seven exaltation signs in Sun-first order and peak degree number words; opposite seventh is debilitation, with gradation.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "exaltation": {
+        "sun": [
+          0,
+          10
+        ],
+        "moon": [
+          1,
+          3
+        ],
+        "mars": [
+          9,
+          28
+        ],
+        "mercury": [
+          5,
+          15
+        ],
+        "jupiter": [
+          3,
+          5
+        ],
+        "venus": [
+          11,
+          27
+        ],
+        "saturn": [
+          6,
+          20
+        ]
+      },
+      "note": "Explicit sign dignity and peak/nadir. Text describes gradation; no numerical curve or 60-point uccha-bala inferred."
+    },
+    "graha_aspect_fraction": {
+      "verse": "1.95–96",
+      "kind": "mala_bala_component",
+      "component": "aspect",
+      "semantic": "mala_graha_aspect_fraction",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          25
+        ],
+        "pdf_pages": [
+          56
+        ],
+        "verse": "1.95–96",
+        "reading": "Third/tenth quarter, fifth/ninth half, fourth/eighth three quarters, seventh full; Saturn/Jupiter/Mars special full aspects.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "fractions": {
+        "3": "1/4",
+        "4": "3/4",
+        "5": "1/2",
+        "7": "1",
+        "8": "3/4",
+        "9": "1/2",
+        "10": "1/4"
+      },
+      "full_special": {
+        "saturn": [
+          3,
+          10
+        ],
+        "jupiter": [
+          5,
+          9
+        ],
+        "mars": [
+          4,
+          8
+        ]
+      },
+      "note": "Explicit sign-relative projection; fractions are aspects, not a computed Dṛk Bala aggregate."
+    },
+    "lunar_age_core": {
+      "verse": "2.88",
+      "kind": "mala_bala_component",
+      "component": "lunar_age",
+      "semantic": "mala_lunar_age_core",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          54
+        ],
+        "pdf_pages": [
+          85
+        ],
+        "verse": "2.88",
+        "reading": "Old for three days preceding asta; young for one day following udaya; some authorities consider young Moon favorable.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "young_days": 1,
+      "old_days": 3,
+      "note": "Caller supplies complete visibility cycle and exact event bounds under an explicit elapsed-day reconstruction. No daily horizon event substitution. No inference of strong Moon outside these windows."
     }
   },
   "source_witnesses": {
@@ -1312,6 +1480,6 @@ const profile=C.freeze({
     }
   }
 })
-const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit"],"active")
-const adapter={evaluate:({o,d,meta,out,key,p})=>{if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
+const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge"],"active")
+const adapter={evaluate:({c,o,d,meta,out,key,p})=>{if(d.kind==='mala_bala_component'){out.results[key]={...require('./mala-bala.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
 module.exports={profile,manifest,adapter}

@@ -238,7 +238,20 @@ const profile=C.freeze({
       "origin": "natal_nakshatra",
       "cycle": 9,
       "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
-      "note": "Inclusive count from supplied natal star; zero remainder represents 9. 27 equal sectors explicitly assumed. No outcome prediction."
+      "note": "Inclusive count from supplied natal star; zero remainder represents 9. 27 equal sectors explicitly assumed. No outcome prediction. Printed p.17 inspected. Reuse existing modulo-nine relationship; no separate numerical Tara Bala. The ingress-dependent phala chain requires historical event snapshots and is not inferred from today's Tara.",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "printed_pages": [
+          17
+        ],
+        "pdf_pages": [
+          17
+        ],
+        "verse": "13 commentary",
+        "reading": "Inclusive natal-star count reduced modulo nine; names Janma, Sampat, Vipat, Kshema, Pratyari, Sadhaka, Vadha, Maitra, Atimaitra. Commentary relates Tara effect to Moon, Moon at solar ingress to Sun, and Sun at planetary ingress to other grahas.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "tara_raw_exclusion": {
       "verse": "1.13",
@@ -253,7 +266,20 @@ const profile=C.freeze({
         6
       ],
       "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
-      "note": "Third, fifth, seventh ordinal classes; raw traditional classification, not a suitability judgement."
+      "note": "Third, fifth, seventh ordinal classes; raw traditional classification, not a suitability judgement. Printed p.17 inspected. Reuse existing modulo-nine relationship; no separate numerical Tara Bala. The ingress-dependent phala chain requires historical event snapshots and is not inferred from today's Tara.",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "printed_pages": [
+          17
+        ],
+        "pdf_pages": [
+          17
+        ],
+        "verse": "13 commentary",
+        "reading": "Inclusive natal-star count reduced modulo nine; names Janma, Sampat, Vipat, Kshema, Pratyari, Sadhaka, Vadha, Maitra, Atimaitra. Commentary relates Tara effect to Moon, Moon at solar ingress to Sun, and Sun at planetary ingress to other grahas.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "travel_yoga_remainder": {
       "verse": "1.13",

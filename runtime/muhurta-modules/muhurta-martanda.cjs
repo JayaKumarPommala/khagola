@@ -2529,11 +2529,192 @@ const profile=C.freeze({
         "full_edition_collation": false
       },
       "note": "Forward listed pairs only; if any admitted target sign lacks a listed favorable row, unavailable. No inverse mapping inferred. Seven-body scope declared subset. Jupiter table marked cross-reference to Saṃskāra, not a new root verse."
+    },
+    "bhava_effect_fraction": {
+      "verse": "Marriage 26–27",
+      "kind": "martanda_bhava_component",
+      "component": "effect",
+      "semantic": "martanda_bhava_effect_fraction",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "At sandhi the graha gives no phala, at bhava center full phala, intermediate effect by proportion; next bhava beyond junction. Cardinal opposition and trisection; sandhis halfway between adjacent centers.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "note": "Exact normalized bhava effect interpolation from current Lagna and same-snapshot supplied tenth center. No whole-sign replacement or total strength claim."
+    },
+    "general_lagna_bhava_support": {
+      "verse": "Saṃskāra 2 (sādhāraṇa-lagnabala) and Marriage 26–27",
+      "kind": "martanda_bhava_component",
+      "component": "lagna_support",
+      "semantic": "martanda_general_lagna_bhava_support",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          12,
+          57,
+          58
+        ],
+        "pdf_pages": [
+          18,
+          63,
+          64
+        ],
+        "verse": "Saṃskāra 2 and Marriage 26–27",
+        "reading": "Saumya grahas praised in kendra/trikona; other grahas in sixth, eleventh and third. General scope subject to special chapter rules.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "houses": {
+        "saumya": [
+          1,
+          4,
+          5,
+          7,
+          9,
+          10
+        ],
+        "anya": [
+          3,
+          6,
+          11
+        ]
+      },
+      "note": "Independent house-placement component. Planetary nature must be supplied under a compatible source convention, not borrowed from Mālā by default. Exact bhava reconstruction, zero effect at junction. Does not decide Lagna Śuddhi."
+    },
+    "marriage_mercury_bhava_waiver_location": {
+      "verse": "Marriage 26–27",
+      "kind": "martanda_bhava_component",
+      "component": "waiver_location",
+      "semantic": "martanda_marriage_mercury_bhava_waiver_location",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "At sandhi the graha gives no phala, at bhava center full phala, intermediate effect by proportion; next bhava beyond junction. Cardinal opposition and trisection; sandhis halfway between adjacent centers.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "mercury",
+      "houses": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "activity": "marriage",
+      "textual_waiver_count": 100,
+      "note": "Actual reconstructed bhava membership and nonzero effect; independent strength still required. Textual count is not an additive score or automatic cancellation."
+    },
+    "marriage_venus_bhava_waiver_location": {
+      "verse": "Marriage 26–27",
+      "kind": "martanda_bhava_component",
+      "component": "waiver_location",
+      "semantic": "martanda_marriage_venus_bhava_waiver_location",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "At sandhi the graha gives no phala, at bhava center full phala, intermediate effect by proportion; next bhava beyond junction. Cardinal opposition and trisection; sandhis halfway between adjacent centers.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "venus",
+      "houses": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "activity": "marriage",
+      "textual_waiver_count": 200,
+      "note": "Actual reconstructed bhava membership and nonzero effect; independent strength still required. Textual count is not an additive score or automatic cancellation."
+    },
+    "marriage_jupiter_bhava_waiver_location": {
+      "verse": "Marriage 26–27",
+      "kind": "martanda_bhava_component",
+      "component": "waiver_location",
+      "semantic": "martanda_marriage_jupiter_bhava_waiver_location",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "At sandhi the graha gives no phala, at bhava center full phala, intermediate effect by proportion; next bhava beyond junction. Cardinal opposition and trisection; sandhis halfway between adjacent centers.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "jupiter",
+      "houses": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "activity": "marriage",
+      "textual_waiver_count": 100000,
+      "note": "Actual reconstructed bhava membership and nonzero effect; independent strength still required. Textual count is not an additive score or automatic cancellation."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out})=>{
+   if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
    if(d.kind==='martanda_transit_vedha'||d.kind==='martanda_ingress_window'){const m=require('./martanda-events.cjs');out.results[key]={...(d.kind==='martanda_transit_vedha'?m.vedha(c,o,d):m.ingressWindow(c,o,d)),...meta};return true}
    if(d.kind==='martanda_day_night'){out.results[key]={...require('../martanda-intervals.cjs').dayNight(c,o,d),...meta};return true}
    if(d.kind==='martanda_house_math'){out.results[key]={...require('../martanda-house.cjs').evaluate(key,o),...meta};return true}
