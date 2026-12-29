@@ -1,0 +1,890 @@
+'use strict'
+// Local witness profile; no other witness loaded.
+const C=require('../muhurta-contracts.cjs')
+const profile=C.freeze({
+  "author": "Nārāyaṇa Daivajña",
+  "edition": "VedicPupil Sanskrit digital transcription, selected chapters 1–12; printed collation pending",
+  "source_tier": "digital_transcription_provisional",
+  "sources": [
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-2",
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-9",
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11",
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-5",
+    "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10"
+  ],
+  "fields": {
+    "nakshatra_nature": {
+      "verse": "2.2–3",
+      "kind": "category",
+      "input": "nakshatra",
+      "semantic": "nakshatra_nature_27_projection",
+      "groups": {
+        "fixed": [
+          3,
+          11,
+          20,
+          25
+        ],
+        "fierce": [
+          1,
+          9,
+          10,
+          19,
+          24
+        ],
+        "moving": [
+          6,
+          14,
+          21,
+          22,
+          23
+        ],
+        "quick": [
+          0,
+          7,
+          12
+        ],
+        "soft": [
+          4,
+          13,
+          16,
+          26
+        ],
+        "mixed": [
+          2,
+          15
+        ],
+        "sharp": [
+          5,
+          8,
+          17,
+          18
+        ]
+      },
+      "note": "Abhijit is quick in the source's 28-star list; this field projects only the 27 equal sectors. No Abhijit angular interval inferred."
+    },
+    "weekday_nature": {
+      "verse": "2.3",
+      "kind": "category",
+      "input": "vara",
+      "semantic": "weekday_nature",
+      "groups": {
+        "fixed": [
+          0
+        ],
+        "moving": [
+          1
+        ],
+        "fierce": [
+          2
+        ],
+        "mixed": [
+          3
+        ],
+        "quick": [
+          4
+        ],
+        "soft": [
+          5
+        ],
+        "sharp": [
+          6
+        ]
+      }
+    },
+    "vishti_avoidance": {
+      "verse": "1.2",
+      "kind": "mask",
+      "input": "half_tithi",
+      "semantic": "vishti_raw_avoidance",
+      "matches": [
+        7,
+        14,
+        21,
+        28,
+        35,
+        42,
+        49,
+        56
+      ],
+      "note": "Conventional movable karaṇa sequence is an explicit angular reconstruction, not supplied in 1.2 itself."
+    },
+    "activity_nakshatra_match": {
+      "verse": "2.2–3",
+      "kind": "nature_match",
+      "input": "nakshatra",
+      "semantic": "activity_nature_nakshatra_match",
+      "note": "Matches caller-declared traditional work nature only; not complete activity suitability."
+    },
+    "cancellation_rules": {
+      "kind": "pending"
+    },
+    "solar_relative_avoidance": {
+      "verse": "1.5",
+      "kind": "solar_relative",
+      "semantic": "martanda_solar_relative_27_raw_avoidance",
+      "input": "sun_moon_nakshatra",
+      "matches": [
+        4,
+        6,
+        7,
+        9,
+        13,
+        14,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
+      "note": "Inclusive count from solar nakshatra; ordinals 5,7,8,10,14,15,18,19,21–25. 27 equal-sector reconstruction; 28-star alternative not inferred. Raw exclusion for auspicious actions, not an overall suitability judgement."
+    },
+    "yoga_initial_ghati": {
+      "kind": "pending"
+    },
+    "day_night_muhurta": {
+      "kind": "pending"
+    },
+    "nakshatra_deity": {
+      "verse": "2.1",
+      "kind": "category",
+      "input": "nakshatra",
+      "semantic": "nakshatra_deity_27_projection",
+      "groups": {
+        "Dasra": [
+          0
+        ],
+        "Yama": [
+          1
+        ],
+        "Agni": [
+          2
+        ],
+        "Ka": [
+          3
+        ],
+        "Indu": [
+          4
+        ],
+        "Giriśa": [
+          5
+        ],
+        "Aditi": [
+          6
+        ],
+        "Aṅgiras": [
+          7
+        ],
+        "Sarpa": [
+          8
+        ],
+        "Kavyabhuj": [
+          9
+        ],
+        "Bhaga": [
+          10
+        ],
+        "Aryaman": [
+          11
+        ],
+        "Ravi": [
+          12
+        ],
+        "Tvaṣṭṛ": [
+          13
+        ],
+        "Samīra": [
+          14
+        ],
+        "Indrāgnī": [
+          15
+        ],
+        "Mitra": [
+          16
+        ],
+        "Indra": [
+          17
+        ],
+        "Nirṛti": [
+          18
+        ],
+        "Nīra": [
+          19
+        ],
+        "Viśve": [
+          20
+        ],
+        "Vaikuṇṭha": [
+          21
+        ],
+        "Vasu": [
+          22
+        ],
+        "Pāśin": [
+          23
+        ],
+        "Ajaikacaraṇa": [
+          24
+        ],
+        "Ahirbudhnya": [
+          25
+        ],
+        "Pūṣan": [
+          26
+        ]
+      },
+      "note": "Source includes Abhijit (Vidhi) after Uttarāṣāḍhā; this is a 27-sector projection and does not invent Abhijit bounds."
+    },
+    "vedic_study_core_tithi": {
+      "verse": "9.1, 9.3",
+      "kind": "mask",
+      "input": "tithi15",
+      "semantic": "vedic_study_core_tithi_raw_exclusion",
+      "matches": [
+        0,
+        7,
+        13,
+        14
+      ],
+      "activity": "vedic_study",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-9",
+      "note": "Core pakṣa ordinals 1, 8, 14, 15 only; raw instant membership, not whole-day anadhyāya. Month-dependent additions, ingress, adjacent-day sunset/sunrise rules and exceptions unevaluated."
+    },
+    "naming_tithi_exclusion": {
+      "verse": "3.5",
+      "kind": "mask",
+      "input": "tithi15",
+      "semantic": "martanda_naming_tithi_raw_exclusion",
+      "matches": [
+        3,
+        7,
+        8,
+        13
+      ],
+      "activity": "naming",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "note": "Rikta and Ashtami; raw historical rite classification."
+    },
+    "naming_weekday_exclusion": {
+      "verse": "3.5",
+      "kind": "mask",
+      "input": "vara",
+      "semantic": "martanda_naming_weekday_raw_exclusion",
+      "matches": [
+        2,
+        6
+      ],
+      "activity": "naming",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "note": "Tuesday and Saturday; raw condition."
+    },
+    "cradle_nakshatra_match": {
+      "verse": "3.6",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "martanda_cradle_nakshatra_raw_match",
+      "matches": [
+        0,
+        3,
+        4,
+        7,
+        11,
+        12,
+        13,
+        16,
+        20,
+        25,
+        26
+      ],
+      "activity": "cradle_rite",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "note": "Fixed, soft, quick; 27-sector projection omits Abhijit. Alternative day-12 route not evaluated."
+    },
+    "ear_rite_weekday_exclusion": {
+      "verse": "3.7",
+      "kind": "mask",
+      "input": "vara",
+      "semantic": "martanda_ear_rite_weekday_raw_exclusion",
+      "matches": [
+        0,
+        2,
+        6
+      ],
+      "activity": "ear_rite",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "note": "Sun, Mars, Saturn weekdays; historical rite only."
+    },
+    "ploughing_tithi_match": {
+      "verse": "8.5",
+      "kind": "mask",
+      "input": "tithi15",
+      "semantic": "martanda_ploughing_tithi_raw_match",
+      "matches": [
+        0,
+        2,
+        4,
+        6,
+        10,
+        12,
+        14
+      ],
+      "activity": "ploughing",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+      "note": "Odd one-based ordinals excluding ninth; other conditions pending."
+    },
+    "ploughing_weekday_exclusion": {
+      "verse": "8.5",
+      "kind": "mask",
+      "input": "vara",
+      "semantic": "martanda_ploughing_weekday_raw_exclusion",
+      "matches": [
+        2,
+        3,
+        6
+      ],
+      "activity": "ploughing",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+      "note": "Mars, Mercury and Saturn weekdays."
+    },
+    "dancing_nakshatra_match": {
+      "verse": "8.7",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "martanda_dancing_nakshatra_raw_match",
+      "matches": [
+        7,
+        11,
+        12,
+        16,
+        17,
+        20,
+        22,
+        23,
+        25,
+        26
+      ],
+      "activity": "dancing",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+      "note": "Anuradha, Hasta, Revati, Dhanishtha, three Uttaras, Pushya, Shatabhisha, Jyeshtha."
+    },
+    "dark_terminal_tithi_exclusion": {
+      "kind": "pending",
+      "verse": "1.2",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
+      "note": "kṛṣṇānaṅgacaturdinam. Prior instant mask [26,27,28,29] withdrew: monthly zero-based 26 denotes dark Dvādaśī, not Trayodaśī, and four civil days beginning at dark Trayodaśī may cross the pakṣa boundary. Do not equate dinas with instant tithi labels. Printed commentary and day ownership pending."
+    },
+    "travel_nakshatra_match": {
+      "verse": "7.1",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "martanda_travel_nakshatra_raw_match",
+      "matches": [
+        0,
+        4,
+        6,
+        7,
+        12,
+        16,
+        21,
+        22,
+        26
+      ],
+      "activity": "travel",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "note": "Nine named 27-sector identities: Shravana/Dhanishtha, Revati/Ashvini, Punarvasu/Pushya, Mrigashirsha, Anuradha, Hasta. Natal-star and other exclusions separate."
+    },
+    "travel_nakshatra_exclusion": {
+      "verse": "7.1",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "martanda_travel_nakshatra_raw_exclusion",
+      "matches": [
+        1,
+        2,
+        5,
+        8,
+        9,
+        13,
+        14,
+        15,
+        24
+      ],
+      "activity": "travel",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "note": "Nine named identities; birth-star exclusion and cancellations unevaluated."
+    },
+    "travel_tithi_core_exclusion": {
+      "verse": "7.1",
+      "kind": "mask",
+      "input": "tithi15",
+      "semantic": "martanda_travel_tithi_core_raw_exclusion",
+      "matches": [
+        3,
+        5,
+        7,
+        8,
+        11,
+        13
+      ],
+      "activity": "travel",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "note": "Core Rikta plus sixth/eighth/twelfth only; parva and bright Pratipada separately documented. No paksha-specific inference beyond this raw subset."
+    },
+    "travel_bright_pratipada_exclusion": {
+      "verse": "7.1",
+      "kind": "mask",
+      "input": "tithi30",
+      "semantic": "martanda_travel_bright_pratipada_raw_exclusion",
+      "matches": [
+        0
+      ],
+      "activity": "travel",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "note": "Śukla Pratipadā only; dark Pratipadā is not this rule."
+    },
+    "travel_any_direction_exception_star": {
+      "verse": "7.3",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "martanda_travel_any_direction_exception_star_raw",
+      "matches": [
+        0,
+        7,
+        12,
+        16
+      ],
+      "activity": "travel",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "note": "Ashvini, Pushya, Hasta, Anuradha named for necessary journey; does not automatically cancel any exclusion."
+    },
+    "coronation_weekday_exclusion": {
+      "verse": "8.1",
+      "kind": "mask",
+      "input": "vara",
+      "semantic": "martanda_coronation_weekday_raw_exclusion",
+      "matches": [
+        2
+      ],
+      "activity": "coronation",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+      "note": "Tuesday exclusion only; other conditions pending."
+    },
+    "new_clothes_weekday_match": {
+      "verse": "8.2",
+      "kind": "mask",
+      "input": "vara",
+      "semantic": "martanda_new_clothes_weekday_raw_match",
+      "matches": [
+        3,
+        4,
+        5
+      ],
+      "activity": "new_clothes",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+      "note": "Wednesday, Thursday, Friday; raw traditional activity classification."
+    },
+    "new_clothes_nakshatra_match": {
+      "verse": "8.2",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "martanda_new_clothes_nakshatra_raw_match",
+      "matches": [
+        0,
+        3,
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        20,
+        22,
+        25,
+        26
+      ],
+      "activity": "new_clothes",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-8",
+      "note": "27-sector list; fixed stars plus Dhanishtha, Punarvasu, five from Hasta, Pushya, Ashvini and Revati."
+    },
+    "nakshatra_gana": {
+      "verse": "4.5",
+      "kind": "category",
+      "input": "nakshatra",
+      "semantic": "martanda_nakshatra_gana_label",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "groups": {
+        "manushya": [
+          1,
+          3,
+          5,
+          10,
+          11,
+          19,
+          20,
+          24,
+          25
+        ],
+        "deva": [
+          0,
+          4,
+          6,
+          7,
+          12,
+          14,
+          16,
+          21,
+          26
+        ],
+        "rakshasa": [
+          2,
+          8,
+          9,
+          13,
+          15,
+          17,
+          18,
+          22,
+          23
+        ]
+      },
+      "note": "Textual labels only; no compatibility, personal traits or outcome inferred."
+    },
+    "nakshatra_nadi": {
+      "verse": "4.7–8",
+      "kind": "category",
+      "input": "nakshatra",
+      "semantic": "martanda_nakshatra_nadi_label",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "groups": {
+        "first": [
+          0,
+          5,
+          6,
+          11,
+          12,
+          17,
+          18,
+          23,
+          24
+        ],
+        "middle": [
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          25
+        ],
+        "third": [
+          2,
+          3,
+          8,
+          9,
+          14,
+          15,
+          20,
+          21,
+          26
+        ]
+      },
+      "note": "Three nine-star partitions. Historical label, not a medical or marriage judgement."
+    },
+    "marriage_nakshatra_match": {
+      "verse": "4.14",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "martanda_marriage_nakshatra_raw_match",
+      "activity": "marriage",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "matches": [
+        3,
+        4,
+        9,
+        11,
+        12,
+        14,
+        16,
+        18,
+        20,
+        25,
+        26
+      ],
+      "note": "Eleven listed star identities; exclusions, vedha and cancellation are separate."
+    },
+    "marriage_solar_relative_exclusion": {
+      "verse": "4.17",
+      "kind": "solar_relative",
+      "input": "sun_moon_nakshatra",
+      "semantic": "martanda_marriage_solar_relative_raw_exclusion",
+      "activity": "marriage",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "matches": [
+        13
+      ],
+      "note": "Fourteenth star counted inclusively from solar star, in 27-sector projection."
+    },
+    "nakshatra_visha_interval": {
+      "verse": "4.22–23",
+      "kind": "martanda_visha_interval",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "table": [
+        50,
+        24,
+        30,
+        40,
+        14,
+        21,
+        30,
+        20,
+        32,
+        30,
+        20,
+        18,
+        21,
+        20,
+        14,
+        14,
+        10,
+        14,
+        56,
+        24,
+        20,
+        10,
+        10,
+        18,
+        16,
+        24,
+        30
+      ],
+      "width_nadika": 4,
+      "note": "Caller supplies actual nakshatra transit [start,end), frame, index, source, same time axis. Onset k/60 and duration 4/60 of transit. Raw timing only; cancellation not computed; exact supplied event times, not inferred angular fraction."
+    },
+    "lunation_ingress_classification": {
+      "verse": "11.2",
+      "kind": "martanda_lunation",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-11",
+      "note": "Amanta lunation with 0/1/2 ingresses: adhika/ordinary/two_ingress (textual kshaya classification). Require attested complete ordered event list, half-open boundary convention declared. Does not assign month names or decide optional rites."
+    },
+    "house_building_nakshatra_match": {
+      "verse": "6.5",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "martanda_house_building_star_raw",
+      "matches": [
+        3,
+        4,
+        7,
+        11,
+        12,
+        13,
+        14,
+        16,
+        20,
+        22,
+        23,
+        25,
+        26
+      ],
+      "activity": "house_building",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "Soft and fixed groups plus Svati, Shatabhisha, Hasta, Pushya and Dhanishtha; equal 27-sector projection."
+    },
+    "house_pillar_rikta_exclusion": {
+      "verse": "6.6",
+      "kind": "mask",
+      "input": "tithi15",
+      "semantic": "martanda_pillar_rikta_raw",
+      "matches": [
+        3,
+        8,
+        13
+      ],
+      "activity": "pillar_raising",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "Raw tithi condition; does not assign a sunrise day."
+    },
+    "house_pillar_weekday_exclusion": {
+      "verse": "6.6",
+      "kind": "mask",
+      "input": "vara",
+      "semantic": "martanda_pillar_weekday_raw",
+      "matches": [
+        0,
+        2
+      ],
+      "activity": "pillar_raising",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "Sunday and Tuesday only; source navamsha restrictions are separate."
+    },
+    "house_building_solar_relative_exclusion": {
+      "verse": "6.6",
+      "kind": "solar_relative",
+      "input": "sun_moon_nakshatra",
+      "semantic": "martanda_house_building_solar_relative_exclusion",
+      "activity": "house_building",
+      "matches": [
+        3,
+        4,
+        5,
+        6,
+        14,
+        15,
+        16,
+        17,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "Raw inclusive count converted to zero-based relative offsets in a 27-sector projection. Preserve 6.6 and 6.20 separately; no effective combination inferred."
+    },
+    "house_entry_solar_relative_exclusion": {
+      "verse": "6.6",
+      "kind": "solar_relative",
+      "input": "sun_moon_nakshatra",
+      "semantic": "martanda_house_entry_solar_relative_exclusion",
+      "activity": "house_entry",
+      "matches": [
+        3,
+        4,
+        5,
+        6,
+        14,
+        15,
+        16,
+        17,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "Raw inclusive count converted to zero-based relative offsets in a 27-sector projection. Preserve 6.6 and 6.20 separately; no effective combination inferred."
+    },
+    "house_entry_additional_solar_relative_exclusion": {
+      "verse": "6.20",
+      "kind": "solar_relative",
+      "input": "sun_moon_nakshatra",
+      "semantic": "martanda_house_entry_additional_solar_relative_exclusion",
+      "activity": "house_entry",
+      "matches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "Raw inclusive count converted to zero-based relative offsets in a 27-sector projection. Preserve 6.6 and 6.20 separately; no effective combination inferred."
+    },
+    "sacred_fire_nakshatra_match": {
+      "verse": "5.1",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "martanda_sacred_fire_star_raw",
+      "matches": [
+        2,
+        3,
+        4,
+        7,
+        11,
+        15,
+        17,
+        20,
+        25,
+        26
+      ],
+      "activity": "sacred_fire",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-5",
+      "note": "Only the named star list, including fixed group, in 27-sector projection. Digital witness flags uncertainty in full verse; no planetary or lagna eligibility inferred."
+    },
+    "house_kakini": {
+      "verse": "6.2",
+      "kind": "martanda_house_math",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "For explicitly supplied one-based letter-group ordinals A,B (1..8), raw remainders (2A+B) mod 8 and (2B+A) mod 8. No name-to-group inference or wealth prediction."
+    },
+    "house_area_residues": {
+      "verse": "6.7, 6.10",
+      "kind": "martanda_house_math",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "Positive integer length and breadth in the same caller-declared traditional counting unit. A=length*breadth; raw aya=A mod 8; house-star remainder=(8A) mod 27. Zero residue ownership unresolved: return both candidate vyaya values if needed."
+    },
+    "house_star_sign": {
+      "verse": "6.11",
+      "kind": "martanda_house_math",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "Explicit house-star ordinal 1..27, not current lunar star. Widths [3,2,2,2] repeated three times, sign index Meṣa=0."
+    },
+    "house_hall_code": {
+      "verse": "6.11",
+      "kind": "martanda_house_math",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "Exactly four Boolean hall indicators in source order from house front. Code=1+Σ 2^i h_i; 16 possibilities. No compass orientation inferred."
+    },
+    "house_name_remainder": {
+      "verse": "6.12",
+      "kind": "martanda_house_math",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-6",
+      "note": "Explicit area count, vyaya count and name syllable count; raw remainder mod 3. Syllable lookup and zero-class naming not inferred."
+    },
+    "tara_ordinal": {
+      "verse": "10.1",
+      "kind": "relative_cycle_category",
+      "input": "natal_moon_relative",
+      "semantic": "martanda_tara_ordinal_1_to_9",
+      "origin": "natal_nakshatra",
+      "cycle": 9,
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "note": "Inclusive natal-star count, reduction by nine; source names remainders 3, 7, 5. One-based ordinal 9 represents remainder 0. Explicit 27-sector projection. No transit-result prediction."
+    },
+    "tara_raw_exclusion": {
+      "verse": "10.1",
+      "kind": "relative_cycle_mask",
+      "input": "natal_moon_relative",
+      "semantic": "martanda_tara_raw_exclusion",
+      "origin": "natal_nakshatra",
+      "cycle": 9,
+      "matches": [
+        2,
+        4,
+        6
+      ],
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
+      "note": "Inclusive natal-star count, reduction by nine; source names remainders 3, 7, 5. One-based ordinal 9 represents remainder 0. Explicit 27-sector projection. No transit-result prediction."
+    }
+  }
+})
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra"],"active")
+const adapter={evaluate:({c,o,key,d,meta,out})=>{
+   if(d.kind==='martanda_house_math'){out.results[key]={...require('../martanda-house.cjs').evaluate(key,o),...meta};return true}
+   if(d.kind==='martanda_visha_interval'){out.results[key]={...require('../martanda-intervals.cjs').visha(c,o,d),...meta};return true}
+   if(d.kind==='martanda_lunation'){out.results[key]={...require('../martanda-intervals.cjs').lunation(c,o),...meta};return true}
+   return false
+ }}
+module.exports={profile,manifest,adapter}
