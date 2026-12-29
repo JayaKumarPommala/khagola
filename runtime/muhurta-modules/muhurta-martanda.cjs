@@ -152,7 +152,47 @@ const profile=C.freeze({
       "kind": "pending"
     },
     "day_night_muhurta": {
-      "kind": "pending"
+      "verse": "2.4",
+      "kind": "martanda_day_night",
+      "semantic": "martanda_physical_day_night_muhurta_deity",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-2",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "day": [
+        "shiva",
+        "serpents",
+        "mitra",
+        "pitrs",
+        "vasus",
+        "waters",
+        "vishvedevas",
+        "abhijit",
+        "brahma",
+        "indra",
+        "indragni",
+        "nirriti",
+        "varuna",
+        "aryaman",
+        "bhaga"
+      ],
+      "night": [
+        "shiva",
+        "ajaikapad",
+        "ahirbudhnya",
+        "pushan",
+        "ashvins",
+        "yama",
+        "agni",
+        "brahma",
+        "soma",
+        "aditi",
+        "brihaspati",
+        "vishnu",
+        "surya",
+        "tvashtri",
+        "vayu"
+      ],
+      "note": "The text gives fifteen fractions each of day and night and a deity sequence. Explicit proportional division of supplied exact physical sunrise/sunset/next sunrise; no Dīpaka shifted weekday involved. Deity labels normalized from the Sanskrit; Abhijit here is a daytime muhūrta, not the angular overlay. No claim of universal suitability or printed collation."
     },
     "nakshatra_deity": {
       "verse": "2.1",
@@ -880,8 +920,9 @@ const profile=C.freeze({
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight"],"active")
 const adapter={evaluate:({c,o,key,d,meta,out})=>{
+   if(d.kind==='martanda_day_night'){out.results[key]={...require('../martanda-intervals.cjs').dayNight(c,o,d),...meta};return true}
    if(d.kind==='martanda_house_math'){out.results[key]={...require('../martanda-house.cjs').evaluate(key,o),...meta};return true}
    if(d.kind==='martanda_visha_interval'){out.results[key]={...require('../martanda-intervals.cjs').visha(c,o,d),...meta};return true}
    if(d.kind==='martanda_lunation'){out.results[key]={...require('../martanda-intervals.cjs').lunation(c,o),...meta};return true}
