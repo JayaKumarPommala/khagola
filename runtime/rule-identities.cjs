@@ -29,7 +29,8 @@ function records(c,o,p,snapshot){
    }
    case 'dipaka_hora_slot':case 'dipaka_pancaka_input':case 'dipaka_gandanta_transit':a=require('./muhurta-modules/dipaka.cjs').identityDimension(k,c,o,M.profiles['muhurta-dipaka'].fields.gandanta_nakshatra_active);break
    case 'sun_nakshatra':a=M.sunNakshatras(c);break
-   case 'house_sun':case 'house_moon':case 'house_mars':case 'house_mercury':case 'house_jupiter':case 'house_venus':case 'house_saturn':case 'lunar_month_name':a=require('./muhurta-modules/dipaka.cjs').identityDimension(k,c,o);break
+   case 'house_sun':case 'house_moon':case 'house_mars':case 'house_mercury':case 'house_jupiter':case 'house_venus':case 'house_saturn':a=require('./muhurta-operators.cjs').relativeHouse(c,o,k.slice(6));break
+   case 'lunar_month_name':a=require('./muhurta-modules/dipaka.cjs').identityDimension(k,c,o);break
    case 'martanda_muhurta_cell':{const z=r.day_night_muhurta;a=z?.status==='determined'?{part:z.part,index:z.index}:null;break}
    case 'solar_rashi':a=C.solarRashis(c);break
    case 'lunar_rashi':a=C.lunarRashis(c);break
