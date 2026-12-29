@@ -101,4 +101,7 @@ eq(D.fields().includes('ghata_vara'),false);eq(D.fields().includes('abhijit_over
 const x={...ctx,longitudes:{moon:'81.000000000000000001'}},y={...ctx,longitudes:{moon:'81.000000000000000002'}}
 eq(T.cacheKey(x,T.COMMON.nakshatra)===T.cacheKey(y,T.COMMON.nakshatra),false)
 eq(T.cacheKey(x,T.COMMON.nakshatra),T.cacheKey({...x,longitudes:{moon:'81000000000000000001/1000000000000000000'}},T.COMMON.nakshatra))
+const sameIndex={...ctx,nakshatra:{index:20,convention:'equal_sidereal_27_no_abhijit_v1',frame}}
+eq(T.cacheKey(sameIndex,T.COMMON.nakshatra)===T.cacheKey({...sameIndex,nakshatra:{...sameIndex.nakshatra,convention:BASIS}},T.COMMON.nakshatra),false)
+eq(T.cacheKey(sameIndex,T.COMMON.nakshatra)===T.cacheKey({...sameIndex,nakshatra:{...sameIndex.nakshatra,frame:'tropical'}},T.COMMON.nakshatra),false)
 console.log('PASS '+count+' Ghata, Vedha, Abhijit and precision assertions '+JSON.stringify(counts))
