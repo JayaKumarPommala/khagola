@@ -72,6 +72,27 @@ for(const L0 of [0,17,181,359])for(const delta of [30,60,90,120,150]){
  }
 }
 fail(()=>B.cardinalTrisection('0','0'));fail(()=>B.cardinalTrisection('0','180'))
+// Explicit degenerate/reversed cardinal arcs and strict positive limits.
+// No reflection or reordering of supplied astronomical cardinal points.
+for(const lagna of [0,17,181,359]){
+ for(const delta of ['180','648001/3600','181','359','1295999/3600','0']){
+  const mc=str(mod(sub(Q(lagna),require('../rule-geometry.cjs').q(delta)),Q(360)))
+  A.throws(()=>B.cardinalTrisection(String(lagna),mc),/invalid cardinal ordering/)
+  count++;counts[cat]=(counts[cat]??0)+1
+ }
+ for(const delta of ['1/3600','647999/3600']){
+  const arc=require('../rule-geometry.cjs').q(delta),mc=str(mod(sub(Q(lagna),arc),Q(360)))
+  const geometry=B.cardinalTrisection(String(lagna),mc),absolute=x=>str(mod(add(Q(lagna),x),Q(360)))
+  eq(absolute(geometry.centers[9]),mc)
+  eq(geometry.centers.every((x,i)=>i===0||cmp(x,geometry.centers[i-1])>0),true)
+  for(let i=0;i<12;i++){
+   const center=B.centerFraction(geometry,absolute(geometry.centers[i]))
+   const edge=B.centerFraction(geometry,absolute(geometry.sandhis[i]))
+   eq(center.house,i+1);eq(center.fraction,'1')
+   eq(edge.house,(i+1)%12+1);eq(edge.fraction,'0')
+  }
+ }
+}
 cat='bhava_adapter'
 const geometry={policy:MT.POLICY,axis:'model_day',day:'1',frame,mc_deg:'240',mc_error_deg:'0',source:'synthetic MC',body:'mercury',planet_nature:{value:'saumya',source:'synthetic declared nature'}}
 const context={day:'1',day_axis:'model_day',activity:{id:'marriage'},longitudes:{},planet_positions:{lagna:pos(0),mercury:pos(0),venus:pos(0),jupiter:pos(0)}}
@@ -91,6 +112,14 @@ eq(run(b,'bhava_effect_fraction',{...context,planet_positions:{...context.planet
 eq(run(b,'general_lagna_bhava_support',context,{martandaBhava:geometry}).raw_match,true)
 eq(run(b,'general_lagna_bhava_support',context,{martandaBhava:{...geometry,planet_nature:{value:'anya',source:'synthetic'}}}).raw_match,false)
 eq(run(b,'general_lagna_bhava_support',context,{martandaBhava:{...geometry,planet_nature:undefined}}).status,'unavailable')
+// Every public bhava component uses the same strict geometry guard.
+for(const key of ['bhava_effect_fraction','general_lagna_bhava_support',...['mercury','venus','jupiter'].map(body=>'marriage_'+body+'_bhava_waiver_location')]){
+ for(const mc_deg of ['0','180','647999/3600','179','1/3600']){
+  A.throws(()=>run(b,key,context,{martandaBhava:{...geometry,mc_deg}}),/invalid cardinal ordering/)
+  count++;counts[cat]=(counts[cat]??0)+1
+ }
+ eq(run(b,key,context,{martandaBhava:{...geometry,mc_deg:'179',mc_error_deg:'1/3600'}}).status,'underdetermined')
+}
 cat='knowledge'
 const bool=v=>v===null?{status:'unavailable'}:{status:'determined',raw_match:v}
 const evalj=(provider,id,raw,inputs={})=>N.evaluate(N.select(provider,id,inputs),{provider,results:raw}).results[id]

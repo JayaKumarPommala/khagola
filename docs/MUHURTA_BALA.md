@@ -214,3 +214,55 @@ parked.
     make muhurta-bala-test
     make classical-completion
     make muhurta-completion-check
+
+
+## Follow-up boundary and provenance audit
+
+The existing cardinalTrisection guard rejects d <= 0 or d >= 180
+before any quadrant widths are calculated. It never reflects an arc
+above 180. Degenerate or reversed exact cardinal positions (including
+extreme latitude configurations that fail this ordering) raise the
+validation error "invalid cardinal ordering"; missing compatible
+position evidence is unavailable and nonzero declared angular error
+is underdetermined. This is a conditional geometric reconstruction,
+not a solver of physical high-latitude Ascendant or MC existence.
+Regression fixtures explicitly cover d=0,180,180+1 arcsecond,181,359,
+360-1 arcsecond, and the valid interior limits 1 arcsecond and
+180-1 arcsecond across wrap. All five bhava-dependent field entry
+points reject invalid exact geometry. No runtime formula changed.
+
+Nine new fields have printed passage evidence; their operative tiers
+remain distinct: graha_nature and graha_dignity are
+printed_passage_checked. graha_aspect_fraction, lunar_age_core,
+bhava_effect_fraction, general_lagna_bhava_support and the three
+marriage_*_bhava_waiver_location fields are
+source_based_reconstruction, each with printed_evidence. All seven
+new judgments cite printed_passage_checked evidence:
+
+| Judgment | Witness and verse | Printed / PDF pages | Role |
+|---|---|---|---|
+| krakaca_lagna_shuddhi_view | Mālā Deccan 1892 2.42 | 38 / 69 | Alternate conditional relief, caller-attested |
+| lunar_age_primary_view | Mālā Deccan 1892 2.88 | 54 / 85 | Age-window restriction, alternate young-Moon view |
+| marriage_mercury_strength_criterion | Mārtaṇḍa 1897 Marriage 26–27 | 57–58 / 63–64 | Partial location/strength criterion |
+| marriage_venus_strength_criterion | Mārtaṇḍa 1897 Marriage 26–27 | 57–58 / 63–64 | Partial location/strength criterion |
+| marriage_jupiter_strength_criterion | Mārtaṇḍa 1897 Marriage 26–27 | 57–58 / 63–64 | Partial location/strength criterion |
+| moon_gochara_core | Mārtaṇḍa 1897 Gocara 1 | 152–153 / 158–159 | Listed natal-relative Moon indication |
+| tara_day_indication | Dīpaka 1937 v.13 commentary | 17 / 17 | Named class interpretation |
+
+The print numbering is retained rather than silently equated with
+the earlier digital chapter numbering. None of the partial waiver
+criteria automatically cancels a defect. Full Bala remains unresolved.
+
+graha_dignity.value is one of exaltation_sign, debilitation_sign,
+other_sign, or null for an ambiguous classification. Own/friendly
+sign status is not implemented in this field. Separate exact peak and
+nadir longitude, nominal shortest angular distances and uncertainty-
+aware match flags are returned. A determined sign class does not
+guarantee a determined peak/nadir match.
+
+The four new activity-role fields (140 -> 144) are Mālā
+lunar_age_core and Mārtaṇḍa marriage_mercury_bhava_waiver_location,
+marriage_venus_bhava_waiver_location, marriage_jupiter_bhava_waiver_location.
+The 46 activity plans and 13 named contextual judgments are distinct
+inventories. The raw field count remains 228. No new printed collation
+or strength definition is claimed by this audit.
