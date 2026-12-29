@@ -960,7 +960,6 @@ const profile=C.freeze({
 })
 const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit"],"active")
 const adapter={evaluate:({c,o,key,d,meta,out})=>{
-   if(d.kind==='named_yoga_window'){out.results[key]={...require('../muhurta-yoga-window.cjs').evaluate(c,o,d),...meta};return true}
    if(d.kind==='martanda_day_night'){out.results[key]={...require('../martanda-intervals.cjs').dayNight(c,o,d),...meta};return true}
    if(d.kind==='martanda_house_math'){out.results[key]={...require('../martanda-house.cjs').evaluate(key,o),...meta};return true}
    if(d.kind==='martanda_visha_interval'){out.results[key]={...require('../martanda-intervals.cjs').visha(c,o,d),...meta};return true}
