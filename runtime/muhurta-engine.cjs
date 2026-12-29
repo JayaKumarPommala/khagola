@@ -126,7 +126,8 @@ function create(id,p,adapter={},manifest=null){
   if(diag&&selected.length)diag.event('rules',{provider:id,field_count:selected.length,determined:Object.values(out.results).filter(r=>r.status==='determined').length,unavailable:Object.values(out.results).filter(r=>r.status==='unavailable').length,underdetermined:Object.values(out.results).filter(r=>r.status==='underdetermined').length})
   return out
  }
- // Catalog-only providers return explicit pending fields by default.
- return {manifest,fields:v=>fields(v===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':v),evaluate:(c,o={},d,shared)=>evaluate(c,{...o,fields:o.fields===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':o.fields},d,shared)}
+ // Catalog defaults include pending fields, but never activate explicit opt-in rules.
+ const defaultFields=v=>v===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?keys.filter(k=>!p.fields[k].opt_in):v
+ return {manifest,fields:v=>fields(defaultFields(v)),evaluate:(c,o={},d,shared)=>evaluate(c,{...o,fields:defaultFields(o.fields)},d,shared)}
 }
 module.exports={create,freeze,activity,halfTithis,monthlyTithis,weekday,planetNakshatras,sunNakshatras,natalNakshatra}
