@@ -1,0 +1,483 @@
+'use strict'
+// Local witness profile; no other witness loaded.
+const C=require('../muhurta-contracts.cjs')
+const profile=C.freeze({
+  "author": "Mahādeva Bhaṭṭa",
+  "edition": "Pramāṇa partial transcription of Muhūrtadīpaka with Mohanabodhinī; print collation pending",
+  "source_tier": "digital_transcription_provisional",
+  "sources": [
+    "https://indike.org/pramana/in.astro.muhurta.nibandha.laghu.muhurtadipaka-mahadeva",
+    "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+    "https://sa.wikisource.org/wiki/मुहूर्तदीपकः"
+  ],
+  "fields": {
+    "coronation_rikta_exclusion": {
+      "verse": "2.30",
+      "kind": "mask",
+      "input": "tithi15",
+      "semantic": "coronation_rikta_raw_exclusion",
+      "matches": [
+        3,
+        8,
+        13
+      ],
+      "activity": "coronation",
+      "note": "Only Riktā exclusion; not the complete coronation rule."
+    },
+    "solar_dagdha": {
+      "verse": "1.3; Mahādeva's own commentary",
+      "kind": "rashi_tithi",
+      "input": "tithi15",
+      "semantic": "solar_rashi_tithi_dagdha_raw",
+      "by_sign": [
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          5
+        ],
+        [
+          9
+        ],
+        [
+          7
+        ],
+        [
+          11
+        ],
+        [
+          9
+        ],
+        [
+          1
+        ],
+        [
+          11
+        ],
+        [
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Main verse and explicit gloss: six even tithis excluding 14, in paired solar signs. Applies to both pakshas as an explicit paksha-independent interpretation (no paksha restriction in this passage). The OCR of an adjacent quoted parallel verse reads Ghata instead of Tauli in the final pair; retain the main text and gloss, not that parallel. Raw restriction for shubhakarya, not full applicability or cancellation. Printed collation pending.",
+      "index_basis": "zero_based_tithi15_with_meṣa_first_solar_sign"
+    },
+    "siddha_tithi": {
+      "verse": "1.2",
+      "kind": "dipaka_weekday_pair",
+      "input": "tithi15",
+      "semantic": "tithi_class_sunrise_weekday_pair",
+      "by_class": [
+        5,
+        3,
+        2,
+        6,
+        4
+      ],
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Sunday zero; requires explicit opt-in scaled Dīpaka weekday geometry. Source pairing established; boundary interpretation provisional. Shared legacy semantic ID describes the same class-weekday pairing; rule context identifies the distinct shifted weekday policy."
+    },
+    "marriage_rules": {
+      "kind": "pending"
+    },
+    "study_rules": {
+      "kind": "pending"
+    },
+    "jupiter_magha_marriage_exclusion": {
+      "verse": "3.5",
+      "kind": "mask",
+      "input": "jupiter_nakshatra",
+      "semantic": "marriage_jupiter_magha_raw_exclusion",
+      "matches": [
+        9
+      ],
+      "activity": "marriage",
+      "note": "Raw Maghā restriction within the Siṃha Jupiter discussion; geographical qualifications and other conditions remain unevaluated."
+    },
+    "vara_pravritti": {
+      "verse": "1.7",
+      "kind": "dipaka_boundary",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Exact scaled-span hypothesis, not printed-collated. Requires supplied adjacent physical cycles."
+    },
+    "varavela": {
+      "verse": "1.7",
+      "kind": "dipaka_weekday_slot",
+      "input": "dipaka_vara",
+      "semantic": "dipaka_varavela_slot",
+      "table": [
+        4,
+        7,
+        2,
+        5,
+        8,
+        3,
+        6
+      ],
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "One-based eighth of daylight; affine modulo 8. Raw slot ordinal only; do not shift physical sunrise/sunset. Weekday policy provisional and explicit."
+    },
+    "kulika_day": {
+      "verse": "1.7",
+      "kind": "dipaka_weekday_slot",
+      "input": "dipaka_vara",
+      "semantic": "dipaka_kulika_day_slot",
+      "table": [
+        14,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "One-based daytime muhūrta slot. Raw slot ordinal only; do not shift physical sunrise/sunset. Weekday policy provisional and explicit."
+    },
+    "kulika_night": {
+      "verse": "1.7",
+      "kind": "dipaka_weekday_slot",
+      "input": "dipaka_vara",
+      "semantic": "dipaka_kulika_night_slot",
+      "table": [
+        13,
+        11,
+        9,
+        7,
+        5,
+        3,
+        1
+      ],
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "One-based nighttime muhūrta slot. Raw slot ordinal only; do not shift physical sunrise/sunset. Weekday policy provisional and explicit."
+    },
+    "nakshatra_nature": {
+      "verse": "1.5",
+      "kind": "category",
+      "input": "nakshatra",
+      "semantic": "nakshatra_nature_27_projection",
+      "groups": {
+        "fixed": [
+          3,
+          11,
+          20,
+          25
+        ],
+        "fierce": [
+          1,
+          9,
+          10,
+          19,
+          24
+        ],
+        "moving": [
+          6,
+          14,
+          21,
+          22,
+          23
+        ],
+        "quick": [
+          0,
+          7,
+          12
+        ],
+        "soft": [
+          4,
+          13,
+          16,
+          26
+        ],
+        "mixed": [
+          2,
+          15
+        ],
+        "sharp": [
+          5,
+          8,
+          17,
+          18
+        ]
+      },
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Independent verse list; 27-sector projection omits source Abhijit."
+    },
+    "krakaca_tithi": {
+      "verse": "1.6–1.6-2",
+      "kind": "dipaka_weekday_tithi",
+      "input": "tithi15",
+      "semantic": "dipaka_krakaca_raw",
+      "by_weekday": [
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5
+      ],
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Commentary gives Dvādaśī Sunday through Ṣaṣṭhī Saturday; zero-based within pakṣa. Requires explicit Dīpaka weekday."
+    },
+    "tara_ordinal": {
+      "verse": "1.13",
+      "kind": "relative_cycle_category",
+      "input": "natal_moon_relative",
+      "semantic": "dipaka_tara_ordinal_1_to_9",
+      "origin": "natal_nakshatra",
+      "cycle": 9,
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Inclusive count from supplied natal star; zero remainder represents 9. 27 equal sectors explicitly assumed. No outcome prediction."
+    },
+    "tara_raw_exclusion": {
+      "verse": "1.13",
+      "kind": "relative_cycle_mask",
+      "input": "natal_moon_relative",
+      "semantic": "dipaka_tara_raw_exclusion",
+      "origin": "natal_nakshatra",
+      "cycle": 9,
+      "matches": [
+        2,
+        4,
+        6
+      ],
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Third, fifth, seventh ordinal classes; raw traditional classification, not a suitability judgement."
+    },
+    "travel_yoga_remainder": {
+      "verse": "1.13",
+      "kind": "relative_cycle_category",
+      "input": "sun_moon_relative",
+      "semantic": "dipaka_travel_solar_count_mod7",
+      "origin": "sun_nakshatra",
+      "cycle": 7,
+      "ordinal": "raw_remainder",
+      "activity": "travel",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Inclusive solar-to-lunar star count modulo seven. Main verse and commentary differ on Āḍala qualification; no good/bad flag inferred."
+    },
+    "travel_bhrama_adala_labels": {
+      "kind": "metadata",
+      "verse": "1.13 commentary",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "value": [
+        "Bhrama: remainders 3 or 6",
+        "Āḍala: remainders 0 or 2"
+      ],
+      "note": "Names recorded from commentary; main verse and commentary differ on Āḍala qualification. No outcome inferred."
+    },
+    "marriage_nakshatra_match": {
+      "verse": "1.14",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "dipaka_marriage_nakshatra_raw_match",
+      "matches": [
+        3,
+        4,
+        9,
+        11,
+        12,
+        14,
+        16,
+        18,
+        20,
+        25,
+        26
+      ],
+      "activity": "marriage",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Eleven stars; other restrictions and cancellations separate."
+    },
+    "marriage_rikta_exclusion": {
+      "verse": "1.14",
+      "kind": "mask",
+      "input": "tithi15",
+      "semantic": "dipaka_marriage_rikta_raw",
+      "matches": [
+        3,
+        8,
+        13
+      ],
+      "activity": "marriage",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Raw Riktā membership only; Pratipadā and new-moon adjoining day ownership remain separately unresolved."
+    },
+    "marriage_vishti_exclusion": {
+      "verse": "1.14",
+      "kind": "mask",
+      "input": "half_tithi",
+      "semantic": "dipaka_marriage_vishti_raw",
+      "matches": [
+        7,
+        14,
+        21,
+        28,
+        35,
+        42,
+        49,
+        56
+      ],
+      "activity": "marriage",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Text specifies Viṣṭi; conventional half-tithi index reconstruction, not a numeric sequence in this verse."
+    },
+    "bridal_entry_nakshatra_match": {
+      "verse": "1.16",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "dipaka_bridal_entry_nakshatra_raw",
+      "matches": [
+        0,
+        3,
+        4,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        18,
+        20,
+        21,
+        22,
+        25,
+        26
+      ],
+      "activity": "bridal_entry",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "27-sector projection of listed fixed, quick and soft groups and separately named stars; Abhijit not projected."
+    },
+    "bridal_entry_rikta_exclusion": {
+      "verse": "1.16",
+      "kind": "mask",
+      "input": "tithi15",
+      "semantic": "dipaka_bridal_entry_rikta_raw",
+      "matches": [
+        3,
+        8,
+        13
+      ],
+      "activity": "bridal_entry",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Only explicit Riktā condition; ambiguous bhadrikā and further restrictions deferred."
+    },
+    "bridal_entry_weekday_exclusion": {
+      "verse": "1.16",
+      "kind": "mask",
+      "input": "dipaka_vara",
+      "semantic": "dipaka_bridal_entry_weekday_raw",
+      "matches": [
+        0,
+        2,
+        3
+      ],
+      "activity": "bridal_entry",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Sunday, Tuesday, Wednesday; explicit Dīpaka weekday policy required."
+    },
+    "horse_cakra_sector": {
+      "verse": "continuous verse 45",
+      "kind": "relative_cycle_category",
+      "input": "sun_moon_relative",
+      "semantic": "dipaka_horse_cakra_sector_27",
+      "origin": "sun_nakshatra",
+      "cycle": 27,
+      "partition": [
+        [
+          "head",
+          3
+        ],
+        [
+          "mouth",
+          3
+        ],
+        [
+          "heart",
+          5
+        ],
+        [
+          "feet",
+          8
+        ],
+        [
+          "tail",
+          4
+        ],
+        [
+          "back",
+          4
+        ]
+      ],
+      "activity": "horse_rite",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "note": "Commentary chooses solar star as inclusive start, while recording an alternative horse-name star origin. Only solar-origin labels implemented; no prediction or alternate origin inferred."
+    },
+    "varavela_active": {
+      "verse": "1.7",
+      "kind": "dipaka_physical_window",
+      "input": "dipaka_vara",
+      "semantic": "dipaka_varavela_physical_window_raw",
+      "table": [
+        4,
+        7,
+        2,
+        5,
+        8,
+        3,
+        6
+      ],
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Verse 1.7 ordinal; explicit reconstruction partitions physical daylight into 8 (Vāravelā) or 15 (Kulika) equal pieces, night into 15 for night Kulika; intersect with shifted weekday ownership. Night partition and intersection conventions are declared interpretations, not independently printed-collated. Raw time membership only.",
+      "opt_in": true
+    },
+    "kulika_day_active": {
+      "verse": "1.7",
+      "kind": "dipaka_physical_window",
+      "input": "dipaka_vara",
+      "semantic": "dipaka_kulika_day_physical_window_raw",
+      "table": [
+        14,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Verse 1.7 ordinal; explicit reconstruction partitions physical daylight into 8 (Vāravelā) or 15 (Kulika) equal pieces, night into 15 for night Kulika; intersect with shifted weekday ownership. Night partition and intersection conventions are declared interpretations, not independently printed-collated. Raw time membership only.",
+      "opt_in": true
+    },
+    "kulika_night_active": {
+      "verse": "1.7",
+      "kind": "dipaka_physical_window",
+      "input": "dipaka_vara",
+      "semantic": "dipaka_kulika_night_physical_window_raw",
+      "table": [
+        13,
+        11,
+        9,
+        7,
+        5,
+        3,
+        1
+      ],
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "note": "Verse 1.7 ordinal; explicit reconstruction partitions physical daylight into 8 (Vāravelā) or 15 (Kulika) equal pieces, night into 15 for night Kulika; intersect with shifted weekday ownership. Night partition and intersection conventions are declared interpretations, not independently printed-collated. Raw time membership only.",
+      "opt_in": true
+    }
+  }
+})
+const manifest=C.manifest("muhurta-dipaka","dipaka","mahadeva-mohanabodhini",profile,["dipakaVara","natalNakshatra"],"active")
+const adapter=require('./dipaka.cjs')
+module.exports={profile,manifest,adapter}
