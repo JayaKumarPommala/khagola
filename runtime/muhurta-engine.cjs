@@ -1,6 +1,7 @@
 'use strict'
 // Independent named textual profiles. No fallback to another text.
 function freeze(x){if(x&&typeof x==='object'){for(const v of Object.values(x))freeze(v);Object.freeze(x)}return x}
+const Contracts=require('./muhurta-contracts.cjs')
 const C=require('./rule-certainty.cjs'),G=require('./rule-geometry.cjs'),F=require('./rational.cjs')
 const {model,run}=require('../compiler/svm.cjs')
 const {Q,cmp,floor,div}=F
@@ -42,7 +43,7 @@ function mask(a){let m=0n;for(const i of a){if(!Number.isInteger(i)||i<0||i>59)t
 function value(code){return code===2?{status:'underdetermined',raw_match:null,possible:[false,true]}:{status:'determined',raw_match:code===1}}
 function groups(indices,table){return C.collapse(indices.map(i=>Object.keys(table).find(k=>table[k].includes(i))??'unclassified'))}
 function natalNakshatra(c,o){const n=o.natalNakshatra;if(n==null)return null;if(!n||typeof n!=='object'||Array.isArray(n)||!Number.isInteger(n.index)||n.index<0||n.index>=27)throw Error('invalid natal nakshatra index');return C.compatibleFrame(c)&&n.frame===c.frame?[n.index]:null}
-function create(id,p,adapter={}){
+function create(id,p,adapter={},manifest=null){
  const keys=Object.keys(p.fields)
  function fields(v){const a=v===undefined?keys.filter(k=>p.fields[k].kind!=='pending'&&!p.fields[k].opt_in):v==='all'?keys.slice():typeof v==='string'?[v]:Array.isArray(v)?Array.from(v):null
   if(!a||a.some(k=>!keys.includes(k))||new Set(a).size!==a.length)throw Error('unknown or repeated classical rule field')
@@ -51,10 +52,12 @@ function create(id,p,adapter={}){
  function evaluate(c={},o={},diag,shared){
   const selected=fields(o.fields),act=activity(o.activity??c.activity),out={provider:id,version:'0.1',author:p.author,edition:p.edition,source_tier:p.source_tier,sources:p.sources.slice(),results:{},astronomical_provider:c.astronomical_provider??'caller_supplied',frame:c.frame??null}
   const jobs=[],memo={}
-  function compute(k){return k==='natal_nakshatra'?natalNakshatra(c,o):k==='solar_rashi'?C.solarRashis(c):k==='sun_nakshatra'?sunNakshatras(c):Object.hasOwn(adapter.inputs??{},k)?adapter.inputs[k](c,o):k==='nakshatra'?C.nakshatras(c):k==='jupiter_nakshatra'?planetNakshatras(c,'jupiter'):k==='vara'?weekday(c,o):k==='half_tithi'?halfTithis(c):k==='tithi15'?C.tithis(c):monthlyTithis(c)}
-  // Only snapshot-dependent common classifications may be reused across witnesses.
-  const sharedKeys=['solar_rashi','sun_nakshatra','nakshatra','jupiter_nakshatra','half_tithi','tithi15','tithi30']
-  function get(k){if(!Object.hasOwn(memo,k)){const reusable=shared instanceof Map&&sharedKeys.includes(k)&&!Object.hasOwn(adapter.inputs??{},k);if(reusable&&shared.has(k))memo[k]=shared.get(k);else{memo[k]=compute(k);if(reusable)shared.set(k,memo[k])}}return memo[k]}
+  function compute(k){
+   if(Object.hasOwn(adapter.inputs??{},k))return adapter.inputs[k](c,o)
+   switch(k){case 'natal_nakshatra':return natalNakshatra(c,o);case 'solar_rashi':return C.solarRashis(c);case 'sun_nakshatra':return sunNakshatras(c);case 'nakshatra':return C.nakshatras(c);case 'jupiter_nakshatra':return planetNakshatras(c,'jupiter');case 'vara':return weekday(c,o);case 'half_tithi':return halfTithis(c);case 'tithi15':return C.tithis(c);case 'tithi30':return monthlyTithis(c);case 'tithi_class':{const a=get('tithi15');return a&&distinct(a.map(i=>i%5))}default:throw Error('unknown Muhurta classification '+k)}
+  }
+  // Only exact registered common conventions may enter the request cache.
+  function get(k){if(!Object.hasOwn(memo,k)){const contract=manifest?.inputs[k]??(k==='tithi15'&&manifest?.inputs.tithi_class?Contracts.COMMON.tithi15:null);const reusable=shared&&typeof shared.read==='function'&&contract?.reusable===true&&!Object.hasOwn(adapter.inputs??{},k);memo[k]=reusable?shared.read(c,k,contract,()=>compute(k)):compute(k)}return memo[k]}
   const rawMeta={effective_match:null,effective_status:'unavailable',qualification:'Raw traditional rule only; cancellation and full activity suitability not evaluated'}
   const missing=(meta,reason)=>({status:'unavailable',reason,...meta})
   for(const key of selected){
@@ -111,6 +114,6 @@ function create(id,p,adapter={}){
   return out
  }
  // Catalog-only providers return explicit pending fields by default.
- return {fields:v=>fields(v===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':v),evaluate:(c,o={},d,shared)=>evaluate(c,{...o,fields:o.fields===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':o.fields},d,shared)}
+ return {manifest,fields:v=>fields(v===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':v),evaluate:(c,o={},d,shared)=>evaluate(c,{...o,fields:o.fields===undefined&&(p.source_tier==='catalog_only'||keys.every(k=>['pending','metadata'].includes(p.fields[k].kind)))?'all':o.fields},d,shared)}
 }
 module.exports={create,freeze,activity,halfTithis,monthlyTithis,weekday,planetNakshatras,sunNakshatras,natalNakshatra}
