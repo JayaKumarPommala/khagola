@@ -190,3 +190,7 @@ dipaka-ghata-test:
 .PHONY: dipaka-activities-test
 dipaka-activities-test:
 	node tests/dipaka-activities.cjs
+
+.PHONY: dipaka-temporal-test
+dipaka-temporal-test:
+	node tests/dipaka-temporal.cjs
