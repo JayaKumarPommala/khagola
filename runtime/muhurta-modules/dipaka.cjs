@@ -6,20 +6,7 @@ const F=require('../rational.cjs'),{q}=require('../rule-geometry.cjs')
 const HOUSE='whole_sign_relative_from_declared_ascendant'
 const MONTH_NAMES=['chaitra','vaishakha','jyeshtha','ashadha','shravana','bhadrapada','ashvina','kartika','margashirsha','pausha','magha','phalguna']
 const HOUSE_BODIES=['sun','moon','mars','mercury','jupiter','venus','saturn']
-function signOfPosition(c,id){
- if(!C.compatibleFrame(c))return null
- if(id==='sun')return C.solarRashis(c)
- if(id==='moon')return C.lunarRashis(c)
- const p=c.planet_positions?.[id]
- if(!p||p.longitude_deg==null||typeof p.source!=='string'||!p.source.trim()||/mean|rotor/i.test(p.source)||p.frame!=null&&p.frame!==c.frame||p.status!=null&&!['known','determined'].includes(p.status))return null
- const x=q(p.longitude_deg)
- if(F.cmp(x,F.Q(0))<0||F.cmp(x,F.Q(360))>=0)throw Error('body longitude outside full turn')
- return C.sectors(p.longitude_deg,'30',p.angular_error_deg??'0').indices
-}
-function relativeHouse(c,o,body){
- if(o.housePolicy!==HOUSE)return null
- return O.relativeHouses(signOfPosition(c,'lagna'),signOfPosition(c,body))
-}
+const relativeHouse=O.relativeHouse
 function lunarMonth(c,o){
  const x=o.lunarMonth
  if(x==null)return null
