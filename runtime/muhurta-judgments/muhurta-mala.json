@@ -1,0 +1,478 @@
+{
+  "yoga_precedence": {
+    "scope": "Only listed Siddhi/Krakaca; no global auspiciousness or cancellation.",
+    "required": [
+      "krakacha_tithi_match",
+      "sarvartha_siddhi_weekday_star"
+    ],
+    "context": [
+      "region",
+      "region_source"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "mala_deccan_025268",
+          "printed_pages": [
+            38
+          ],
+          "pdf_pages": [
+            69
+          ],
+          "verse": "2.42",
+          "source_tier": "printed_passage_checked",
+          "reading": "Favorable yoga stronger when favorable and unfavorable yogas coincide. Commentary names Siddhi and Krakaca etc.; alternate view invokes Lagna śuddhi."
+        },
+        "meaning": "Another view treats Lagna śuddhi as the remover of adverse yoga; no substitute strength formula inferred."
+      }
+    ],
+    "cases": [
+      {
+        "id": "42_siddhi_prevails",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true
+            },
+            {
+              "field": "sarvartha_siddhi_weekday_star",
+              "equals": true
+            },
+            {
+              "any": [
+                {
+                  "context": "region",
+                  "equals": "huna"
+                },
+                {
+                  "context": "region",
+                  "equals": "vanga"
+                },
+                {
+                  "context": "region",
+                  "equals": "khasha"
+                }
+              ]
+            }
+          ]
+        },
+        "value": "favorable_yoga_prevails",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38
+            ],
+            "pdf_pages": [
+              69
+            ],
+            "verse": "2.42",
+            "source_tier": "printed_passage_checked",
+            "reading": "Favorable yoga stronger when favorable and unfavorable yogas coincide. Commentary names Siddhi and Krakaca etc.; alternate view invokes Lagna śuddhi."
+          },
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "2.45",
+            "source_tier": "printed_passage_checked",
+            "reading": "Tithi/weekday/star adverse combinations censured in Huna, Vanga, Khasha regions; other regions not so censured."
+          },
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              27,
+              28
+            ],
+            "pdf_pages": [
+              58,
+              59
+            ],
+            "verse": "2.6",
+            "source_tier": "printed_passage_checked",
+            "reading": "Weekday and within-fortnight tithi sum thirteen."
+          },
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              53
+            ],
+            "pdf_pages": [
+              84
+            ],
+            "verse": "2.83–84",
+            "source_tier": "printed_passage_checked",
+            "reading": "Siddhi weekday-star groups explicitly named."
+          }
+        ],
+        "meaning": "Within the selected regional convention, this Siddhi indication prevails over this Krakaca indication.",
+        "phala": []
+      },
+      {
+        "id": "45_outside_with_siddhi",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true
+            },
+            {
+              "field": "sarvartha_siddhi_weekday_star",
+              "equals": true
+            },
+            {
+              "context": "region",
+              "equals": "other"
+            }
+          ]
+        },
+        "value": "favorable_indication_regional_restriction_not_applicable",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "2.45",
+            "source_tier": "printed_passage_checked",
+            "reading": "Tithi/weekday/star adverse combinations censured in Huna, Vanga, Khasha regions; other regions not so censured."
+          },
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              53
+            ],
+            "pdf_pages": [
+              84
+            ],
+            "verse": "2.83–84",
+            "source_tier": "printed_passage_checked",
+            "reading": "Siddhi weekday-star groups explicitly named."
+          }
+        ],
+        "meaning": "Listed adverse combination is not censured under the declared outside-region convention; Siddhi is present.",
+        "phala": []
+      },
+      {
+        "id": "6_krakaca",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true
+            },
+            {
+              "not": {
+                "field": "sarvartha_siddhi_weekday_star",
+                "equals": true
+              }
+            },
+            {
+              "any": [
+                {
+                  "context": "region",
+                  "equals": "huna"
+                },
+                {
+                  "context": "region",
+                  "equals": "vanga"
+                },
+                {
+                  "context": "region",
+                  "equals": "khasha"
+                }
+              ]
+            }
+          ]
+        },
+        "value": "adverse_indication",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              27,
+              28
+            ],
+            "pdf_pages": [
+              58,
+              59
+            ],
+            "verse": "2.6",
+            "source_tier": "printed_passage_checked",
+            "reading": "Weekday and within-fortnight tithi sum thirteen."
+          },
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "2.45",
+            "source_tier": "printed_passage_checked",
+            "reading": "Tithi/weekday/star adverse combinations censured in Huna, Vanga, Khasha regions; other regions not so censured."
+          }
+        ],
+        "meaning": "Krakaca matches in this regional scope; this Siddhi condition is absent.",
+        "phala": []
+      },
+      {
+        "id": "45_outside",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true
+            },
+            {
+              "not": {
+                "field": "sarvartha_siddhi_weekday_star",
+                "equals": true
+              }
+            },
+            {
+              "context": "region",
+              "equals": "other"
+            }
+          ]
+        },
+        "value": "regional_restriction_not_applicable",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "2.45",
+            "source_tier": "printed_passage_checked",
+            "reading": "Tithi/weekday/star adverse combinations censured in Huna, Vanga, Khasha regions; other regions not so censured."
+          }
+        ],
+        "meaning": "The Krakaca restriction is not censured under the selected convention.",
+        "phala": []
+      },
+      {
+        "id": "83_siddhi",
+        "when": {
+          "all": [
+            {
+              "not": {
+                "field": "krakacha_tithi_match",
+                "equals": true
+              }
+            },
+            {
+              "field": "sarvartha_siddhi_weekday_star",
+              "equals": true
+            }
+          ]
+        },
+        "value": "favorable_indication",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              53
+            ],
+            "pdf_pages": [
+              84
+            ],
+            "verse": "2.83–84",
+            "source_tier": "printed_passage_checked",
+            "reading": "Siddhi weekday-star groups explicitly named."
+          }
+        ],
+        "meaning": "Siddhi matches and Krakaca does not.",
+        "phala": []
+      },
+      {
+        "id": "no_pair",
+        "when": {
+          "all": [
+            {
+              "not": {
+                "field": "krakacha_tithi_match",
+                "equals": true
+              }
+            },
+            {
+              "not": {
+                "field": "sarvartha_siddhi_weekday_star",
+                "equals": true
+              }
+            }
+          ]
+        },
+        "value": "neither_listed_indication",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              27,
+              28
+            ],
+            "pdf_pages": [
+              58,
+              59
+            ],
+            "verse": "2.6",
+            "source_tier": "printed_passage_checked",
+            "reading": "Weekday and within-fortnight tithi sum thirteen."
+          },
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              53
+            ],
+            "pdf_pages": [
+              84
+            ],
+            "verse": "2.83–84",
+            "source_tier": "printed_passage_checked",
+            "reading": "Siddhi weekday-star groups explicitly named."
+          }
+        ],
+        "meaning": "Neither selected combination matches; other rules remain unevaluated.",
+        "phala": []
+      }
+    ]
+  },
+  "pushkara_phala": {
+    "scope": "Traditional recurrence label only; no suitability verdict.",
+    "required": [
+      "tripushkara_match",
+      "dvipushkara_match"
+    ],
+    "context": [],
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "2_26",
+        "when": {
+          "all": [
+            {
+              "field": "tripushkara_match",
+              "equals": true
+            },
+            {
+              "field": "dvipushkara_match",
+              "equals": false
+            }
+          ]
+        },
+        "value": "tripushkara",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              34,
+              35
+            ],
+            "pdf_pages": [
+              65,
+              66
+            ],
+            "verse": "2.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Traditional threefold or twofold repetition of what occurs; not a validated prediction."
+          }
+        ],
+        "meaning": "Threefold recurrence is the textual indication.",
+        "phala": [
+          {
+            "kind": "traditional_recurrence",
+            "factor": 3,
+            "qualification": "Not a forecast that an event will occur."
+          }
+        ]
+      },
+      {
+        "id": "2_27",
+        "when": {
+          "all": [
+            {
+              "field": "tripushkara_match",
+              "equals": false
+            },
+            {
+              "field": "dvipushkara_match",
+              "equals": true
+            }
+          ]
+        },
+        "value": "dvipushkara",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              34,
+              35
+            ],
+            "pdf_pages": [
+              65,
+              66
+            ],
+            "verse": "2.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Traditional threefold or twofold repetition of what occurs; not a validated prediction."
+          }
+        ],
+        "meaning": "Twofold recurrence is the textual indication.",
+        "phala": [
+          {
+            "kind": "traditional_recurrence",
+            "factor": 2,
+            "qualification": "Not a forecast that an event will occur."
+          }
+        ]
+      },
+      {
+        "id": "none",
+        "when": {
+          "all": [
+            {
+              "field": "tripushkara_match",
+              "equals": false
+            },
+            {
+              "field": "dvipushkara_match",
+              "equals": false
+            }
+          ]
+        },
+        "value": "neither_listed_pushkara",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              34,
+              35
+            ],
+            "pdf_pages": [
+              65,
+              66
+            ],
+            "verse": "2.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Traditional threefold or twofold repetition of what occurs; not a validated prediction."
+          }
+        ],
+        "meaning": "Neither selected recurrence combination matches.",
+        "phala": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "pancaka_activity": {
+    "scope": "Activity-specific Pañcaka only; no aggregate suitability or prediction of harm.",
+    "required": [
+      "pancaka_category",
+      "pancaka_activity_exclusion"
+    ],
+    "context": [],
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "10_prohibition",
+        "when": {
+          "field": "pancaka_activity_exclusion",
+          "equals": true
+        },
+        "value": "activity_restriction_indicated",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              14
+            ],
+            "pdf_pages": [
+              14
+            ],
+            "verse": "10",
+            "source_tier": "printed_passage_checked",
+            "reading": "Five Pañcaka categories and explicit activity-specific prohibition."
+          }
+        ],
+        "meaning": "The requested activity is the one associated with the computed Pañcaka category.",
+        "phala": []
+      },
+      {
+        "id": "10_no_match",
+        "when": {
+          "field": "pancaka_activity_exclusion",
+          "equals": false
+        },
+        "value": "no_listed_activity_restriction",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              14
+            ],
+            "pdf_pages": [
+              14
+            ],
+            "verse": "10",
+            "source_tier": "printed_passage_checked",
+            "reading": "Five Pañcaka categories and explicit activity-specific prohibition."
+          }
+        ],
+        "meaning": "This specific activity prohibition is not matched; other rules remain unevaluated.",
+        "phala": []
+      }
+    ]
+  }
+}

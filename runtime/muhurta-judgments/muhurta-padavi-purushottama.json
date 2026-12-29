@@ -1,0 +1,126 @@
+{
+  "nityadosha_core": {
+    "scope": "Only two inspected eclipse/Moon-house cores; no full nityadoṣa decision.",
+    "required": [
+      "visible_eclipse_three_day_core",
+      "moon_house_nityadosha_core"
+    ],
+    "context": [],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "padavi_1952",
+          "printed_pages": [
+            3,
+            6
+          ],
+          "pdf_pages": [
+            15,
+            18
+          ],
+          "verse": "Nityadoṣa items 3 and 5",
+          "source_tier": "printed_passage_checked",
+          "reading": "Visible eclipse three-day core and Moon 6/8/12; lunar-eclipse day daytime Viṣṭi qualification unresolved."
+        },
+        "meaning": "Printed p.3 discusses a lunar-eclipse-day daytime qualification after Viṣṭi. No automatic waiver."
+      }
+    ],
+    "cases": [
+      {
+        "id": "moon_house",
+        "when": {
+          "field": "moon_house_nityadosha_core",
+          "equals": true
+        },
+        "value": "raw_moon_house_restriction_indicated",
+        "evidence": [
+          {
+            "source_witness_id": "padavi_1952",
+            "printed_pages": [
+              3,
+              6
+            ],
+            "pdf_pages": [
+              15,
+              18
+            ],
+            "verse": "Nityadoṣa items 3 and 5",
+            "source_tier": "printed_passage_checked",
+            "reading": "Visible eclipse three-day core and Moon 6/8/12; lunar-eclipse day daytime Viṣṭi qualification unresolved."
+          }
+        ],
+        "meaning": "The Moon-house core matches; eclipse exceptions do not automatically cancel it.",
+        "phala": []
+      },
+      {
+        "id": "eclipse",
+        "when": {
+          "all": [
+            {
+              "field": "moon_house_nityadosha_core",
+              "equals": false
+            },
+            {
+              "field": "visible_eclipse_three_day_core",
+              "equals": true
+            }
+          ]
+        },
+        "value": "raw_eclipse_restriction_exception_unresolved",
+        "evidence": [
+          {
+            "source_witness_id": "padavi_1952",
+            "printed_pages": [
+              3,
+              6
+            ],
+            "pdf_pages": [
+              15,
+              18
+            ],
+            "verse": "Nityadoṣa items 3 and 5",
+            "source_tier": "printed_passage_checked",
+            "reading": "Visible eclipse three-day core and Moon 6/8/12; lunar-eclipse day daytime Viṣṭi qualification unresolved."
+          }
+        ],
+        "meaning": "The three-day core matches; printed exceptions remain unresolved.",
+        "phala": []
+      },
+      {
+        "id": "neither",
+        "when": {
+          "all": [
+            {
+              "field": "moon_house_nityadosha_core",
+              "equals": false
+            },
+            {
+              "field": "visible_eclipse_three_day_core",
+              "equals": false
+            }
+          ]
+        },
+        "value": "neither_listed_core",
+        "evidence": [
+          {
+            "source_witness_id": "padavi_1952",
+            "printed_pages": [
+              3,
+              6
+            ],
+            "pdf_pages": [
+              15,
+              18
+            ],
+            "verse": "Nityadoṣa items 3 and 5",
+            "source_tier": "printed_passage_checked",
+            "reading": "Visible eclipse three-day core and Moon 6/8/12; lunar-eclipse day daytime Viṣṭi qualification unresolved."
+          }
+        ],
+        "meaning": "Neither supplied core matches; other factors remain unevaluated.",
+        "phala": []
+      }
+    ]
+  }
+}

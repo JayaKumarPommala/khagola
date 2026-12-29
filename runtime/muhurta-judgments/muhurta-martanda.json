@@ -1,0 +1,177 @@
+{
+  "sun_transit_phala": {
+    "scope": "Sun only; declared regional origin and seven-classical-body scope; other planets/nodes not adjudicated.",
+    "required": [
+      "gochara_sun_raw_match",
+      "gochara_sun_vedha_raw"
+    ],
+    "context": [],
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "favorable_blocked",
+        "when": {
+          "all": [
+            {
+              "field": "gochara_sun_raw_match",
+              "equals": true
+            },
+            {
+              "field": "gochara_sun_vedha_raw",
+              "equals": true
+            }
+          ]
+        },
+        "value": "reversed_to_adverse",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              153,
+              154,
+              155
+            ],
+            "pdf_pages": [
+              159,
+              160,
+              161
+            ],
+            "verse": "Gocara vv.1–3",
+            "source_tier": "printed_passage_checked",
+            "reading": "Commentary says a blocked planet has reversed results, illustrated with favorable and adverse Sun placements; Sun/Saturn exempt."
+          }
+        ],
+        "meaning": "The listed favorable Sun placement meets a known blocker; the commentary reverses its indication.",
+        "phala": [
+          {
+            "kind": "traditional_transit_valence",
+            "value": "adverse"
+          }
+        ]
+      },
+      {
+        "id": "adverse_blocked",
+        "when": {
+          "all": [
+            {
+              "field": "gochara_sun_raw_match",
+              "equals": false
+            },
+            {
+              "field": "gochara_sun_vedha_raw",
+              "equals": true
+            }
+          ]
+        },
+        "value": "reversed_to_favorable",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              153,
+              154,
+              155
+            ],
+            "pdf_pages": [
+              159,
+              160,
+              161
+            ],
+            "verse": "Gocara vv.1–3",
+            "source_tier": "printed_passage_checked",
+            "reading": "Commentary says a blocked planet has reversed results, illustrated with favorable and adverse Sun placements; Sun/Saturn exempt."
+          }
+        ],
+        "meaning": "A listed adverse paired Sun position meets a blocker; the commentary reverses its indication.",
+        "phala": [
+          {
+            "kind": "traditional_transit_valence",
+            "value": "favorable"
+          }
+        ]
+      },
+      {
+        "id": "favorable_unblocked",
+        "when": {
+          "all": [
+            {
+              "field": "gochara_sun_raw_match",
+              "equals": true
+            },
+            {
+              "field": "gochara_sun_vedha_raw",
+              "equals": false
+            }
+          ]
+        },
+        "value": "favorable_within_listed_scope",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              153,
+              154,
+              155
+            ],
+            "pdf_pages": [
+              159,
+              160,
+              161
+            ],
+            "verse": "Gocara vv.1–3",
+            "source_tier": "printed_passage_checked",
+            "reading": "Commentary says a blocked planet has reversed results, illustrated with favorable and adverse Sun placements; Sun/Saturn exempt."
+          }
+        ],
+        "meaning": "Favorable raw placement; no blocker found within the evaluated scope.",
+        "phala": [
+          {
+            "kind": "traditional_transit_valence",
+            "value": "favorable"
+          }
+        ]
+      },
+      {
+        "id": "adverse_unblocked",
+        "when": {
+          "all": [
+            {
+              "field": "gochara_sun_raw_match",
+              "equals": false
+            },
+            {
+              "field": "gochara_sun_vedha_raw",
+              "equals": false
+            }
+          ]
+        },
+        "value": "adverse_within_listed_scope",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              153,
+              154,
+              155
+            ],
+            "pdf_pages": [
+              159,
+              160,
+              161
+            ],
+            "verse": "Gocara vv.1–3",
+            "source_tier": "printed_passage_checked",
+            "reading": "Commentary says a blocked planet has reversed results, illustrated with favorable and adverse Sun placements; Sun/Saturn exempt."
+          }
+        ],
+        "meaning": "Outside listed favorable Sun positions; no listed blocker found.",
+        "phala": [
+          {
+            "kind": "traditional_transit_valence",
+            "value": "adverse"
+          }
+        ]
+      }
+    ]
+  }
+}
