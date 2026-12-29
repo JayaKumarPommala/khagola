@@ -82,15 +82,15 @@ fail(()=>N.select(mala,opinion,{...good,lunar_bala:'unknown'}))
 fail(()=>N.select(mala,opinion,{...good,performer_gochara:'favorable',performer_gochara_source:' '}))
 const reg={region:'huna',region_source:'synthetic historical convention'}
 const defaultM=N.planActivity(mala,{id:'marriage'},reg)
-eq(defaultM.named.ids,['yoga_precedence','pushkara_phala'])
+eq(defaultM.named.ids,['yoga_precedence','pushkara_phala','lunar_age_primary_view'])
 const opted=N.planActivity(mala,{id:'marriage'},{...reg,...good})
-eq(opted.named.ids,['yoga_precedence','pushkara_phala',opinion])
+eq(opted.named.ids,['yoga_precedence','pushkara_phala','lunar_age_primary_view',opinion])
 const rawM={provider:mala,results:{krakacha_tithi_match:bool(true),sarvartha_siddhi_weekday_star:bool(false),tripushkara_match:bool(false),dvipushkara_match:bool(false)}}
 const synthesis=N.evaluateActivity(opted,rawM)
 eq(synthesis.results.yoga_precedence.value,'adverse_indication')
 eq(synthesis.results[opinion].value,'not_censured_under_selected_opinion')
 eq(synthesis.activity_assessment.indications.find(x=>x.field==='krakacha_tithi_match').state,'matched')
-eq(synthesis.activity_assessment.judgment_relations.length,3)
+eq(synthesis.activity_assessment.judgment_relations.length,4)
 eq(synthesis.activity_assessment.full_activity_suitability,'not_evaluated')
 cat='same_snapshot'
 const b={day:'915/62',diagnostics:true}

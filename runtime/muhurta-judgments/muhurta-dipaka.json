@@ -57,5 +57,393 @@
         "phala": []
       }
     ]
+  },
+  "tara_day_indication": {
+    "scope": "Dīpaka v.13 nine named Tara classes using the existing natal-star count. No separate numerical Tara Bala, no propagation to an ingress without event-specific snapshots.",
+    "required": [
+      "tara_ordinal",
+      "tara_raw_exclusion"
+    ],
+    "context": [],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "dipaka_1937",
+          "printed_pages": [
+            17
+          ],
+          "pdf_pages": [
+            17
+          ],
+          "verse": "13 commentary",
+          "source_tier": "printed_passage_checked",
+          "reading": "Inclusive birth-to-current star count modulo nine; nine named Tara classes and unfavorable third/fifth/seventh; event-dependent relation of Tara to Moon and subsequent ingress phala."
+        },
+        "meaning": "The commentary relates Tara to Moon, Moon at solar ingress to Sun, Sun at graha ingress to other planets. These are event-relative links, not current-snapshot substitutions."
+      }
+    ],
+    "cases": [
+      {
+        "id": "tara_1",
+        "when": {
+          "all": [
+            {
+              "field": "tara_ordinal",
+              "equals": 1,
+              "property": "value"
+            },
+            {
+              "field": "tara_raw_exclusion",
+              "equals": false,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "janma",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              17
+            ],
+            "pdf_pages": [
+              17
+            ],
+            "verse": "13 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Inclusive birth-to-current star count modulo nine; nine named Tara classes and unfavorable third/fifth/seventh; event-dependent relation of Tara to Moon and subsequent ingress phala."
+          }
+        ],
+        "meaning": "The listed traditional Tara class is janma.",
+        "phala": [
+          {
+            "kind": "traditional_tara_class",
+            "value": "janma",
+            "qualification": "Class name, not a prediction of literal events."
+          }
+        ]
+      },
+      {
+        "id": "tara_2",
+        "when": {
+          "all": [
+            {
+              "field": "tara_ordinal",
+              "equals": 2,
+              "property": "value"
+            },
+            {
+              "field": "tara_raw_exclusion",
+              "equals": false,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "sampat",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              17
+            ],
+            "pdf_pages": [
+              17
+            ],
+            "verse": "13 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Inclusive birth-to-current star count modulo nine; nine named Tara classes and unfavorable third/fifth/seventh; event-dependent relation of Tara to Moon and subsequent ingress phala."
+          }
+        ],
+        "meaning": "The listed traditional Tara class is sampat.",
+        "phala": [
+          {
+            "kind": "traditional_tara_class",
+            "value": "sampat",
+            "qualification": "Class name, not a prediction of literal events."
+          }
+        ]
+      },
+      {
+        "id": "tara_3",
+        "when": {
+          "all": [
+            {
+              "field": "tara_ordinal",
+              "equals": 3,
+              "property": "value"
+            },
+            {
+              "field": "tara_raw_exclusion",
+              "equals": true,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "vipat",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              17
+            ],
+            "pdf_pages": [
+              17
+            ],
+            "verse": "13 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Inclusive birth-to-current star count modulo nine; nine named Tara classes and unfavorable third/fifth/seventh; event-dependent relation of Tara to Moon and subsequent ingress phala."
+          }
+        ],
+        "meaning": "The listed traditional Tara class is vipat.",
+        "phala": [
+          {
+            "kind": "traditional_tara_class",
+            "value": "vipat",
+            "qualification": "Class name, not a prediction of literal events."
+          }
+        ]
+      },
+      {
+        "id": "tara_4",
+        "when": {
+          "all": [
+            {
+              "field": "tara_ordinal",
+              "equals": 4,
+              "property": "value"
+            },
+            {
+              "field": "tara_raw_exclusion",
+              "equals": false,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "kshema",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              17
+            ],
+            "pdf_pages": [
+              17
+            ],
+            "verse": "13 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Inclusive birth-to-current star count modulo nine; nine named Tara classes and unfavorable third/fifth/seventh; event-dependent relation of Tara to Moon and subsequent ingress phala."
+          }
+        ],
+        "meaning": "The listed traditional Tara class is kshema.",
+        "phala": [
+          {
+            "kind": "traditional_tara_class",
+            "value": "kshema",
+            "qualification": "Class name, not a prediction of literal events."
+          }
+        ]
+      },
+      {
+        "id": "tara_5",
+        "when": {
+          "all": [
+            {
+              "field": "tara_ordinal",
+              "equals": 5,
+              "property": "value"
+            },
+            {
+              "field": "tara_raw_exclusion",
+              "equals": true,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "pratyari",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              17
+            ],
+            "pdf_pages": [
+              17
+            ],
+            "verse": "13 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Inclusive birth-to-current star count modulo nine; nine named Tara classes and unfavorable third/fifth/seventh; event-dependent relation of Tara to Moon and subsequent ingress phala."
+          }
+        ],
+        "meaning": "The listed traditional Tara class is pratyari.",
+        "phala": [
+          {
+            "kind": "traditional_tara_class",
+            "value": "pratyari",
+            "qualification": "Class name, not a prediction of literal events."
+          }
+        ]
+      },
+      {
+        "id": "tara_6",
+        "when": {
+          "all": [
+            {
+              "field": "tara_ordinal",
+              "equals": 6,
+              "property": "value"
+            },
+            {
+              "field": "tara_raw_exclusion",
+              "equals": false,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "sadhaka",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              17
+            ],
+            "pdf_pages": [
+              17
+            ],
+            "verse": "13 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Inclusive birth-to-current star count modulo nine; nine named Tara classes and unfavorable third/fifth/seventh; event-dependent relation of Tara to Moon and subsequent ingress phala."
+          }
+        ],
+        "meaning": "The listed traditional Tara class is sadhaka.",
+        "phala": [
+          {
+            "kind": "traditional_tara_class",
+            "value": "sadhaka",
+            "qualification": "Class name, not a prediction of literal events."
+          }
+        ]
+      },
+      {
+        "id": "tara_7",
+        "when": {
+          "all": [
+            {
+              "field": "tara_ordinal",
+              "equals": 7,
+              "property": "value"
+            },
+            {
+              "field": "tara_raw_exclusion",
+              "equals": true,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "vadha",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              17
+            ],
+            "pdf_pages": [
+              17
+            ],
+            "verse": "13 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Inclusive birth-to-current star count modulo nine; nine named Tara classes and unfavorable third/fifth/seventh; event-dependent relation of Tara to Moon and subsequent ingress phala."
+          }
+        ],
+        "meaning": "The listed traditional Tara class is vadha.",
+        "phala": [
+          {
+            "kind": "traditional_tara_class",
+            "value": "vadha",
+            "qualification": "Class name, not a prediction of literal events."
+          }
+        ]
+      },
+      {
+        "id": "tara_8",
+        "when": {
+          "all": [
+            {
+              "field": "tara_ordinal",
+              "equals": 8,
+              "property": "value"
+            },
+            {
+              "field": "tara_raw_exclusion",
+              "equals": false,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "maitra",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              17
+            ],
+            "pdf_pages": [
+              17
+            ],
+            "verse": "13 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Inclusive birth-to-current star count modulo nine; nine named Tara classes and unfavorable third/fifth/seventh; event-dependent relation of Tara to Moon and subsequent ingress phala."
+          }
+        ],
+        "meaning": "The listed traditional Tara class is maitra.",
+        "phala": [
+          {
+            "kind": "traditional_tara_class",
+            "value": "maitra",
+            "qualification": "Class name, not a prediction of literal events."
+          }
+        ]
+      },
+      {
+        "id": "tara_9",
+        "when": {
+          "all": [
+            {
+              "field": "tara_ordinal",
+              "equals": 9,
+              "property": "value"
+            },
+            {
+              "field": "tara_raw_exclusion",
+              "equals": false,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "atimaitra",
+        "evidence": [
+          {
+            "source_witness_id": "dipaka_1937",
+            "printed_pages": [
+              17
+            ],
+            "pdf_pages": [
+              17
+            ],
+            "verse": "13 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Inclusive birth-to-current star count modulo nine; nine named Tara classes and unfavorable third/fifth/seventh; event-dependent relation of Tara to Moon and subsequent ingress phala."
+          }
+        ],
+        "meaning": "The listed traditional Tara class is atimaitra.",
+        "phala": [
+          {
+            "kind": "traditional_tara_class",
+            "value": "atimaitra",
+            "qualification": "Class name, not a prediction of literal events."
+          }
+        ]
+      }
+    ]
   }
 }

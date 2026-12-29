@@ -172,7 +172,10 @@
           "visha_moon_house_waiver_match",
           "marriage_mercury_waiver_house_match",
           "marriage_venus_waiver_house_match",
-          "marriage_jupiter_waiver_house_match"
+          "marriage_jupiter_waiver_house_match",
+          "marriage_mercury_bhava_waiver_location",
+          "marriage_venus_bhava_waiver_location",
+          "marriage_jupiter_bhava_waiver_location"
         ],
         "classification": []
       },
@@ -182,6 +185,11 @@
         "planet_strength",
         "actual_bhava_geometry",
         "waiver_target_and_applicability"
+      ],
+      "optional_judgments": [
+        "marriage_mercury_strength_criterion",
+        "marriage_venus_strength_criterion",
+        "marriage_jupiter_strength_criterion"
       ]
     },
     "house_building": {

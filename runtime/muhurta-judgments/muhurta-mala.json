@@ -614,5 +614,228 @@
         "phala": []
       }
     ]
+  },
+  "krakaca_lagna_shuddhi_view": {
+    "scope": "Alternate authority in Mālā 2.42, Krakaca-only. Lagna shuddhi definition unresolved; independent caller-attested opinion-specific fact, not a general Lagna placement calculation.",
+    "required": [
+      "krakacha_tithi_match"
+    ],
+    "context": [
+      "lagna_shuddhi",
+      "lagna_shuddhi_source"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "mala_deccan_025268",
+          "printed_pages": [
+            38
+          ],
+          "pdf_pages": [
+            69
+          ],
+          "verse": "2.42",
+          "source_tier": "printed_passage_checked",
+          "reading": "Alternate opinion makes Lagna purification a remover of adverse yoga; no numerical definition in this passage."
+        },
+        "meaning": "A separate opinion in the same verse gives favorable-yoga precedence; neither opinion is silently made a universal winner."
+      }
+    ],
+    "cases": [
+      {
+        "id": "inactive",
+        "when": {
+          "field": "krakacha_tithi_match",
+          "equals": false,
+          "property": "raw_match"
+        },
+        "value": "no_listed_krakaca",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38
+            ],
+            "pdf_pages": [
+              69
+            ],
+            "verse": "2.42",
+            "source_tier": "printed_passage_checked",
+            "reading": "Alternate opinion makes Lagna purification a remover of adverse yoga; no numerical definition in this passage."
+          }
+        ],
+        "meaning": "This particular adverse combination is absent.",
+        "phala": []
+      },
+      {
+        "id": "shuddhi",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "lagna_shuddhi",
+              "equals": "established"
+            }
+          ]
+        },
+        "value": "relief_under_selected_opinion",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38
+            ],
+            "pdf_pages": [
+              69
+            ],
+            "verse": "2.42",
+            "source_tier": "printed_passage_checked",
+            "reading": "Alternate opinion makes Lagna purification a remover of adverse yoga; no numerical definition in this passage."
+          }
+        ],
+        "meaning": "The independent Lagna-shuddhi condition is established under the selected authority.",
+        "phala": []
+      },
+      {
+        "id": "not_established",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "lagna_shuddhi",
+              "equals": "not_established"
+            }
+          ]
+        },
+        "value": "waiver_not_established",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38
+            ],
+            "pdf_pages": [
+              69
+            ],
+            "verse": "2.42",
+            "source_tier": "printed_passage_checked",
+            "reading": "Alternate opinion makes Lagna purification a remover of adverse yoga; no numerical definition in this passage."
+          }
+        ],
+        "meaning": "This opinion does not establish relief. No other cancellation inferred.",
+        "phala": []
+      }
+    ]
+  },
+  "lunar_age_primary_view": {
+    "scope": "Mālā 2.88 only; caller-attested lunar visibility events with explicitly reconstructed elapsed-day windows. Not total lunar Bala.",
+    "required": [
+      "lunar_age_core"
+    ],
+    "context": [],
+    "alternatives": [
+      {
+        "status": "attested_alternate",
+        "evidence": {
+          "source_witness_id": "mala_deccan_025268",
+          "printed_pages": [
+            54
+          ],
+          "pdf_pages": [
+            85
+          ],
+          "verse": "2.88",
+          "source_tier": "printed_passage_checked",
+          "reading": "Three days before lunar asta, one day after udaya; alternate view explicitly treats young Moon as favorable."
+        },
+        "meaning": "Some authorities consider the young Moon favorable; the primary view's raw young restriction is not silently erased."
+      }
+    ],
+    "cases": [
+      {
+        "id": "young",
+        "when": {
+          "field": "lunar_age_core",
+          "equals": "young",
+          "property": "value"
+        },
+        "value": "young_moon_primary_restriction",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              54
+            ],
+            "pdf_pages": [
+              85
+            ],
+            "verse": "2.88",
+            "source_tier": "printed_passage_checked",
+            "reading": "Three days before lunar asta, one day after udaya; alternate view explicitly treats young Moon as favorable."
+          }
+        ],
+        "meaning": "One-day young-Moon core in the primary view; alternate favorable view remains visible.",
+        "phala": []
+      },
+      {
+        "id": "old",
+        "when": {
+          "field": "lunar_age_core",
+          "equals": "old",
+          "property": "value"
+        },
+        "value": "old_moon_primary_restriction",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              54
+            ],
+            "pdf_pages": [
+              85
+            ],
+            "verse": "2.88",
+            "source_tier": "printed_passage_checked",
+            "reading": "Three days before lunar asta, one day after udaya; alternate view explicitly treats young Moon as favorable."
+          }
+        ],
+        "meaning": "Three-day old-Moon core in the primary view.",
+        "phala": []
+      },
+      {
+        "id": "neither",
+        "when": {
+          "field": "lunar_age_core",
+          "equals": "neither",
+          "property": "value"
+        },
+        "value": "neither_age_core",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              54
+            ],
+            "pdf_pages": [
+              85
+            ],
+            "verse": "2.88",
+            "source_tier": "printed_passage_checked",
+            "reading": "Three days before lunar asta, one day after udaya; alternate view explicitly treats young Moon as favorable."
+          }
+        ],
+        "meaning": "Neither listed age window matches; this does not establish a strong Moon.",
+        "phala": []
+      }
+    ]
   }
 }

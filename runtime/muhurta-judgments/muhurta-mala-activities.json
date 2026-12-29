@@ -8,7 +8,8 @@
         "parva_tithi_core_exclusion",
         "solar_dagdha",
         "yoga_initial_window",
-        "krakacha_tithi_match"
+        "krakacha_tithi_match",
+        "lunar_age_core"
       ],
       "support": [
         "amritasiddhi_weekday_star",
@@ -32,16 +33,21 @@
     },
     "judgments": [
       "yoga_precedence",
-      "pushkara_phala"
+      "pushkara_phala",
+      "lunar_age_primary_view"
     ],
     "optional_judgments": [
-      "krakaca_lunar_strength_view"
+      "krakaca_lunar_strength_view",
+      "krakaca_lagna_shuddhi_view"
     ],
     "unresolved_source_conditions": [
       "activity_rules",
       "cancellation_rules",
       "other_regional_and_necessity_opinions",
-      "lagna_shuddhi_definition"
+      "lagna_shuddhi_definition",
+      "lunar_age_visibility_and_alternate_opinion",
+      "lunar_bala_definition",
+      "performer_gochara_definition"
     ],
     "relations": [
       {

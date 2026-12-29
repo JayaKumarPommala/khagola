@@ -18,7 +18,7 @@ function select(provider,requested,inputs={}){
  if(!object(inputs)||Object.keys(inputs).some(k=>!allowed.has(k)))throw Error('unsupported Nirnaya context')
  if(inputs.region!==undefined&&(!['huna','vanga','khasha','other'].includes(inputs.region)||typeof inputs.region_source!=='string'||!inputs.region_source.trim()))throw Error('explicit traditional region and source required')
  if(inputs.region===undefined&&inputs.region_source!==undefined)throw Error('region evidence without region')
- for(const [key,values] of [['lunar_bala',['strong','not_strong']],['performer_gochara',['favorable','not_favorable']]]){
+ for(const [key,values] of [['lunar_bala',['strong','not_strong']],['performer_gochara',['favorable','not_favorable']],['lagna_shuddhi',['established','not_established']],...['mercury','venus','jupiter'].map(body=>[body+'_bala',['strong','not_strong']])]){
   const src=key+'_source'
   if(inputs[key]!==undefined&&(!values.includes(inputs[key])||typeof inputs[src]!=='string'||!inputs[src].trim()))throw Error('explicit '+key+' and provenance required')
   if(inputs[key]===undefined&&inputs[src]!==undefined)throw Error('evidence without '+key)
@@ -43,8 +43,11 @@ function condition(e,raw,inputs,required,contexts){
   const x=raw[e.field]
   if(!x||x.status==='unavailable')return truth(null,'unavailable')
   if(x.status==='underdetermined')return truth(null,'underdetermined')
-  if(x.status!=='determined'||typeof x.raw_match!=='boolean')return truth(null,'unavailable')
-  return truth(x.raw_match===e.equals)
+  const property=e.property??'raw_match'
+  if(!['raw_match','value'].includes(property))throw Error('unsupported judgment result property')
+  const value=x[property]
+  if(x.status!=='determined'||(property==='raw_match'?typeof value!=='boolean':!['string','number','boolean'].includes(typeof value)))return truth(null,'unavailable')
+  return truth(value===e.equals)
  }
  if(e.context){
   if(!contexts.includes(e.context))throw Error('undeclared judgment context')
@@ -106,7 +109,11 @@ function planActivity(provider,activity,inputs={}){
  if(new Set(rawFields).size!==rawFields.length)throw Error('repeated activity field')
  const ids=p.judgments.slice()
  // Explicit facts select the alternate opinion; no invisible default.
- if(p.optional_judgments?.includes('krakaca_lunar_strength_view')&&['lunar_bala','lunar_bala_source','performer_gochara','performer_gochara_source'].some(k=>Object.hasOwn(inputs,k)))ids.push('krakaca_lunar_strength_view')
+ for(const id of p.optional_judgments??[]){
+  const d=definitions(provider)[id]
+  if(!d)throw Error('unknown optional judgment '+id)
+  if(d.context.some(k=>Object.hasOwn(inputs,k)))ids.push(id)
+ }
  if(!ids.length&&Object.keys(inputs).length)throw Error('unsupported activity judgment context')
  const named=ids.length?select(provider,ids,inputs):null
  return freeze({provider,activity:act,fields:[...new Set([...rawFields,...(named?.fields??[])])],named,plan:{...p,roles}})

@@ -173,5 +173,475 @@
         ]
       }
     ]
+  },
+  "marriage_mercury_strength_criterion": {
+    "scope": "Marriage 26–27: mercury location and independently established strength only; no defect target mapping, complete waiver, or arithmetic score.",
+    "required": [
+      "marriage_mercury_bhava_waiver_location"
+    ],
+    "context": [
+      "mercury_bala",
+      "mercury_bala_source"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            57,
+            58
+          ],
+          "pdf_pages": [
+            63,
+            64
+          ],
+          "verse": "Marriage vv.26–27",
+          "source_tier": "printed_passage_checked",
+          "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+        },
+        "meaning": "The passage supplies strength and bhava conditions but not a complete Bala formula or a numeric rule to combine multiple cancellers."
+      }
+    ],
+    "cases": [
+      {
+        "id": "location_absent",
+        "when": {
+          "field": "marriage_mercury_bhava_waiver_location",
+          "equals": false,
+          "property": "raw_match"
+        },
+        "value": "location_criterion_not_met",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage vv.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+          }
+        ],
+        "meaning": "The actual reconstructed bhava location/nonzero-effect requirement does not match.",
+        "phala": []
+      },
+      {
+        "id": "strength_and_location",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_mercury_bhava_waiver_location",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "mercury_bala",
+              "equals": "strong"
+            }
+          ]
+        },
+        "value": "strength_and_location_criteria_established",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage vv.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+          }
+        ],
+        "meaning": "These two specified conditions are established. The relevant defect's cancellation remains unevaluated.",
+        "phala": []
+      },
+      {
+        "id": "weak",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_mercury_bhava_waiver_location",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "mercury_bala",
+              "equals": "not_strong"
+            }
+          ]
+        },
+        "value": "strength_criterion_not_met",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage vv.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+          }
+        ],
+        "meaning": "The location matches but the independent strength condition does not. No automatic cancellation.",
+        "phala": []
+      }
+    ]
+  },
+  "marriage_venus_strength_criterion": {
+    "scope": "Marriage 26–27: venus location and independently established strength only; no defect target mapping, complete waiver, or arithmetic score.",
+    "required": [
+      "marriage_venus_bhava_waiver_location"
+    ],
+    "context": [
+      "venus_bala",
+      "venus_bala_source"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            57,
+            58
+          ],
+          "pdf_pages": [
+            63,
+            64
+          ],
+          "verse": "Marriage vv.26–27",
+          "source_tier": "printed_passage_checked",
+          "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+        },
+        "meaning": "The passage supplies strength and bhava conditions but not a complete Bala formula or a numeric rule to combine multiple cancellers."
+      }
+    ],
+    "cases": [
+      {
+        "id": "location_absent",
+        "when": {
+          "field": "marriage_venus_bhava_waiver_location",
+          "equals": false,
+          "property": "raw_match"
+        },
+        "value": "location_criterion_not_met",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage vv.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+          }
+        ],
+        "meaning": "The actual reconstructed bhava location/nonzero-effect requirement does not match.",
+        "phala": []
+      },
+      {
+        "id": "strength_and_location",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_venus_bhava_waiver_location",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "venus_bala",
+              "equals": "strong"
+            }
+          ]
+        },
+        "value": "strength_and_location_criteria_established",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage vv.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+          }
+        ],
+        "meaning": "These two specified conditions are established. The relevant defect's cancellation remains unevaluated.",
+        "phala": []
+      },
+      {
+        "id": "weak",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_venus_bhava_waiver_location",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "venus_bala",
+              "equals": "not_strong"
+            }
+          ]
+        },
+        "value": "strength_criterion_not_met",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage vv.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+          }
+        ],
+        "meaning": "The location matches but the independent strength condition does not. No automatic cancellation.",
+        "phala": []
+      }
+    ]
+  },
+  "marriage_jupiter_strength_criterion": {
+    "scope": "Marriage 26–27: jupiter location and independently established strength only; no defect target mapping, complete waiver, or arithmetic score.",
+    "required": [
+      "marriage_jupiter_bhava_waiver_location"
+    ],
+    "context": [
+      "jupiter_bala",
+      "jupiter_bala_source"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            57,
+            58
+          ],
+          "pdf_pages": [
+            63,
+            64
+          ],
+          "verse": "Marriage vv.26–27",
+          "source_tier": "printed_passage_checked",
+          "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+        },
+        "meaning": "The passage supplies strength and bhava conditions but not a complete Bala formula or a numeric rule to combine multiple cancellers."
+      }
+    ],
+    "cases": [
+      {
+        "id": "location_absent",
+        "when": {
+          "field": "marriage_jupiter_bhava_waiver_location",
+          "equals": false,
+          "property": "raw_match"
+        },
+        "value": "location_criterion_not_met",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage vv.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+          }
+        ],
+        "meaning": "The actual reconstructed bhava location/nonzero-effect requirement does not match.",
+        "phala": []
+      },
+      {
+        "id": "strength_and_location",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_jupiter_bhava_waiver_location",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "jupiter_bala",
+              "equals": "strong"
+            }
+          ]
+        },
+        "value": "strength_and_location_criteria_established",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage vv.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+          }
+        ],
+        "meaning": "These two specified conditions are established. The relevant defect's cancellation remains unevaluated.",
+        "phala": []
+      },
+      {
+        "id": "weak",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_jupiter_bhava_waiver_location",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "jupiter_bala",
+              "equals": "not_strong"
+            }
+          ]
+        },
+        "value": "strength_criterion_not_met",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage vv.26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mercury, Venus and Jupiter in kendra/trikona; weak cancellers not effective; zero effect at sandhi, full at bhava center, intermediate by proportion."
+          }
+        ],
+        "meaning": "The location matches but the independent strength condition does not. No automatic cancellation.",
+        "phala": []
+      }
+    ]
+  },
+  "moon_gochara_core": {
+    "scope": "Gocara v.1 listed Moon positions from natal Moon; baseline and bright-fortnight additional membership only. Vedha and full Bala remain independent.",
+    "required": [
+      "gochara_moon_raw_match",
+      "gochara_moon_bright_additional_match"
+    ],
+    "context": [],
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "listed",
+        "when": {
+          "any": [
+            {
+              "field": "gochara_moon_raw_match",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "field": "gochara_moon_bright_additional_match",
+              "equals": true,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "listed_favorable_moon_transit",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              152,
+              153
+            ],
+            "pdf_pages": [
+              158,
+              159
+            ],
+            "verse": "Gocara v.1",
+            "source_tier": "printed_passage_checked",
+            "reading": "Moon's listed favorable natal-relative signs plus bright-fortnight additional positions; not a complete strength definition."
+          }
+        ],
+        "meaning": "At least one of the two listed positional conditions matches. This is not a strong-Moon or whole-performer transit assessment.",
+        "phala": []
+      },
+      {
+        "id": "outside",
+        "when": {
+          "all": [
+            {
+              "field": "gochara_moon_raw_match",
+              "equals": false,
+              "property": "raw_match"
+            },
+            {
+              "field": "gochara_moon_bright_additional_match",
+              "equals": false,
+              "property": "raw_match"
+            }
+          ]
+        },
+        "value": "outside_listed_favorable_moon_transit",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              152,
+              153
+            ],
+            "pdf_pages": [
+              158,
+              159
+            ],
+            "verse": "Gocara v.1",
+            "source_tier": "printed_passage_checked",
+            "reading": "Moon's listed favorable natal-relative signs plus bright-fortnight additional positions; not a complete strength definition."
+          }
+        ],
+        "meaning": "Neither selected Moon-position condition matches. No complete transit judgment.",
+        "phala": []
+      }
+    ]
   }
 }
