@@ -10,7 +10,8 @@ const registry=Object.freeze({
  'muhurta-padavi-purushottama':()=>require('./muhurta-modules/muhurta-padavi-purushottama.cjs'),
  'muhurta-padavi-subrahmanya':()=>require('./muhurta-modules/muhurta-padavi-subrahmanya.cjs'),
  'muhurta-darpana':()=>require('./muhurta-modules/muhurta-darpana.cjs'),
- 'muhurta-padavi-eap1320':()=>require('./muhurta-modules/muhurta-padavi-eap1320.cjs')
+ 'muhurta-padavi-eap1320':()=>require('./muhurta-modules/muhurta-padavi-eap1320.cjs'),
+ 'muhurta-padavi-eap908':()=>require('./muhurta-modules/muhurta-padavi-eap908.cjs')
 })
 function load(id){if(!Object.hasOwn(registry,id))throw Error('unknown classical witness');return registry[id]()}
 const profiles=Object.freeze(Object.defineProperties({},Object.fromEntries(Object.keys(registry).map(id=>[id,{enumerable:true,get:()=>load(id).profile}]))))
