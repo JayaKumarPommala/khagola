@@ -87,10 +87,12 @@ const profile=C.freeze({
       "note": "Sunday zero; requires explicit opt-in scaled Dīpaka weekday geometry. Source pairing established; boundary interpretation provisional. Shared legacy semantic ID describes the same class-weekday pairing; rule context identifies the distinct shifted weekday policy."
     },
     "marriage_rules": {
-      "kind": "pending"
+      "kind": "pending",
+      "note": "Umbrella remains pending: complete marriage conditions and exceptions not implemented; see independent raw predicates."
     },
     "study_rules": {
-      "kind": "pending"
+      "kind": "pending",
+      "note": "Umbrella remains pending: Vidyārambha 2.27 and Mauñjī 2.26 partial raw predicates; preceding-day anadhyāya, age/month, lagna/planet strength and full activity suitability remain unevaluated."
     },
     "jupiter_magha_marriage_exclusion": {
       "verse": "3.5",
@@ -901,6 +903,334 @@ const profile=C.freeze({
       "width_deg": "38/9",
       "policy": "final_quarter_uttarashadha_first_fifteenth_shravana",
       "note": "Candidate angular interpretation of fractional star extents on 27 equal sectors, not a printed-collated angular rule. Overlaps existing sectors without replacing their classifications."
+    },
+    "marriage_solar_pisces_exclusion": {
+      "verse": "1.14 commentary",
+      "kind": "mask",
+      "input": "solar_rashi",
+      "semantic": "dipaka_marriage_solar_pisces_exclusion_raw",
+      "matches": [
+        11
+      ],
+      "activity": "marriage",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Raw Pisces solar sign exclusion from explicit śaphara/Mīna gloss; northward solar course, season, other restrictions and exceptions remain independent. Equal sidereal sectors are the declared reconstruction.",
+      "opt_in": true
+    },
+    "marriage_new_moon_adjacent_exclusion": {
+      "verse": "1.14 commentary and attributed adjacent-tithi quotation",
+      "kind": "mask",
+      "input": "tithi30",
+      "semantic": "dipaka_marriage_new_moon_adjacent_exclusion_raw",
+      "matches": [
+        0,
+        28,
+        29
+      ],
+      "activity": "marriage",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Raw angular monthly tithi membership for dark Caturdaśī, Amāvāsyā and following bright Pratipadā. Commentary explicitly names the new-moon adjacent pair. Does not claim all Pratipadā ownership or resolve civil-day overlap.",
+      "opt_in": true
+    },
+    "vidyarambha_nakshatra_match": {
+      "verse": "2.27; continuous verse 27",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "dipaka_vidyarambha_nakshatra_match_raw",
+      "matches": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        18,
+        19,
+        21,
+        24
+      ],
+      "activity": "vidyarambha",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Fourteen stars from explicit commentary: Mūla/Aśvinī, five from Mṛgaśīrṣa, three from Hasta, Śravaṇa, three Pūrvā stars. Raw 27-sector classification only.",
+      "opt_in": true
+    },
+    "vidyarambha_weekday_match": {
+      "verse": "2.27; continuous verse 27",
+      "kind": "mask",
+      "input": "dipaka_vara",
+      "semantic": "dipaka_vidyarambha_weekday_match_raw",
+      "matches": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "activity": "vidyarambha",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Sunday, Wednesday, Thursday, Friday. Explicit Dīpaka weekday geometry required.",
+      "opt_in": true
+    },
+    "vidyarambha_tithi_core_exclusion": {
+      "verse": "2.27 commentary; continuous verse 27",
+      "kind": "mask",
+      "input": "tithi15",
+      "semantic": "dipaka_vidyarambha_tithi_core_exclusion_raw",
+      "matches": [
+        0,
+        3,
+        7,
+        8,
+        12,
+        13,
+        14
+      ],
+      "activity": "vidyarambha",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Raw core list: Pratipadā, Caturthī, Aṣṭamī, Navamī, Trayodaśī, Caturdaśī, both terminal tithis (full/new moon). Pakṣa-independent for unqualified ordinals. Previous-day anadhyāya conditions and separately quoted list are not inferred.",
+      "opt_in": true
+    },
+    "upanayana_nakshatra_match": {
+      "verse": "2.26; continuous verse 26",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "dipaka_upanayana_nakshatra_match_raw",
+      "matches": [
+        0,
+        4,
+        6,
+        7,
+        12,
+        13,
+        14,
+        21,
+        22,
+        26
+      ],
+      "activity": "upanayana",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Mauñjī ceremony: three from Hasta, pairs Revatī/Aśvinī, Śravaṇa/Dhaniṣṭhā, Punarvasu/Puṣya and Mṛgaśīrṣa.",
+      "opt_in": true
+    },
+    "upanayana_bright_tithi_match": {
+      "verse": "2.26; continuous verse 26",
+      "kind": "mask",
+      "input": "tithi30",
+      "semantic": "dipaka_upanayana_bright_tithi_match_raw",
+      "matches": [
+        1,
+        2,
+        4,
+        9,
+        10,
+        11
+      ],
+      "activity": "upanayana",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Bright fortnight only: 2,3,5,10,11,12. No transfer to dark fortnight. Planet strength, month and lagna conditions not evaluated.",
+      "opt_in": true
+    },
+    "naming_nakshatra_match": {
+      "verse": "1.20–1.20-2 commentary",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "dipaka_naming_nakshatra_match_raw",
+      "matches": [
+        0,
+        3,
+        4,
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        16,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26
+      ],
+      "activity": "naming",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "27-sector projection of soft/fixed/moving/quick groups. Explicit source Abhijit omitted from this projection, not silently converted. Planetary angular conditions not evaluated.",
+      "opt_in": true
+    },
+    "house_building_nakshatra_match": {
+      "verse": "2.35; continuous verse 35",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "dipaka_house_building_nakshatra_match_raw",
+      "matches": [
+        3,
+        4,
+        7,
+        11,
+        12,
+        14,
+        20,
+        22,
+        23,
+        25
+      ],
+      "activity": "house_building",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Rohiṇī, three Uttarā stars, Mṛgaśīrṣa, Puṣya, Hasta, Svātī, Dhaniṣṭhā, Śatabhiṣaj; raw table only.",
+      "opt_in": true
+    },
+    "house_building_weekday_match": {
+      "verse": "2.35; continuous verse 35",
+      "kind": "mask",
+      "input": "dipaka_vara",
+      "semantic": "dipaka_house_building_weekday_match_raw",
+      "matches": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "activity": "house_building",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Wednesday through Saturday; requires Dīpaka weekday geometry.",
+      "opt_in": true
+    },
+    "house_building_door_direction": {
+      "verse": "2.35; continuous verse 35",
+      "kind": "category",
+      "input": "solar_rashi",
+      "semantic": "dipaka_house_building_door_direction",
+      "groups": {
+        "east": [
+          0,
+          7,
+          11
+        ],
+        "south": [
+          2,
+          5,
+          9
+        ],
+        "west": [
+          1,
+          6,
+          10
+        ],
+        "north": [
+          3,
+          4,
+          8
+        ]
+      },
+      "activity": "house_building",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Candidate equal-sidereal solar rāśi projection of explicit direction groups in commentary, not a general building-safety rule. Distinct from the later vāstu direction clauses. Does not infer location, actual door or calendar-month suitability.",
+      "opt_in": true
+    },
+    "seed_sowing_nakshatra_match": {
+      "verse": "Chapter 2, Bījopti-muhūrta passage immediately before 2.46",
+      "kind": "mask",
+      "input": "nakshatra",
+      "semantic": "dipaka_seed_sowing_nakshatra_match_raw",
+      "matches": [
+        0,
+        3,
+        4,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        18,
+        20,
+        22,
+        25,
+        26
+      ],
+      "activity": "seed_sowing",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Raw 27-sector list of the explicitly named stars and four fixed stars; no agricultural prediction.",
+      "opt_in": true
+    },
+    "seed_sowing_serpent_sector": {
+      "verse": "Chapter 2, Bījopti-muhūrta passage immediately before 2.46",
+      "kind": "relative_cycle_category",
+      "input": "sun_moon_relative",
+      "semantic": "dipaka_seed_sowing_serpent_sector_27",
+      "origin": "sun_nakshatra",
+      "cycle": 27,
+      "partition": [
+        [
+          "head",
+          3
+        ],
+        [
+          "neck",
+          3
+        ],
+        [
+          "belly",
+          12
+        ],
+        [
+          "tail",
+          4
+        ],
+        [
+          "outside",
+          5
+        ]
+      ],
+      "activity": "seed_sowing",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Inclusive counting from solar occupied star as an explicitly declared reconstruction on 27 equal sectors; root/commentary give 3+3+12+4+5=27. Label only, no yield prediction.",
+      "opt_in": true
+    },
+    "seed_sowing_serpent_belly_match": {
+      "verse": "Chapter 2, Bījopti-muhūrta passage immediately before 2.46",
+      "kind": "relative_cycle_mask",
+      "input": "sun_moon_relative",
+      "semantic": "dipaka_seed_sowing_serpent_belly_raw",
+      "origin": "sun_nakshatra",
+      "cycle": 27,
+      "matches": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "activity": "seed_sowing",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+      "source_tier": "digital_transcription_provisional",
+      "note": "Raw traditional belly-sector membership, offsets 6..17 inclusive; same explicit solar origin and 27-star reconstruction as serpent sector. No practical agricultural suitability judgment.",
+      "opt_in": true
     }
   }
 })
