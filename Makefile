@@ -208,3 +208,7 @@ muhurta-source-recovery-test:
 .PHONY: muhurta-corpus-continuation-test
 muhurta-corpus-continuation-test:
 	node tests/muhurta-corpus-continuation.cjs
+
+.PHONY: muhurta-candidate-closure-test
+muhurta-candidate-closure-test:
+	node tests/muhurta-candidate-closure.cjs

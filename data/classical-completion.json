@@ -8,14 +8,14 @@
       "expected": 162,
       "reviewed": null,
       "status": "edition_collation_pending",
-      "note": "Digital catalogue gives 162, closing verse 12.2 states 160; denominator requires reconciliation. All 12 chapters identified, not all reviewed. Chapter 6 selected arithmetic and star rules extracted; chapter 5 single verse inspected, full planetary clause deferred. Chapter 12 all four digital closing verses inspected, bibliographic/non-rule content; this does not establish full text coverage. 1.2 terminal dark-day rule returned to pending after indexing/ownership audit. 10.1 independently confirms the modulo-nine natal-star classification; planetary vedha clauses and regional counting origins remain pending. Verse 2.4 day/night fifteen-slot deity partition now executable under explicit supplied physical interval reconstruction; three umbrella fields remain pending. 1.3 initial-yoga table and 1.2 first-half Parigha implemented; 4.23 Moon-house waiver criterion separately implemented, not full cancellation. Remaining 1.2 dark-terminal civil-day ownership unresolved. 10.1: seven natal-sign transit membership fields and additional bright-fortnight Moon predicate implemented. 10.2–3 blocking pairs/regional origin variants not activated. Natal reference is not ascendant. No new printed collation.",
+      "note": "Digital catalogue gives 162, closing verse 12.2 states 160; denominator requires reconciliation. All 12 chapters identified, not all reviewed. Chapter 6 selected arithmetic and star rules extracted; chapter 5 single verse inspected, full planetary clause deferred. Chapter 12 all four digital closing verses inspected, bibliographic/non-rule content; this does not establish full text coverage. 1.2 terminal dark-day rule returned to pending after indexing/ownership audit. 10.1 independently confirms the modulo-nine natal-star classification; planetary vedha clauses and regional counting origins remain pending. Verse 2.4 day/night fifteen-slot deity partition now executable under explicit supplied physical interval reconstruction; three umbrella fields remain pending. 1.3 initial-yoga table and 1.2 first-half Parigha implemented; 4.23 Moon-house waiver criterion separately implemented, not full cancellation. Remaining 1.2 dark-terminal civil-day ownership unresolved. 10.1: seven natal-sign transit membership fields and additional bright-fortnight Moon predicate implemented. 10.2–3 blocking pairs/regional origin variants not activated. Natal reference is not ascendant. No new printed collation. Candidate closure review: 13 new opt-in executable fields from digital 10.2–3 (Sun/Moon mutual twelve-sign vedha pairs, regional reference and exempt bodies), 11.1 (side, preferred part, single-side exact event windows), 4.24 (four independent marriage house cores), 4.26 (three independent whole-sign waiver location criteria) and 4.21 (seven weekday-star pairs). Source evidence per pair and declared policies recorded. Both-side Aries/Libra window allocation, other planetary vedha pairs, strength, bhava interpretation, full cancellation and dark-terminal day ownership remain unresolved. No printed collation.",
       "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-12",
       "source_access": "digital_root_available_print_located",
       "blockers": [
         "edition_collation_pending",
         "mathematical_extraction_pending"
       ],
-      "next_action": "Collate 1.2–3 temporal terms and 4.23 cancellation clauses against identified print."
+      "next_action": "Collate 10.2–3 remaining planetary pairs, 11.1 both-side allocation, 1.2 terminal dark days and 4.23–26 strength and house clauses against the identified print."
     },
     "muhurta-dipaka": {
       "unit": "original verse",
@@ -36,14 +36,17 @@
       "expected": 22,
       "reviewed": null,
       "status": "partial_transcription",
-      "note": "Pramāṇa catalogued partial digital text; page open inaccessible. Manuscript excerpt only. NAK 4/985 catalogue gives a first-ten year-name excerpt and manuscript 20th kusuma ending, verse count 609; these differ in scope from the digital catalogue's 22 kusumas. Treat witnesses separately. Post-colophon fol. 50v–51r explicitly quotes Śrīpati's Ratnamālā year arithmetic; an opt-in attributed operator is implemented, distinct from Viṭṭhala's opening regional verse. Additional BL EAP729/1/2/394 witness (53 images, identity to collate) and 2005 edition leads recorded. Reattempted Pramāṇa full page access; failed. No additional primary fields. Pramāṇa search index confirms 825 passages and 7,926 words, 22 kusumas; direct page access failed. This is not source-not-located. Continuation: source acquisition search reconfirmed catalogued print/partial digital text and NAK/EAP leads; direct transcription access unresolved. No new executable fields.",
+      "note": "Pramāṇa catalogued partial digital text; page open inaccessible. Manuscript excerpt only. NAK 4/985 catalogue gives a first-ten year-name excerpt and manuscript 20th kusuma ending, verse count 609; these differ in scope from the digital catalogue's 22 kusumas. Treat witnesses separately. Post-colophon fol. 50v–51r explicitly quotes Śrīpati's Ratnamālā year arithmetic; an opt-in attributed operator is implemented, distinct from Viṭṭhala's opening regional verse. Additional BL EAP729/1/2/394 witness (53 images, identity to collate) and 2005 edition leads recorded. Reattempted Pramāṇa full page access; failed. No additional primary fields. Pramāṇa search index confirms 825 passages and 7,926 words, 22 kusumas; direct page access failed. This is not source-not-located. Continuation: source acquisition search reconfirmed catalogued print/partial digital text and NAK/EAP leads; direct transcription access unresolved. No new executable fields. Added attributed kapāṭacakra sector classification from Uttarakhand Open University DVS-104 (2021), printed p.116. Source explicitly orders five groups (4,8,8,3,4); inclusive solar-origin 27-sector mapping is declared reconstruction. PDF text recovered; screenshot retrieval failed. Not authenticated primary verse or 1935 collation. Source access and remaining rules unchanged.",
       "source": "https://indike.org/pramana/in.astro.muhurta.nibandha.madhya.pascima.muhurtakalpadruma",
       "source_access": "digitized_print_identified_partial_text",
       "blockers": [
         "full_transcription_access_pending",
         "edition_collation_pending"
       ],
-      "next_action": "Obtain full 1935 scan/transcription from digitizer; compare NAK 4/985 and EAP729/1/2/394 independently."
+      "next_action": "Obtain full 1935 scan/transcription from digitizer; compare NAK 4/985 and EAP729/1/2/394 independently.",
+      "additional_sources": [
+        "https://www.uou.ac.in/sites/default/files/slm/DVS-104.pdf#page=120"
+      ]
     },
     "muhurta-mala": {
       "unit": "chapter",
