@@ -3,7 +3,7 @@
 // is built by sky exactly once; the existing rule dispatcher runs only selected witnesses.
 const registry=Object.freeze({
  martanda:'muhurta-martanda',
- padavi:Object.freeze({purushottama:'muhurta-padavi-purushottama',subrahmanya:'muhurta-padavi-subrahmanya'}),
+ padavi:Object.freeze({purushottama:'muhurta-padavi-purushottama',subrahmanya:'muhurta-padavi-subrahmanya',eap1320:'muhurta-padavi-eap1320'}),
  kalpadruma:'muhurta-kalpadruma',mala:'muhurta-mala',dipaka:'muhurta-dipaka',darpana:'muhurta-darpana'
 })
 function object(x,label){if(!x||typeof x!=='object'||Array.isArray(x))throw Error(label+' must be an object');return x}
@@ -23,12 +23,13 @@ function calculate(request,options={}){
  if(request.engine!==undefined&&request.engine!=='muhurta-shastra')throw Error('unknown extension engine')
  const model=request.astronomy_model??request.model??options.model??'lagadha'
  if(request.astronomy_model!=null&&request.model!=null&&request.astronomy_model!==request.model||options.model&&model!==options.model)throw Error('conflicting astronomical model')
- if(!Array.isArray(request.modules)||!request.modules.length)throw Error('select at least one Muhurta module')
+ if(!Array.isArray(request.modules))throw Error('select Muhurta modules explicitly')
  const selected=request.modules.map(resolve),ids=selected.map(x=>x.provider)
  if(new Set(ids).size!==ids.length)throw Error('repeated Muhurta witness')
  const {modules,astronomy_model,engine,...base}=request
- const result=require('./sky.cjs').chart({...base,model,rules:ids,ruleFields:Object.fromEntries(selected.filter(x=>x.fields!==undefined).map(x=>[x.provider,x.fields])),ruleInputs:Object.fromEntries(selected.filter(x=>x.inputs!==undefined).map(x=>[x.provider,x.inputs]))},options)
- return {...result,muhurta_engine:{id:'muhurta-shastra',version:'0.1',astronomy_model:model,execution:'independent_shared_snapshot',modules:selected.map(({id,witness,provider})=>({id,...(witness!==undefined?{witness}:{}),provider}))}}
+ const result=require('./sky.cjs').chart(ids.length?{...base,model,rules:ids,ruleFields:Object.fromEntries(selected.filter(x=>x.fields!==undefined).map(x=>[x.provider,x.fields])),ruleInputs:Object.fromEntries(selected.filter(x=>x.inputs!==undefined).map(x=>[x.provider,x.inputs]))}:{...base,model},options)
+ return {...result,muhurta_engine:{id:'muhurta-shastra',version:'0.2',astronomy_model:model,execution:'independent_shared_snapshot',modules:selected.map(({id,witness,provider})=>({id,...(witness!==undefined?{witness}:{}),provider}))}}
 }
 function create(options={}){return {calculate:request=>calculate(request,options)}}
-module.exports={registry,calculate,create}
+function manifest(selection){return require('./classical-muhurta.cjs').manifest(resolve(selection).provider)}
+module.exports={registry,calculate,create,manifest}
