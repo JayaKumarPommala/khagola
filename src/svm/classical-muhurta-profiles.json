@@ -2108,6 +2108,250 @@
         "source_tier": "digital_transcription_provisional",
         "note": "Raw traditional belly-sector membership, offsets 6..17 inclusive; same explicit solar origin and 27-star reconstruction as serpent sector. No practical agricultural suitability judgment.",
         "opt_in": true
+      },
+      "hora_lord": {
+        "verse": "1.7 commentary; Śrīpati Ratnamālā 3.23 quoted",
+        "kind": "dipaka_fixed_hora",
+        "semantic": "dipaka_hora_lord",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "source_tier": "digital_transcription_provisional",
+        "opt_in": true,
+        "order": [
+          "sun",
+          "venus",
+          "mercury",
+          "moon",
+          "saturn",
+          "jupiter",
+          "mars"
+        ],
+        "weekday_start": [
+          0,
+          3,
+          6,
+          2,
+          5,
+          1,
+          4
+        ],
+        "preferred": [
+          "moon",
+          "mercury",
+          "jupiter",
+          "venus"
+        ],
+        "note": "Fixed 2.5 ghaṭikā from shifted weekday commencement; explicit normalized 60-ghaṭikā day, not unequal daylight/night hours. Exactly one-day shifted span required; order is given in Śrīpati quotation. Traditional class only."
+      },
+      "pancaka_category": {
+        "verse": "1.10–1.10-2 commentary",
+        "kind": "dipaka_pancaka",
+        "semantic": "dipaka_pancaka_category",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "source_tier": "digital_transcription_provisional",
+        "opt_in": true,
+        "labels": [
+          "none",
+          "mrtyu",
+          "vahni",
+          "none",
+          "raja",
+          "none",
+          "chora",
+          "none",
+          "roga"
+        ],
+        "activity_remainders": {
+          "marriage": 1,
+          "house_building": 2,
+          "service": 4,
+          "travel": 6,
+          "vow": 8
+        },
+        "note": "Completed month tithi count plus one-based lagna ordinal modulo 9; month-start and lagna indexing explicitly caller-declared. Commentary specifies 6 for chora and clear residues 0,3,5,7. Does not import weekday or nakshatra factors."
+      },
+      "pancaka_activity_exclusion": {
+        "verse": "1.10–1.10-2 commentary",
+        "kind": "dipaka_pancaka_activity",
+        "semantic": "dipaka_pancaka_activity_exclusion",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "source_tier": "digital_transcription_provisional",
+        "opt_in": true,
+        "labels": [
+          "none",
+          "mrtyu",
+          "vahni",
+          "none",
+          "raja",
+          "none",
+          "chora",
+          "none",
+          "roga"
+        ],
+        "activity_remainders": {
+          "marriage": 1,
+          "house_building": 2,
+          "service": 4,
+          "travel": 6,
+          "vow": 8
+        },
+        "note": "Independent raw activity predicate; unknown activity unavailable. No aggregate auspiciousness."
+      },
+      "gandanta_nakshatra_active": {
+        "verse": "1.20 commentary",
+        "kind": "dipaka_gandanta",
+        "semantic": "dipaka_gandanta_nakshatra_active",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+        "source_tier": "digital_transcription_provisional",
+        "opt_in": true,
+        "ending_stars": [
+          8,
+          17,
+          26
+        ],
+        "starting_stars": [
+          0,
+          9,
+          18
+        ],
+        "note": "Last two ghaṭikās of Āśleṣā/Jyeṣṭhā/Revatī and first two of Maghā/Mūla/Aśvinī. Fixed normalized 60-ghaṭikā day explicitly assumed; exact enclosing transit events required. No angular width substitution. Separate quoted tithi/rashi Gaṇḍānta in 1.20-2 unresolved."
+      },
+      "well_digging_tithi_core_exclusion": {
+        "verse": "2.47 commentary",
+        "kind": "mask",
+        "semantic": "dipaka_well_digging_tithi_core_exclusion",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+        "source_tier": "digital_transcription_provisional",
+        "opt_in": true,
+        "input": "tithi15",
+        "matches": [
+          3,
+          7,
+          8,
+          11,
+          13
+        ],
+        "activity": "well_digging",
+        "note": "Raw tithi exclusion: 8,12 and Riktā 4,9,14; unqualified ordinals projected to both pakṣas. Other month/planet/lagna restrictions separate."
+      },
+      "well_digging_weekday_match": {
+        "verse": "2.47 commentary",
+        "kind": "mask",
+        "semantic": "dipaka_well_digging_weekday_match",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+        "source_tier": "digital_transcription_provisional",
+        "opt_in": true,
+        "input": "dipaka_vara",
+        "matches": [
+          1,
+          3,
+          4
+        ],
+        "activity": "well_digging",
+        "note": "Monday, Wednesday, Thursday. Requires explicitly supplied shifted weekday events."
+      },
+      "well_digging_nakshatra_core_match": {
+        "verse": "2.47 commentary",
+        "kind": "mask",
+        "semantic": "dipaka_well_digging_nakshatra_core_match",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+        "source_tier": "digital_transcription_provisional",
+        "opt_in": true,
+        "input": "nakshatra",
+        "matches": [
+          3,
+          7,
+          11,
+          12,
+          16,
+          20,
+          22,
+          23,
+          25
+        ],
+        "activity": "well_digging",
+        "note": "Unambiguous core: Hasta, four fixed stars, Puṣya, Anurādhā, Dhaniṣṭhā and Śatabhiṣaj. Root repeats Maitra while one commentary reading gives Paitra/Maghā; disputed Maghā omitted. False means not in this core, not complete textual exclusion."
+      },
+      "tree_planting_nakshatra_match": {
+        "verse": "2.48 commentary",
+        "kind": "mask",
+        "semantic": "dipaka_tree_planting_nakshatra_match",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+        "source_tier": "digital_transcription_provisional",
+        "opt_in": true,
+        "input": "nakshatra",
+        "matches": [
+          0,
+          3,
+          4,
+          7,
+          11,
+          12,
+          13,
+          15,
+          16,
+          18,
+          20,
+          23,
+          25,
+          26
+        ],
+        "activity": "tree_planting",
+        "note": "Puṣya, four soft, four fixed, Aśvinī, Śatabhiṣaj, Viśākhā, Mūla, Hasta. Raw traditional star membership only."
+      },
+      "quoted_tadaga_sector": {
+        "verse": "2.48.p1; digital supplementary passage attributed to Brahmayāmala",
+        "kind": "relative_cycle_category",
+        "semantic": "dipaka_quoted_tadaga_sector",
+        "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
+        "source_tier": "source_based_reconstruction",
+        "opt_in": true,
+        "input": "sun_moon_relative",
+        "origin": "sun_nakshatra",
+        "cycle": 27,
+        "partition": [
+          [
+            "east",
+            2
+          ],
+          [
+            "southeast",
+            2
+          ],
+          [
+            "south",
+            2
+          ],
+          [
+            "southwest",
+            2
+          ],
+          [
+            "west",
+            2
+          ],
+          [
+            "northwest",
+            2
+          ],
+          [
+            "north",
+            2
+          ],
+          [
+            "northeast",
+            2
+          ],
+          [
+            "center",
+            5
+          ],
+          [
+            "water_channel",
+            6
+          ]
+        ],
+        "activity": "pond_rite",
+        "note": "Attributed supplementary quotation, not established Mahādeva root or commentary. Explicit candidate reconstruction: inclusive solar origin, eight directional pairs ordered by the passage's east-first outcome list, then center five and channel six. No water quantity prediction or automatic transfer into the well cakra."
       }
     }
   },
