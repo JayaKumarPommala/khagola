@@ -266,3 +266,15 @@ marriage_venus_bhava_waiver_location, marriage_jupiter_bhava_waiver_location.
 The 46 activity plans and 13 named contextual judgments are distinct
 inventories. The raw field count remains 228. No new printed collation
 or strength definition is claimed by this audit.
+
+Targeted verification: 454 new boundary assertions passed in a
+direct isolated JavaScript run using the retrieved rational,
+geometry, certainty, common operators and Mārtaṇḍa adapter sources
+at a6a63de. This exercised the same new geometry fixtures and all
+five component definitions directly; it was not execution of the
+complete public-API Bala suite. A full selected-suite rerun was
+stopped by the tool-call limit. The previously verified full-suite
+baseline remains 171,363 across 24 suites; the 454 direct checks
+are reported separately, not added to a claimed fresh full-suite
+total. This is a test/documentation-only revision. No numerical
+runtime, provenance tier, field count or judgment count changed.
