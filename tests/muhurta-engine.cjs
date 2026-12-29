@@ -24,7 +24,7 @@ eq(all.diagnostics.events.filter(x=>x.event==='vm'&&x.program==='lagadha').lengt
 const both=L.muhurta({...req,modules:[{id:'padavi',witness:'purushottama',fields:[]},{id:'padavi',witness:'subrahmanya',fields:[]}]})
 eq(Object.keys(both.rulesByProvider),['muhurta-padavi-purushottama','muhurta-padavi-subrahmanya'])
 eq(L.createMuhurta().calculate({...req,modules:[{id:'dipaka',fields:[]}]}).layers,plain.layers)
-for(const bad of [{modules:['padavi']},{modules:['unknown']},{modules:['dipaka','dipaka']},{modules:[{id:'dipaka',witness:'other'}]},{modules:['dipaka'],rules:'atharvana'},{modules:['dipaka'],pipeline:[]},{modules:['dipaka'],astronomy_model:'surya-siddhanta-mean'}])fail(()=>L.muhurta({...req,...bad}))
+for(const bad of [{modules:['padavi']},{modules:[{id:'padavi',witness:'unknown'}]},{modules:[{id:'padavi',witness:'purushottama'},{id:'padavi',witness:'purushottama'}]},{modules:['unknown']},{modules:['dipaka','dipaka']},{modules:[{id:'dipaka',witness:'other'}]},{modules:['dipaka'],rules:'atharvana'},{modules:['dipaka'],pipeline:[]},{modules:['dipaka'],astronomy_model:'surya-siddhanta-mean'}])fail(()=>L.muhurta({...req,...bad}))
 // Shared data caches are scoped to a single request and do not contain weekday policies.
 const C={day:'1/2',day_axis:'model_day',frame:'conventional_equal_sidereal',longitudes:{sun:'15',moon:'81'},phase:{elongation_deg:'66',half_tithi_index:11,tithi_30:6}}
 const T=require('../runtime/muhurta-contracts.cjs');T.freeze(C)
