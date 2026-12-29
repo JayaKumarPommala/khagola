@@ -5940,7 +5940,7 @@
         "kind": "mask",
         "semantic": "padavi-purushottama_moon_house_nityadosha_core",
         "source": "https://www.wisdomlib.org/hinduism/book/narada-purana-english/d/doc1597830.html",
-        "source_tier": "source_based_reconstruction",
+        "source_tier": "secondary_quote_provisional",
         "opt_in": true,
         "input": "house_moon",
         "matches": [
@@ -5949,17 +5949,19 @@
           12
         ],
         "source_witness_id": "tagare_1955_quote",
-        "note": "Editor explicitly names Moon in sixth/eighth/twelfth; current ascendant whole-sign interpretation expressly selected, not natal sign. Raw criterion only; do not claim primary commentary has been collated."
+        "note": "Editor explicitly names Moon in sixth/eighth/twelfth; current ascendant whole-sign interpretation expressly selected, not natal sign. Raw criterion only; do not claim primary commentary has been collated. Evidence tier is the secondary 1955-edition quotation and Tagare's explanatory note, not a primary Padavī witness transcription. Whole-sign Lagna counting remains a declared computational reconstruction.",
+        "interpretation_tier": "source_based_reconstruction"
       },
       "visible_eclipse_three_day_core": {
         "verse": "1952 C. K. Vasudeva Sharma annotation, printed p.3, PDF page 15, Uparāga section",
         "kind": "padavi_eclipse_days",
         "semantic": "padavi-purushottama_visible_eclipse_three_day_core",
         "source": "https://artifacts.keraladigitalarchive.org/public/1952-muhurthapadavi/1952-muhurthapadavi.pdf#page=15",
-        "source_tier": "source_based_reconstruction",
+        "source_tier": "digital_transcription_provisional",
         "opt_in": true,
         "source_witness_id": "vasudeva_sharma_1952_indexed_commentary",
-        "note": "Indexed Malayalam commentary describes three days beginning with the day of a visible eclipse and defines sunrise-to-sunrise day ownership. Explicit supplied four sunrise boundaries and visible eclipse time; day of eclipse includes time before event. Raw single-event subset, no other eclipse rule or exception inferred. Full PDF and screenshot retrieval failed; 1952 edition attribution through Sarma, not manuscript collation."
+        "note": "Indexed Malayalam commentary describes three days beginning with the day of a visible eclipse and defines sunrise-to-sunrise day ownership. Explicit supplied four sunrise boundaries and visible eclipse time; day of eclipse includes time before event. Raw single-event subset, no other eclipse rule or exception inferred. Full PDF and screenshot retrieval failed; 1952 edition attribution through Sarma, not manuscript collation. Evidence is an indexed 1952 Malayalam commentary excerpt, not an inspected page image or authenticated full transcription. Caller must attest visible:true for the local eclipse; the adapter does not calculate visibility. Missing event or four-boundary array, non-true visibility, incomplete event stream, or nonzero declared timing uncertainty returns unavailable. Malformed or contradictory event data are rejected. Sunrise-day ownership remains an explicit reconstruction.",
+        "interpretation_tier": "source_based_reconstruction"
       }
     },
     "source_witnesses": {

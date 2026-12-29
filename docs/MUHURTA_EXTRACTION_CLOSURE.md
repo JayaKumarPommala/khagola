@@ -139,3 +139,56 @@ Aryabhatiya and Mahabharata remain parked.
     make muhurta-extraction-closure-test
     make classical-completion
     make muhurta-completion-check
+
+## Follow-up provenance and scope clarification
+
+The two additional Puruṣottama-profile fields are new registrations,
+not promotions; Padavī remains 7 executable, 2 metadata, 12 pending,
+21 registered across four runtime witnesses. The source tiers are
+now explicitly distinct:
+- moon_house_nityadosha_core: secondary_quote_provisional, evidence
+  tagare_1955_quote (editorial unpacking of the quoted verse).
+- visible_eclipse_three_day_core: digital_transcription_provisional,
+  evidence vasudeva_sharma_1952_indexed_commentary (indexed Malayalam
+  excerpt, full page uninspected).
+Both retain source_based_reconstruction in interpretation_tier. These
+are evidence-tier corrections, not stronger claims of textual
+authentication. No numeric tables or runtime operators changed.
+
+Eclipse visibility is caller-attested local visibility (visible:true),
+not computed by the engine. Missing event/time or absent/non-four
+sunrise boundary array, non-true visibility, incomplete events and
+nonzero declared uncertainty return unavailable. Malformed numeric
+values, negative errors, nonascending/contradictory boundaries and
+mismatched shared sunrise are rejected. Zero uncertainty is a declared
+input assumption (omitted bounds default to zero), not physical proof
+of exact times. No rescaling or fixed 72-hour assumption. Existing
+regression includes nonuniform days and guards.
+
+Mars and Saturn each use ALL THREE mutual pairs (3,12), (11,5), (6,9)
+in the provisional 10.2–3 malefic-other-than-Sun subset; the pairs are
+not divided between the planets. The Saturn/Sun exemption remains
+separate. No new full vedha or cancellation interpretation.
+
+The four 9.2 Anadhyāya (Vedic study restriction) raw predicates use
+whole angular tithi membership, not a fractional-tithi interval or
+whole sunrise-day prohibition. The current committed masks are:
+| Lunar month | Śukla ordinals | Kṛṣṇa ordinals |
+|---|---|---|
+| Pausha | 11 | 2,7,9 |
+| Phalguna | none in this subset | 2,7,9 |
+| Magha | 2,4,7,12 | 2,7,9 |
+| Kartika | 2,9,11,12 | 2,12,13 |
+All four are digital_transcription_provisional, with source verse
+9.2 and numeric masks in the witness-local profile. These are
+implemented subsets, not newly collated Sanskrit readings. The
+9.3 day-ownership extensions and other exceptions remain unresolved.
+
+Both new Dīpaka fields remain digital_transcription_provisional.
+Darpaṇa remains zero executable. The 21st suite is
+tests/muhurta-extraction-closure.cjs, invoked by make
+muhurta-extraction-closure-test. The 135,379 assertion total is
+the earlier tested runtime baseline f5c4eb1; this follow-up
+changes source metadata and documentation only. No fresh full
+regression, native cold-loading, production CI or printed collation
+claimed. Completion remains false.
