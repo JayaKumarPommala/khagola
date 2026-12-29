@@ -3378,7 +3378,8 @@
       "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/indo-aryan/india/pramANa-studies/polity/polity_kane-1930/85/",
       "https://www.academia.edu/9326159/A_Comparison_of_Puranic_and_Other_Number_Representation_Systes",
       "https://archive.org/stream/in.ernet.dli.2015.405996/2015.405996.Muhurt-Mala_djvu.txt",
-      "https://archive.org/details/in.ernet.dli.2015.405996"
+      "https://archive.org/details/in.ernet.dli.2015.405996",
+      "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141"
     ],
     "fields": {
       "activity_rules": {
@@ -3586,7 +3587,16 @@
         "source": "https://archive.org/stream/in.ernet.dli.2015.405996/2015.405996.Muhurt-Mala_djvu.txt",
         "source_tier": "digital_transcription_provisional",
         "opt_in": true,
-        "note": "Five repeated classes explicitly explained; primary OCR witness, print collation pending."
+        "note": "Five repeated classes explicitly explained; primary OCR witness, print collation pending.",
+        "source_witness_id": "dli_2015_405996",
+        "ocr_locator": {
+          "format": "Archive.org web full-text rendering; line numbers not printed verse numbering",
+          "lines": [
+            2401,
+            2411
+          ]
+        },
+        "reading_note": "Normalized Nandā/Bhadrā/Jayā/Riktā/Pūrṇā; commentary repeats the sequence from Ṣaṣṭhī. Canonical (T−1) mod 5. Independent Mālā rule identity; no Dīpaka borrowing."
       },
       "paksha_tithi_grade": {
         "verse": "Tyājyātyājya chapter 2, verse after 2 and before 4",
@@ -3634,7 +3644,21 @@
         "source": "https://archive.org/stream/in.ernet.dli.2015.405996/2015.405996.Muhurt-Mala_djvu.txt",
         "source_tier": "digital_transcription_provisional",
         "opt_in": true,
-        "note": "Each pakṣa split into three blocks of five. Bright first/middle/last = lower/middle/upper, dark reversed. Commentary clear despite corrupt OCR. Traditional label only."
+        "note": "Each pakṣa split into three blocks of five. Bright first/middle/last = lower/middle/upper, dark reversed. Commentary clear despite corrupt OCR. Traditional label only.",
+        "source_witness_id": "dli_2015_405996",
+        "ocr_locator": {
+          "format": "Archive.org web full-text rendering; line numbers not printed verse numbering",
+          "lines": [
+            2403,
+            2411
+          ]
+        },
+        "source_vocabulary": [
+          "adhama",
+          "madhyama",
+          "shreshtha"
+        ],
+        "reading_note": "Normalized from damaged root and gloss. Bright first, middle, final groups of five; dark reversed. Printed reading not authenticated."
       },
       "karana_nature": {
         "verse": "Tyājyātyājya 2.48 root and gloss",
@@ -3714,7 +3738,16 @@
         "source": "https://archive.org/stream/in.ernet.dli.2015.405996/2015.405996.Muhurt-Mala_djvu.txt",
         "source_tier": "digital_transcription_provisional",
         "opt_in": true,
-        "note": "Bava through first six movable categories preferred; Viṣṭi distinct; Kiṃstughna/Catuṣpada/Nāga restricted; Śakuni conditionally favorable. Conventional half-tithi placement explicit; no automatic exception."
+        "note": "Bava through first six movable categories preferred; Viṣṭi distinct; Kiṃstughna/Catuṣpada/Nāga restricted; Śakuni conditionally favorable. Conventional half-tithi placement explicit; no automatic exception.",
+        "source_witness_id": "dli_2015_405996",
+        "ocr_locator": {
+          "format": "Archive.org web full-text rendering; line numbers not printed verse numbering",
+          "lines": [
+            2794,
+            2801
+          ]
+        },
+        "reading_note": "Verse 48: six Bava-led movable types preferred, Vishti lowest; three fixed types restricted and Shakuni sometimes favorable. Index assignment uses declared conventional half-tithi cycle, not a numerical sequence in this verse."
       },
       "amritasiddhi_weekday_star": {
         "verse": "Tyājyātyājya chapter 2, Amṛtasiddhi passage immediately before śūnya-rāśi (OCR number 14)",
@@ -3747,7 +3780,113 @@
         "source": "https://archive.org/stream/in.ernet.dli.2015.405996/2015.405996.Muhurt-Mala_djvu.txt",
         "source_tier": "digital_transcription_provisional",
         "opt_in": true,
-        "note": "Commentary explicitly lists Sunday Hasta, Monday Mṛgaśīrṣa, Tuesday Aśvinī, Wednesday Anurādhā, Thursday Puṣya, Friday Revatī, Saturday Rohiṇī. Explicit canonical 27 sectors and enclosing sunrise convention; source does not independently settle weekday boundary. Printed collation pending."
+        "note": "Commentary explicitly lists Sunday Hasta, Monday Mṛgaśīrṣa, Tuesday Aśvinī, Wednesday Anurādhā, Thursday Puṣya, Friday Revatī, Saturday Rohiṇī. Explicit canonical 27 sectors and enclosing sunrise convention; source does not independently settle weekday boundary. Printed collation pending.",
+        "source_witness_id": "dli_2015_405996",
+        "ocr_locator": {
+          "format": "Archive.org web full-text rendering; line numbers not printed verse numbering",
+          "lines": [
+            2440,
+            2447
+          ]
+        },
+        "pair_evidence": [
+          {
+            "weekday": 0,
+            "index": 12,
+            "line": 2446,
+            "reading": "Hasta",
+            "certainty": "star legible; weekday supplied by Sunday-first context at 2445"
+          },
+          {
+            "weekday": 1,
+            "index": 4,
+            "line": 2446,
+            "reading": "Mrgashirsha",
+            "certainty": "damaged gloss; root Mrga corroborates normalization; prioritize collation"
+          },
+          {
+            "weekday": 2,
+            "index": 0,
+            "line": 2446,
+            "reading": "Ashvini",
+            "certainty": "star legible; weekday OCR damaged"
+          },
+          {
+            "weekday": 3,
+            "index": 16,
+            "line": 2446,
+            "reading": "Anuradha",
+            "certainty": "damaged star spelling; root Mitra corroborates"
+          },
+          {
+            "weekday": 4,
+            "index": 7,
+            "line": 2446,
+            "reading": "Pushya",
+            "certainty": "star legible; Guru spelling OCR damaged"
+          },
+          {
+            "weekday": 5,
+            "index": 26,
+            "line": 2447,
+            "reading": "Revati",
+            "certainty": "star legible; weekday OCR damaged"
+          },
+          {
+            "weekday": 6,
+            "index": 3,
+            "line": 2447,
+            "reading": "Rohini",
+            "certainty": "minor damaged star spelling; normalization"
+          }
+        ],
+        "reading_note": "All seven readings remain provisional, particularly Monday and Wednesday. Root and commentary are not two independently collated witnesses."
+      }
+    },
+    "source_witnesses": {
+      "dli_2015_405996": {
+        "source": "https://archive.org/details/in.ernet.dli.2015.405996",
+        "ocr": "https://archive.org/stream/in.ernet.dli.2015.405996/2015.405996.Muhurt-Mala_djvu.txt",
+        "status": "edition_identity_pending",
+        "language": "Sanskrit",
+        "script": "Devanagari (OCR metadata)",
+        "catalogued_date": "1806 (unverified; calendar era not established)",
+        "catalogued_scan_pages": 209,
+        "editor": "unverified; OCR preface suggests Ramachandra, not an authenticated title-page reading",
+        "ocr_terminus": "printed page 214; text cuts off during commentary on closing verse 67",
+        "completeness": "OCR incomplete; image completeness unknown",
+        "relationship_to_1892": "not established; neither identical edition nor distinct recension proven"
+      },
+      "nirnayasagara_1892": {
+        "status": "identified_print_not_collated",
+        "edition": "Nirnaya Sagar Press Bombay, 1814 [1892], Raghunatha with Maheshvara Bhatta's Saundaryabodhini, edited by Bhatta Ramachandra Sharma",
+        "sources": [
+          "https://ci.nii.ac.jp/ncid/BB28249119?l=en",
+          "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141"
+        ],
+        "holdings": [
+          {
+            "institution": "Tokyo University of Foreign Studies Library",
+            "call_number": "I6/148/651646",
+            "pagination": "2, 218 p."
+          },
+          {
+            "institution": "Deccan College Pune",
+            "accession": "025268",
+            "call_number": "?:864xRag",
+            "pagination": "15, 218 p.",
+            "format": "PDF catalog record; direct retrieval failed"
+          }
+        ]
+      },
+      "mumbai_ms_00000322": {
+        "status": "catalogue_only",
+        "source": "https://granthsanjeevani.com/jspui/handle/123456789/16456",
+        "extent": "40 folios; not identified as DLI print"
+      },
+      "kane_bhau_daji_excerpt": {
+        "status": "secondary_quote_only",
+        "source": "https://vishvasa.github.io/notes/sapiens/branches/Aryan/satem/indo-iranian/indo-aryan/india/pramANa-studies/polity/polity_kane-1930/85/"
       }
     }
   },
