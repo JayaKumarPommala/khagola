@@ -475,9 +475,199 @@ const profile=C.freeze({
       "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
       "note": "Verse 1.7 ordinal; explicit reconstruction partitions physical daylight into 8 (Vāravelā) or 15 (Kulika) equal pieces, night into 15 for night Kulika; intersect with shifted weekday ownership. Night partition and intersection conventions are declared interpretations, not independently printed-collated. Raw time membership only.",
       "opt_in": true
+    },
+    "ghata_tithi": {
+      "verse": "3.56; digital reading and commentary",
+      "kind": "indexed_predicate",
+      "origin": "janma_rashi",
+      "input": "tithi_class",
+      "table": [
+        0,
+        4,
+        1,
+        1,
+        2,
+        4,
+        3,
+        0,
+        2,
+        3,
+        2,
+        4
+      ],
+      "domain": 5,
+      "semantic": "dipaka_ghata_tithi_raw",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "note": "Independent raw predicate, Meṣa-first natal rāśi and zero-based target; printed collation pending."
+    },
+    "ghata_vara": {
+      "verse": "3.56; digital reading and commentary",
+      "kind": "indexed_predicate",
+      "origin": "janma_rashi",
+      "input": "dipaka_vara",
+      "table": [
+        0,
+        6,
+        1,
+        3,
+        6,
+        6,
+        4,
+        5,
+        5,
+        2,
+        4,
+        5
+      ],
+      "domain": 7,
+      "semantic": "dipaka_ghata_vara_raw",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_candidate",
+      "opt_in": true,
+      "candidate_policy": "digital_weekday_candidate",
+      "note": "Candidate entire weekday sequence with consecutive Venus entries, printed alignment pending. Explicit candidate selection and Dīpaka shifted weekday required."
+    },
+    "ghata_nakshatra": {
+      "verse": "3.56; digital reading and commentary",
+      "kind": "indexed_predicate",
+      "origin": "janma_rashi",
+      "input": "nakshatra",
+      "table": [
+        9,
+        12,
+        14,
+        16,
+        18,
+        21,
+        19,
+        26,
+        1,
+        3,
+        5,
+        8
+      ],
+      "domain": 27,
+      "semantic": "dipaka_ghata_nakshatra_raw",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "note": "27-star projection; Śravaṇa index 21. Printed collation pending."
+    },
+    "ghata_candra": {
+      "verse": "3.56; digital reading and commentary",
+      "kind": "indexed_predicate",
+      "origin": "janma_rashi",
+      "input": "lunar_rashi",
+      "table": [
+        0,
+        4,
+        8,
+        1,
+        5,
+        9,
+        2,
+        6,
+        3,
+        7,
+        10,
+        11
+      ],
+      "domain": 12,
+      "semantic": "dipaka_ghata_candra_raw",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "digital_transcription_provisional",
+      "opt_in": true,
+      "note": "Independent raw predicate, Meṣa-first natal rāśi and zero-based target; printed collation pending."
+    },
+    "pancashalaka_vedha": {
+      "verse": "1.12–13 commentary",
+      "kind": "dipaka_vedha_graph",
+      "semantic": "dipaka_pancashalaka_28_vedha",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "digital_text_attested",
+      "opt_in": true,
+      "explicit_pairs": [
+        [
+          3,
+          21
+        ]
+      ],
+      "candidate_pairs": [
+        [
+          3,
+          21
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          9,
+          22
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          5,
+          19
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          8,
+          23
+        ],
+        [
+          13,
+          25
+        ]
+      ],
+      "note": "Rohiṇī–Abhijit is the explicitly verified pair; all other edges in candidate graph are uncollated reconstruction candidates, not attributed as explicit Mahādeva readings. No secondary or printed profile enabled. Explicit Abhijit-inclusive discrete indices only."
+    },
+    "abhijit_overlay": {
+      "verse": "1.12–13 commentary",
+      "kind": "dipaka_angular_overlay",
+      "semantic": "dipaka_abhijit_overlay_membership",
+      "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/01/",
+      "source_tier": "source_based_reconstruction",
+      "opt_in": true,
+      "start_deg": "830/3",
+      "width_deg": "38/9",
+      "policy": "final_quarter_uttarashadha_first_fifteenth_shravana",
+      "note": "Candidate angular interpretation of fractional star extents on 27 equal sectors, not a printed-collated angular rule. Overlaps existing sectors without replacing their classifications."
     }
   }
 })
-const manifest=C.manifest("muhurta-dipaka","dipaka","mahadeva-mohanabodhini",profile,["dipakaVara","natalNakshatra"],"active")
+const manifest=C.manifest("muhurta-dipaka","dipaka","mahadeva-mohanabodhini",profile,["dipakaVara","natalNakshatra","janmaRashi","ghataVaraPolicy","vedha28","abhijitPolicy"],"active")
 const adapter=require('./dipaka.cjs')
 module.exports={profile,manifest,adapter}
