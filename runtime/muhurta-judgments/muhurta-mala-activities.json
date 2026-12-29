@@ -38,7 +38,10 @@
     ],
     "optional_judgments": [
       "krakaca_lunar_strength_view",
-      "krakaca_lagna_shuddhi_view"
+      "krakaca_lagna_shuddhi_view",
+      "krakaca_daytime_prahara_view",
+      "krakaca_journey_battle_view",
+      "necessary_tuesday_afternoon_view"
     ],
     "unresolved_source_conditions": [
       "activity_rules",
@@ -47,7 +50,8 @@
       "lagna_shuddhi_definition",
       "lunar_age_visibility_and_alternate_opinion",
       "lunar_bala_definition",
-      "performer_gochara_definition"
+      "performer_gochara_definition",
+      "remaining_243_244_scope_and_bala_definition"
     ],
     "relations": [
       {

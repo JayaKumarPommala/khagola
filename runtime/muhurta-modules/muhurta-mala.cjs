@@ -1419,6 +1419,87 @@ const profile=C.freeze({
       "young_days": 1,
       "old_days": 3,
       "note": "Caller supplies complete visibility cycle and exact event bounds under an explicit elapsed-day reconstruction. No daily horizon event substitution. No inference of strong Moon outside these windows."
+    },
+    "daylight_prahara_state": {
+      "verse": "2.43–44 commentary",
+      "kind": "mala_bala_component",
+      "semantic": "mala_daylight_prahara_state",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          38,
+          39
+        ],
+        "pdf_pages": [
+          69,
+          70
+        ],
+        "verse": "2.43–44 commentary",
+        "reading": "2.43 madhyāhnāt parataḥ; 2.44 dinādyapraharaṃ vinā, not first muhūrta.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "component": "daylight_state",
+      "note": "Four equal physical daylight quarters explicitly reconstructed; strict after midday; no nighttime conclusion."
+    },
+    "undertaking_scope_244": {
+      "verse": "2.44 commentary",
+      "kind": "mala_bala_component",
+      "semantic": "mala_undertaking_scope_244",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          38,
+          39
+        ],
+        "pdf_pages": [
+          69,
+          70
+        ],
+        "verse": "2.44 commentary",
+        "reading": "Some authorities except prayāṇa/yātrā and samara/yuddha from the stated non-censure.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "component": "undertaking_scope",
+      "note": "Caller-attested activity classification; no automatic mapping of unregistered activities to other."
+    },
+    "necessary_tuesday_raw": {
+      "verse": "2.43 root and commentary",
+      "kind": "mask",
+      "semantic": "mala_necessary_tuesday_raw",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "printed_pages": [
+          38,
+          39
+        ],
+        "pdf_pages": [
+          69,
+          70
+        ],
+        "verse": "2.43 root and commentary",
+        "reading": "Bhūmija is explicitly glossed Maṅgalavāra.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "input": "vara",
+      "matches": [
+        2
+      ],
+      "note": "Tuesday raw predicate under existing enclosing sunrise convention, not a universal restriction or waiver."
     }
   },
   "source_witnesses": {
@@ -1480,6 +1561,6 @@ const profile=C.freeze({
     }
   }
 })
-const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge"],"active")
+const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge","malaDaylight","malaUndertaking"],"active")
 const adapter={evaluate:({c,o,d,meta,out,key,p})=>{if(d.kind==='mala_bala_component'){out.results[key]={...require('./mala-bala.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
 module.exports={profile,manifest,adapter}

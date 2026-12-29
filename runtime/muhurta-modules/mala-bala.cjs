@@ -9,7 +9,33 @@ function finish(values,identity,extra={}){
  const possible=[...new Set(values)]
  return {status:possible.length===1?'determined':'underdetermined',value:possible.length===1?possible[0]:null,possible,identity_input:identity,...extra}
 }
+// A source-specific time convention, not a generic Bala formula.
+const DAYLIGHT='mala_daylight_quarters_and_midpoint'
+function daylightState(c,o){
+ const x=o.malaDaylight
+ if(!x||c.day==null||x.policy!==DAYLIGHT||x.axis!==(c.day_axis??'model_day')||x.eventsComplete!==true||typeof x.source!=='string'||!x.source.trim()||x.sunrise==null||x.sunset==null||x.sunrise_error_days==null||x.sunset_error_days==null)return unavailable('complete_exact_daylight_required')
+ const errors=[q(x.sunrise_error_days),q(x.sunset_error_days)]
+ if(errors.some(e=>cmp(e,Q(0))<0))throw Error('negative daylight uncertainty')
+ if(errors.some(e=>cmp(e,Q(0))!==0))return unavailable('exact_daylight_required')
+ const a=q(x.sunrise),b=q(x.sunset),t=q(c.day)
+ if(cmp(b,a)<=0||cmp(sub(b,a),Q(2))>=0)throw Error('invalid daylight span')
+ if(c.sunrise&&(cmp(q(c.sunrise.start),a)!==0||cmp(q(c.sunrise.end),b)<=0))throw Error('daylight conflicts with enclosing sunrise')
+ if(cmp(t,a)<0||cmp(t,b)>=0)return unavailable('outside_attested_daylight')
+ const span=sub(b,a),quarter=F.div(span,Q(4)),mid=add(a,F.div(span,Q(2))),cut=add(a,quarter)
+ const value=cmp(t,cut)<0?'first_prahara':cmp(t,mid)<0?'later_before_midday':cmp(t,mid)>0?'after_midday':'exact_midday'
+ return {status:'determined',value,first_prahara_end:str(cut),midday:str(mid),sunrise:str(a),sunset:str(b),source_event:x.source,identity_input:{policy:DAYLIGHT,axis:x.axis,elapsed_days:str(sub(t,a)),daylight_days:str(span)},qualification:'Quarter-day prahara and strict-after-midday interpretation explicitly reconstructed from supplied physical daylight. No night relief inferred.'}
+}
+function undertakingScope(c,o){
+ const x=o.malaUndertaking,act=o.activity??c.activity
+ if(!x||!act||x.activity_id!==act.id||!['journey','battle','other'].includes(x.classification)||typeof x.source!=='string'||!x.source.trim())return unavailable('explicit_matching_undertaking_scope_required')
+ // Known journey/battle IDs cannot be relabelled other to obtain relief.
+ const known={travel:'journey',boat_travel:'journey',journey:'journey',war:'battle',battle:'battle',combat:'battle'}
+ if(Object.hasOwn(known,act.id)&&known[act.id]!==x.classification)throw Error('undertaking classification contradicts activity')
+ return {status:'determined',value:x.classification,source_event:x.source,identity_input:{activity_id:act.id,classification:x.classification},qualification:'Explicit source-scope declaration; no inference of general suitability.'}
+}
 function evaluate(c,o,d){
+ if(d.component==='daylight_state')return daylightState(c,o)
+ if(d.component==='undertaking_scope')return undertakingScope(c,o)
  if(d.component==='lunar_age'){
   const a=o.malaLunarAge
   if(a==null||c.day==null)return unavailable('explicit_lunar_visibility_cycle_required')
@@ -55,4 +81,4 @@ function evaluate(c,o,d){
  }
  throw Error('unknown Mala strength component')
 }
-module.exports={evaluate,AGE}
+module.exports={evaluate,AGE,DAYLIGHT}

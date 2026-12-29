@@ -503,7 +503,7 @@
           "source_tier": "printed_passage_checked",
           "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first muhūrta or travel/war; these are not merged."
         },
-        "meaning": "Other opinions in 2.44 distinguish the first muhūrta and travel/war. No time or activity boundary reconstructed here. The applicability of 2.43 necessary-activity relief to different yogas is not inferred."
+        "meaning": "Other opinions in 2.44 distinguish the first daytime prahara (not first muhurta) and travel/war. These are separate named views. The applicability of 2.43 necessary-activity relief to different yogas is not inferred."
       }
     ],
     "cases": [
@@ -834,6 +834,423 @@
           }
         ],
         "meaning": "Neither listed age window matches; this does not establish a strong Moon.",
+        "phala": []
+      }
+    ]
+  },
+  "krakaca_daytime_prahara_view": {
+    "scope": "Krakaca only; alternative authority reported by Mālā 2.44. Daylight quarters explicitly reconstructed, not first muhurta or night rule.",
+    "required": [
+      "krakacha_tithi_match",
+      "daylight_prahara_state"
+    ],
+    "context": [
+      "prahara_view"
+    ],
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "inactive",
+        "when": {
+          "field": "krakacha_tithi_match",
+          "equals": false,
+          "property": "raw_match"
+        },
+        "value": "no_listed_krakaca",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.44 commentary, cited Rājamārtaṇḍa",
+            "source_tier": "printed_passage_checked",
+            "reading": "dinādyapraharaṃ vinā: one authority does not censure except the first daytime prahara; quoted text lists Krakaca."
+          }
+        ],
+        "meaning": "Krakaca absent.",
+        "phala": []
+      },
+      {
+        "id": "first",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "field": "daylight_prahara_state",
+              "equals": "first_prahara",
+              "property": "value"
+            }
+          ]
+        },
+        "value": "first_prahara_relief_not_established",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.44 commentary, cited Rājamārtaṇḍa",
+            "source_tier": "printed_passage_checked",
+            "reading": "dinādyapraharaṃ vinā: one authority does not censure except the first daytime prahara; quoted text lists Krakaca."
+          }
+        ],
+        "meaning": "The first daytime prahara is excluded from this relaxation.",
+        "phala": []
+      },
+      {
+        "id": "later",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "any": [
+                {
+                  "field": "daylight_prahara_state",
+                  "equals": "later_before_midday",
+                  "property": "value"
+                },
+                {
+                  "field": "daylight_prahara_state",
+                  "equals": "exact_midday",
+                  "property": "value"
+                },
+                {
+                  "field": "daylight_prahara_state",
+                  "equals": "after_midday",
+                  "property": "value"
+                }
+              ]
+            }
+          ]
+        },
+        "value": "not_censured_under_selected_opinion",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.44 commentary, cited Rājamārtaṇḍa",
+            "source_tier": "printed_passage_checked",
+            "reading": "dinādyapraharaṃ vinā: one authority does not censure except the first daytime prahara; quoted text lists Krakaca."
+          }
+        ],
+        "meaning": "After the first daytime prahara the listed Krakaca condition is not censured under this opinion; no other defect is canceled.",
+        "phala": []
+      }
+    ]
+  },
+  "krakaca_journey_battle_view": {
+    "scope": "Krakaca only; separate 2.44 opinion excluding journey and battle. Explicit matching activity scope required.",
+    "required": [
+      "krakacha_tithi_match",
+      "undertaking_scope_244"
+    ],
+    "context": [
+      "journey_battle_view"
+    ],
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "inactive",
+        "when": {
+          "field": "krakacha_tithi_match",
+          "equals": false,
+          "property": "raw_match"
+        },
+        "value": "no_listed_krakaca",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.44 commentary, cited Lalla",
+            "source_tier": "printed_passage_checked",
+            "reading": "prayāṇaṃ yātrāṃ samaraṃ yuddhaṃ ca hitvā anyatra na nininduḥ; other undertakings under this authority."
+          }
+        ],
+        "meaning": "Krakaca absent.",
+        "phala": []
+      },
+      {
+        "id": "excepted",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "any": [
+                {
+                  "field": "undertaking_scope_244",
+                  "equals": "journey",
+                  "property": "value"
+                },
+                {
+                  "field": "undertaking_scope_244",
+                  "equals": "battle",
+                  "property": "value"
+                }
+              ]
+            }
+          ]
+        },
+        "value": "relief_not_established_for_journey_or_battle",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.44 commentary, cited Lalla",
+            "source_tier": "printed_passage_checked",
+            "reading": "prayāṇaṃ yātrāṃ samaraṃ yuddhaṃ ca hitvā anyatra na nininduḥ; other undertakings under this authority."
+          }
+        ],
+        "meaning": "The declared journey/battle falls outside this relaxation.",
+        "phala": []
+      },
+      {
+        "id": "other",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "field": "undertaking_scope_244",
+              "equals": "other",
+              "property": "value"
+            }
+          ]
+        },
+        "value": "not_censured_under_selected_opinion",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.44 commentary, cited Lalla",
+            "source_tier": "printed_passage_checked",
+            "reading": "prayāṇaṃ yātrāṃ samaraṃ yuddhaṃ ca hitvā anyatra na nininduḥ; other undertakings under this authority."
+          }
+        ],
+        "meaning": "Other declared undertaking within this narrow alternate opinion.",
+        "phala": []
+      }
+    ]
+  },
+  "necessary_tuesday_afternoon_view": {
+    "scope": "Mālā 2.43 Tuesday subset only, not a generic Krakaca exception; necessary activity independently attested and strictly after midday. Other listed factors not inferred.",
+    "required": [
+      "necessary_tuesday_raw",
+      "daylight_prahara_state"
+    ],
+    "context": [
+      "undertaking_necessity",
+      "undertaking_necessity_source"
+    ],
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "not_tuesday",
+        "when": {
+          "field": "necessary_tuesday_raw",
+          "equals": false,
+          "property": "raw_match"
+        },
+        "value": "no_listed_tuesday_condition",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.43 root and commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "The named factors including Tuesday (bhūmija / maṅgalavāra) are described as favorable after midday for necessary acts by some authorities."
+          }
+        ],
+        "meaning": "Tuesday condition absent.",
+        "phala": []
+      },
+      {
+        "id": "not_necessary",
+        "when": {
+          "all": [
+            {
+              "field": "necessary_tuesday_raw",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "undertaking_necessity",
+              "equals": "not_established"
+            }
+          ]
+        },
+        "value": "necessity_criterion_not_met",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.43 root and commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "The named factors including Tuesday (bhūmija / maṅgalavāra) are described as favorable after midday for necessary acts by some authorities."
+          }
+        ],
+        "meaning": "Necessity not established.",
+        "phala": []
+      },
+      {
+        "id": "before",
+        "when": {
+          "all": [
+            {
+              "field": "necessary_tuesday_raw",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "undertaking_necessity",
+              "equals": "established"
+            },
+            {
+              "any": [
+                {
+                  "field": "daylight_prahara_state",
+                  "equals": "first_prahara",
+                  "property": "value"
+                },
+                {
+                  "field": "daylight_prahara_state",
+                  "equals": "later_before_midday",
+                  "property": "value"
+                },
+                {
+                  "field": "daylight_prahara_state",
+                  "equals": "exact_midday",
+                  "property": "value"
+                }
+              ]
+            }
+          ]
+        },
+        "value": "afternoon_criterion_not_met",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.43 root and commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "The named factors including Tuesday (bhūmija / maṅgalavāra) are described as favorable after midday for necessary acts by some authorities."
+          }
+        ],
+        "meaning": "The stated after-midday condition is not met.",
+        "phala": []
+      },
+      {
+        "id": "after",
+        "when": {
+          "all": [
+            {
+              "field": "necessary_tuesday_raw",
+              "equals": true,
+              "property": "raw_match"
+            },
+            {
+              "context": "undertaking_necessity",
+              "equals": "established"
+            },
+            {
+              "field": "daylight_prahara_state",
+              "equals": "after_midday",
+              "property": "value"
+            }
+          ]
+        },
+        "value": "listed_necessary_activity_relief",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              38,
+              39
+            ],
+            "pdf_pages": [
+              69,
+              70
+            ],
+            "verse": "2.43 root and commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "The named factors including Tuesday (bhūmija / maṅgalavāra) are described as favorable after midday for necessary acts by some authorities."
+          }
+        ],
+        "meaning": "Tuesday relief in the selected necessary-activity opinion after midday; other restrictions remain independent.",
         "phala": []
       }
     ]

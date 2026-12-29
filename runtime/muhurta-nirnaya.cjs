@@ -18,11 +18,12 @@ function select(provider,requested,inputs={}){
  if(!object(inputs)||Object.keys(inputs).some(k=>!allowed.has(k)))throw Error('unsupported Nirnaya context')
  if(inputs.region!==undefined&&(!['huna','vanga','khasha','other'].includes(inputs.region)||typeof inputs.region_source!=='string'||!inputs.region_source.trim()))throw Error('explicit traditional region and source required')
  if(inputs.region===undefined&&inputs.region_source!==undefined)throw Error('region evidence without region')
- for(const [key,values] of [['lunar_bala',['strong','not_strong']],['performer_gochara',['favorable','not_favorable']],['lagna_shuddhi',['established','not_established']],...['mercury','venus','jupiter'].map(body=>[body+'_bala',['strong','not_strong']])]){
+ for(const [key,values] of [['lunar_bala',['strong','not_strong']],['performer_gochara',['favorable','not_favorable']],['lagna_shuddhi',['established','not_established']],['undertaking_necessity',['established','not_established']],...['mercury','venus','jupiter'].map(body=>[body+'_bala',['strong','not_strong']])]){
   const src=key+'_source'
   if(inputs[key]!==undefined&&(!values.includes(inputs[key])||typeof inputs[src]!=='string'||!inputs[src].trim()))throw Error('explicit '+key+' and provenance required')
   if(inputs[key]===undefined&&inputs[src]!==undefined)throw Error('evidence without '+key)
  }
+ for(const key of ['prahara_view','journey_battle_view'])if(inputs[key]!==undefined&&inputs[key]!=='selected')throw Error('explicit selected alternate opinion required')
  return freeze({provider,ids:ids.slice(),inputs:{...inputs},fields:[...new Set(ids.flatMap(k=>defs[k].required))]})
 }
 const truth=(v,reason=null)=>({v,reason})
