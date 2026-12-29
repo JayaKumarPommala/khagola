@@ -123,7 +123,8 @@ const profile=C.freeze({
       "note": "Matches caller-declared traditional work nature only; not complete activity suitability."
     },
     "cancellation_rules": {
-      "kind": "pending"
+      "kind": "pending",
+      "note": "4.23 Moon house clause separately executable under explicit whole-sign policy. Full cancellation rules, strength and other 4.23 clauses remain pending."
     },
     "solar_relative_avoidance": {
       "verse": "1.5",
@@ -955,11 +956,29 @@ const profile=C.freeze({
       ],
       "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-10",
       "note": "Inclusive natal-star count, reduction by nine; source names remainders 3, 7, 5. One-based ordinal 9 represents remainder 0. Explicit 27-sector projection. No transit-result prediction."
+    },
+    "visha_moon_house_waiver_match": {
+      "verse": "4.23",
+      "kind": "mask",
+      "input": "house_moon",
+      "semantic": "martanda_visha_moon_house_waiver_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "matches": [
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "activity": "marriage",
+      "opt_in": true,
+      "note": "One independently evaluated cancellation criterion: Moon in trine (5/9), setting (7), sky (10), or fourth house (4). Explicit whole-sign reconstruction. Does not itself cancel an active restriction; other clauses, strength and bhava conventions unresolved. False does not mean cancellation is impossible."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit"],"active")
-const adapter={evaluate:({c,o,key,d,meta,out})=>{
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy"],"active")
+const adapter={inputs:{house_moon:(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,'moon')},evaluate:({c,o,key,d,meta,out})=>{
    if(d.kind==='martanda_day_night'){out.results[key]={...require('../martanda-intervals.cjs').dayNight(c,o,d),...meta};return true}
    if(d.kind==='martanda_house_math'){out.results[key]={...require('../martanda-house.cjs').evaluate(key,o),...meta};return true}
    if(d.kind==='martanda_visha_interval'){out.results[key]={...require('../martanda-intervals.cjs').visha(c,o,d),...meta};return true}
