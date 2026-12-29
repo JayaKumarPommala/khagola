@@ -216,3 +216,7 @@ muhurta-candidate-closure-test:
 .PHONY: muhurta-extraction-closure-test
 muhurta-extraction-closure-test:
 	node tests/muhurta-extraction-closure.cjs
+
+.PHONY: muhurta-nirnaya-test
+muhurta-nirnaya-test:
+	node tests/muhurta-nirnaya.cjs

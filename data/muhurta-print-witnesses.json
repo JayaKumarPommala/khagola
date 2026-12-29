@@ -1,0 +1,43 @@
+{
+  "note": "Source inventory only. Original PDF bytes retained in private Library, not published in repository. Selected page evidence is not full edition authentication.",
+  "files": [
+    {
+      "id": "martanda_1897",
+      "filename": "martanda-1897-marathi-commentary.pdf",
+      "pages": 170,
+      "sha256": "b317f78960ef0179c0a494d4291e2239072f1660b053089525c9e773e0ed1aa1"
+    },
+    {
+      "id": "dipaka_1937",
+      "filename": "dipaka-1937-sanskrit-commentary.pdf",
+      "pages": 61,
+      "sha256": "7a79af1176b04d4f5fc8d8e160882397ee942ddec243ffa6a2c78ac0e399bf08"
+    },
+    {
+      "id": "mala_deccan_025268",
+      "filename": "mala-deccan-025268-1892.pdf",
+      "pages": 258,
+      "sha256": "ac05c0df854162f70a59af0f19965bf2835784fdc7e8aa176c4686408572db6b"
+    },
+    {
+      "id": "mala_dli_405996",
+      "filenames": [
+        "mala-dli-405996-commons.pdf",
+        "mala-dli-405996-archive.pdf"
+      ],
+      "pages": 209,
+      "sha256": "f678cc6555f54e956bae2b4173d4311e7960eb9e5dce7d3ab4913784efd02025",
+      "duplicate_bytes": true
+    },
+    {
+      "id": "padavi_1952",
+      "filename": "padavi-1952-malayalam-commentary.pdf",
+      "pages": 155,
+      "sha256": "ccec0729245a662d02df1386d4082dab7095f03c5c99bbf40d5dde23daca621a"
+    }
+  ],
+  "missing_primary_work_families": [
+    "kalpadruma",
+    "darpana"
+  ]
+}
