@@ -1474,7 +1474,7 @@ const profile=C.freeze({
     },
     "necessary_tuesday_raw": {
       "verse": "2.43 root and commentary",
-      "kind": "mask",
+      "kind": "mala_bala_component",
       "semantic": "mala_necessary_tuesday_raw",
       "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
       "source_witness_id": "mala_deccan_025268",
@@ -1495,11 +1495,8 @@ const profile=C.freeze({
         "full_edition_collation": false
       },
       "opt_in": true,
-      "input": "vara",
-      "matches": [
-        2
-      ],
-      "note": "Tuesday raw predicate under existing enclosing sunrise convention, not a universal restriction or waiver."
+      "note": "Tuesday raw predicate under existing enclosing sunrise convention, not a universal restriction or waiver. Explicit undertaking ID required; necessity remains independently attested.",
+      "component": "necessary_tuesday"
     }
   },
   "source_witnesses": {

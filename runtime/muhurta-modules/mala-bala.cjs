@@ -36,6 +36,12 @@ function undertakingScope(c,o){
 function evaluate(c,o,d){
  if(d.component==='daylight_state')return daylightState(c,o)
  if(d.component==='undertaking_scope')return undertakingScope(c,o)
+ if(d.component==='necessary_tuesday'){
+  const act=o.activity??c.activity,w=E.weekday(c,o)
+  if(!act||!w)return unavailable('explicit_activity_and_enclosing_sunrise_required')
+  const values=[...new Set(w.map(i=>i===2))]
+  return {status:values.length===1?'determined':'underdetermined',raw_match:values.length===1?values[0]:null,identity_input:{activity_id:act.id,weekday:w},qualification:'Tuesday membership only, not necessity or relief.'}
+ }
  if(d.component==='lunar_age'){
   const a=o.malaLunarAge
   if(a==null||c.day==null)return unavailable('explicit_lunar_visibility_cycle_required')
