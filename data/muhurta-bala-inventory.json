@@ -529,6 +529,93 @@
       "existing_or_new_fields": [],
       "status": "blocked",
       "qualification": "Primary Sanskrit pages not uploaded; no merger with Vidyamadhaviya."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.44 commentary, cited Rājamārtaṇḍa",
+        "printed_pages": [
+          38,
+          39
+        ],
+        "pdf_pages": [
+          69,
+          70
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_temporal_exception",
+      "framework": "alternate_Krakaca_relief_opinion",
+      "inputs": [
+        "caller-selected opinion",
+        "existing Krakaca predicate",
+        "exact physical daylight boundaries"
+      ],
+      "existing_or_new_fields": [
+        "daylight_prahara_state",
+        "krakaca_daytime_prahara_view"
+      ],
+      "status": "implemented_reconstruction",
+      "qualification": "Dinādyaprahara is the first daytime prahara, not the first muhūrta. Four equal daylight quarters are an explicit reconstruction. No night relief or global cancellation inferred."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.44 commentary, cited Lalla",
+        "printed_pages": [
+          38,
+          39
+        ],
+        "pdf_pages": [
+          69,
+          70
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_activity_scope_exception",
+      "framework": "alternate_Krakaca_relief_opinion",
+      "inputs": [
+        "caller-selected opinion",
+        "explicit matching undertaking classification and provenance",
+        "existing Krakaca predicate"
+      ],
+      "existing_or_new_fields": [
+        "undertaking_scope_244",
+        "krakaca_journey_battle_view"
+      ],
+      "status": "implemented_subset",
+      "qualification": "Journey and battle excluded from this opinion's relief. Unregistered activities are not automatically classified as other; no assertion of complete suitability."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.43 root and Saundaryabodhinī commentary",
+        "printed_pages": [
+          38
+        ],
+        "pdf_pages": [
+          69
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_temporal_and_necessity_condition",
+      "framework": "necessary_undertaking_Tuesday_subset",
+      "inputs": [
+        "explicit undertaking",
+        "existing enclosing-sunrise weekday",
+        "exact daylight bounds",
+        "caller-attested necessity and source"
+      ],
+      "existing_or_new_fields": [
+        "necessary_tuesday_raw",
+        "daylight_prahara_state",
+        "necessary_tuesday_afternoon_view"
+      ],
+      "status": "implemented_subset",
+      "qualification": "Bhūmija is glossed Maṅgalavāra. Necessary activity strictly after midday; only the Tuesday subset is implemented, no general extension to other listed factors or all Krakaca cases."
     }
   ]
 }

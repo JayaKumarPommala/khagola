@@ -228,3 +228,7 @@ muhurta-activity-knowledge-test:
 .PHONY: muhurta-bala-test
 muhurta-bala-test:
 	node tests/muhurta-bala.cjs
+
+.PHONY: muhurta-relief-test
+muhurta-relief-test:
+	node tests/muhurta-relief.cjs

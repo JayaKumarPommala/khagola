@@ -159,3 +159,5 @@ sources absent, complete transcription and collation pending for
 uploaded editions, untranscribed Padavi EAP witnesses, strength,
 exceptions, activity-wide precedence and phala extraction incomplete.
 SS, Aryabhatiya and Mahabharata remain parked.
+
+Subsequent printed review of Mālā 2.44 corrected the earlier first-muhūrta description: the passage refers to the first daytime prahara. See MUHURTA_RELIEF.md for the separate time and undertaking opinions.
