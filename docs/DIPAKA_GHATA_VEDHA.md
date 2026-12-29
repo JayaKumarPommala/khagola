@@ -115,3 +115,66 @@ common evaluator; Atharvana and Cintamani remain independent reference
 providers on the existing rules API. Six active work families unchanged.
 No SS development. Full Dīpaka verse coverage, printed weekday reading,
 graph plate, other source extraction and complete typed pipeline pending.
+
+## Focused contract and evidence hardening
+
+The candidate table is unchanged. Each of its fourteen edges now records
+a Dīpaka-specific evidence tier and a separate list of comparative sources.
+The explicit Rohiṇī–Abhijit edge is the only one assigned
+digital_text_attested for Dīpaka. The remaining thirteen retain
+geometric_reconstruction as their Dīpaka tier.
+
+Muhūrta Cintāmaṇi Marriage verse 54 (digital 6.56) and its commentary
+name the eight five-line pairs. The commentary explains that the eight
+are selected because of the eleven marriage nakṣatras considered
+appropriate, not because a fourteen-edge graph is impossible.
+The comparative five-line pairs are [3,21], [1,16], [4,20], [9,22],
+[12,26], [14,24], [6,18], [11,27].
+Four additional candidate pairs [0,10], [5,19], [7,17], [13,25]
+occur in the seven-line graph (Marriage 55, digital 6.57); that is
+cross-graph comparison only, not evidence for five-line membership.
+[2,15] and [8,23] have no comparative attestation in these reviewed
+passages. These are not claims of absence from all literature.
+Sources: https://jainqq.org/booktext/Muhurt_Chintamani/002342
+and https://vedicpupil.in/library/books/muhurta-chintamani/chapter-6 .
+No printed Dīpaka diagram collation or promotion of candidate edges.
+The returned partner_evidence is separate from the graph mode and
+attested_match. A secondary or printed execution mode remains disabled.
+
+The Ghāta tithi class is derived from the canonical phase, not accepted
+as a caller ordinal; an attempted class override in the public module
+API is rejected, as is an out-of-domain indexed predicate input.
+The common 27-star classifier rejects an explicitly incompatible
+nakṣatra convention or frame, and its cache key includes those supplied
+declarations. The normal sky snapshot remains canonical 27-star.
+The lunar rāśi is computed from the compatible framed Moon longitude;
+natal rāśi independently supplies frame, convention and provenance.
+
+For an unattested edge with a complete nonempty transit set, the
+partial graph returns raw_match:null, attested_match:false,
+status:unavailable, graph_complete:false, reason:unattested_edge_coverage.
+A complete empty transit set is determined false; missing transit data
+has raw_match:null, attested_match:null, graph_complete:null,
+status:unavailable, reason:explicit_28_star_input_required.
+One arcsecond on either side of each Abhijit endpoint, and a two
+arcsecond uncertainty enclosure there, are now explicit tests.
+
+The requested additional version-management layer remains deferred.
+Cache reuse requires an exact registered contract and is scoped to one
+immutable snapshot within one request. No persisted or cross-process
+cache or typed output pipeline is enabled. Module selection remains
+sequential in request order. The existing API rejects unknown families,
+unknown/duplicate witnesses and witness arguments for single-witness
+families. The reference-provider placements and mirror parity checks
+remain as documented above and in MUHURTA_ENGINE.md.
+
+Reverified eight selected suites at 451a703 in the isolated JavaScript/SVM
+harness: 4633 Ghata/Vedha/Abhijit/precision assertions (720 tithi, 170
+weekday, 468 star/sign, 17 guards, 3216 graph, 28 overlay, 14 integration
+and precision), 281 architecture, 37 extension, 25425 windows, 3095 cycles,
+8162 classical, 2936 solar Dagdha, 40 shared engine. Total 44609, of
+which 29 are new assertions relative to 57f5113. No new textual rule,
+SVM opcode or astronomy model. Native Node v22.16.0 was available but
+git ls-remote to GitHub failed DNS resolution. Native checkout,
+cold-loading, production CI and printed Dīpaka collation remain pending.
+EAP1320 remains catalog-only.
