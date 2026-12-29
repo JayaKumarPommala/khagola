@@ -6,7 +6,7 @@ function stable(x){return x===undefined?null:x===null||typeof x!=='object'?x:Arr
 const serialize=x=>JSON.stringify(stable(x))
 const digest=x=>createHash('sha256').update(serialize(x)).digest('hex')
 const frame='declared_compatible_sidereal_frame'
-const common=(semantic_id,convention,domain,coordinate_frame=frame)=>({semantic_id,convention,domain,coordinate_frame,unit:'zero_based_index',type:'admissible_integer_set',uncertainty:'closed_angular_error_half_open_cells',provenance:'prepared_astronomical_snapshot',scope:'common_snapshot',reusable:true})
+const common=(semantic_id,convention,domain,coordinate_frame=frame)=>({semantic_id,convention,domain,coordinate_frame,unit:'zero_based_index',type:'admissible_integer_set',uncertainty:'closed_angular_error_half_open_cells',provenance:'prepared_astronomical_snapshot',provenance_tier:'snapshot_declared',scope:'common_snapshot',reusable:true})
 const COMMON=freeze({
  solar_rashi:common('sun.rashi12','equal_sidereal_12_v1',[0,11]),
  sun_nakshatra:common('sun.nakshatra27','equal_sidereal_27_no_abhijit_v1',[0,26]),
@@ -17,7 +17,7 @@ const COMMON=freeze({
  tithi30:common('moon_sun.tithi30','elongation_12deg_v1',[0,29],'common_sun_moon_frame'),
  tithi_class:common('moon_sun.tithi_class5','elongation_12deg_mod5_v1',[0,4],'common_sun_moon_frame')
 })
-const scoped=(semantic_id,convention,unit,coordinate_frame='not_applicable',uncertainty='declared_input_validation')=>({semantic_id,convention,unit,coordinate_frame,type:'module_input',uncertainty,provenance:'caller_or_module_witness',scope:'witness',reusable:false})
+const scoped=(semantic_id,convention,unit,coordinate_frame='not_applicable',uncertainty='declared_input_validation')=>({semantic_id,convention,unit,coordinate_frame,type:'module_input',uncertainty,provenance:'caller_or_module_witness',provenance_tier:'witness_or_caller_declared',scope:'witness',reusable:false})
 const LOCAL=freeze({
  vara:scoped('weekday.sunrise','enclosing_sunrise_sunday_zero_max2_v1','zero_based_index','local_time_axis','exact_enclosing_events_only'),
  dipaka_vara:scoped('weekday.dipaka','dipaka_vara_pravritti_1_7_scaled_span','zero_based_index','local_time_axis','exact_enclosing_events_only'),
@@ -42,9 +42,11 @@ function manifest(id,module,witness,profile,options=[],role='active'){
  const inputs={},outputs={}
  for(const [k,d] of Object.entries(profile.fields)){
   const deps=dependencies(d)
-  for(const name of deps){const v=COMMON[name]??LOCAL[name];if(!v)throw Error('undeclared semantic input '+id+'.'+name);inputs[name]=v}
+  for(const name of deps){const v=COMMON[name]??LOCAL[name];if(!v)throw Error('undeclared semantic input '+id+'.'+name);inputs[name]=v.scope==='witness'?{...v,witness_id:id}:v}
   const boolean=['mask','nature_match','relative_cycle_mask','solar_relative','rashi_tithi','triple','dipaka_weekday_pair','dipaka_weekday_tithi','dipaka_physical_window'].includes(d.kind)
-  outputs[k]={semantic_id:d.semantic??id+'.'+k,comparison_semantic_id:d.semantic??null,dependencies:deps,unit:boolean?'boolean':'field_defined',type:boolean?'raw_boolean_predicate':'typed_record',coordinate_frame:deps.some(x=>COMMON[x]?.coordinate_frame===frame)?frame:'field_specific_or_not_applicable',convention:id+'/'+k+'/1',source_tier:d.kind==='pending'?'unresolved':d.source_tier??profile.source_tier,uncertainty:'status_and_source_tier_separate',reusable:false,availability:d.kind==='pending'?'pending':d.kind==='metadata'?'metadata':d.research_only?'research_only':'implemented_subset',opt_in:d.opt_in===true}
+  const ordinal=d.kind==='dipaka_weekday_slot'||d.kind==='relative_cycle_category'&&!d.partition
+  const category=d.kind==='category'||d.kind==='relative_cycle_category'&&d.partition
+  outputs[k]={semantic_id:d.semantic??id+'.'+k,comparison_semantic_id:d.semantic??null,dependencies:deps,unit:boolean?'boolean':ordinal?'ordinal_or_remainder':category?'label':'structured_record',type:boolean?'raw_boolean_predicate':ordinal?'integer_classification':category?'categorical_classification':'typed_record',coordinate_frame:deps.some(x=>COMMON[x]?.coordinate_frame===frame)?frame:'field_specific_or_not_applicable',convention:id+'/'+k+'/1',source_tier:d.kind==='pending'?'unresolved':d.source_tier??profile.source_tier,uncertainty:'status_and_source_tier_separate',reusable:false,availability:d.kind==='pending'?'pending':d.kind==='metadata'?'metadata':d.research_only?'research_only':'implemented_subset',opt_in:d.opt_in===true}
  }
  return freeze({schema:'khagola.muhurta.manifest/1',version:'1.0.0',id,module,witness,role,edition:profile.edition,source_tier:profile.source_tier,sources:profile.sources.slice(),availability:profile.source_tier==='catalog_only'?'catalog_or_research_subset':'implemented_subset',options:options.slice(),inputs,outputs,pipeline:{enabled:false}})
 }
@@ -54,7 +56,7 @@ function manifest(id,module,witness,profile,options=[],role='active'){
 function cacheKey(c,d,witness=null){
  if(!d||typeof d.semantic_id!=='string'||typeof d.convention!=='string')throw Error('explicit classification contract required')
  const normal=x=>x==null?null:str(q(x))
- return digest({schema:'khagola.muhurta.cache/1',contract:d,scope:d.scope==='common_snapshot'?'shared_astronomy':witness,frame:c.frame??null,coordinate_origin:c.coordinate_origin??null,calendar_policy:c.calendar_policy??null,astronomical_provider:c.astronomical_provider??null,source_tier:c.source_tier??null,uncertainty:{sun:normal(c.angular_error_deg?.sun??'0'),moon:normal(c.angular_error_deg?.moon??'0'),phase:normal(c.phase?.elongation_error_deg??'0')},planet:c.planet_positions?.jupiter??null})
+ return digest({schema:'khagola.muhurta.cache/1',contract:d,scope:d.scope==='common_snapshot'?'shared_astronomy':witness,frame:c.frame??null,coordinate_origin:c.coordinate_origin??null,calendar_policy:c.calendar_policy??null,astronomical_provider:c.astronomical_provider??null,source_tier:c.source_tier??null,source_provenance:c.source_provenance??null,snapshot:{day:normal(c.day),axis:c.day_axis??null,epoch:normal(c.epoch_julian_date),sun:normal(c.longitudes?.sun),moon:normal(c.longitudes?.moon),elongation:normal(c.phase?.elongation_deg),half_tithi:c.phase?.half_tithi_index??null,tithi:c.phase?.tithi_30??null,phase_status:c.phase?.status??null,nakshatra:c.nakshatra?.index??null,nakshatra_status:c.nakshatra?.status??null},uncertainty:{sun:normal(c.angular_error_deg?.sun??'0'),moon:normal(c.angular_error_deg?.moon??'0'),phase:normal(c.phase?.elongation_error_deg??'0')},planet:c.planet_positions?.jupiter??null})
 }
 const immutable=x=>x===null||typeof x!=='object'||Object.isFrozen(x)&&Object.values(x).every(immutable)
 function createCache(context){
