@@ -28,6 +28,8 @@ function records(c,o,p,snapshot){
    }
    case 'dipaka_hora_slot':case 'dipaka_pancaka_input':case 'dipaka_gandanta_transit':a=require('./muhurta-modules/dipaka.cjs').identityDimension(k,c,o,M.profiles['muhurta-dipaka'].fields.gandanta_nakshatra_active);break
    case 'sun_nakshatra':a=M.sunNakshatras(c);break
+   case 'house_sun':case 'house_moon':case 'house_mars':case 'house_mercury':case 'house_jupiter':case 'house_venus':case 'house_saturn':case 'lunar_month_name':a=require('./muhurta-modules/dipaka.cjs').identityDimension(k,c,o);break
+   case 'martanda_muhurta_cell':{const z=r.day_night_muhurta;a=z?.status==='determined'?{part:z.part,index:z.index}:null;break}
    case 'solar_rashi':a=C.solarRashis(c);break
    case 'lunar_rashi':a=C.lunarRashis(c);break
    case 'janma_rashi':case 'ghataVaraPolicy':case 'vedha28':case 'abhijitPolicy':case 'abhijit_admitted':a=require('./muhurta-modules/dipaka.cjs').identityDimension(k,c,o,M.profiles['muhurta-dipaka'].fields.abhijit_overlay);break
@@ -53,6 +55,9 @@ function records(c,o,p,snapshot){
   if(deps.includes('dipaka_hora_slot'))ctx.hora_policy=o.horaPolicy??null
   if(deps.includes('dipaka_pancaka_input')){ctx.pancaka_policy=o.dipakaPancaka?.policy??null;ctx.month_basis=o.dipakaPancaka?.month_basis??null;ctx.frame=c.frame??null}
   if(deps.includes('dipaka_gandanta_transit')){ctx.gandanta_policy=o.dipakaGandanta?.policy??null;ctx.frame=c.frame??null;ctx.star_basis='equal_sidereal_27_no_abhijit_v1'}
+  if(deps.some(k=>k.startsWith('house_'))){ctx.house_policy=o.housePolicy??null;ctx.frame=c.frame??null;ctx.coordinate_origin=c.coordinate_origin??'unspecified'}
+  if(deps.includes('lunar_month_name'))ctx.month_basis=o.lunarMonth?.basis??null
+  if(deps.includes('martanda_muhurta_cell')){ctx.interval_policy=o.martandaDayNight?.policy??null;ctx.partition_basis='physical_day_night_15_half_open'}
   if(deps.includes('janma_rashi')){ctx.frame=c.frame??null;ctx.coordinate_origin=c.coordinate_origin??'unspecified';ctx.natal_rashi_basis='equal_sidereal_12_v1'}
   if(deps.includes('ghataVaraPolicy'))ctx.ghata_weekday_reading=o.ghataVaraPolicy??null
   if(deps.includes('vedha28')){ctx.star_basis='ashvini_first_28_abhijit_after_uttarashadha';ctx.graph_mode=o.vedha28?.mode??null}
@@ -64,10 +69,10 @@ function records(c,o,p,snapshot){
   // An incomplete or nonscalar record cannot pretend to be a determined
   // comparable classification. Preserve provider result separately.
   const comparable=complete&&['boolean','string','number'].includes(typeof value)
-  const extended=deps.includes('dipaka_pancaka_input')||deps.includes('dipaka_gandanta_transit')||deps.includes('janma_rashi')||deps.includes('vedha28')||deps.includes('abhijit_admitted')
+  const extended=deps.some(k=>k.startsWith('house_'))||deps.includes('lunar_month_name')||deps.includes('martanda_muhurta_cell')||deps.includes('dipaka_pancaka_input')||deps.includes('dipaka_gandanta_transit')||deps.includes('janma_rashi')||deps.includes('vedha28')||deps.includes('abhijit_admitted')
   const scopedSnapshot=deps.includes('dipaka_vara')&&get('dipaka_vara')&&Array.isArray(o.dipakaVara?.cycles)?hash({snapshotKey,policy:o.dipakaVara.policy,axis:c.epoch_julian_date!=null?'julian_date_ut':o.dipakaVara.axis,cycles:o.dipakaVara.cycles.map(z=>({sunrise:timeRat(z.sunrise),sunset:timeRat(z.sunset),next_sunrise:timeRat(z.next_sunrise),weekday:z.weekday}))}):snapshotKey
   out[field]={semantic_id:semantic,rule_id:p.provider+'.'+field,edition_id:p.edition,source_tier:result.source_tier??p.source_tier??'digital_transcription_audit',
-   context_key:hash(ctx),input_key,rule_input_key:input_key,snapshot_input_key:extended?hash({snapshot:scopedSnapshot,inputs:relevant,source:deps.includes('dipaka_pancaka_input')?{tithi:o.dipakaPancaka?.tithi_source??null,lagna:o.dipakaPancaka?.lagna_source??null}:deps.includes('dipaka_gandanta_transit')?o.dipakaGandanta?.source??null:deps.includes('janma_rashi')?o.janmaRashi?.source??null:deps.includes('vedha28')?o.vedha28?.source??null:null}):scopedSnapshot,
+   context_key:hash(ctx),input_key,rule_input_key:input_key,snapshot_input_key:extended?hash({snapshot:scopedSnapshot,inputs:relevant,source:deps.includes('lunar_month_name')?o.lunarMonth?.source??null:deps.includes('martanda_muhurta_cell')?{source:o.martandaDayNight?.source??null,start:timeRat(o.martandaDayNight?.start),sunset:timeRat(o.martandaDayNight?.sunset),end:timeRat(o.martandaDayNight?.end)}:deps.some(k=>k.startsWith('house_'))?{luminaries:c.source_provenance??null,positions:Object.fromEntries(Object.entries(c.planet_positions??{}).map(([id,v])=>[id,v.source??null]))}:deps.includes('dipaka_pancaka_input')?{tithi:o.dipakaPancaka?.tithi_source??null,lagna:o.dipakaPancaka?.lagna_source??null}:deps.includes('dipaka_gandanta_transit')?o.dipakaGandanta?.source??null:deps.includes('janma_rashi')?o.janmaRashi?.source??null:deps.includes('vedha28')?o.vedha28?.source??null:null}):scopedSnapshot,
    dependencies:deps.slice(),inputs_complete:complete,status:!complete?'unavailable':status==='determined'&&!comparable?'unavailable':status,value:status==='determined'&&comparable?value:null}
  }
  if(p.provider==='atharvana'){
@@ -91,8 +96,8 @@ function records(c,o,p,snapshot){
   emit('nitya_yoga','ordinary_27_yoga_index',['yoga_index'],r.nitya_yoga,r.nitya_yoga.status,r.nitya_yoga.index??null)
  }else if(Object.hasOwn(M.profiles,p.provider)){
   for(const [k,d] of Object.entries(M.profiles[p.provider].fields)){
-   if(!r[k]||!d.semantic)continue
-   const deps=d.kind==='dipaka_fixed_hora'?['dipaka_vara','dipaka_hora_slot']:d.kind==='dipaka_pancaka'?['dipaka_pancaka_input']:d.kind==='dipaka_pancaka_activity'?['dipaka_pancaka_input','activity_id']:d.kind==='dipaka_gandanta'?['dipaka_gandanta_transit']:d.kind==='indexed_predicate'?[d.origin,d.input,...(d.candidate_policy?['ghataVaraPolicy']:[])]:d.kind==='dipaka_vedha_graph'?['vedha28']:d.kind==='dipaka_angular_overlay'?['abhijit_admitted','abhijitPolicy']:d.kind==='dipaka_physical_window'?['dipaka_vara','dipaka_'+k+'_cell']:['relative_cycle_category','relative_cycle_mask'].includes(d.kind)?[d.origin,'nakshatra',...(d.activity?['activity_id']:[])]:d.kind==='dipaka_weekday_pair'?['tithi_class','dipaka_vara']:d.kind==='dipaka_weekday_tithi'?['tithi15','dipaka_vara']:d.kind==='solar_relative'?['sun_nakshatra','nakshatra',...(d.activity?['activity_id']:[])]:d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='triple'?['vara','tithi30','nakshatra']:d.kind==='nature_match'?['nakshatra','activity_nature']:d.activity?[d.input,'activity_id']:[d.input]
+   if(!r[k]||!d.semantic||d.kind==='metadata'||d.kind==='pending')continue
+   const deps=d.kind==='dipaka_weekday_star_set'?['dipaka_vara','nakshatra']:d.kind==='martanda_day_night'?['martanda_muhurta_cell']:d.kind==='dipaka_fixed_hora'?['dipaka_vara','dipaka_hora_slot']:d.kind==='dipaka_pancaka'?['dipaka_pancaka_input']:d.kind==='dipaka_pancaka_activity'?['dipaka_pancaka_input','activity_id']:d.kind==='dipaka_gandanta'?['dipaka_gandanta_transit']:d.kind==='indexed_predicate'?[d.origin,d.input,...(d.candidate_policy?['ghataVaraPolicy']:[])]:d.kind==='dipaka_vedha_graph'?['vedha28']:d.kind==='dipaka_angular_overlay'?['abhijit_admitted','abhijitPolicy']:d.kind==='dipaka_physical_window'?['dipaka_vara','dipaka_'+k+'_cell']:['relative_cycle_category','relative_cycle_mask'].includes(d.kind)?[d.origin,'nakshatra',...(d.activity?['activity_id']:[])]:d.kind==='dipaka_weekday_pair'?['tithi_class','dipaka_vara']:d.kind==='dipaka_weekday_tithi'?['tithi15','dipaka_vara']:d.kind==='solar_relative'?['sun_nakshatra','nakshatra',...(d.activity?['activity_id']:[])]:d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='triple'?['vara','tithi30','nakshatra']:d.kind==='nature_match'?['nakshatra','activity_nature']:d.activity?[d.input,'activity_id']:[d.input]
    emit(k,d.semantic,deps,r[k])
   }
  }
