@@ -32,6 +32,12 @@ eq(run('ghata_candra',{longitudes:{moon:'359'}},{janmaRashi:{...natal(11),source
 eq(run('ghata_candra',{longitudes:{moon:'359'}},{janmaRashi:{...natal(11),frame:'tropical'}}).status,'unavailable')
 eq(run('ghata_nakshatra',{nakshatra28:{index:21}},{janmaRashi:natal(5)}).status,'unavailable')
 fail(()=>run('ghata_tithi',{phase:{elongation_deg:'12'}},{janmaRashi:natal(12)}))
+// Current tithi class is derived from the snapshot; callers cannot inject ordinals.
+fail(()=>R.select({rules:['muhurta-dipaka'],ruleFields:{'muhurta-dipaka':'ghata_tithi'},ruleInputs:{'muhurta-dipaka':{janmaRashi:natal(0),tithi_class:5}}}))
+fail(()=>O.indexedMatches([0],[5],tables.ghata_tithi,5))
+eq(run('ghata_nakshatra',{nakshatra:{index:21,convention:BASIS}},{janmaRashi:natal(5)}).status,'unavailable')
+eq(run('ghata_nakshatra',{nakshatra:{index:21,frame:'tropical'}},{janmaRashi:natal(5)}).status,'unavailable')
+eq(run('ghata_nakshatra',{nakshatra:{index:21,convention:'equal_sidereal_27_no_abhijit_v1',frame}},{janmaRashi:natal(5)}).raw_match,true)
 category='vedha'
 const pairs=[[3,21],[1,16],[4,20],[9,22],[12,26],[14,24],[6,18],[11,27],[0,10],[2,15],[5,19],[7,17],[8,23],[13,25]],partner=Array(28)
 for(const [a,b] of pairs){partner[a]=b;partner[b]=a}
@@ -51,6 +57,20 @@ eq(run('pancashalaka_vedha',{},v(3,[21],'printed_diagram_collated')).status,'una
 eq(run('pancashalaka_vedha',{},v(3,[21],'secondary_completion')).status,'unavailable')
 fail(()=>run('pancashalaka_vedha',{},v(28,[21])));fail(()=>run('pancashalaka_vedha',{},v(3,[28])))
 fail(()=>O.graph([[0,1],[0,2]],3));fail(()=>O.graph([[0,1]],4,true))
+const shape=x=>({raw_match:x.raw_match,attested_match:x.attested_match,status:x.status,graph_complete:x.graph_complete,reason:x.reason??null})
+eq(shape(run('pancashalaka_vedha',{},v(3,[0]))),{raw_match:null,attested_match:false,status:'unavailable',graph_complete:false,reason:'unattested_edge_coverage'})
+eq(shape(run('pancashalaka_vedha',{},v(3,[]))),{raw_match:false,attested_match:false,status:'determined',graph_complete:false,reason:null})
+eq(shape(run('pancashalaka_vedha',{},v(3,null))),{raw_match:null,attested_match:null,status:'unavailable',graph_complete:null,reason:'explicit_28_star_input_required'})
+const evidence=P.profiles['muhurta-dipaka'].fields.pancashalaka_vedha.edge_evidence
+eq(evidence.length,14)
+eq(evidence.filter(e=>e.dipaka_source_tier==='digital_text_attested').map(e=>e.pair),[[3,21]])
+eq(evidence.filter(e=>e.comparative_evidence.some(x=>x.graph==='pancashalaka')).length,8)
+eq(evidence.filter(e=>e.comparative_evidence.some(x=>x.graph==='saptashalaka')).length,4)
+eq(evidence.filter(e=>!e.comparative_evidence.length).map(e=>e.pair),[[2,15],[8,23]])
+eq(run('pancashalaka_vedha',{},v(1,[16],'geometric_reconstruction')).partner_evidence.comparative_evidence[0].graph,'pancashalaka')
+eq(run('pancashalaka_vedha',{},v(0,[10],'geometric_reconstruction')).partner_evidence.comparative_evidence[0].graph,'saptashalaka')
+eq(run('pancashalaka_vedha',{},v(2,[15],'geometric_reconstruction')).partner_evidence.comparative_evidence,[])
+eq(run('pancashalaka_vedha',{},v(1,[16])).partner_evidence,null)
 category='overlay'
 for(const [moon,hit] of [['276',false],['830/3',true],['278',true],['280',true],['2528/9',false],['281',false]]){
  const r=run('abhijit_overlay',{longitudes:{moon}},{abhijitPolicy:OVERLAY});eq(r.raw_match,hit);eq(r.exclusive_star_classification,false)
@@ -59,6 +79,18 @@ for(const moon of ['830/3','2528/9'])eq(run('abhijit_overlay',{longitudes:{moon}
 eq(run('abhijit_overlay',{longitudes:{moon:'278'}}).status,'unavailable')
 eq(run('abhijit_overlay',{frame:'tropical',longitudes:{moon:'278'}},{abhijitPolicy:OVERLAY}).status,'unavailable')
 eq(O.angularMembership('359','0','350','20'),[1]);eq(O.angularMembership('10','0','350','20'),[0]);eq(O.angularMembership('0','10','350','20'),[0,1]);eq(O.angularMembership('0','180','350','20'),[0,1])
+// One arcsecond on each side of the exact half-open endpoints.
+const arcsecond=F.Q(1,3600)
+for(const [angle,hit] of [
+ [F.sub(F.parse('830/3'),arcsecond),false],
+ [F.add(F.parse('830/3'),arcsecond),true],
+ [F.sub(F.parse('2528/9'),arcsecond),true],
+ [F.add(F.parse('2528/9'),arcsecond),false]
+]){
+ const moon=F.str(angle)
+ eq(run('abhijit_overlay',{longitudes:{moon}},{abhijitPolicy:OVERLAY}).raw_match,hit)
+ eq(run('abhijit_overlay',{longitudes:{moon},angular_error_deg:{moon:'1/1800'}},{abhijitPolicy:OVERLAY}).status,'underdetermined')
+}
 category='integration_and_precision'
 const ctx={day:'1/2',day_axis:'model_day',frame,longitudes:{moon:'278'},phase:{elongation_deg:'48'}}
 const sel=R.select({rules:['muhurta-dipaka'],ruleFields:{'muhurta-dipaka':['ghata_tithi','ghata_candra','ghata_nakshatra','pancashalaka_vedha','abhijit_overlay']},ruleInputs:{'muhurta-dipaka':{janmaRashi:natal(5),abhijitPolicy:OVERLAY,...v(3,[21])}},ruleContext:{ruleIdentities:true}})
