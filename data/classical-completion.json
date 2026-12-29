@@ -8,7 +8,7 @@
       "expected": 162,
       "reviewed": null,
       "status": "partial_selected_passages",
-      "note": "Digital catalogue gives 162, closing verse 12.2 states 160; denominator requires reconciliation. All 12 chapters identified, not all reviewed. Chapter 6 selected arithmetic and star rules extracted; chapter 5 single verse inspected, full planetary clause deferred. Chapter 12 all four digital closing verses inspected, bibliographic/non-rule content; this does not establish full text coverage. 1.2 terminal dark-day rule returned to pending after indexing/ownership audit. 10.1 independently confirms the modulo-nine natal-star classification; planetary vedha clauses and regional counting origins remain pending.",
+      "note": "Digital catalogue gives 162, closing verse 12.2 states 160; denominator requires reconciliation. All 12 chapters identified, not all reviewed. Chapter 6 selected arithmetic and star rules extracted; chapter 5 single verse inspected, full planetary clause deferred. Chapter 12 all four digital closing verses inspected, bibliographic/non-rule content; this does not establish full text coverage. 1.2 terminal dark-day rule returned to pending after indexing/ownership audit. 10.1 independently confirms the modulo-nine natal-star classification; planetary vedha clauses and regional counting origins remain pending. Verse 2.4 day/night fifteen-slot deity partition now executable under explicit supplied physical interval reconstruction; three umbrella fields remain pending.",
       "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-12"
     },
     "muhurta-dipaka": {
@@ -16,7 +16,7 @@
       "expected": 57,
       "reviewed": null,
       "status": "partial_selected_passages",
-      "note": "Original verse count versus digital passage numbering and commentary require mapping. Independently inspected commentary 1.13, 1.14, 1.16 and continuous verse 45 in two digital witnesses; cycle and raw tables added. Main/commentary Āḍala qualification differs. Full coverage remains unmapped. Accepted corrected 3.56 Ghata predicates, candidate weekday mode, one explicitly attested 28-star pair and opt-in reconstructed pairing/Abhijit overlay implemented; no new printed collation or full verse count asserted. Reinspected 1.14, 1.20, 2.26, 2.27, 2.35 and Bījopti passage immediately before 2.46. Fourteen opt-in raw fields added (including 27-star serpent partition 3+3+12+4+5); full marriage/study rule coverage and printed scan collation remain pending. No full verse denominator asserted. Digital 1.7, 1.10, 1.20, 2.47, 2.48 and supplementary 2.48.p1 reviewed; nine opt-in fields added. Fixed Horā, two-factor Pañcaka and temporal nakshatra Gaṇḍānta require explicit inputs; pond quote remains separate reconstruction, well graph and disputed Maghā pending. No full original verse count or printed collation claimed.",
+      "note": "Original verse count versus digital passage numbering and commentary require mapping. Independently inspected commentary 1.13, 1.14, 1.16 and continuous verse 45 in two digital witnesses; cycle and raw tables added. Main/commentary Āḍala qualification differs. Full coverage remains unmapped. Accepted corrected 3.56 Ghata predicates, candidate weekday mode, one explicitly attested 28-star pair and opt-in reconstructed pairing/Abhijit overlay implemented; no new printed collation or full verse count asserted. Reinspected 1.14, 1.20, 2.26, 2.27, 2.35 and Bījopti passage immediately before 2.46. Fourteen opt-in raw fields added (including 27-star serpent partition 3+3+12+4+5); full marriage/study rule coverage and printed scan collation remain pending. No full verse denominator asserted. Digital 1.7, 1.10, 1.20, 2.47, 2.48 and supplementary 2.48.p1 reviewed; nine opt-in fields added. Fixed Horā, two-factor Pañcaka and temporal nakshatra Gaṇḍānta require explicit inputs; pond quote remains separate reconstruction, well graph and disputed Maghā pending. No full original verse count or printed collation claimed. Consolidated pass added 31 executable house/month/activity/classification/cycle fields and one attributed festival-waiver metadata field (87 registered, 83 executable). Reviewed selected continuous verses 23–28, 47–48, 55 and chapter 1 passages 1.4–1.8, 1.14–1.16, 1.22; full source mapping and printed collation still pending, especially well direction order, previous-day study ownership and comprehensive marriage conditions. See docs/MUHURTA_CONSOLIDATED.md.",
       "source": "https://indike.org/pramana/in.astro.muhurta.nibandha.laghu.muhurtadipaka-mahadeva"
     },
     "muhurta-kalpadruma": {
@@ -24,7 +24,7 @@
       "expected": 22,
       "reviewed": null,
       "status": "blocked_full_text",
-      "note": "Pramāṇa catalogued partial digital text; page open inaccessible. Manuscript excerpt only. NAK 4/985 catalogue gives a first-ten year-name excerpt and manuscript 20th kusuma ending, verse count 609; these differ in scope from the digital catalogue's 22 kusumas. Treat witnesses separately. Post-colophon fol. 50v–51r explicitly quotes Śrīpati's Ratnamālā year arithmetic; an opt-in attributed operator is implemented, distinct from Viṭṭhala's opening regional verse. Additional BL EAP729/1/2/394 witness (53 images, identity to collate) and 2005 edition leads recorded.",
+      "note": "Pramāṇa catalogued partial digital text; page open inaccessible. Manuscript excerpt only. NAK 4/985 catalogue gives a first-ten year-name excerpt and manuscript 20th kusuma ending, verse count 609; these differ in scope from the digital catalogue's 22 kusumas. Treat witnesses separately. Post-colophon fol. 50v–51r explicitly quotes Śrīpati's Ratnamālā year arithmetic; an opt-in attributed operator is implemented, distinct from Viṭṭhala's opening regional verse. Additional BL EAP729/1/2/394 witness (53 images, identity to collate) and 2005 edition leads recorded. Reattempted Pramāṇa full page access; failed. No additional primary fields.",
       "source": "https://indike.org/pramana/in.astro.muhurta.nibandha.madhya.pascima.muhurtakalpadruma"
     },
     "muhurta-mala": {
@@ -32,7 +32,7 @@
       "expected": 9,
       "reviewed": null,
       "status": "partial_secondary_quote",
-      "note": "1892 print identified, 40-folio manuscript catalogued. Verse text not retrieved. BORI catalogue entry 926 preserves the opening tyājya-prakaraṇa factor list; only metadata extracted, no rule table. Kane V pp.701–703 quotes original 1.17–26 from Bhau Daji manuscript; conservative word-numeral lookup and units-first digit decoder implemented. This is numeral encoding, not an electional rule. Independent printed collation and full verse inventory outstanding.",
+      "note": "1892 print identified, 40-folio manuscript catalogued. Verse text not retrieved. BORI catalogue entry 926 preserves the opening tyājya-prakaraṇa factor list; only metadata extracted, no rule table. Kane V pp.701–703 quotes original 1.17–26 from Bhau Daji manuscript; conservative word-numeral lookup and units-first digit decoder implemented. This is numeral encoding, not an electional rule. Independent printed collation and full verse inventory outstanding. Reattempted manuscript catalog link; failed. No new primary fields.",
       "source": "https://ci.nii.ac.jp/ncid/BB28249119?l=en"
     },
     "muhurta-padavi-purushottama": {
@@ -40,7 +40,7 @@
       "expected": 36,
       "reviewed": null,
       "status": "partial_secondary_quote",
-      "note": "Sarma (1972), p.153 identifies 1952 C. K. Vasudeva Sharma edition as Puruṣottama's 36-verse text (IO 8070; verse 2 incipit). Archive metadata confirms edition; full PDF not accessible to extraction in this pass. Tagare Nārada Purāṇa 56.30 n.4 quotes matching incipit as verse 1 of 1955 Kunnamkulam ed., Māthūr Nampūtiri; cross-edition attribution is provisional. Four lunar raw predicates and editor's 21-factor unpacking implemented; no count of fully audited original verses asserted.",
+      "note": "Sarma (1972), p.153 identifies 1952 C. K. Vasudeva Sharma edition as Puruṣottama's 36-verse text (IO 8070; verse 2 incipit). Archive metadata confirms edition; full PDF not accessible to extraction in this pass. Tagare Nārada Purāṇa 56.30 n.4 quotes matching incipit as verse 1 of 1955 Kunnamkulam ed., Māthūr Nampūtiri; cross-edition attribution is provisional. Four lunar raw predicates and editor's 21-factor unpacking implemented; no count of fully audited original verses asserted. Reattempted 1952 Kerala archive PDF access in consolidated pass; direct retrieval failed. No new primary rules. Independent witness regression corrected, not runtime policy.",
       "source": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10153030067961675.pdf#page=168"
     },
     "muhurta-padavi-subrahmanya": {
@@ -60,7 +60,7 @@
       "expected": 60,
       "reviewed": null,
       "status": "blocked_sanskrit_access",
-      "note": "Lālamaṇi source catalog and chapter summaries available; page-level Sanskrit not retrieved. First ten pages advertised as free, subsequent pages require sign-in. Machine translation not authoritative. Peterson 1892 extract 544 (p.208) identifies independent Lālamaṇi and chapter 13 Miśrākhya. Alwar colophon date not equated with original composition. Jammu trade chapter preview only in translation; no primary-rule activation. Source Library trade preview gives candidate six-star and four-sign subsets in translation; Sanskrit page retrieval failed, so these are metadata only. Additional acquisition leads: RORI Jodhpur 32345, Kota catalogue entry vicinity 4413, NCC Allahabad IV.3741; verify manuscript IDs before merging.",
+      "note": "Lālamaṇi source catalog and chapter summaries available; page-level Sanskrit not retrieved. First ten pages advertised as free, subsequent pages require sign-in. Machine translation not authoritative. Peterson 1892 extract 544 (p.208) identifies independent Lālamaṇi and chapter 13 Miśrākhya. Alwar colophon date not equated with original composition. Jammu trade chapter preview only in translation; no primary-rule activation. Source Library trade preview gives candidate six-star and four-sign subsets in translation; Sanskrit page retrieval failed, so these are metadata only. Additional acquisition leads: RORI Jodhpur 32345, Kota catalogue entry vicinity 4413, NCC Allahabad IV.3741; verify manuscript IDs before merging. Reattempted Source Library witness access; failed. No new primary fields.",
       "source": "https://sourcelibrary.org/book/muhurta-darpanam-lalmani-lalmani"
     },
     "muhurta-padavi-eap1320": {
