@@ -108,3 +108,15 @@ six works, 23 named judgments, 153 role fields, 46 plans.
 Full inventory otherwise unchanged. Completion audit false.
 See MUHURTA_MALA_LUNAR_GOCHARA.md. Isolated runtime/compiler/SVM
 with simulated CommonJS, filesystem and crypto; not native CI.
+
+## Activity-wide target resolution follow-up
+
+Tested 3f8603f257aa6f545de98eb3f3a3d2216d170225: all 30 registered suites passed,
+225,830 assertions, 143 pinned Git blobs verified, zero failures.
+Activity knowledge 998 -> 2,115 (+1,117 = 573 target opinions +
+527 activity resolution scope + 17 facade). All other 29 suite
+counts unchanged. No field, judgment, activity role, plan, suite
+or opcode count changes. Completion audit false. See
+MUHURTA_ACTIVITY_RESOLUTION.md. Isolated reconstructed runtime/
+compiler/SVM verification, not native Node, production CI or
+printed/empirical validation.
