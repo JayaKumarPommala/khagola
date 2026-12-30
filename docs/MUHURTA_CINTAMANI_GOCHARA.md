@@ -193,3 +193,102 @@ combustion source, actual comprehensive activity-wide Nirṇaya/Phala,
 complete printed collation, Padavī witness transcription and missing
 Kalpadruma/Darpaṇa primary sources. Strict completion remains false.
 SS, Aryabhatiya and Mahabharata parked.
+
+## Follow-up: optional computed V.7 geometry
+
+Cintamani Piyushadhara digital witness 002342, 1945 print:
+4.7 p.150 (archive index166) explains papa enclosure, association,
+seventh position, benefic planetary navamsa and great-friend
+navamsa with Jupiter aspect. 1.32 p.24 (archive index40) quotes
+Varaha, Dipika and Vasishtha on planetary nature. The fixed
+core used here is Sun/Mars/Saturn/Rahu/Ketu papa, Jupiter/Venus
+saumya. Mercury association and Moon brightness/nature are
+not reduced to an invented orb or phase threshold. Their
+conditional nature facts are independently attested where needed.
+This selected core combines consistent fixed classifications
+and leaves conditional readings unresolved; it is not a claim
+that 4.7 defines every graha's nature by itself.
+
+Four modifiers are now computed on explicit opt-in:
+- malefic_enclosure: two distinct papa bodies in the immediately
+  preceding and following signs of the Moon.
+- malefic_conjunction: at least one papa body in Moon's sign.
+- malefic_seventh: at least one papa body six signs ahead of Moon.
+- saumya_navamsa: Moon's D9 sign lord is classified saumya.
+
+These are declared equal-sidereal sign projections of the
+text, not proof of an angular orb, motion-dependent Kartari,
+or a complete source-authenticated aspect system. Use existing
+signOfPosition and exact closed-error sector operators. D9
+cells are floor(longitude/(10/3 degrees)), modulo 12 for the
+D9 sign; the actual sky.kha SVM D9 uses equivalent
+9*sign+floor(9*within_sign/30) mod 12. This is the same
+mathematics with admitted cells, not an alternative chart engine.
+Standard Aries-first sign lords are a declared reconstruction.
+Conditional nature (papa/saumya) of Mercury and, when D9 lord,
+the Moon remains caller attested; no Moon self-contact.
+All eight other grahas are eligible for adverse contacts according
+to their nature. The earlier Mercury Vedha exemption applies to
+Vedha, NOT automatically to all V7 contacts.
+The source tier remains digital_transcription_provisional;
+geometry interpretation remains source_based_reconstruction.
+
+Add these properties to the existing cintamaniMoonModifiers:
+```js
+{
+ policy:'piyushadhara_v7_conjunctive',
+ geometry_policy:'cintamani_v7_equal_sidereal_sign_d9',
+ nature_policy:'cintamani_132_fixed_core_conditional_luminary_mercury',
+ geometry_source:'explicit selected source-scoped reconstruction',
+ body:'moon',frame:'conventional_equal_sidereal',axis:'model_day',day:'...',
+ nature:{
+  mercury:{body:'mercury',status:'determined',value:'saumya',source:'...'},
+  moon:{body:'moon',status:'determined',value:'papa',source:'...'}
+ },
+ adhimitra_navamsa:{status:'determined',value:false,source:'...'},
+ jupiter_aspect:{status:'determined',value:true,source:'...'}
+}
+```
+This is synthetic input shape, not actual natal or transit facts.
+Do not supply any of the four computed flags in geometry mode;
+ambiguous dual specification rejects. Only conditional nature
+attestations for Moon/Mercury accepted. No changes to legacy
+all-attested mode. Time/frame/axis binding remains enforced.
+Geometry trace exposes admitted D9 cells, sign/lord sets,
+adverse contacts per admitted Moon sign, possible values and
+source-scoped identities. Definite hit can dominate missing
+unneeded evidence. Uncertain geometry is conservatively
+overapproximated by marginal sets, including across the earlier
+Gocara/Vedha branch and V7 contacts. This can leave extra
+unresolved outcomes; do not treat each marginal combination as
+jointly realizable. Unknown evidence does not establish no hit.
+No full adhimitra friendship or Jupiter aspect rule selected.
+The original Mālā strong-Moon/Gocara opinion remains unchanged;
+the cited Mālā field can explicitly use the computed path.
+
+Verification at cb6d43b: full new
+tests/muhurta-cintamani-geometry.cjs 5722 assertions (contacts
+5248, D9 439, uncertainty 17, integration 18); previous
+tests/muhurta-cintamani-gochara.cjs 20852 assertions rerun
+successfully. Actual retrieved runtime/compiler/SVM in isolated
+CommonJS harness, simulated filesystem/crypto with SHA-256 abc
+self-check. D9 projection compared with real Lagadha chart
+output, same snapshot verified. Not native production tests.
+No full regression attempted in this pass. Prior last fully
+verified aggregate 171363; previously expected 201685 plus
+5722 = provisional expected 207407 across 29 suites, assuming
+other counts unchanged. Prior rerun not counted as new.
+Six-work 241 executable / 282 registered, 22 judgments, 153
+role fields, 46 plans unchanged. Cintamani 17 registered,
+three recent reference fields unchanged. Six-work plus
+Cintamani subtotal 299 registered, not the entire system.
+No new SVM opcodes, engine or automatic cross-witness cancellation.
+Completion false. SS parked.
+
+Further leads (not implemented): same edition 6.27–28 gives
+natural friendship, not a complete operational adhimitra
+scheme for 4.7; 5.19 commentary cites Vasishtha on bright/dim
+Moon spanning the two Ashtami boundaries in that context.
+Investigate the exact scope and boundary ownership before
+using it for lunar nature. No silent import of another
+tradition's aspect fractions or total Bala.

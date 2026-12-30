@@ -244,3 +244,7 @@ muhurta-moon-parihara-test:
 .PHONY: muhurta-cintamani-gochara-test
 muhurta-cintamani-gochara-test:
 	node tests/muhurta-cintamani-gochara.cjs
+
+.PHONY: muhurta-cintamani-geometry-test
+muhurta-cintamani-geometry-test:
+	node tests/muhurta-cintamani-geometry.cjs
