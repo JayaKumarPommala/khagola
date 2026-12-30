@@ -913,6 +913,39 @@
       ],
       "status": "selected_native_current_sign_subset_implemented",
       "qualification": "Checked printed Mālā 5.22 internal reference to Adhimitra in marriage chapter; 7.8–10 own friendship tables. 5.16 bright row 2→5 distinct from Cintamani 2→6. Same-sign geometry, reference direction and Jupiter aspect thresholds declared reconstructions. No automatic substitute for Mālā 2.44 complete strong Moon or performer Gocara; no automatic cancellation. See docs/MUHURTA_MALA_LUNAR_GOCHARA.md"
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 25 latter clause and commentary; refers to earlier Moon association prohibition (13); geometry 26–27",
+        "printed_pages": [
+          56,
+          57,
+          58
+        ],
+        "pdf_pages": [
+          62,
+          63,
+          64
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional_and_relational_exception",
+      "framework": "associated_moon_kendra_own_navamsa_jupiter",
+      "inputs": [
+        "admitted current Moon and six eligible associate sign sets",
+        "same-snapshot actual Jupiter kendra and nonzero bhava fraction",
+        "admitted Jupiter D9 cells",
+        "independently attested qualifying Jupiter-to-Moon aspect"
+      ],
+      "existing_or_new_fields": [
+        "marriage_moon_association_restriction",
+        "marriage_moon_association_specific_relief",
+        "marriage_moon_association_parihara"
+      ],
+      "status": "implemented_reconstruction_with_attested_aspect",
+      "qualification": "Printed p.56/PDF62 Sanskrit commentary excludes Mercury and Jupiter from the associated-Moon prohibition, then explains Jupiter in kendra and own amsha, aspecting Moon; Marathi commentary explicitly states own navamsha. Selected nine-graha same-sign projection admits Sun, Mars, Venus, Saturn, Rahu, Ketu; node scope and sign geometry are declared reconstruction, not separately enumerated source list. Actual bhava from vv.26–27; Jupiter own D9 Sagittarius/Pisces computed from exact admitted cells. Specific aspect remains independently attested, not borrowed or computed by another provider. No other Moon restriction cleared."
     }
   ]
 }

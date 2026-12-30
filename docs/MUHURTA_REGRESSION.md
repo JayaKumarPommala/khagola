@@ -120,3 +120,18 @@ or opcode count changes. Completion audit false. See
 MUHURTA_ACTIVITY_RESOLUTION.md. Isolated reconstructed runtime/
 compiler/SVM verification, not native Node, production CI or
 printed/empirical validation.
+
+## Associated Moon target resolution follow-up
+
+Tested 7a0708112f6238528db68f0153f129e065a30179: all 30 registered suites passed,
+240,166 assertions; 143 pinned Git blobs verified, zero failures.
+Moon Parihara 5,093 -> 19,415 (+14,322 = 2,604 contacts +
+11,664 geometry/D9 + 33 guards + 9 activity + 12 facade).
+Activity knowledge 2,115 -> 2,123 (+8), architecture 645 -> 651 (+6).
+225,830 + 14,322 + 8 + 6 = 240,166. Other 27 suites unchanged.
+Two new fields, one named judgment, two activity roles. Six-work
+244 executable / 285 registered, 24 judgments, 155 role fields,
+46 plans; Cintamani 17 reference fields. Completion audit false.
+See MUHURTA_MOON_PARIHARA.md. Fresh selected printed p.56 source
+review, not full collation. Isolated runtime/compiler/SVM verification,
+not native Node, production CI or empirical validation.

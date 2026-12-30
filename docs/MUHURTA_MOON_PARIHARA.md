@@ -192,3 +192,114 @@ Moon association clause, complete benefic classification,
 other marriage-wide relationships, full Phala, complete
 text extraction and missing sources remain outstanding.
 SS remains parked.
+
+## Associated Moon exception: Marriage 25 latter clause
+
+Prior verified baseline 05142aa: 242 executable / 283 registered,
+23 named judgments, 153 activity-role fields, 46 plans, 30 suites,
+225,830 passing harness assertions.
+
+Fresh source review: uploaded martanda-1897-marathi-commentary.pdf,
+printed p.56/PDF62, with printed pp.57–58/PDF63–64 geometry.
+The final clause of marriage v.25 is corroborated by the
+digital chapter 4 root text at
+https://vedicpupil.in/hi/library/books/muhurta-martanda/chapter-4 .
+The p.56 Sanskrit commentary explains sagraha as the Moon
+accompanied by a graha or grahas apart from Mercury and Jupiter.
+It refers to the earlier prohibition (digital v.13). The latter
+clause makes the associated Moon favorable if aspected by Jupiter
+in a kendra and its own amsha. The Marathi explanation explicitly
+reads own navamsha. The print p.56 evidence is checked; the earlier
+v.13 root was digitally corroborated, not freshly collated against
+its own printed page in this follow-up. No full edition collation.
+
+The two new fields are:
+
+- marriage_moon_association_restriction
+- marriage_moon_association_specific_relief
+
+Both are source_based_reconstruction with checked printed v.25
+commentary evidence. The new named judgment
+marriage_moon_association_parihara cites printed_passage_checked
+evidence. The raw target uses declared equal-sidereal same-sign
+association, not a conjunction orb or actual bhava membership.
+The six eligible associates in the selected nine-graha scope:
+Sun, Mars, Venus, Saturn, Rahu, Ketu. The Moon is the subject,
+Mercury and Jupiter excluded. Inclusion of the two nodes in this
+projection is a declared scope, not a separately enumerated list
+from the clause. No planetary nature classification is required
+for this specific association restriction. A known associate can
+establish the target despite missing irrelevant bodies; missing
+possible associates cannot establish absence. Evaluate each
+admitted Moon sign and its contacts, retaining unavailable or
+underdetermined if the union cannot decide.
+
+The relief predicate requires an active association AND Jupiter
+in actual bhava 1,4,7,10 with nonzero effect AND Jupiter's D9
+sign Dhanu or Mina (Aries-first indices 8,11) AND the qualifying
+Jupiter-to-Moon aspect. The actual-bhava convention and exact
+cardinal ordering remain those of marriage vv.26–27. D9 uses
+existing exact angular sectors with width 10/3 degrees, global
+cell modulo 12. No required bright paksha, Moon favorable varga,
+Venus strength or other sixth/twelfth condition is carried over
+to this distinct exception. The verse-25 associated-Moon relief
+is not a new total-Graha-Bala formula.
+
+Aspect is not computed from another tradition. Use a separately
+attested subject/target fact under the explicit policy:
+
+```js
+martandaAssociatedMoonRelief: {
+ policy:'martanda_25_associated_moon_jupiter',
+ frame:'conventional_equal_sidereal',axis:'model_day',day:'...',
+ body:'jupiter',target:'moon',status:'determined',
+ value:'aspects',source:'independent qualifying aspect evidence'
+}
+```
+
+Accept aspects/does_not_aspect, with matching exact time/axis/frame,
+body and target and required nonblank source. This binds caller
+evidence to the snapshot; it does not authenticate its underlying
+calculation. Existing martandaBhava supplies geometry for relief.
+No geometry is required for the raw sign association field.
+An absent target makes relief false; a known false necessary
+condition decides false even if another is unavailable. Material
+missing evidence remains unavailable; material admitted-position
+or geometry uncertainty remains underdetermined, with no
+nominal substitution. Nonzero angular error in exact-bhava
+geometry uses the existing conservative guard. The trace records
+association branches, Jupiter kendra, D9 admitted signs and aspect
+evidence. Input identity and separate provenance retained.
+
+The named judgment is explicitly selected by name, or activity
+judgmentInputs:{marriage_associated_moon_view:'selected'}.
+Both fields remain opt-in under ordinary field selection; the
+marriage activity plan registers the raw restriction and the
+relief candidate. The target is marriage_moon_association_restriction
+ONLY. Four outcomes: absent, relieved, nonrelieved under this
+particular opinion, unresolved. Determined relief carries
+favorable_associated_moon_under_jupiter_exception; determined
+nonrelief of an active target carries adverse_associated_moon_indication.
+These are scoped textual indications, not actual marital forecasts.
+No override of Moon sixth/twelfth, legacy whole-sign conditions or
+other unrelated restrictions. resolution_summary records the specific
+target and source evidence separately. No overall suitability.
+
+Verification: runtime/test candidate 7a0708112f6238528db68f0153f129e065a30179. All 30 suites and
+completion audit passed in the isolated reconstructed CommonJS/SVM
+harness, actual retrieved runtime/compiler/SVM with simulated
+filesystem/assert/crypto, 143 Git blobs verified, zero mismatches.
+Existing Moon Parihara suite 5,093 -> 19,415 (+14,322), comprising:
+2,604 association contact checks; 11,664 geometry/D9 checks;
+33 guards; 9 activity integration; 12 facade/identity checks.
+All 108 D9 cells × 12 actual bhavas tested. Activity knowledge
+2,115 -> 2,123 (+8); architecture 645 -> 651 (+6).
+All other suite totals unchanged. Total 225,830 + 14,322 + 8 + 6
+= 240,166, zero failures. No new suite or SVM opcode.
+Six-work 244 executable / 285 registered (10 metadata,31 pending);
+Mārtaṇḍa 105 executable, 11 judgments; total 24 named judgments,
+155 activity-role fields, 46 plans. Cintamani 17 reference fields.
+Strict completion false. Complete qualifying Jupiter aspect
+convention, full strength and other Parihara/Phala and source
+extraction remain outstanding. Native Node, production CI and
+empirical predictive validation not performed. SS parked.
