@@ -135,3 +135,18 @@ Two new fields, one named judgment, two activity roles. Six-work
 See MUHURTA_MOON_PARIHARA.md. Fresh selected printed p.56 source
 review, not full collation. Isolated runtime/compiler/SVM verification,
 not native Node, production CI or empirical validation.
+
+## Mahāpāta luminary-strength target follow-up
+
+Tested 13909a82df7d60f82a9810d5205f5ca95c12f3ae: all 30 registered suites passed,
+240,641 assertions; 143 pinned Git blobs verified, zero failures.
+Moon Parihara 19,415 -> 19,877 (+462 = 365 interval +
+79 strength/guards + 18 activity/facade/identity).
+Activity knowledge 2,123 -> 2,131 (+8), architecture 651 -> 656 (+5).
+240,166 + 462 + 8 + 5 = 240,641. Other 27 suites unchanged.
+Two new fields, one named judgment, two roles. Six-work 246
+executable / 287 registered, 25 judgments, 157 role fields,
+46 plans; Cintamani 17 reference fields. Completion audit false.
+See MUHURTA_MAHAPATA_PARIHARA.md. Selected printed source review,
+not full collation. Isolated runtime/compiler/SVM verification,
+not native Node, production CI or empirical validation.
