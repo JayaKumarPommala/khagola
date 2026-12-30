@@ -48,11 +48,11 @@ function evaluate(c,o,d){
   for(const b of BODIES)for(const e of BODIES)if(b!==e)pairs.push(and([contact(b,11),contact(e,1)]))
   const enclosure=or(pairs),conjunction=or(BODIES.map(b=>contact(b,0))),seventh=or(BODIES.map(b=>contact(b,6)))
   const saumya=not(nature(lord))
-  const nat=lord==='moon'?'own':d.natural_moon[names.indexOf(lord)]
+  const nat=lord==='moon'?'own':d.natural_table[names.indexOf('moon')][names.indexOf(lord)]
   // The same-work table defines the full compound relation. For this
   // field only the great_friend cell is relevant. Direction/D1 selected.
   const temp=lord==='moon'?[]:positions[lord]?.map(s=>R.temporary(m,s,new Set(d.temporary_friends)))??null
-  const compounds=temp?uniq(temp.map(t=>R.compound(nat,t,d.compound))):null
+  const compounds=nat==='own'?['own']:temp?uniq(temp.map(t=>R.compound(nat,t,d.compound))):null
   const adhimitra=nat!=='friend'?known(false):compounds?member(compounds,x=>x==='great_friend'):unknown()
   const aspect=member(positions.jupiter,s=>{const x=R.aspect(s,m,d.aspect_fractions,d.jupiter_full);return a.aspect==='full_sign'?x==='1':x!=='0'})
   const spoil=or([enclosure,conjunction,seventh]),restore=and([or([saumya,adhimitra]),aspect])

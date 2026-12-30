@@ -27,11 +27,13 @@ const contrast=ctx(1,true);for(const b of bodies)put(contrast,b,1);put(contrast,
 const m=run(contrast,options()),mc=MC.evaluate(contrast,{janmaRashi:natal(0),cintamaniGocara:{policy:MC.POLICY,convention:'narada_both_natal',scope:'nine_grahas_except_moon_mercury',source:'synthetic'}},'moon_gochara_vedha_valence')
 eq(m.branches[0].partner,5);eq(m.branches[0].pre.values,[false]);eq(mc.branches[0].partner,6);eq(mc.raw_match,true)
 category='friendship'
+const matrix=['OFFNFEE','FONFNNN','FFOEFNN','FENONFN','FFFEOEN','EENFNOF','EEEFNFO'],labels={O:'own',F:'friend',N:'neutral',E:'enemy'}
+for(let i=0;i<7;i++)for(let j=0;j<7;j++)eq(d.natural_table[i][j],labels[matrix[i][j]])
 for(let i=0;i<12;i++)for(let j=0;j<12;j++)eq(R.temporary(i,j,new Set(d.temporary_friends)),[1,2,3,9,10,11].includes((j-i+12)%12)?'friend':'enemy')
 for(const [nat,t,expected] of [['friend','friend','great_friend'],['friend','enemy','neutral'],['neutral','friend','friend'],['neutral','enemy','enemy'],['enemy','friend','neutral'],['enemy','enemy','great_enemy'],['own','friend','own']])eq(R.compound(nat,t,d.compound),expected)
 for(let i=0;i<108;i++){
  const lon=F.str(F.add(F.mul(F.Q(i),F.Q(10,3)),F.Q(1,10))),c=ctx(Math.floor(i/9),true,lon),t=run(c,options(0,'mala_kashyapa_outside_no_vedha')).branches[0]
- eq(t.cell,i);eq(t.moon_sign,Math.floor(i/9));eq(t.d9,i%12);eq(t.lord,d.lords[i%12]);eq(t.natural_moon_to_lord,d.natural_moon[d.grahas.indexOf(t.lord)])
+ eq(t.cell,i);eq(t.moon_sign,Math.floor(i/9));eq(t.d9,i%12);eq(t.lord,d.lords[i%12]);eq(t.natural_moon_to_lord,d.natural_table[1][d.grahas.indexOf(t.lord)])
 }
 category='modifiers'
 const noV=(i=0,a='full_sign')=>options(i,'mala_kashyapa_outside_no_vedha',a)
@@ -59,4 +61,22 @@ eq(provider.manifest.options.includes('malaMoonGocara'),true)
 eq(provider.manifest.outputs[key].semantic_id,d.semantic)
 eq(run(f,{...o,malaMoonGocara:{...o.malaMoonGocara,aspect:'unknown'}}).status,'unavailable')
 eq(run(f,{...o,janmaRashi:{...o.janmaRashi,frame:'wrong'}}).status,'unavailable')
+category='end_to_end'
+const L=require('../runtime/lagadha.cjs')
+const day='7',plain=L.chart({day,chartType:'D9'}),lon=plain.layers.planets.bodies.moon.longitude_deg,mSign=Number(F.floor(F.div(require('../runtime/rule-geometry.cjs').q(lon),F.Q(30)))),off=(mSign+3)%12
+const request={day,frame:'sidereal',chartType:'D9',diagnostics:true,longitudes:Object.fromEntries(bodies.filter(b=>b!=='sun').map(b=>[b,String(off*30+1)]))}
+const opt=noV(mSign)
+const out=L.muhurta({...request,modules:[{id:'mala',fields:[key],inputs:opt}],ruleContext:{ruleIdentities:true}})
+const nr=out.rulesByProvider[id].results[key]
+eq(nr.branches[0].d9,out.layers.planets.bodies.moon.vargas.D9)
+eq(out.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+eq(out.rulesByProvider['muhurta-cintamani'],undefined)
+eq(out.ruleIdentitiesByProvider[id][key].semantic_id,d.semantic)
+eq(out.layers,L.chart(request).layers)
+// A naturally-friendly Sun-owned D9 can restore via temporary friendship.
+// 14 degrees -> Leo D9; Sun one sign ahead, Jupiter ninth from Moon.
+// Dark phase is deliberately used to demonstrate this is not paksa alone.
+c=ctx(0,false,14);put(c,'sun',31);put(c,'jupiter',121)
+let a=run(c,noV(9));eq(a.branches[0].saumya_navamsa.values,[false]);eq(a.branches[0].adhimitra_navamsa.values,[true]);eq(a.raw_match,true)
+put(c,'sun',1);a=run(c,noV(9));eq(a.branches[0].adhimitra_navamsa.values,[false]);eq(a.raw_match,false)
 console.log('PASS '+count+' Mālā native lunar Gocara assertions '+JSON.stringify(counts))

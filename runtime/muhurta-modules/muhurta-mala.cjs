@@ -1610,15 +1610,6 @@ const profile=C.freeze({
         "venus",
         "saturn"
       ],
-      "natural_moon": [
-        "friend",
-        "own",
-        "neutral",
-        "friend",
-        "neutral",
-        "neutral",
-        "neutral"
-      ],
       "lords": [
         "mars",
         "venus",
@@ -1668,7 +1659,72 @@ const profile=C.freeze({
         5,
         9
       ],
-      "note": "Independent Mālā current-sign lunar favorability, not the existing Cintamani cited condition; no automatic use as complete strength, performer Gocara or relief."
+      "note": "Independent Mālā current-sign lunar favorability, not the existing Cintamani cited condition; no automatic use as complete strength, performer Gocara or relief.",
+      "natural_table": [
+        [
+          "own",
+          "friend",
+          "friend",
+          "neutral",
+          "friend",
+          "enemy",
+          "enemy"
+        ],
+        [
+          "friend",
+          "own",
+          "neutral",
+          "friend",
+          "neutral",
+          "neutral",
+          "neutral"
+        ],
+        [
+          "friend",
+          "friend",
+          "own",
+          "enemy",
+          "friend",
+          "neutral",
+          "neutral"
+        ],
+        [
+          "friend",
+          "enemy",
+          "neutral",
+          "own",
+          "neutral",
+          "friend",
+          "neutral"
+        ],
+        [
+          "friend",
+          "friend",
+          "friend",
+          "enemy",
+          "own",
+          "enemy",
+          "neutral"
+        ],
+        [
+          "enemy",
+          "enemy",
+          "neutral",
+          "friend",
+          "neutral",
+          "own",
+          "friend"
+        ],
+        [
+          "enemy",
+          "enemy",
+          "enemy",
+          "friend",
+          "neutral",
+          "friend",
+          "own"
+        ]
+      ]
     }
   },
   "source_witnesses": {

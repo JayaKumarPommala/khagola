@@ -248,3 +248,7 @@ muhurta-cintamani-gochara-test:
 .PHONY: muhurta-cintamani-geometry-test
 muhurta-cintamani-geometry-test:
 	node tests/muhurta-cintamani-geometry.cjs
+
+.PHONY: muhurta-mala-lunar-gochara-test
+muhurta-mala-lunar-gochara-test:
+	node tests/muhurta-mala-lunar-gochara.cjs
