@@ -76,12 +76,12 @@ fail(()=>B.cardinalTrisection('0','0'));fail(()=>B.cardinalTrisection('0','180')
 // No reflection or reordering of supplied astronomical cardinal points.
 for(const lagna of [0,17,181,359]){
  for(const delta of ['180','648001/3600','181','359','1295999/3600','0']){
-  const mc=str(mod(sub(Q(lagna),require('../rule-geometry.cjs').q(delta)),Q(360)))
+  const mc=str(mod(sub(Q(lagna),require('../runtime/rule-geometry.cjs').q(delta)),Q(360)))
   A.throws(()=>B.cardinalTrisection(String(lagna),mc),/invalid cardinal ordering/)
   count++;counts[cat]=(counts[cat]??0)+1
  }
  for(const delta of ['1/3600','647999/3600']){
-  const arc=require('../rule-geometry.cjs').q(delta),mc=str(mod(sub(Q(lagna),arc),Q(360)))
+  const arc=require('../runtime/rule-geometry.cjs').q(delta),mc=str(mod(sub(Q(lagna),arc),Q(360)))
   const geometry=B.cardinalTrisection(String(lagna),mc),absolute=x=>str(mod(add(Q(lagna),x),Q(360)))
   eq(absolute(geometry.centers[9]),mc)
   eq(geometry.centers.every((x,i)=>i===0||cmp(x,geometry.centers[i-1])>0),true)
