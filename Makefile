@@ -240,3 +240,7 @@ muhurta-parihara-test:
 .PHONY: muhurta-moon-parihara-test
 muhurta-moon-parihara-test:
 	node tests/muhurta-moon-parihara.cjs
+
+.PHONY: muhurta-cintamani-gochara-test
+muhurta-cintamani-gochara-test:
+	node tests/muhurta-cintamani-gochara.cjs
