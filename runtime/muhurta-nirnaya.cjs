@@ -23,7 +23,7 @@ function select(provider,requested,inputs={}){
   if(inputs[key]!==undefined&&(!values.includes(inputs[key])||typeof inputs[src]!=='string'||!inputs[src].trim()))throw Error('explicit '+key+' and provenance required')
   if(inputs[key]===undefined&&inputs[src]!==undefined)throw Error('evidence without '+key)
  }
- for(const key of ['prahara_view','journey_battle_view'])if(inputs[key]!==undefined&&inputs[key]!=='selected')throw Error('explicit selected alternate opinion required')
+ for(const key of ['prahara_view','journey_battle_view','marriage_25_view'])if(inputs[key]!==undefined&&inputs[key]!=='selected')throw Error('explicit selected alternate opinion required')
  return freeze({provider,ids:ids.slice(),inputs:{...inputs},fields:[...new Set(ids.flatMap(k=>defs[k].required))]})
 }
 const truth=(v,reason=null)=>({v,reason})
@@ -69,7 +69,15 @@ function evaluate(selection,providerResult,identity=null,perRule=null){
   else if(active.length===1&&unknown.length===0){status='determined';chosen=d.cases.find(x=>x.id===active[0].rule)}
   else if(unknown.length)status=unknown.some(x=>x.reason==='unavailable')?'unavailable':'underdetermined'
   else status='no_conclusion'
-  results[id]={status,value:chosen?.value??null,meaning:chosen?.meaning??null,scope:d.scope,raw_indications:Object.fromEntries(d.required.map(k=>[k,raw[k]??{status:'unavailable',reason:'rule_not_evaluated'}])),context:{...inputs},source_references:chosen?.evidence??[],reasoning_trace:trace,traditional_phala:chosen?.phala??[],alternatives:d.alternatives,unresolved_conditions:[...new Set([...d.required.filter(k=>raw[k]?.status!=='determined'),...d.context.filter(k=>!Object.hasOwn(inputs,k))])],empirical_prediction_status:'not_established',full_activity_suitability:'not_evaluated'}
+  // A resolved specific exception may identify only its own registered target.
+  // Keep the raw predicate intact; an unresolved branch cannot clear it.
+  let targetResolution=null
+  if(d.target_field){
+   if(!d.required.includes(d.target_field))throw Error('undeclared parihara target')
+   if(chosen&&(!chosen.parihara||chosen.parihara.target_field!==d.target_field||!['target_absent','relieved_by_listed_exception','not_relieved_by_listed_exception'].includes(chosen.parihara.disposition)))throw Error('invalid parihara case')
+   targetResolution={target_field:d.target_field,status,disposition:chosen?.parihara?.disposition??null,scope:d.scope,authority_refs:chosen?.evidence??[]}
+  }
+  results[id]={...(targetResolution?{target_resolution:targetResolution}:{}),status,value:chosen?.value??null,meaning:chosen?.meaning??null,scope:d.scope,raw_indications:Object.fromEntries(d.required.map(k=>[k,raw[k]??{status:'unavailable',reason:'rule_not_evaluated'}])),context:{...inputs},source_references:chosen?.evidence??[],reasoning_trace:trace,traditional_phala:chosen?.phala??[],alternatives:d.alternatives,unresolved_conditions:[...new Set([...d.required.filter(k=>raw[k]?.status!=='determined'),...d.context.filter(k=>!Object.hasOwn(inputs,k))])],empirical_prediction_status:'not_established',full_activity_suitability:'not_evaluated'}
  }
  return {provider,astronomy_snapshot_identity:identity??null,rule_input_identities:perRule??null,results}
 }
@@ -133,10 +141,14 @@ function evaluateActivity(selection,providerResult,identity=null,perRule=null){
   indications.push({field,role:r,state,result,qualification:r==='waiver_candidate'?'Location or condition only; target, strength and full cancellation not inferred.':r==='support'?'Membership in the stated favorable subset, not sufficient for suitability.':r==='restriction'?'Raw restriction membership, not necessarily an effective prohibition.':'Source-specific classification only.'})
  }
  const relations=Object.entries(named.results).map(([judgment,result])=>({judgment,status:result.status,value:result.value,scope:result.scope,traditional_phala:result.traditional_phala,source_references:result.source_references,alternatives:result.alternatives}))
+ const targetResolutions=Object.entries(named.results).filter(([,r])=>r.target_resolution).map(([judgment,r])=>({judgment,...r.target_resolution,traditional_phala:r.traditional_phala}))
+ for(const r of targetResolutions)if(!p.plan.roles.restriction.includes(r.target_field))throw Error('parihara target not registered for this activity')
+ // A source-specific resolution is additional information, not a
+ // destructive mutation of a raw restriction or of competing opinions.
  const known=indications.filter(x=>['matched','not_matched','classified'].includes(x.state)).length
  const namedKnown=relations.filter(x=>x.status==='determined').length
  const status=known+namedKnown===0?'unavailable':known===indications.length&&namedKnown===relations.length?'evaluated_subset':'partial'
- return {...named,activity_assessment:{activity:p.activity,status,scope:p.plan.scope,indications,judgment_relations:relations,explicit_relation_scope:p.plan.relations??[],unresolved_inputs:indications.filter(x=>['unavailable','underdetermined'].includes(x.state)).map(x=>({field:x.field,state:x.state,reason:x.result.reason??null})),unresolved_judgments:relations.filter(x=>x.status!=='determined').map(x=>({judgment:x.judgment,status:x.status})),unresolved_source_conditions:p.plan.unresolved_source_conditions,full_activity_suitability:'not_evaluated',empirical_prediction_status:'not_established'}}
+ return {...named,activity_assessment:{activity:p.activity,status,scope:p.plan.scope,indications,judgment_relations:relations,...(targetResolutions.length?{target_resolutions:targetResolutions}:{}),explicit_relation_scope:p.plan.relations??[],unresolved_inputs:indications.filter(x=>['unavailable','underdetermined'].includes(x.state)).map(x=>({field:x.field,state:x.state,reason:x.result.reason??null})),unresolved_judgments:relations.filter(x=>x.status!=='determined').map(x=>({judgment:x.judgment,status:x.status})),unresolved_source_conditions:p.plan.unresolved_source_conditions,full_activity_suitability:'not_evaluated',empirical_prediction_status:'not_established'}}
 }
 function activityManifest(provider){return freeze({provider,catalogue:activityCatalogue(provider),cross_witness_reuse:false,full_activity_suitability:'not_evaluated'})}
 module.exports={list,select,evaluate,manifest,planActivity,evaluateActivity,activityManifest}

@@ -2709,10 +2709,195 @@ const profile=C.freeze({
       "activity": "marriage",
       "textual_waiver_count": 100000,
       "note": "Actual reconstructed bhava membership and nonzero effect; independent strength still required. Textual count is not an additive score or automatic cancellation."
+    },
+    "marriage_venus_sixth_bhava_restriction": {
+      "verse": "Marriage 24,26–27",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_target_restriction",
+      "semantic": "martanda_marriage_venus_sixth_bhava_restriction",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          55
+        ],
+        "pdf_pages": [
+          61
+        ],
+        "verse": "Marriage 24",
+        "reading": "Venus sixth and Mars eighth are among the listed marriage placements associated with śuc / śoka (sorrow). Other placements remain separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "geometry_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "venus",
+      "target_house": 6,
+      "activity": "marriage",
+      "note": "One exact bhava target only, nonzero effect fraction; not the preexisting whole-sign multi-house core."
+    },
+    "marriage_venus_sixth_specific_relief": {
+      "verse": "Marriage 25–27",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_target_relief",
+      "semantic": "martanda_marriage_venus_sixth_specific_relief",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          55,
+          56
+        ],
+        "pdf_pages": [
+          61,
+          62
+        ],
+        "verse": "Marriage 25",
+        "reading": "Root and commentary: Venus in Virgo, Sagittarius or enemy signs Leo/Cancer even in sixth is not bhaṅgakṛt; Mars even in eighth in Mercury's or Moon's signs (Gemini, Virgo, Cancer), or astaṃgata, is not bhaṅgakṛt.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "geometry_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "venus",
+      "target_house": 6,
+      "activity": "marriage",
+      "relief_signs": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "combustion_alternative": false,
+      "note": "Same actual bhava target as raw restriction. All four named signs normalized from the commentary. No inference about other house restrictions, general Bala or total marriage suitability."
+    },
+    "marriage_mars_eighth_bhava_restriction": {
+      "verse": "Marriage 24,26–27",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_target_restriction",
+      "semantic": "martanda_marriage_mars_eighth_bhava_restriction",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          55
+        ],
+        "pdf_pages": [
+          61
+        ],
+        "verse": "Marriage 24",
+        "reading": "Venus sixth and Mars eighth are among the listed marriage placements associated with śuc / śoka (sorrow). Other placements remain separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "geometry_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "mars",
+      "target_house": 8,
+      "activity": "marriage",
+      "note": "One exact bhava target only, nonzero effect fraction; not the preexisting whole-sign multi-house core."
+    },
+    "marriage_mars_eighth_specific_relief": {
+      "verse": "Marriage 25–27",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_target_relief",
+      "semantic": "martanda_marriage_mars_eighth_specific_relief",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          55,
+          56
+        ],
+        "pdf_pages": [
+          61,
+          62
+        ],
+        "verse": "Marriage 25",
+        "reading": "Root and commentary: Venus in Virgo, Sagittarius or enemy signs Leo/Cancer even in sixth is not bhaṅgakṛt; Mars even in eighth in Mercury's or Moon's signs (Gemini, Virgo, Cancer), or astaṃgata, is not bhaṅgakṛt.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "geometry_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "mars",
+      "target_house": 8,
+      "activity": "marriage",
+      "relief_signs": [
+        2,
+        3,
+        5
+      ],
+      "combustion_alternative": true,
+      "note": "Same actual bhava target as raw restriction. Explicit independently attested Mars astaṃgata status required only if no listed sign applies. No inference about other house restrictions, general Bala or total marriage suitability."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out})=>{
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
    if(d.kind==='martanda_transit_vedha'||d.kind==='martanda_ingress_window'){const m=require('./martanda-events.cjs');out.results[key]={...(d.kind==='martanda_transit_vedha'?m.vedha(c,o,d):m.ingressWindow(c,o,d)),...meta};return true}

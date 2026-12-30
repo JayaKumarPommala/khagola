@@ -163,7 +163,9 @@
           "marriage_venus_house_core_exclusion",
           "marriage_mercury_house_core_exclusion",
           "marriage_mars_house_core_exclusion",
-          "marriage_mrityuda_weekday_star"
+          "marriage_mrityuda_weekday_star",
+          "marriage_venus_sixth_bhava_restriction",
+          "marriage_mars_eighth_bhava_restriction"
         ],
         "support": [
           "marriage_nakshatra_match"
@@ -175,7 +177,9 @@
           "marriage_jupiter_waiver_house_match",
           "marriage_mercury_bhava_waiver_location",
           "marriage_venus_bhava_waiver_location",
-          "marriage_jupiter_bhava_waiver_location"
+          "marriage_jupiter_bhava_waiver_location",
+          "marriage_venus_sixth_specific_relief",
+          "marriage_mars_eighth_specific_relief"
         ],
         "classification": []
       },
@@ -189,7 +193,27 @@
       "optional_judgments": [
         "marriage_mercury_strength_criterion",
         "marriage_venus_strength_criterion",
-        "marriage_jupiter_strength_criterion"
+        "marriage_jupiter_strength_criterion",
+        "marriage_venus_sixth_parihara",
+        "marriage_mars_eighth_parihara"
+      ],
+      "relations": [
+        {
+          "judgment": "marriage_venus_sixth_parihara",
+          "fields": [
+            "marriage_venus_sixth_bhava_restriction",
+            "marriage_venus_sixth_specific_relief"
+          ],
+          "scope": "Marriage 24–27 exact bhava target only; not a whole-sign or universal override."
+        },
+        {
+          "judgment": "marriage_mars_eighth_parihara",
+          "fields": [
+            "marriage_mars_eighth_bhava_restriction",
+            "marriage_mars_eighth_specific_relief"
+          ],
+          "scope": "Marriage 24–27 exact bhava target only; not a whole-sign or universal override."
+        }
       ]
     },
     "house_building": {

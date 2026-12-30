@@ -20,6 +20,24 @@ function evaluate(c,o,d){
  const input={policy:POLICY,body,lagna_deg:str(L.longitude),mc_deg:str(B.angle(x.mc_deg)),body_deg:str(p.longitude),frame:c.frame}
  const detail={...v,body,identity_input:input,source_geometry:x.source,position_source:p.source,ascendant_source:L.source,qualification:'Traditional bhava effect fraction, not a measure of total graha Bala or empirical predictive probability.'}
  if(d.component==='effect')return {...detail,status:'determined',value:v.fraction}
+ // Marriage 24-25: these targets use the SAME actual-bhava geometry.
+ // They deliberately do not override the older whole-sign predicates.
+ if(d.component==='marriage_target_restriction'||d.component==='marriage_target_relief'){
+  const active=v.fraction!=='0'&&v.house===d.target_house
+  const target={...detail,target_house:d.target_house,effective_match:null,effective_status:'unavailable'}
+  if(d.component==='marriage_target_restriction')return {...target,status:'determined',raw_match:active}
+  const sign=p.signs[0]
+  const namedSign=d.relief_signs.includes(sign)
+  const id={...input,sign}
+  if(!active||namedSign||!d.combustion_alternative)return {...target,status:'determined',raw_match:active&&namedSign,identity_input:id,relief_basis:active&&namedSign?'listed_sign':null}
+  // Combustion is observer/model/source dependent; no angular orb
+  // or another authority's astamgata threshold is imported.
+  const a=o.martandaMarsCombustion
+  if(a==null)return {...missing('source_scoped_mars_combustion_required'),...target,identity_input:null}
+  if(typeof a!=='object'||Array.isArray(a))throw Error('invalid Mars combustion evidence')
+  if(a.body!=='mars'||a.frame!==c.frame||a.axis!==(c.day_axis??'model_day')||a.day==null||cmp(q(a.day),q(c.day))!==0||!['combust','not_combust'].includes(a.value)||typeof a.source!=='string'||!a.source.trim()||a.status!=='determined')return {...missing('compatible_same_snapshot_mars_combustion_required'),...target,identity_input:null}
+  return {...target,status:'determined',raw_match:a.value==='combust',identity_input:{...id,combustion:a.value},source_event:a.source,relief_basis:a.value==='combust'?'attested_combustion':null}
+ }
  if(d.component==='waiver_location')return {...detail,status:'determined',raw_match:v.fraction!=='0'&&d.houses.includes(v.house),effective_match:null,effective_status:'unavailable'}
  if(d.component==='lagna_support'){
   const n=x.planet_nature

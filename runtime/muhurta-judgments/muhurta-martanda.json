@@ -643,5 +643,463 @@
         "phala": []
       }
     ]
+  },
+  "marriage_venus_sixth_parihara": {
+    "scope": "Marriage vv.24–27, venus in actual bhava 6 only. The specific exception is not a general strength formula, and does not cancel other targets or the older whole-sign core.",
+    "required": [
+      "marriage_venus_sixth_bhava_restriction",
+      "marriage_venus_sixth_specific_relief"
+    ],
+    "context": [
+      "marriage_25_view"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            57,
+            58
+          ],
+          "pdf_pages": [
+            63,
+            64
+          ],
+          "verse": "Marriage 26–27",
+          "source_tier": "printed_passage_checked",
+          "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis."
+        },
+        "meaning": "General cancelling agents, their strength, other marriage conditions and other authorities remain unevaluated by this narrow relation."
+      }
+    ],
+    "target_field": "marriage_venus_sixth_bhava_restriction",
+    "cases": [
+      {
+        "id": "target_absent",
+        "when": {
+          "field": "marriage_venus_sixth_bhava_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This exact bhava restriction is absent; no general suitability inferred.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "Venus sixth and Mars eighth are among the listed marriage placements associated with śuc / śoka (sorrow). Other placements remain separate."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55,
+              56
+            ],
+            "pdf_pages": [
+              61,
+              62
+            ],
+            "verse": "Marriage 25",
+            "source_tier": "printed_passage_checked",
+            "reading": "Root and commentary: Venus in Virgo, Sagittarius or enemy signs Leo/Cancer even in sixth is not bhaṅgakṛt; Mars even in eighth in Mercury's or Moon's signs (Gemini, Virgo, Cancer), or astaṃgata, is not bhaṅgakṛt."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_venus_sixth_bhava_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "specific_relief",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_venus_sixth_bhava_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_venus_sixth_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "The listed exception makes this particular placement non-adverse under marriage 25. No broader cancellation.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "Venus sixth and Mars eighth are among the listed marriage placements associated with śuc / śoka (sorrow). Other placements remain separate."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55,
+              56
+            ],
+            "pdf_pages": [
+              61,
+              62
+            ],
+            "verse": "Marriage 25",
+            "source_tier": "printed_passage_checked",
+            "reading": "Root and commentary: Venus in Virgo, Sagittarius or enemy signs Leo/Cancer even in sixth is not bhaṅgakṛt; Mars even in eighth in Mercury's or Moon's signs (Gemini, Virgo, Cancer), or astaṃgata, is not bhaṅgakṛt."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "not_adverse_under_listed_exception",
+            "qualification": "Only this target; not a prediction of marital outcome."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_venus_sixth_bhava_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_venus_sixth_bhava_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_venus_sixth_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "This listed exception does not remove the verse-24 placement indication. Other exceptions remain unevaluated.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "Venus sixth and Mars eighth are among the listed marriage placements associated with śuc / śoka (sorrow). Other placements remain separate."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55,
+              56
+            ],
+            "pdf_pages": [
+              61,
+              62
+            ],
+            "verse": "Marriage 25",
+            "source_tier": "printed_passage_checked",
+            "reading": "Root and commentary: Venus in Virgo, Sagittarius or enemy signs Leo/Cancer even in sixth is not bhaṅgakṛt; Mars even in eighth in Mercury's or Moon's signs (Gemini, Virgo, Cancer), or astaṃgata, is not bhaṅgakṛt."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "sorrow_indication_in_selected_rule",
+            "qualification": "Traditional verse-24 wording, not an empirical prediction; broader waivers unevaluated."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_venus_sixth_bhava_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "marriage_mars_eighth_parihara": {
+    "scope": "Marriage vv.24–27, mars in actual bhava 8 only. The specific exception is not a general strength formula, and does not cancel other targets or the older whole-sign core.",
+    "required": [
+      "marriage_mars_eighth_bhava_restriction",
+      "marriage_mars_eighth_specific_relief"
+    ],
+    "context": [
+      "marriage_25_view"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            57,
+            58
+          ],
+          "pdf_pages": [
+            63,
+            64
+          ],
+          "verse": "Marriage 26–27",
+          "source_tier": "printed_passage_checked",
+          "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis."
+        },
+        "meaning": "General cancelling agents, their strength, other marriage conditions and other authorities remain unevaluated by this narrow relation."
+      }
+    ],
+    "target_field": "marriage_mars_eighth_bhava_restriction",
+    "cases": [
+      {
+        "id": "target_absent",
+        "when": {
+          "field": "marriage_mars_eighth_bhava_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This exact bhava restriction is absent; no general suitability inferred.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "Venus sixth and Mars eighth are among the listed marriage placements associated with śuc / śoka (sorrow). Other placements remain separate."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55,
+              56
+            ],
+            "pdf_pages": [
+              61,
+              62
+            ],
+            "verse": "Marriage 25",
+            "source_tier": "printed_passage_checked",
+            "reading": "Root and commentary: Venus in Virgo, Sagittarius or enemy signs Leo/Cancer even in sixth is not bhaṅgakṛt; Mars even in eighth in Mercury's or Moon's signs (Gemini, Virgo, Cancer), or astaṃgata, is not bhaṅgakṛt."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_mars_eighth_bhava_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "specific_relief",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_mars_eighth_bhava_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_mars_eighth_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "The listed exception makes this particular placement non-adverse under marriage 25. No broader cancellation.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "Venus sixth and Mars eighth are among the listed marriage placements associated with śuc / śoka (sorrow). Other placements remain separate."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55,
+              56
+            ],
+            "pdf_pages": [
+              61,
+              62
+            ],
+            "verse": "Marriage 25",
+            "source_tier": "printed_passage_checked",
+            "reading": "Root and commentary: Venus in Virgo, Sagittarius or enemy signs Leo/Cancer even in sixth is not bhaṅgakṛt; Mars even in eighth in Mercury's or Moon's signs (Gemini, Virgo, Cancer), or astaṃgata, is not bhaṅgakṛt."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "not_adverse_under_listed_exception",
+            "qualification": "Only this target; not a prediction of marital outcome."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_mars_eighth_bhava_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_mars_eighth_bhava_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_mars_eighth_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "This listed exception does not remove the verse-24 placement indication. Other exceptions remain unevaluated.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "Venus sixth and Mars eighth are among the listed marriage placements associated with śuc / śoka (sorrow). Other placements remain separate."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55,
+              56
+            ],
+            "pdf_pages": [
+              61,
+              62
+            ],
+            "verse": "Marriage 25",
+            "source_tier": "printed_passage_checked",
+            "reading": "Root and commentary: Venus in Virgo, Sagittarius or enemy signs Leo/Cancer even in sixth is not bhaṅgakṛt; Mars even in eighth in Mercury's or Moon's signs (Gemini, Virgo, Cancer), or astaṃgata, is not bhaṅgakṛt."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "Bhava center full effect, sandhi no effect, intermediate proportional effect; cardinal trisection and midpoint sandhis."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "sorrow_indication_in_selected_rule",
+            "qualification": "Traditional verse-24 wording, not an empirical prediction; broader waivers unevaluated."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_mars_eighth_bhava_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }
