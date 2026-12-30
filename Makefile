@@ -236,3 +236,7 @@ muhurta-relief-test:
 .PHONY: muhurta-parihara-test
 muhurta-parihara-test:
 	node tests/muhurta-parihara.cjs
+
+.PHONY: muhurta-moon-parihara-test
+muhurta-moon-parihara-test:
+	node tests/muhurta-moon-parihara.cjs

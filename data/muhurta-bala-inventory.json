@@ -700,7 +700,21 @@
         "krakaca_lunar_strength_view"
       ],
       "status": "definition_unresolved",
-      "qualification": "Commentary explicitly cites Muhurta Cintamani on listed adverse yogas and a favorable Moon. This authorizes investigation of that specific reference, not importing a general Cintamani, Shadbala or unrelated Gocara strength formula. Same-authority complete definitions of strong Moon and favorable performer Gocara still not established."
+      "qualification": "Commentary explicitly cites Muhurta Cintamani on listed adverse yogas and a favorable Moon. This authorizes investigation of that specific reference, not importing a general Cintamani, Shadbala or unrelated Gocara strength formula. Same-authority complete definitions of strong Moon and favorable performer Gocara still not established. Follow-up digital evidence: Cintamani 1.41, the cited adverse-yoga passage, is recovered in the 1919 Satik record; its gloss relates a favorable Moon to the performer's Gocara. A separate digital edition explicitly says the definition of favorability will be given in the Gocara chapter. Gocara 1–7 contains natal-relative placement, blocking, and modifications to the Moon's valence. This is an explicit source route, not authorization to omit other conditions or automatically identify Mālā's full strength definition. Exact cross-edition collation and complete operational semantics remain pending.",
+      "additional_sources": [
+        {
+          "url": "https://jainqq.org/explore/034207/38",
+          "witness": "cintamani_satik_1919_digital",
+          "verse": "1.41 root and commentary",
+          "tier": "digital_transcription_provisional"
+        },
+        {
+          "url": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+          "witness": "cintamani_piyushadhara_digital_002342",
+          "verse": "1.41 commentary and Gocara 1–7",
+          "tier": "digital_transcription_provisional"
+        }
+      ]
     },
     {
       "provider": "muhurta-martanda",
@@ -723,14 +737,23 @@
         "root_phrase": "रिपौ शशिसितौ"
       },
       "classification": "explicit_positional_condition_remaining_extraction",
-      "framework": "moon_sixth_actual_bhava_parihara_pending",
+      "framework": "moon_sixth_twelfth_actual_bhava_parihara",
       "inputs": [
-        "source-authorized target and exception definitions",
-        "same-snapshot actual bhava geometry"
+        "same-snapshot actual Moon and agent bhava geometry",
+        "bright paksha",
+        "independent favorable lunar varga and aspect attestations",
+        "independently attested sufficiently strong Jupiter or Venus in actual Lagna"
       ],
-      "existing_or_new_fields": [],
-      "status": "full_extraction_pending",
-      "qualification": "Extract the Moon-sixth actual-bhāva target and remaining Moon-specific v.25 clauses. Existing whole-sign Moon-house predicate is not an equivalent target. Prior checked page evidence; no new collation in this follow-up."
+      "existing_or_new_fields": [
+        "marriage_moon_sixth_bhava_restriction",
+        "marriage_moon_sixth_specific_relief",
+        "marriage_moon_sixth_parihara",
+        "marriage_moon_twelfth_bhava_restriction",
+        "marriage_moon_twelfth_specific_relief",
+        "marriage_moon_twelfth_parihara"
+      ],
+      "status": "implemented_reconstruction_with_attested_conditions",
+      "qualification": "1897 p.56/PDF62 v.25 commentary explicitly requires bright Moon in sixth or twelfth, favorable varga/aspect and very strong Jupiter or Venus in selected Lagna. The positional and phase conditions are computed; qualitative conditions remain separately attested. The associated-Moon/Jupiter aspect clause remains unresolved. No whole-sign override."
     },
     {
       "provider": "muhurta-martanda",
@@ -753,14 +776,18 @@
         "root_phrase": "अष्टमाः कुजशुभाः"
       },
       "classification": "explicit_positional_condition_remaining_extraction",
-      "framework": "benefic_eighth_actual_bhava_parihara_pending",
+      "framework": "selected_benefic_eighth_actual_bhava_indication",
       "inputs": [
-        "source-authorized target and exception definitions",
-        "same-snapshot actual bhava geometry"
+        "one explicitly selected non-Mars classical graha",
+        "same-snapshot nature attestation under this source scope",
+        "actual eighth bhava with nonzero effect"
       ],
-      "existing_or_new_fields": [],
-      "status": "full_extraction_pending",
-      "qualification": "Establish Mārtaṇḍa's context-specific benefic membership and relevant exceptions before implementing actual eighth-bhāva target(s); do not borrow another witness's nature table. Prior checked page evidence; no new collation in this follow-up."
+      "existing_or_new_fields": [
+        "marriage_selected_benefic_eighth_bhava_restriction",
+        "marriage_selected_benefic_eighth_indication"
+      ],
+      "status": "implemented_selected_subject_subset",
+      "qualification": "Commentary v.24 p.55/PDF61 identifies shubha with saumya grahas. The selected-subject predicate is implemented; no complete benefic classification, multi-body occupancy, or specific effective relief is claimed. No Mālā nature import."
     }
   ]
 }
