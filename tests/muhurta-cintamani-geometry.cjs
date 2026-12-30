@@ -256,4 +256,115 @@ const missingAspect=run(good,9,{...a,jupiter_aspect:undefined})
 eq(missingAspect.reason,'missing_required_evidence')
 eq(missingAspect.modifier_diagnostics.jupiter_aspect.status,'unavailable')
 eq(run(good,9,{...a,jupiter_aspect:f(false)}).reason,null)
+
+cat='compound_friendship'
+const temporaryFriends=[2,3,4,10,11,12]
+for(let from=0;from<12;from++)for(let to=0;to<12;to++){
+ const h=(to-from+12)%12+1
+ eq(G.temporaryFriendship(from,to),temporaryFriends.includes(h)?'friend':'enemy')
+}
+for(const [natural,temp,expected] of [
+ ['friend','friend','great_friend'],['friend','enemy','neutral'],
+ ['neutral','friend','friend'],['neutral','enemy','enemy'],
+ ['enemy','friend','neutral'],['enemy','enemy','great_enemy'],
+ ['own','enemy','own']
+])eq(G.compoundFriendship(natural,temp),expected)
+fail(()=>G.temporaryFriendship(-1,0));fail(()=>G.temporaryFriendship(0,12))
+eq(G.compoundFriendship('other','friend'),null)
+const auto={...selectedNature,conditional_nature_policies:{moon:G.MIDPOINT,mercury:G.MERCURY_NATURE},compound_friendship_policy:G.COMPOUND,jupiter_aspect_policy:G.ASPECT}
+delete auto.adhimitra_navamsa;delete auto.jupiter_aspect
+for(let cell=0;cell<108;cell++)for(let sign=0;sign<12;sign++){
+ const c=ctx(1);c.longitudes.moon=str(add(mul(Q(cell),Q(10,3)),Q(1,10)))
+ const lord=lords[cell%12],m=Math.floor(cell/9)
+ if(lord!=='moon')put(c,lord,30*sign+1)
+ const r=G.geometry(c,auto)
+ const expected=['sun','mercury'].includes(lord)&&temporaryFriends.includes((sign-m+12)%12+1)
+ eq(val(r,'adhimitra_navamsa'),[expected])
+ eq(r.trace.compound_friendship[0].moon_sign,m)
+ eq(r.trace.compound_friendship[0].lord,lord)
+}
+const missingLord=ctx(7);delete missingLord.planet_positions.mercury
+eq(G.geometry(missingLord,auto).facts.adhimitra_navamsa.missing,true)
+const neutralLord=ctx(1);delete neutralLord.planet_positions.mars
+eq(val(G.geometry(neutralLord,auto),'adhimitra_navamsa'),[false])
+const boundaryLord=ctx(7);put(boundaryLord,'mercury',30,'1/3600')
+eq(G.geometry(boundaryLord,auto).facts.adhimitra_navamsa,{values:[false,true],missing:false,causes:['angular_uncertainty']})
+// D9 cell 17 belongs to D1 sign 1 and cell 18 to D1 sign 2.
+// Mercury is not a temporary friend from its actual D1 branch (same sign).
+const correlated=ctx(60);correlated.angular_error_deg.moon='1/3600';put(correlated,'mercury',31)
+eq(val(G.geometry(correlated,auto),'adhimitra_navamsa'),[false])
+fail(()=>G.geometry(ctx(1),{...auto,adhimitra_navamsa:f(true)}))
+eq(G.geometry(ctx(1),{...auto,compound_friendship_policy:'invalid'}),null)
+cat='jupiter_aspect'
+const quarterOracle=[0,0,1,3,4,0,4,3,4,1,0,0]
+for(let m=0;m<12;m++)for(let j=0;j<12;j++){
+ const c=ctx(m*30+1);put(c,'jupiter',j*30+1)
+ const q=quarterOracle[(m-j+12)%12]
+ eq(G.jupiterAspectQuarters(j,m),q)
+ eq(val(G.geometry(c,auto),'jupiter_aspect'),[q>0])
+ eq(val(G.geometry(c,{...auto,jupiter_aspect_policy:G.FULL_ASPECT}),'jupiter_aspect'),[q===4])
+}
+const uncertainJ=ctx(1);put(uncertainJ,'jupiter',90,'1/3600')
+eq(G.geometry(uncertainJ,auto).facts.jupiter_aspect,{values:[false,true],missing:false,causes:['angular_uncertainty']})
+delete uncertainJ.planet_positions.jupiter
+eq(G.geometry(uncertainJ,auto).facts.jupiter_aspect.missing,true)
+fail(()=>G.geometry(ctx(1),{...auto,jupiter_aspect:f(true)}))
+eq(G.geometry(ctx(1),{...auto,jupiter_aspect_policy:'invalid'}),null)
+cat='midpoint_ashtami'
+for(let h=0;h<60;h++){
+ const c=ctx(11);c.phase={elongation_deg:String(h*6+1)}
+ const r=G.geometry(c,auto).trace.conditional_nature.moon
+ eq(r.half_tithi,[h]);eq(r.possible_papa,[h<15||h>=45]);eq(r.status,'determined')
+}
+for(const [e,papa] of [['84',true],['323999/3600',true],['90',false],['324001/3600',false],['264',false],['971999/3600',false],['270',true],['972001/3600',true],['0',true]]){
+ const c=ctx(11);c.phase={elongation_deg:e}
+ eq(G.lunarNature(c,G.MIDPOINT).values,[papa])
+}
+for(const e of ['90','270']){
+ const c=ctx(11);c.phase={elongation_deg:e,elongation_error_deg:'1/3600'}
+ const r=G.geometry(c,auto)
+ eq(r.trace.conditional_nature.moon.status,'underdetermined')
+ eq(r.facts.saumya_navamsa,{values:[false,true],missing:false,causes:['angular_uncertainty']})
+ eq(G.geometry(c,selectedNature).trace.conditional_nature.moon.status,'unavailable')
+}
+const missingPhase=ctx(11);delete missingPhase.phase
+eq(G.geometry(missingPhase,auto).trace.conditional_nature.moon.status,'unavailable')
+fail(()=>G.geometry(ctx(1),{...auto,nature:{moon:att('moon','saumya')}}))
+cat='cited_relief'
+const cr='krakaca_cintamani_141_relief_view',reliefContext={cintamani_cited_relief_view:'selected'}
+const rescueAuto=ctx(14);rescueAuto.phase={elongation_deg:'90'};put(rescueAuto,'sun',31);put(rescueAuto,'jupiter',241)
+const solved=run(rescueAuto,9,auto)
+eq(solved.before_v7.value,'adverse');eq(solved.modifier_facts.saumya_navamsa,false)
+eq(solved.modifier_facts.adhimitra_navamsa,true);eq(solved.modifier_facts.jupiter_aspect,true)
+eq(solved.raw_match,true);eq(solved.full_lunar_strength,'not_evaluated')
+put(rescueAuto,'jupiter',271);eq(run(rescueAuto,9,auto).raw_match,true);eq(run(rescueAuto,9,{...auto,jupiter_aspect_policy:G.FULL_ASPECT}).raw_match,false)
+put(rescueAuto,'jupiter',1);eq(run(rescueAuto,9,auto).raw_match,false)
+put(rescueAuto,'jupiter',241)
+const caOpts={janmaRashi:natal(9),cintamaniGocara:{...policy,citation:'mala_244_cintamani_141'},cintamaniMoonModifiers:auto}
+const caRaw=M.create(mala).evaluate(rescueAuto,{fields:['krakacha_tithi_match',mk],...caOpts,sunrise:{start:'1',end:'2',weekday:4,source:'synthetic'}})
+eq(caRaw.results.krakacha_tithi_match.raw_match,true);eq(caRaw.results[mk].raw_match,true)
+const relief=N.evaluate(N.select(mala,cr,reliefContext),caRaw).results[cr]
+eq(relief.target_resolution.disposition,'relieved_by_listed_exception')
+eq(relief.raw_indications.krakacha_tithi_match.raw_match,true)
+eq(relief.traditional_phala[0].value,'favorable_indication_under_cited_moon_exception')
+eq(relief.full_activity_suitability,'not_evaluated')
+eq(N.evaluate(N.select(mala,jk),caRaw).results[jk].target_resolution,undefined)
+eq(N.evaluate(N.select(mala,cr),caRaw).results[cr].status,'unavailable')
+for(const [match,lunar,expected,status] of [[false,null,'target_absent','determined'],[true,false,'not_relieved_by_listed_exception','determined'],[true,null,null,'unavailable']]){
+ const rr=N.evaluate(N.select(mala,cr,reliefContext),{provider:mala,results:{krakacha_tithi_match:{status:'determined',raw_match:match},[mk]:{status:lunar===null?'unavailable':'determined',raw_match:lunar}}}).results[cr]
+ eq(rr.status,status);eq(rr.target_resolution.disposition,expected);eq(rr.traditional_phala,[])
+}
+eq(N.planActivity(mala,{id:'marriage'}).named.ids.includes(cr),false)
+eq(N.planActivity(mala,{id:'marriage'},reliefContext).named.ids.includes(cr),true)
+fail(()=>N.select(mala,cr,{cintamani_cited_relief_view:'automatic'}))
+const completeOptions={janmaRashi:natal(mSign),cintamaniGocara:{...policy,citation:'mala_244_cintamani_141'},cintamaniMoonModifiers:{...auto,day}}
+const t30=plain.layers.planets.phase.tithi_30
+const chain=L.muhurta({...req,modules:[{id:'mala',judgments:cr,judgmentInputs:reliefContext,inputs:completeOptions}],ruleContext:{ruleIdentities:true,sunrise:{start:'7',end:'8',weekday:12-t30,source:'synthetic'}}})
+eq(chain.layers,out.layers)
+eq(chain.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+eq(chain.rulesByProvider[id],undefined)
+eq(chain.rulesByProvider[mala].results.krakacha_tithi_match.raw_match,true)
+const chained=chain.nirnayaByProvider[mala].results[cr]
+eq(chained.target_resolution.target_field,'krakacha_tithi_match')
+eq(chained.full_activity_suitability,'not_evaluated')
 console.log('PASS '+checks+' Cintamani computed V7 geometry assertions '+JSON.stringify(counts))
