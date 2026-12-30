@@ -945,7 +945,7 @@
         "marriage_moon_association_parihara"
       ],
       "status": "implemented_reconstruction_with_attested_aspect",
-      "qualification": "Printed p.56/PDF62 Sanskrit commentary excludes Mercury and Jupiter from the associated-Moon prohibition, then explains Jupiter in kendra and own amsha, aspecting Moon; Marathi commentary explicitly states own navamsha. Selected nine-graha same-sign projection admits Sun, Mars, Venus, Saturn, Rahu, Ketu; node scope and sign geometry are declared reconstruction, not separately enumerated source list. Actual bhava from vv.26–27; Jupiter own D9 Sagittarius/Pisces computed from exact admitted cells. Specific aspect remains independently attested, not borrowed or computed by another provider. No other Moon restriction cleared."
+      "qualification": "Printed p.56/PDF62 Sanskrit commentary excludes Mercury and Jupiter from the associated-Moon prohibition, then explains Jupiter in kendra and own amsha, aspecting Moon; Marathi commentary explicitly states own navamsha. Selected nine-graha same-sign projection admits Sun, Mars, Venus, Saturn, Rahu, Ketu; node scope and sign geometry are declared reconstruction, not separately enumerated source list. Actual bhava from vv.26–27; Jupiter own D9 Sagittarius/Pisces computed from exact admitted cells. Specific aspect remains independently attested, not borrowed or computed by another provider. No other Moon restriction cleared. Follow-up: optional same-witness computed graha evidence now available (Nakshatra 2.3, Marriage 4–5,34; 1897 pp.7,33–34,66), with explicit selected reconstruction and legacy attestation retained. See martanda_native_nature_friendship_aspect; earlier unresolved attestation-only description applies to the legacy mode, not the new selected computational path."
     },
     {
       "provider": "muhurta-martanda",
@@ -1012,7 +1012,39 @@
         "marriage_visha_parihara"
       ],
       "status": "implemented_five_alternative_reconstruction_with_attested_conditions",
-      "qualification": "1897 pp.53–55/PDF59–61 root and commentary directly checked. Reuses existing nakshatra_visha_interval table/operator, no duplicate timing table or full table collation claim. Commentary explicitly names five alternatives and qualifies marriage applicability by excluding prohibited positions, including seventh. Actual bhava nonzero effect is a selected reconstruction; Moon houses 4/5/9/10; Lagna lord candidates 1/4/5/9/10 (first in Marathi gloss), additionally exclude explicit Moon-first and Mercury-tenth and require same-subject/house permitted-placement evidence for remaining candidates. No automatic import of planetary nature, friendship, aspect or sufficient-strength definitions. One determined true branch establishes relief of this specific active interval; missing evidence retained when material. No other restriction cleared."
+      "qualification": "1897 pp.53–55/PDF59–61 root and commentary directly checked. Reuses existing nakshatra_visha_interval table/operator, no duplicate timing table or full table collation claim. Commentary explicitly names five alternatives and qualifies marriage applicability by excluding prohibited positions, including seventh. Actual bhava nonzero effect is a selected reconstruction; Moon houses 4/5/9/10; Lagna lord candidates 1/4/5/9/10 (first in Marathi gloss), additionally exclude explicit Moon-first and Mercury-tenth and require same-subject/house permitted-placement evidence for remaining candidates. No automatic import of planetary nature, friendship, aspect or sufficient-strength definitions. One determined true branch establishes relief of this specific active interval; missing evidence retained when material. No other restriction cleared. Follow-up: optional same-witness computed graha evidence now available (Nakshatra 2.3, Marriage 4–5,34; 1897 pp.7,33–34,66), with explicit selected reconstruction and legacy attestation retained. See martanda_native_nature_friendship_aspect; earlier unresolved attestation-only description applies to the legacy mode, not the new selected computational path."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Nakshatra 2.3 and commentary; Marriage 4–5 and 34",
+        "printed_pages": [
+          7,
+          33,
+          34,
+          66
+        ],
+        "pdf_pages": [
+          13,
+          39,
+          40,
+          72
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_nature_friendship_and_fractional_aspect_definitions",
+      "framework": "martanda_native_nature_friendship_aspect",
+      "inputs": [
+        "compatible same-snapshot admitted current signs and lunar phase",
+        "explicit nature/aspect policy and direction for the selected Visha branch"
+      ],
+      "existing_or_new_fields": [
+        "marriage_visha_specific_relief",
+        "marriage_moon_association_specific_relief"
+      ],
+      "status": "implemented_optional_source_based_reconstruction",
+      "qualification": "Printed 1897 pp.7,33–34,66 directly inspected. Nakshatra 2.3 includes diminished Moon, Sun, Mars, Saturn, Rahu and Ketu as papa; Mercury with those. Commentary bounds diminished Moon from dark Ashtami to bright Ashtami. Both eighth tithi ownership unresolved, interior-only policy. Equal-sign association reconstructed, no angular orb. Marriage 4–5 gives directional natural friendship (not compound), 34 gives ordinary fractional sign aspects with full special aspects. Visha 23 friend direction and qualifying fraction not uniquely established: explicit direction plus full/nonzero choice. Same source aspect reused for associated Moon 25 under independent explicit selection. Legacy attested inputs remain; quantitative strength, placement permissions and general Bala not inferred."
     }
   ]
 }

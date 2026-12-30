@@ -303,3 +303,7 @@ Strict completion false. Complete qualifying Jupiter aspect
 convention, full strength and other Parihara/Phala and source
 extraction remain outstanding. Native Node, production CI and
 empirical predictive validation not performed. SS parked.
+
+## Follow-up: associated-Moon Jupiter aspect
+
+Optional computed Mārtaṇḍa 34 sign-aspect policies (full or nonzero) are now supported under the existing associated-Moon input contract. See MUHURTA_MARTANDA_GRAHA.md. The prior independent attestation path is unchanged; the exact qualifying fraction in v.25 remains a declared convention.

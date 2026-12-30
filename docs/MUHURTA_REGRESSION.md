@@ -165,3 +165,15 @@ Two new fields, one judgment, two activity roles. Six-work
 See MUHURTA_VISHA_PARIHARA.md. Selected printed passage review,
 not full collation. Isolated runtime/compiler/SVM verification,
 not native Node, production CI or empirical validation.
+
+## Mārtaṇḍa graha nature, friendship and aspect follow-up
+
+Tested d572d36e30234be7d6a089b147a453991acc9c23: all 30 registered suites passed,
+251,981 assertions, 145 pinned Git blobs verified, zero failures.
+Moon Parihara 23,110 -> 31,200 (+8,090 = 4,951 nature + 3,079
+friendship/aspects + 38 Visha + 17 aspect reuse + 5 facade).
+243,891 + 8,090 = 251,981. Other 29 suites unchanged.
+No new fields, judgments, roles, plans, suites or SVM opcodes.
+Completion audit false. See MUHURTA_MARTANDA_GRAHA.md.
+Selected printed source review; not full collation, native Node,
+production CI or empirical validation.

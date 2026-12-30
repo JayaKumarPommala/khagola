@@ -146,3 +146,7 @@ printed timing-table authentication, other patadika defects and
 comprehensive Phala. Native Node/production CI, full printed
 collation and empirical predictive validation not performed.
 SS remains parked.
+
+## Follow-up: computed witness-local nature and friendly aspects
+
+The optional same-witness computation is now available. See MUHURTA_MARTANDA_GRAHA.md for exact source passages, explicit aspect/friendship policies, and the 251,981-assertion full regression. The earlier attestation-only description is retained for legacy mode. The two Aṣṭamī cells, qualifying aspect interpretation, sufficient Lagna-lord strength and placement permission remain qualified; no new global cancellation inferred.
