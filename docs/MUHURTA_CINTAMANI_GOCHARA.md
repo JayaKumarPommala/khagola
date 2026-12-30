@@ -292,3 +292,130 @@ Moon spanning the two Ashtami boundaries in that context.
 Investigate the exact scope and boundary ownership before
 using it for lunar nature. No silent import of another
 tradition's aspect fractions or total Bala.
+
+## Follow-up: conditional lunar and Mercury nature, natural friendship
+
+Digital Pīyūṣadhārā witness 002342 (1945 edition). No new printed
+scan authentication. Source tier digital_transcription_provisional;
+operational policy tier source_based_reconstruction. These additions
+improve existing V.7 fields, do not add registered fields, judgments
+or a standalone Bala engine.
+
+### Lunar nature
+
+Cintamani 5.19–20 commentary, printed p.181/archive page197
+(continuation p.182/page198), quotes Vasistha defining full Moon
+between the two eighth tithis around full moon, diminished Moon
+between those around new moon. This is a source-scoped designation,
+not simply waxing/waning or a physical illumination measurement.
+The quotation occurs in the Annaprāśana context; applying it to
+4.7 is an explicit caller-selected cross-context reconstruction.
+The exact ownership of either eighth tithi is not specified in the
+recovered passage. Do not infer a half-open threshold at 84/96 or
+264/276 degrees as the text's exact intended switch. Instead use
+existing admitted monthly tithi set (zero-based 0..29):
+- 0..6, 23..29: diminished (papa);
+- 8..21: full (saumya);
+- 7 or 22: both admitted, unavailable if material to the result.
+This deliberately leaves the entire two Ashtami tithis unresolved.
+Uncertainty crossing these cells retains the unresolved boundary.
+Missing phase is unknown; no automatic classification.
+This is not the full strength definition used in Mālā 2.44.
+
+### Mercury
+
+Cintamani 1.32 commentary, printed p.24/archive40, quotes Varaha:
+diminished Moon, Sun, Mars and Saturn are papa; Mercury is papa
+when associated with those. The selected same-sign association
+rule uses those FOUR subjects only. Other quoted authorities
+identify Rahu/Ketu as papa, but their classification does not
+silently extend this specific Varaha Mercury rule. The nine-graha
+V.7 contact nature and seven-body lunar Vedha scopes are unchanged.
+No physical conjunction orb chosen. A known association with a
+listed papa body establishes Mercury papa despite irrelevant or
+missing other evidence. A complete lack of the listed associations
+establishes saumya within this convention. If a possible association
+depends on unresolved phase, position, or supplied lunar nature,
+retain both values, with unavailable for missing required evidence
+and underdetermined for angular uncertainty. Marginal admissible
+sets may overapproximate joint realizations; do not infer certainty
+from nominal positions or assume all branches are jointly possible.
+
+### Natural friendship
+
+Cintamani 6.27–28 root and commentary, printed p.248/archive264
+and continuation p.249/archive265, give the directional
+planetary relationship matrix. Order: Sun Moon Mars Mercury
+Jupiter Venus Saturn. F=friend, E=enemy, N=neutral; O=own
+(convenience label for the diagonal, not a textual friendship
+with oneself).
+
+    Sun      O F F N F E E
+    Moon     F O N F N N N
+    Mars     F F O E F N N
+    Mercury  F E N O N F N
+    Jupiter  F F F E O E N
+    Venus    E E N F N O F
+    Saturn   E E E F N F O
+
+The relationship is not necessarily symmetric: Moon regards
+Mercury as a friend, Mercury regards Moon as an enemy.
+This table does not include node friendship or determine
+compound temporary friendship. The optional natural_friendship
+trace records both directions between Moon and each admitted
+D9 lord. It does NOT supply adhimitra_navamsa, nor does an
+ordinary friend automatically count as a great friend.
+No source-authorized complete adhimitra convention or Jupiter
+aspect rule established by this pass; both remain attested.
+
+### API
+
+Retain existing cintamaniMoonModifiers geometry and nature policy:
+```js
+{
+  policy:'piyushadhara_v7_conjunctive',
+  geometry_policy:'cintamani_v7_equal_sidereal_sign_d9',
+  nature_policy:'cintamani_132_fixed_core_conditional_luminary_mercury',
+  geometry_source:'explicit source-scoped reconstruction',
+  body:'moon',frame:'conventional_equal_sidereal',axis:'model_day',day:'...',
+  conditional_nature_policies:{
+    moon:'vasishtha_519_between_ashtamis_interior',
+    mercury:'varaha_132_four_papa_same_sign'
+  },
+  friendship_reference:'cintamani_627_28_natural_directional',
+  adhimitra_navamsa:{status:'determined',value:false,source:'...'},
+  jupiter_aspect:{status:'determined',value:true,source:'...'}
+}
+```
+Synthetic input shape, not actual observed facts. Independent
+selection of either conditional policy is allowed. A computed
+Mercury may use caller-attested Moon nature; a computed Moon may
+coexist with attested Mercury nature. Providing both computed
+policy and attestation for the same subject rejects. Unknown
+policy is unavailable. Legacy all-attested and prior computed
+geometry paths unchanged when the new options are absent.
+Trace records conditional nature policy, admitted states, and
+where relevant the tithi set and boundary reason. Input and
+source provenance remain distinct in the existing identity
+framework. Existing Mālā cited reference accepts the opt-in
+computed path on the same astronomical snapshot. Mālā's full
+strong-Moon/performer-Gocara condition remains independent.
+
+### Verification
+
+Candidate 349f11aff82d724657226ca5c13245e2e4fae328:
+existing tests/muhurta-cintamani-geometry.cjs now passes 10,539
+assertions (previous 5,722 + 4,817). New categories:
+conditional nature 4,753, natural friendship 56, integration 8.
+Full earlier 20,852-assertion muhurta-cintamani-gochara.cjs also
+reran successfully. Actual retrieved runtime/compiler/SVM in
+isolated JS/CommonJS with simulated filesystem/crypto, verified
+SHA256 abc vector. Not native production/CI; no full corpus
+regression performed. Last verified full aggregate 171,363.
+Expected next full aggregate 207,407 + 4,817 = 212,224,
+assuming other counts unchanged, across existing 29 suites.
+Prior passing assertions rerun not double counted. No new
+suite, field, judgment, activity role or SVM opcode. Six-work
+241 executable, 282 registered, 22 judgments, 153 activity
+roles, 46 plans, reference Cintamani 17 registered, combined
+subtotal 299 not the whole registry. Completion false. SS parked.
