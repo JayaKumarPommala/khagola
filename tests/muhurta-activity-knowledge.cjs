@@ -119,4 +119,117 @@ fail(()=>L.muhurta({...b,modules:[{id:'mala',judgments:'activity'}]}))
 fail(()=>L.muhurta({...b,modules:[{id:'mala',judgments:'activity',fields:['unknown']}],ruleContext:ctx}))
 eq(S.activityManifest('darpana').catalogue,{})
 eq(Object.keys(S.activityManifest('dipaka').catalogue.activities).length,25)
+
+cat='target_opinions'
+const krak='krakacha_tithi_match',siddhi='sarvartha_siddhi_weekday_star',cited='krakaca_cintamani_141_relief_view'
+const resolve=(provider,inputs,results,activity='marriage')=>N.evaluateActivity(N.planActivity(provider,{id:activity},inputs),{provider,results}).activity_assessment
+const summary=(inputs,results)=>resolve(mala,inputs,results).resolution_summary
+const targetOf=(s,field=krak)=>s.restriction_outcomes.find(x=>x.field===field)
+const dispositions={relief:'relieved_by_listed_exception',negative:'not_relieved_by_listed_exception',adverse:'adverse_indication_under_selected_opinion',regional:'not_applicable_under_selected_region',precedence:'superseded_under_selected_precedence'}
+const setVal=(value)=>({status:'determined',value})
+const mk=(k,si)=>({[krak]:bool(k),[siddhi]:bool(si),tripushkara_match:bool(false),dvipushkara_match:bool(false)})
+const favorableStrength={...good}
+const weakStrength={...good,lunar_bala:'not_strong'}
+for(const region of ['huna','vanga','khasha','other',null])for(const k of [true,false,null,'mixed'])for(const si of [true,false,null,'mixed']){
+ const ctx=region===null?{}:{region,region_source:'synthetic source scope'}
+ const rr=resolve(mala,ctx,mk(k,si)),z=rr.resolution_summary,x=targetOf(z),op=x.selected_opinions[0]
+ eq(x.raw_state,k===true?'matched':k===false?'not_matched':k==='mixed'?'underdetermined':'unavailable')
+ eq(x.unselected_opinions.includes(cited),true)
+ if(k===false){eq(x.state,'target_absent');eq(z.absent_targets.includes(krak),true)}
+ else if(k!==true){eq(x.state,'raw_unresolved');eq(z.unresolved_restrictions.includes(krak),true)}
+ else if(region===null||si===null||si==='mixed'){eq(x.state,'resolution_unresolved');eq(op.disposition,null)}
+ else if(region==='other'){eq(x.state,'resolved_under_selected_opinions');eq(op.disposition,dispositions.regional)}
+ else if(si===true){eq(x.state,'resolved_under_selected_opinions');eq(op.disposition,dispositions.precedence)}
+ else{eq(x.state,'not_relieved_under_selected_opinions');eq(op.disposition,dispositions.adverse)}
+ eq(z.full_activity_suitability,'not_evaluated')
+ eq(rr.indications.find(i=>i.field===krak).result,mk(k,si)[krak])
+}
+// The named opinions are not a voting system. Positive, negative and
+// unresolved cases retain distinct scope and evidence.
+for(const k of [true,false])for(const si of [true,false])for(const strength of [favorableStrength,weakStrength,{lunar_bala:'strong',lunar_bala_source:'fixture'}]){
+ const r=summary({...reg,...strength},mk(k,si)),x=targetOf(r)
+ const expected=!k?'target_absent':strength.performer_gochara===undefined?'partial_selected_resolution':si===(strength.lunar_bala==='strong')?(si?'resolved_under_selected_opinions':'not_relieved_under_selected_opinions'):'mixed_selected_opinions'
+ eq(x.state,expected)
+ eq(x.selected_opinions.length,2)
+ eq(x.selected_opinions[1].judgment,opinion)
+ eq(x.selected_opinions[1].status,k&&strength.performer_gochara===undefined?'unavailable':'determined')
+ eq(r.resolved_under_selected_opinions.includes(krak),expected==='resolved_under_selected_opinions')
+ eq(r.unresolved_restrictions.includes(krak),['partial_selected_resolution','mixed_selected_opinions'].includes(expected))
+}
+const both={...reg,...good,lagna_shuddhi:'established',lagna_shuddhi_source:'synthetic',prahara_view:'selected',journey_battle_view:'selected',cintamani_cited_relief_view:'selected'}
+const mbase={...mk(true,true),daylight_prahara_state:setVal('after_midday'),undertaking_scope_244:setVal('other'),cintamani_141_cited_moon_condition:bool(true),solar_dagdha:bool(true)}
+const multiOpinion=summary(both,mbase),mx=targetOf(multiOpinion)
+eq(mx.selected_opinions.length,6);eq(mx.unselected_opinions,[])
+eq(mx.state,'resolved_under_selected_opinions')
+eq(mx.positive_dispositions,[dispositions.precedence,dispositions.relief])
+eq(multiOpinion.remaining_listed_restrictions.includes('solar_dagdha'),true)
+eq(multiOpinion.traditional_phala.length,1)
+eq(multiOpinion.traditional_phala[0].judgment,cited)
+eq(multiOpinion.traditional_phala[0].target_field,krak)
+eq(multiOpinion.traditional_phala[0].target_resolution_state,'resolved_under_selected_opinions')
+const noRef=summary({...reg,cintamani_reference_view:'selected'},mbase)
+eq(targetOf(noRef).selected_opinions.length,1)
+eq(noRef.traditional_phala.length,0)
+const onlyTuesday=summary({...reg,undertaking_necessity:'established',undertaking_necessity_source:'synthetic'},{...mk(true,false),necessary_tuesday_raw:bool(true),daylight_prahara_state:setVal('after_midday')})
+eq(targetOf(onlyTuesday).state,'not_relieved_under_selected_opinions')
+eq(targetOf(onlyTuesday).selected_opinions.length,1)
+// Regional nonapplication and actual relief are not conflated.
+const outside=targetOf(summary({region:'other',region_source:'fixture',...good},mk(true,false)))
+eq(outside.positive_dispositions,[dispositions.regional,dispositions.relief])
+eq(outside.state,'resolved_under_selected_opinions')
+const mixed=summary({...both},{...mbase,[siddhi]:bool(false),undertaking_scope_244:setVal('journey')})
+eq(targetOf(mixed).state,'mixed_selected_opinions')
+eq(mixed.traditional_phala[0].target_resolution_state,'mixed_selected_opinions')
+eq(mixed.resolved_under_selected_opinions.includes(krak),false)
+eq(mixed.unresolved_restrictions.includes(krak),true)
+eq(mixed.restriction_status,'mixed_or_unresolved_selected_subset')
+const noPlan=resolve('muhurta-darpana',{},{});eq(noPlan.resolution_summary,null)
+cat='activity_resolution_scope'
+const defs=N.manifest(mart).judgments
+const ids=['marriage_venus_sixth_parihara','marriage_mars_eighth_parihara','marriage_moon_sixth_parihara','marriage_moon_twelfth_parihara']
+const mp=N.planActivity(mart,{id:'marriage'},{marriage_25_view:'selected'})
+const allAbsent=Object.fromEntries(mp.fields.map(k=>[k,bool(false)]))
+const assess=results=>resolve(mart,{marriage_25_view:'selected'},results).resolution_summary
+// Every combination of target and relief truth state for all four
+// target-specific marriage opinions, keeping the old whole-sign core.
+for(const id of ids)for(const raw of [true,false,null,'mixed'])for(const waiver of [true,false,null,'mixed']){
+ const d=defs[id],t=d.target_field,w=d.required.find(k=>k!==t),r={...allAbsent,[t]:bool(raw),[w]:bool(waiver),marriage_moon_house_core_exclusion:bool(true)}
+ const z=assess(r),x=targetOf(z,t)
+ const state=raw===false?'target_absent':raw!==true?'raw_unresolved':waiver===true?'resolved_under_selected_opinions':waiver===false?'not_relieved_under_selected_opinions':'resolution_unresolved'
+ eq(x.state,state)
+ eq(z.remaining_listed_restrictions.includes('marriage_moon_house_core_exclusion'),true)
+ eq(z.resolved_under_selected_opinions.includes(t),state==='resolved_under_selected_opinions')
+ eq(z.absent_targets.includes(t),state==='target_absent')
+ eq(z.unresolved_restrictions.includes(t),['raw_unresolved','resolution_unresolved'].includes(state))
+ eq(z.full_activity_suitability,'not_evaluated')
+ eq(z.traditional_phala.filter(y=>y.target_field===t).length,raw===true&&typeof waiver==='boolean'?1:0)
+ eq(r[t],bool(raw))
+}
+const vtarget=defs[ids[0]].target_field,vrelief=defs[ids[0]].required.find(k=>k!==vtarget)
+const rOnly={...allAbsent,[vtarget]:bool(true),[vrelief]:bool(true)}
+const full=assess(rOnly)
+eq(full.restriction_status,'no_remaining_restrictions_under_selected_opinions')
+eq(full.resolved_under_selected_opinions,[vtarget]);eq(full.remaining_listed_restrictions,[])
+eq(full.unresolved_restrictions,[]);eq(full.full_activity_suitability,'not_evaluated')
+eq(full.unresolved_source_conditions.length>0,true)
+const unselected=resolve(mart,{},rOnly).resolution_summary
+eq(targetOf(unselected,vtarget).state,'matched_without_selected_resolution')
+eq(targetOf(unselected,vtarget).unselected_opinions,[ids[0]])
+eq(unselected.restriction_status,'listed_restrictions_remain')
+eq(unselected.matched_waiver_candidates.includes(vrelief),true)
+eq(unselected.traditional_phala,[])
+const independent=resolve(mala,reg,{...mk(false,false),tripushkara_match:bool(true),dvipushkara_match:bool(false)}).resolution_summary
+eq(independent.traditional_phala[0].judgment,'pushkara_phala');eq(independent.traditional_phala[0].target_field,null)
+eq(independent.traditional_phala[0].indications[0].factor,3)
+eq(resolve(kal,{}, {quoted_door_cakra_sector:setVal('head')},'door_installation').resolution_summary.restriction_status,'no_registered_restrictions')
+cat='resolution_facade'
+for(const id of [dip,mart,mala,pad]){
+ const ar=r.nirnayaByProvider[id].activity_assessment,z=ar.resolution_summary
+ eq(z.restriction_outcomes.map(x=>x.field),ar.indications.filter(x=>x.role==='restriction').map(x=>x.field))
+ eq(z.full_activity_suitability,'not_evaluated')
+ eq(z.empirical_prediction_status,'not_established')
+ eq(z.unresolved_source_conditions,ar.unresolved_source_conditions)
+}
+eq(r.nirnayaByProvider['muhurta-darpana'].activity_assessment.resolution_summary,null)
+
 console.log('PASS '+count+' integrated activity knowledge assertions '+JSON.stringify(counts)+'; '+plans+' plans; '+distinctFields.size+' distinct role fields')
