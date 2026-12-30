@@ -234,3 +234,27 @@ suites, assuming all other counts are unchanged. The previous
 last complete aggregate 171363 and separately verified suites
 remain the actual reported verification. This follow-up is
 documentation only, no fresh runtime or full-suite testing.
+
+## Remaining verse-24 actual-bhāva extraction targets
+
+The existing attestation accepts exactly 'combust' and 'not_combust'
+with status 'determined', matching Mars, frame, axis and day, and a
+required nonblank source string. No computed threshold is selected.
+No authorizing numerical combustion convention has yet been established
+by this investigation; this is not a claim that none exists in the corpus.
+
+Marriage v.24, printed p.55 / PDF61, also identifies Moon in sixth
+(रिपौ शशिसितौ) and benefic planets in eighth (अष्टमाः कुजशुभाः).
+These remain outstanding actual-bhāva target-resolution chains.
+A pre-existing Moon whole-sign house core is not equivalent to the
+actual-bhāva target. The eighth-house benefic class must be interpreted
+from the Mārtaṇḍa witness, including any context-dependent membership
+and exclusions, not silently imported from Mālā's planetary nature.
+The remaining Moon-related clauses of v.25 and any relevant exception
+scope need separate extraction before effective judgments are asserted.
+Both leads are now tracked in data/muhurta-bala-inventory.json. They
+are source-work inventory entries only, not new registered fields or
+implemented judgments. The chapter must not be marked complete.
+
+Documentation-only follow-up: no runtime, field, judgment or suite count
+changes. No new tests or printed-page collation performed.

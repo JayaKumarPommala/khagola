@@ -701,6 +701,66 @@
       ],
       "status": "definition_unresolved",
       "qualification": "Commentary explicitly cites Muhurta Cintamani on listed adverse yogas and a favorable Moon. This authorizes investigation of that specific reference, not importing a general Cintamani, Shadbala or unrelated Gocara strength formula. Same-authority complete definitions of strong Moon and favorable performer Gocara still not established."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 24; related 25–27",
+        "printed_pages": [
+          55,
+          56,
+          57,
+          58
+        ],
+        "pdf_pages": [
+          61,
+          62,
+          63,
+          64
+        ],
+        "source_tier": "printed_passage_checked",
+        "root_phrase": "रिपौ शशिसितौ"
+      },
+      "classification": "explicit_positional_condition_remaining_extraction",
+      "framework": "moon_sixth_actual_bhava_parihara_pending",
+      "inputs": [
+        "source-authorized target and exception definitions",
+        "same-snapshot actual bhava geometry"
+      ],
+      "existing_or_new_fields": [],
+      "status": "full_extraction_pending",
+      "qualification": "Extract the Moon-sixth actual-bhāva target and remaining Moon-specific v.25 clauses. Existing whole-sign Moon-house predicate is not an equivalent target. Prior checked page evidence; no new collation in this follow-up."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 24; related 25–27",
+        "printed_pages": [
+          55,
+          56,
+          57,
+          58
+        ],
+        "pdf_pages": [
+          61,
+          62,
+          63,
+          64
+        ],
+        "source_tier": "printed_passage_checked",
+        "root_phrase": "अष्टमाः कुजशुभाः"
+      },
+      "classification": "explicit_positional_condition_remaining_extraction",
+      "framework": "benefic_eighth_actual_bhava_parihara_pending",
+      "inputs": [
+        "source-authorized target and exception definitions",
+        "same-snapshot actual bhava geometry"
+      ],
+      "existing_or_new_fields": [],
+      "status": "full_extraction_pending",
+      "qualification": "Establish Mārtaṇḍa's context-specific benefic membership and relevant exceptions before implementing actual eighth-bhāva target(s); do not borrow another witness's nature table. Prior checked page evidence; no new collation in this follow-up."
     }
   ]
 }
