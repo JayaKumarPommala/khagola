@@ -99,7 +99,60 @@ function associatedMoon(c,o,relief){
  return result(state,{...input,geometry,jupiter_position:p?{longitude:str(p.longitude),error:str(p.error)}:null,kendra:semantic(location),own_navamsa:semantic(own),aspect:semantic(aspect)},{...sources,geometry:x?.source??null,ascendant:L?.source??null,jupiter:p?.source??null,aspect:aspect.source??null},{condition_trace:{association:raw,jupiter_kendra:location,jupiter_own_navamsa:own,jupiter_aspect:aspect},relief_basis:state.value===true?'associated_moon_kendra_own_navamsa_jupiter_aspect':null})
 }
 
+
+// Marriage 21, 26: Mahapata event membership supplied by a compatible
+// calendar authority. No astronomical solver or other Pata convention.
+const MAHAPATA_POLICY='martanda_21_26_attested_mahapata_windows'
+const LUMINARY_POLICY='martanda_26_luminary_lagna_strength'
+const PATA_TYPES=['vyatipata','vaidhrtipata']
+function mahapata(c,o,relief){
+ const x=o.martandaMahapata
+ if(x==null||c.day==null)return missing('complete_mahapata_event_coverage_required')
+ if(typeof x!=='object'||Array.isArray(x))throw Error('invalid Mahapata coverage')
+ const nonblank=v=>typeof v==='string'&&!!v.trim()
+ if(x.policy!==MAHAPATA_POLICY||x.frame!==c.frame||!C.compatibleFrame(c)||x.axis!==(c.day_axis??'model_day')||x.eventsComplete!==true||!nonblank(x.source)||x.start==null||x.end==null||!Array.isArray(x.events))return missing('compatible_complete_mahapata_event_coverage_required')
+ const a=q(x.start),b=q(x.end),t=q(c.day)
+ if(cmp(a,b)>=0)throw Error('invalid Mahapata coverage interval')
+ if(cmp(t,a)<0||cmp(t,b)>=0)return missing('mahapata_coverage_does_not_enclose_snapshot')
+ function exact(y){
+  if(y.start_error_days==null||y.end_error_days==null)return false
+  const errors=[q(y.start_error_days),q(y.end_error_days)]
+  if(errors.some(v=>cmp(v,Q(0))<0))throw Error('negative Mahapata event error')
+  return errors.every(v=>cmp(v,Q(0))===0)
+ }
+ if(!exact(x))return missing('exact_mahapata_coverage_boundaries_required')
+ const events=[]
+ for(const e of x.events){
+  if(!e||typeof e!=='object'||Array.isArray(e)||!PATA_TYPES.includes(e.kind)||!nonblank(e.source)||e.start==null||e.end==null)throw Error('invalid Mahapata event')
+  const lo=q(e.start),hi=q(e.end)
+  if(cmp(lo,hi)>=0||cmp(lo,b)>=0||cmp(hi,a)<=0)throw Error('Mahapata event outside ordered coverage')
+  if(!exact(e))return missing('exact_mahapata_event_boundaries_required')
+  events.push({kind:e.kind,start:str(lo),end:str(hi),source:e.source,active:cmp(t,lo)>=0&&cmp(t,hi)<0})
+ }
+ // Complete empty coverage is a known absence, not missing evidence.
+ // Sorting is deterministic and independent of source wording.
+ events.sort((u,v)=>cmp(q(u.start),q(v.start))||cmp(q(u.end),q(v.end))||u.kind.localeCompare(v.kind)||u.source.localeCompare(v.source))
+ const active=events.filter(e=>e.active),raw=known(active.length>0)
+ const input={policy:MAHAPATA_POLICY,axis:x.axis,frame:c.frame,day:str(t),coverage:{start:str(a),end:str(b)},events:events.map(({kind,start,end})=>({kind,start,end}))}
+ const sources={coverage:x.source,events:events.map(({kind,start,end,source})=>({kind,start,end,source}))}
+ const detail={coverage:{start:str(a),end:str(b),events_complete:true},active_mahapata_types:[...new Set(active.map(e=>e.kind))].sort(),event_intervals:events,effective_match:null,effective_status:'unavailable',qualification:'Membership in supplied Mahapata intervals only; no native Pata solver or empirical prediction.'}
+ const result=(v,id,src,trace={})=>({...detail,...trace,status:v.status,raw_match:v.value,...(v.reason?{reason:v.reason}:{}),identity_input:v.status==='determined'?id:null,source_event:src})
+ if(!relief)return result(raw,input,sources)
+ if(!raw.value)return result(known(false),input,sources,{relief_basis:null})
+ const e=sameEvidence(c,o.martandaLuminaryStrength,LUMINARY_POLICY)?o.martandaLuminaryStrength:{}
+ const sun=fact(e.sun,'sun','strong','not_strong'),moon=fact(e.moon,'moon','strong','not_strong')
+ // V.26: Lagna supported by luminary strength. Do not invent a
+ // condition that both luminaries occupy Lagna, or an aggregate score.
+ const positions=Object.fromEntries(['lagna','sun','moon'].map(k=>[k,B.bodyPosition(c,k)]))
+ const compatible=Object.values(positions).every(Boolean)?known(true):unknown('compatible_lagna_and_luminary_positions_required')
+ const state=combine([raw,compatible,sun,moon],true)
+ const semantic=v=>({status:v.status,value:v.value})
+ return result(state,{...input,relief_policy:LUMINARY_POLICY,positions:Object.fromEntries(Object.entries(positions).map(([k,p])=>[k,p?{longitude:str(p.longitude),error:str(p.error)}:null])),sun:semantic(sun),moon:semantic(moon)},{...sources,positions:Object.fromEntries(Object.entries(positions).map(([k,p])=>[k,p?.source??null])),sun_strength:sun.source??null,moon_strength:moon.source??null},{condition_trace:{mahapata:raw,compatible_positions:compatible,sun_strength:sun,moon_strength:moon},relief_basis:state.value===true?'lagna_supported_by_sun_and_moon_strength':null})
+}
+
 function evaluate(c,o,d){
+ if(d.component==='marriage_mahapata_event')return mahapata(c,o,false)
+ if(d.component==='marriage_mahapata_luminary_relief')return mahapata(c,o,true)
  if(d.component==='marriage_moon_association')return associatedMoon(c,o,false)
  if(d.component==='marriage_moon_association_relief')return associatedMoon(c,o,true)
  const x=o.martandaBhava
@@ -157,4 +210,4 @@ function evaluate(c,o,d){
  }
  throw Error('unknown Martanda bhava component')
 }
-module.exports={evaluate,POLICY,MOON_POLICY,BENEFIC_POLICY,ASSOCIATED_POLICY}
+module.exports={evaluate,POLICY,MOON_POLICY,BENEFIC_POLICY,ASSOCIATED_POLICY,MAHAPATA_POLICY,LUMINARY_POLICY}

@@ -3168,10 +3168,62 @@ const profile=C.freeze({
       "opt_in": true,
       "activity": "marriage",
       "note": "Same association target AND Jupiter in actual kendra with nonzero effect, own D9 (Sagittarius/Pisces), and independently attested qualifying Jupiter-to-Moon aspect. No borrowed aspect threshold."
+    },
+    "marriage_mahapata_restriction": {
+      "verse": "Marriage 21",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_mahapata_event",
+      "semantic": "martanda_marriage_mahapata_restriction",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          52,
+          53
+        ],
+        "pdf_pages": [
+          58,
+          59
+        ],
+        "verse": "Marriage 21, Marathi explanation",
+        "reading": "Mahapata is discussed among adverse time conditions. The Marathi explanation identifies the Vyatipata and Vaidhrtipata occurrence times supplied in a calculated panchanga; refers their calculation to astronomical works.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Explicit complete externally supplied Mahapata interval membership: Vyatipata and Vaidhrtipata occurrences, not ordinary named yoga indices. No astronomical event solver."
+    },
+    "marriage_mahapata_luminary_relief": {
+      "verse": "Marriage 21,26",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_mahapata_luminary_relief",
+      "semantic": "martanda_marriage_mahapata_luminary_relief",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57
+        ],
+        "pdf_pages": [
+          63
+        ],
+        "verse": "Marriage 26, root and Sanskrit/Marathi commentary",
+        "reading": "Lagna when Sun and Moon have ojas (bala) destroys patadika. Marathi explanation names Mahapata among the defects. The commentary also states that weak cancelling agents are not effective. No numerical luminary strength threshold or requirement of both luminaries occupying Lagna stated.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Active Mahapata target and compatible current Lagna/Sun/Moon with independently attested source-specific sufficient strength of both luminaries. No house requirement or count score. Other named defects unimplemented."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out})=>{
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
    if(d.kind==='martanda_transit_vedha'||d.kind==='martanda_ingress_window'){const m=require('./martanda-events.cjs');out.results[key]={...(d.kind==='martanda_transit_vedha'?m.vedha(c,o,d):m.ingressWindow(c,o,d)),...meta};return true}

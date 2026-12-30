@@ -1822,5 +1822,184 @@
         }
       }
     ]
+  },
+  "marriage_mahapata_luminary_parihara": {
+    "scope": "Marriage 21,26 Mahapata only. Supplied exact event intervals and independently attested strength of both luminaries. No generic cancellation or additive count.",
+    "required": [
+      "marriage_mahapata_restriction",
+      "marriage_mahapata_luminary_relief"
+    ],
+    "context": [
+      "marriage_mahapata_view"
+    ],
+    "target_field": "marriage_mahapata_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            57
+          ],
+          "pdf_pages": [
+            63
+          ],
+          "verse": "Marriage 26, root and Sanskrit/Marathi commentary",
+          "source_tier": "printed_passage_checked",
+          "reading": "Lagna when Sun and Moon have ojas (bala) destroys patadika. Marathi explanation names Mahapata among the defects. The commentary also states that weak cancelling agents are not effective. No numerical luminary strength threshold or requirement of both luminaries occupying Lagna stated."
+        },
+        "meaning": "Quantitative luminary strength, astronomical Mahapata event calculation and other named patadika defects remain unimplemented in this relationship."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_mahapata_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "No listed Mahapata interval contains the requested instant.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              52,
+              53
+            ],
+            "pdf_pages": [
+              58,
+              59
+            ],
+            "verse": "Marriage 21, Marathi explanation",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mahapata is discussed among adverse time conditions. The Marathi explanation identifies the Vyatipata and Vaidhrtipata occurrence times supplied in a calculated panchanga; refers their calculation to astronomical works."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57
+            ],
+            "pdf_pages": [
+              63
+            ],
+            "verse": "Marriage 26, root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Lagna when Sun and Moon have ojas (bala) destroys patadika. Marathi explanation names Mahapata among the defects. The commentary also states that weak cancelling agents are not effective. No numerical luminary strength threshold or requirement of both luminaries occupying Lagna stated."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_mahapata_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_mahapata_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_mahapata_luminary_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Mahapata is relieved under the selected luminary-strength exception.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              52,
+              53
+            ],
+            "pdf_pages": [
+              58,
+              59
+            ],
+            "verse": "Marriage 21, Marathi explanation",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mahapata is discussed among adverse time conditions. The Marathi explanation identifies the Vyatipata and Vaidhrtipata occurrence times supplied in a calculated panchanga; refers their calculation to astronomical works."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57
+            ],
+            "pdf_pages": [
+              63
+            ],
+            "verse": "Marriage 26, root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Lagna when Sun and Moon have ojas (bala) destroys patadika. Marathi explanation names Mahapata among the defects. The commentary also states that weak cancelling agents are not effective. No numerical luminary strength threshold or requirement of both luminaries occupying Lagna stated."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_defect_indication",
+            "value": "mahapata_relief_under_luminary_strength",
+            "qualification": "Specific traditional removal of the selected defect, not empirical or overall marriage suitability."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_mahapata_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_mahapata_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_mahapata_luminary_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "The specified luminary-strength exception does not remove this active Mahapata target.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              52,
+              53
+            ],
+            "pdf_pages": [
+              58,
+              59
+            ],
+            "verse": "Marriage 21, Marathi explanation",
+            "source_tier": "printed_passage_checked",
+            "reading": "Mahapata is discussed among adverse time conditions. The Marathi explanation identifies the Vyatipata and Vaidhrtipata occurrence times supplied in a calculated panchanga; refers their calculation to astronomical works."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57
+            ],
+            "pdf_pages": [
+              63
+            ],
+            "verse": "Marriage 26, root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Lagna when Sun and Moon have ojas (bala) destroys patadika. Marathi explanation names Mahapata among the defects. The commentary also states that weak cancelling agents are not effective. No numerical luminary strength threshold or requirement of both luminaries occupying Lagna stated."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_mahapata_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }

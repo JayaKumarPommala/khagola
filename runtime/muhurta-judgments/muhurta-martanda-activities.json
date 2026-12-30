@@ -169,7 +169,8 @@
           "marriage_moon_sixth_bhava_restriction",
           "marriage_moon_twelfth_bhava_restriction",
           "marriage_selected_benefic_eighth_bhava_restriction",
-          "marriage_moon_association_restriction"
+          "marriage_moon_association_restriction",
+          "marriage_mahapata_restriction"
         ],
         "support": [
           "marriage_nakshatra_match"
@@ -186,7 +187,8 @@
           "marriage_mars_eighth_specific_relief",
           "marriage_moon_sixth_specific_relief",
           "marriage_moon_twelfth_specific_relief",
-          "marriage_moon_association_specific_relief"
+          "marriage_moon_association_specific_relief",
+          "marriage_mahapata_luminary_relief"
         ],
         "classification": []
       },
@@ -198,7 +200,8 @@
         "waiver_target_and_applicability",
         "marriage_25_association_geometry_and_jupiter_aspect_definition",
         "moon_favorable_varga_and_aspect_definitions",
-        "complete_benefic_eighth_membership"
+        "complete_benefic_eighth_membership",
+        "marriage_26_quantitative_luminary_strength_and_other_named_patadika_targets"
       ],
       "optional_judgments": [
         "marriage_mercury_strength_criterion",
@@ -209,7 +212,8 @@
         "marriage_moon_sixth_parihara",
         "marriage_moon_twelfth_parihara",
         "marriage_selected_benefic_eighth_indication",
-        "marriage_moon_association_parihara"
+        "marriage_moon_association_parihara",
+        "marriage_mahapata_luminary_parihara"
       ],
       "relations": [
         {
@@ -251,6 +255,14 @@
             "marriage_moon_association_specific_relief"
           ],
           "scope": "Associated Moon target only; independent of Moon sixth/twelfth and other placements."
+        },
+        {
+          "judgment": "marriage_mahapata_luminary_parihara",
+          "fields": [
+            "marriage_mahapata_restriction",
+            "marriage_mahapata_luminary_relief"
+          ],
+          "scope": "Mahapata only, not ordinary nitya yoga, planetary placements or other patadika defects."
         }
       ]
     },
