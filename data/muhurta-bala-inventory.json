@@ -616,6 +616,91 @@
       ],
       "status": "implemented_subset",
       "qualification": "Bhūmija is glossed Maṅgalavāra. Necessary activity strictly after midday; only the Tuesday subset is implemented, no general extension to other listed factors or all Krakaca cases."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 24–25",
+        "printed_pages": [
+          55,
+          56
+        ],
+        "pdf_pages": [
+          61,
+          62
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional_exception",
+      "framework": "venus_sixth_house_parihara",
+      "inputs": [
+        "current compatible Lagna, tenth center and Venus longitude",
+        "exact reconstructed bhava with nonzero effect",
+        "Venus sign"
+      ],
+      "existing_or_new_fields": [
+        "marriage_venus_sixth_bhava_restriction",
+        "marriage_venus_sixth_specific_relief",
+        "marriage_venus_sixth_parihara"
+      ],
+      "status": "implemented_reconstruction",
+      "qualification": "Venus in Virgo, Sagittarius, Leo or Cancer is not bhaṅgakṛt even in sixth. The explicit target is only the actual sixth bhava condition. No general Bala score, whole-sign override or universal cancellation."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 24–25",
+        "printed_pages": [
+          55,
+          56
+        ],
+        "pdf_pages": [
+          61,
+          62
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional_or_named_condition_exception",
+      "framework": "mars_eighth_house_parihara",
+      "inputs": [
+        "current compatible Lagna, tenth center and Mars longitude",
+        "exact reconstructed bhava with nonzero effect",
+        "Mars sign",
+        "if no listed sign applies, independently attested same-snapshot astaṃgata state"
+      ],
+      "existing_or_new_fields": [
+        "marriage_mars_eighth_bhava_restriction",
+        "marriage_mars_eighth_specific_relief",
+        "marriage_mars_eighth_parihara"
+      ],
+      "status": "implemented_reconstruction",
+      "qualification": "Mars in Gemini, Virgo or Cancer, or astaṃgata, is not bhaṅgakṛt even in eighth. No arbitrary combustion-angle threshold; unknown alternative evidence leaves relief unresolved. No other target cleared."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.44 commentary",
+        "printed_pages": [
+          39
+        ],
+        "pdf_pages": [
+          70
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_reference_to_other_framework",
+      "framework": "candra_bala_authority_lead",
+      "inputs": [
+        "authorizing Cintamani passage and interpretation"
+      ],
+      "existing_or_new_fields": [
+        "krakaca_lunar_strength_view"
+      ],
+      "status": "definition_unresolved",
+      "qualification": "Commentary explicitly cites Muhurta Cintamani on listed adverse yogas and a favorable Moon. This authorizes investigation of that specific reference, not importing a general Cintamani, Shadbala or unrelated Gocara strength formula. Same-authority complete definitions of strong Moon and favorable performer Gocara still not established."
     }
   ]
 }

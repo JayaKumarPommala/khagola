@@ -160,3 +160,5 @@ Gocara for Mālā 2.44. Remaining Mārtaṇḍa cancellation relationships,
 complete printed extraction, Padavī witness transcription, and the
 missing Kalpadruma/Darpaṇa primary sources are not resolved by
 these three alternate opinions. SS remains parked.
+
+Terminology clarification: for this limited 2.44 opinion, prayāṇa/yātrā map to journey, samara/yuddha map to battle. These are declared scope groupings, not global lexical equivalences. exact_midday is a separate mutually exclusive classification at (sunrise+sunset)/2, not an additional flag.

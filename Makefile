@@ -232,3 +232,7 @@ muhurta-bala-test:
 .PHONY: muhurta-relief-test
 muhurta-relief-test:
 	node tests/muhurta-relief.cjs
+
+.PHONY: muhurta-parihara-test
+muhurta-parihara-test:
+	node tests/muhurta-parihara.cjs
