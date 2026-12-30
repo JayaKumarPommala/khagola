@@ -64,6 +64,44 @@
           "sarvartha_siddhi_weekday_star"
         ],
         "scope": "Only this pair and declared region; raw indications retained."
+      },
+      {
+        "judgment": "krakaca_lunar_strength_view",
+        "fields": [
+          "krakacha_tithi_match"
+        ],
+        "scope": "Explicit selected Krakaca target only; do not merge authorities, extend to other targets or infer complete activity suitability."
+      },
+      {
+        "judgment": "krakaca_lagna_shuddhi_view",
+        "fields": [
+          "krakacha_tithi_match"
+        ],
+        "scope": "Explicit selected Krakaca target only; do not merge authorities, extend to other targets or infer complete activity suitability."
+      },
+      {
+        "judgment": "krakaca_daytime_prahara_view",
+        "fields": [
+          "krakacha_tithi_match",
+          "daylight_prahara_state"
+        ],
+        "scope": "Explicit selected Krakaca target only; do not merge authorities, extend to other targets or infer complete activity suitability."
+      },
+      {
+        "judgment": "krakaca_journey_battle_view",
+        "fields": [
+          "krakacha_tithi_match",
+          "undertaking_scope_244"
+        ],
+        "scope": "Explicit selected Krakaca target only; do not merge authorities, extend to other targets or infer complete activity suitability."
+      },
+      {
+        "judgment": "krakaca_cintamani_141_relief_view",
+        "fields": [
+          "krakacha_tithi_match",
+          "cintamani_141_cited_moon_condition"
+        ],
+        "scope": "Explicit selected Krakaca target only; do not merge authorities, extend to other targets or infer complete activity suitability."
       }
     ]
   }

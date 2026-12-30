@@ -26,6 +26,11 @@ function select(provider,requested,inputs={}){
  for(const key of ['prahara_view','journey_battle_view','marriage_25_view','marriage_benefic_eighth_view','cintamani_reference_view','cintamani_cited_relief_view'])if(inputs[key]!==undefined&&inputs[key]!=='selected')throw Error('explicit selected alternate opinion required')
  return freeze({provider,ids:ids.slice(),inputs:{...inputs},fields:[...new Set(ids.flatMap(k=>defs[k].required))]})
 }
+// An established exception, precedence and nonapplication are distinct.
+// None is a universal cancellation of the target or another raw predicate.
+const TARGET_DISPOSITIONS=['target_absent','relieved_by_listed_exception','not_relieved_by_listed_exception','superseded_under_selected_precedence','not_applicable_under_selected_region','adverse_indication_under_selected_opinion']
+const POSITIVE_DISPOSITIONS=['relieved_by_listed_exception','superseded_under_selected_precedence','not_applicable_under_selected_region']
+const NEGATIVE_DISPOSITIONS=['not_relieved_by_listed_exception','adverse_indication_under_selected_opinion']
 const truth=(v,reason=null)=>({v,reason})
 function condition(e,raw,inputs,required,contexts){
  if(!object(e))throw Error('invalid Nirnaya expression')
@@ -74,7 +79,8 @@ function evaluate(selection,providerResult,identity=null,perRule=null){
   let targetResolution=null
   if(d.target_field){
    if(!d.required.includes(d.target_field))throw Error('undeclared parihara target')
-   if(chosen&&(!chosen.parihara||chosen.parihara.target_field!==d.target_field||!['target_absent','relieved_by_listed_exception','not_relieved_by_listed_exception'].includes(chosen.parihara.disposition)))throw Error('invalid parihara case')
+   if(chosen&&(!chosen.parihara||chosen.parihara.target_field!==d.target_field||!TARGET_DISPOSITIONS.includes(chosen.parihara.disposition)))throw Error('invalid parihara case')
+   if(chosen){const t=raw[d.target_field];if(t?.status!=='determined'||t.raw_match!==(chosen.parihara.disposition!=='target_absent'))throw Error('parihara disposition contradicts raw target')}
    targetResolution={target_field:d.target_field,status,disposition:chosen?.parihara?.disposition??null,scope:d.scope,authority_refs:chosen?.evidence??[]}
   }
   results[id]={...(targetResolution?{target_resolution:targetResolution}:{}),status,value:chosen?.value??null,meaning:chosen?.meaning??null,scope:d.scope,raw_indications:Object.fromEntries(d.required.map(k=>[k,raw[k]??{status:'unavailable',reason:'rule_not_evaluated'}])),context:{...inputs},source_references:chosen?.evidence??[],reasoning_trace:trace,traditional_phala:chosen?.phala??[],alternatives:d.alternatives,unresolved_conditions:[...new Set([...d.required.filter(k=>raw[k]?.status!=='determined'),...d.context.filter(k=>!Object.hasOwn(inputs,k))])],empirical_prediction_status:'not_established',full_activity_suitability:'not_evaluated'}
@@ -127,13 +133,60 @@ function planActivity(provider,activity,inputs={}){
  const named=ids.length?select(provider,ids,inputs):null
  return freeze({provider,activity:act,fields:[...new Set([...rawFields,...(named?.fields??[])])],named,plan:{...p,roles}})
 }
+// A provider-local activity synthesis, not an electional scoring system.
+// Every opinion remains visible, including unselected and unresolved ones.
+function resolutionSummary(p,indications,named,targetResolutions){
+ const selected=new Set(Object.keys(named.results)),defs=definitions(p.provider)
+ const available=[...new Set([...p.plan.judgments,...(p.plan.optional_judgments??[])])]
+ const restriction_outcomes=indications.filter(i=>i.role==='restriction').map(i=>{
+  const rs=targetResolutions.filter(r=>r.target_field===i.field)
+  const opinions=rs.map(r=>({judgment:r.judgment,status:r.status,disposition:r.disposition,scope:r.scope,source_references:r.authority_refs,value:named.results[r.judgment].value}))
+  const unselected_opinions=available.filter(k=>!selected.has(k)&&defs[k]?.target_field===i.field)
+  const pos=rs.filter(r=>r.status==='determined'&&POSITIVE_DISPOSITIONS.includes(r.disposition))
+  const neg=rs.filter(r=>r.status==='determined'&&NEGATIVE_DISPOSITIONS.includes(r.disposition))
+  const unresolved=rs.filter(r=>r.status!=='determined')
+  let state
+  if(i.state==='not_matched')state='target_absent'
+  else if(i.state!=='matched')state='raw_unresolved'
+  else if(!rs.length)state='matched_without_selected_resolution'
+  else if(pos.length&&neg.length)state='mixed_selected_opinions'
+  else if(unresolved.length)state=pos.length||neg.length?'partial_selected_resolution':'resolution_unresolved'
+  else if(pos.length)state='resolved_under_selected_opinions'
+  else if(neg.length)state='not_relieved_under_selected_opinions'
+  else throw Error('unclassified matched target resolution')
+  return {field:i.field,raw_state:i.state,state,selected_opinions:opinions,unselected_opinions,
+   raw_reason:i.result.reason??null,
+   positive_dispositions:[...new Set(pos.map(r=>r.disposition))],
+   negative_dispositions:[...new Set(neg.map(r=>r.disposition))],
+   unresolved_selected_opinions:unresolved.map(r=>r.judgment),
+   qualification:'A selected-opinion outcome only; nonrelief is not proof of ultimate prohibition. Raw indication is unchanged.'}
+ })
+ const fieldsFor=predicate=>restriction_outcomes.filter(predicate).map(r=>r.field)
+ const remaining_listed_restrictions=fieldsFor(r=>r.raw_state==='matched'&&['matched_without_selected_resolution','not_relieved_under_selected_opinions'].includes(r.state))
+ const unresolved_restrictions=fieldsFor(r=>['raw_unresolved','mixed_selected_opinions','partial_selected_resolution','resolution_unresolved'].includes(r.state))
+ const resolved_under_selected_opinions=fieldsFor(r=>r.state==='resolved_under_selected_opinions')
+ const absent_targets=fieldsFor(r=>r.state==='target_absent')
+ const matchedRole=role=>indications.filter(i=>i.role===role&&i.state==='matched').map(i=>i.field)
+ const unresolved_role_inputs=indications.filter(i=>i.role!=='restriction'&&['unavailable','underdetermined'].includes(i.state)).map(i=>({field:i.field,role:i.role,state:i.state,reason:i.result.reason??null}))
+ // Phala is reported per determined authority. Do not cancel, add or
+ // harmonize predictions from differing opinions, or synthesize new ones.
+ const traditional_phala=Object.entries(named.results).filter(([,r])=>r.status==='determined'&&r.traditional_phala.length).map(([judgment,r])=>{
+  const target=r.target_resolution?.target_field??null,record=restriction_outcomes.find(x=>x.field===target)
+  return {judgment,target_field:target,target_disposition:r.target_resolution?.disposition??null,target_resolution_state:record?.state??null,scope:r.scope,source_references:r.source_references,indications:r.traditional_phala,qualification:'Traditional indication under this individual judgment only; not a combined forecast.'}
+ })
+ const restriction_status=!restriction_outcomes.length?'no_registered_restrictions':unresolved_restrictions.length?'mixed_or_unresolved_selected_subset':remaining_listed_restrictions.length?'listed_restrictions_remain':'no_remaining_restrictions_under_selected_opinions'
+ return {scope:'Registered restriction roles and selected source opinions only; no inference from other providers, unselected opinions or unextracted rules.',restriction_status,restriction_outcomes,remaining_listed_restrictions,unresolved_restrictions,resolved_under_selected_opinions,absent_targets,
+  matched_support:matchedRole('support'),matched_waiver_candidates:matchedRole('waiver_candidate'),unresolved_role_inputs,
+  unselected_judgments:available.filter(k=>!selected.has(k)),traditional_phala,unresolved_source_conditions:p.plan.unresolved_source_conditions,
+  full_activity_suitability:'not_evaluated',empirical_prediction_status:'not_established'}
+}
 function evaluateActivity(selection,providerResult,identity=null,perRule=null){
  // Rebuild the provider-local plan rather than trust supplied role arrays.
  const p=planActivity(selection.provider,selection.activity,selection.named?.inputs??{})
  if(providerResult?.provider&&providerResult.provider!==p.provider)throw Error('cross-witness activity judgment rejected')
  const raw=providerResult?.provider===p.provider?providerResult.results??{}:{}
  const named=p.named?evaluate(p.named,providerResult,identity,perRule):{provider:p.provider,astronomy_snapshot_identity:identity??null,rule_input_identities:perRule??null,results:{}}
- if(!p.plan)return {...named,activity_assessment:{activity:p.activity,status:'unavailable',reason:'no_registered_activity_plan',indications:[],judgment_relations:[],unresolved_source_conditions:['activity_source_coverage'],full_activity_suitability:'not_evaluated',empirical_prediction_status:'not_established'}}
+ if(!p.plan)return {...named,activity_assessment:{activity:p.activity,status:'unavailable',reason:'no_registered_activity_plan',indications:[],judgment_relations:[],resolution_summary:null,unresolved_source_conditions:['activity_source_coverage'],full_activity_suitability:'not_evaluated',empirical_prediction_status:'not_established'}}
  const indications=[]
  for(const r of ROLES)for(const field of p.plan.roles[r]){
   const result=raw[field]??{status:'unavailable',reason:'rule_not_evaluated'}
@@ -148,7 +201,7 @@ function evaluateActivity(selection,providerResult,identity=null,perRule=null){
  const known=indications.filter(x=>['matched','not_matched','classified'].includes(x.state)).length
  const namedKnown=relations.filter(x=>x.status==='determined').length
  const status=known+namedKnown===0?'unavailable':known===indications.length&&namedKnown===relations.length?'evaluated_subset':'partial'
- return {...named,activity_assessment:{activity:p.activity,status,scope:p.plan.scope,indications,judgment_relations:relations,...(targetResolutions.length?{target_resolutions:targetResolutions}:{}),explicit_relation_scope:p.plan.relations??[],unresolved_inputs:indications.filter(x=>['unavailable','underdetermined'].includes(x.state)).map(x=>({field:x.field,state:x.state,reason:x.result.reason??null})),unresolved_judgments:relations.filter(x=>x.status!=='determined').map(x=>({judgment:x.judgment,status:x.status})),unresolved_source_conditions:p.plan.unresolved_source_conditions,full_activity_suitability:'not_evaluated',empirical_prediction_status:'not_established'}}
+ return {...named,activity_assessment:{activity:p.activity,status,scope:p.plan.scope,indications,judgment_relations:relations,...(targetResolutions.length?{target_resolutions:targetResolutions}:{}),explicit_relation_scope:p.plan.relations??[],resolution_summary:resolutionSummary(p,indications,named,targetResolutions),unresolved_inputs:indications.filter(x=>['unavailable','underdetermined'].includes(x.state)).map(x=>({field:x.field,state:x.state,reason:x.result.reason??null})),unresolved_judgments:relations.filter(x=>x.status!=='determined').map(x=>({judgment:x.judgment,status:x.status})),unresolved_source_conditions:p.plan.unresolved_source_conditions,full_activity_suitability:'not_evaluated',empirical_prediction_status:'not_established'}}
 }
 function activityManifest(provider){return freeze({provider,catalogue:activityCatalogue(provider),cross_witness_reuse:false,full_activity_suitability:'not_evaluated'})}
 module.exports={list,select,evaluate,manifest,planActivity,evaluateActivity,activityManifest}

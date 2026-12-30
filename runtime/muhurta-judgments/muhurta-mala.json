@@ -112,7 +112,11 @@
           }
         ],
         "meaning": "Within the selected regional convention, this Siddhi indication prevails over this Krakaca indication.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "superseded_under_selected_precedence"
+        }
       },
       {
         "id": "45_outside_with_siddhi",
@@ -160,7 +164,11 @@
           }
         ],
         "meaning": "Listed adverse combination is not censured under the declared outside-region convention; Siddhi is present.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "not_applicable_under_selected_region"
+        }
       },
       {
         "id": "6_krakaca",
@@ -224,7 +232,11 @@
           }
         ],
         "meaning": "Krakaca matches in this regional scope; this Siddhi condition is absent.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "adverse_indication_under_selected_opinion"
+        }
       },
       {
         "id": "45_outside",
@@ -262,7 +274,11 @@
           }
         ],
         "meaning": "The Krakaca restriction is not censured under the selected convention.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "not_applicable_under_selected_region"
+        }
       },
       {
         "id": "83_siddhi",
@@ -296,7 +312,11 @@
           }
         ],
         "meaning": "Siddhi matches and Krakaca does not.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "target_absent"
+        }
       },
       {
         "id": "no_pair",
@@ -346,9 +366,14 @@
           }
         ],
         "meaning": "Neither selected combination matches; other rules remain unevaluated.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "target_absent"
+        }
       }
-    ]
+    ],
+    "target_field": "krakacha_tithi_match"
   },
   "pushkara_phala": {
     "scope": "Traditional recurrence label only; no suitability verdict.",
@@ -528,10 +553,14 @@
             ],
             "verse": "2.44 root and Saundaryabodhinī commentary",
             "source_tier": "printed_passage_checked",
-            "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first muhūrta or travel/war; these are not merged."
+            "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first daytime prahara or travel/war; these are not merged."
           }
         ],
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "target_absent"
+        }
       },
       {
         "id": "44_strength_and_transit",
@@ -566,10 +595,14 @@
             ],
             "verse": "2.44 root and Saundaryabodhinī commentary",
             "source_tier": "printed_passage_checked",
-            "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first muhūrta or travel/war; these are not merged."
+            "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first daytime prahara or travel/war; these are not merged."
           }
         ],
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "relieved_by_listed_exception"
+        }
       },
       {
         "id": "44_condition_not_met",
@@ -608,12 +641,17 @@
             ],
             "verse": "2.44 root and Saundaryabodhinī commentary",
             "source_tier": "printed_passage_checked",
-            "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first muhūrta or travel/war; these are not merged."
+            "reading": "One reported opinion does not censure the listed defects when the Moon is strong and the performer's transit is favorable. Other opinions qualify the first daytime prahara or travel/war; these are not merged."
           }
         ],
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "not_relieved_by_listed_exception"
+        }
       }
-    ]
+    ],
+    "target_field": "krakacha_tithi_match"
   },
   "krakaca_lagna_shuddhi_view": {
     "scope": "Alternate authority in Mālā 2.42, Krakaca-only. Lagna shuddhi definition unresolved; independent caller-attested opinion-specific fact, not a general Lagna placement calculation.",
@@ -666,7 +704,11 @@
           }
         ],
         "meaning": "This particular adverse combination is absent.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "target_absent"
+        }
       },
       {
         "id": "shuddhi",
@@ -699,7 +741,11 @@
           }
         ],
         "meaning": "The independent Lagna-shuddhi condition is established under the selected authority.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "relieved_by_listed_exception"
+        }
       },
       {
         "id": "not_established",
@@ -732,9 +778,14 @@
           }
         ],
         "meaning": "This opinion does not establish relief. No other cancellation inferred.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "not_relieved_by_listed_exception"
+        }
       }
-    ]
+    ],
+    "target_field": "krakacha_tithi_match"
   },
   "lunar_age_primary_view": {
     "scope": "Mālā 2.88 only; caller-attested lunar visibility events with explicitly reconstructed elapsed-day windows. Not total lunar Bala.",
@@ -874,7 +925,11 @@
           }
         ],
         "meaning": "Krakaca absent.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "target_absent"
+        }
       },
       {
         "id": "first",
@@ -910,7 +965,11 @@
           }
         ],
         "meaning": "The first daytime prahara is excluded from this relaxation.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "not_relieved_by_listed_exception"
+        }
       },
       {
         "id": "later",
@@ -960,9 +1019,14 @@
           }
         ],
         "meaning": "After the first daytime prahara the listed Krakaca condition is not censured under this opinion; no other defect is canceled.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "relieved_by_listed_exception"
+        }
       }
-    ]
+    ],
+    "target_field": "krakacha_tithi_match"
   },
   "krakaca_journey_battle_view": {
     "scope": "Krakaca only; separate 2.44 opinion excluding journey and battle. Explicit matching activity scope required.",
@@ -1000,7 +1064,11 @@
           }
         ],
         "meaning": "Krakaca absent.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "target_absent"
+        }
       },
       {
         "id": "excepted",
@@ -1045,7 +1113,11 @@
           }
         ],
         "meaning": "The declared journey/battle falls outside this relaxation.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "not_relieved_by_listed_exception"
+        }
       },
       {
         "id": "other",
@@ -1081,9 +1153,14 @@
           }
         ],
         "meaning": "Other declared undertaking within this narrow alternate opinion.",
-        "phala": []
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "relieved_by_listed_exception"
+        }
       }
-    ]
+    ],
+    "target_field": "krakacha_tithi_match"
   },
   "necessary_tuesday_afternoon_view": {
     "scope": "Mālā 2.43 Tuesday subset only, not a generic Krakaca exception; necessary activity independently attested and strictly after midday. Other listed factors not inferred.",
