@@ -79,3 +79,19 @@ production CI, HTTP/C/WASM verification, full printed collation
 and empirical predictive validation are not established by
 this harness run. Strict textual completion remains false.
 SS remains parked.
+
+## Cintamani comparative Bala and scoped relief follow-up
+
+Runtime/test candidate 3e0e9b0ee2e9f81fa769cb0b090f15bafcf124ee:
+29/29 suites passed, 217,016 assertions, zero failures. 140 source
+files verified against Git blob identities in the pinned tree.
+Only suite count change: cintamani geometry 10,615 -> 15,331
+(+4,716 = 4,048 friendship + 436 aspects + 197 midpoint + 35
+cited relief). All other prior suite totals unchanged. No new suite
+or opcode; one additional named judgment (23); all field and
+activity-role counts unchanged. Completion audit false.
+This is isolated reconstructed JavaScript/SVM harness verification,
+not native Node or production CI, printed collation or empirical
+predictive validation. The earlier import defect was detected in
+the reconstructed harness; native checkout remains a separate gate.
+SS parked.

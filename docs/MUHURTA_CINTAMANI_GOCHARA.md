@@ -528,3 +528,89 @@ Expected full aggregate 212,278 + 22 = 212,300 across existing
 No added registered fields, judgments, activity roles, plans,
 suites or SVM opcodes. API diagnostic change only. Completion
 false; SS parked.
+
+## Explicit comparative Bala completion and cited Krakaca relief
+
+Tested runtime candidate: 3e0e9b0ee2e9f81fa769cb0b090f15bafcf124ee.
+This follows the fully verified c2acf19 baseline. Earlier research-target
+and attestation-only descriptions above remain historical, not statements
+of current capability when the new policies are explicitly selected.
+
+### Source contracts
+
+- Jataka Parijata 2.41: temporary friends in relative positions
+  2,3,4,10,11,12; other positions enemies (including same-sign
+  position 1 for distinct planets). 2.45–46: full compound table.
+  Brihat Jataka 2.18 corroborates the positions. Cintamani
+  6.27–28 supplies the directional natural friendship table.
+  The combined application to 4.7 is source_based_reconstruction,
+  not a claim that Cintamani explicitly adopts Jataka Parijata.
+- Natural friend / neutral / enemy crossed with temporary friend /
+  enemy yields respectively great_friend / neutral, friend / enemy,
+  neutral / great_enemy. Self/own is not a compound great friend.
+  No extension to node friendship.
+- Adhimitra navamsa: explicit Moon-to-current-D9-lord direction;
+  temporary relation counted from Moon D1 sign to lord actual D1
+  sign. Moon's D1 and D9 are derived from the SAME admitted D9
+  cell, not independently cross-multiplied. D9 ownership by Moon
+  is own, not adhimitra. Uncertain positions retain admitted outcomes.
+- Cintamani 6.73 (Piyushadhara digital print p.290): Jupiter aspect
+  fraction by sign relative to Jupiter: 3,10 quarter; 4,8 three
+  quarters; 5,7,9 full; others zero. The general aspect rule is
+  internal to Cintamani, while sign projection and the threshold
+  chosen for 4.7 are declared interpretations. Nonzero and full-only
+  are separately selectable. No claim of complete angular Drik Bala.
+- Kalakalamrta verse 6 with Ujjvala commentary (printed p.11):
+  full from second half of bright Ashtami through first half of dark
+  Ashtami; diminished in the complementary interval. Explicit
+  reconstruction uses elongation [90,270) degrees full, equivalent
+  to zero-based half-tithi indices 15..44. Exact half-open ownership
+  is the computational convention. The original Vasishtha
+  5.19–20 interior-only policy remains unchanged; this is not
+  authenticated resolution of that witness's boundary wording.
+- Cintamani 1.41 commentary (p.34) lists removal of adverse yoga
+  indication including Krakaca under favorable Moon; refers to Gocara.
+  Cintamani 1.6 and Mala 2.6 establish the matching Krakaca predicate.
+  Mala 2.44 commentary explicitly cites 1.41 (Deccan 1892 p.39/PDF70).
+  This authorizes a separately selected cited opinion on Krakaca
+  only, not replacing Mala's strong-Moon/full performer Gocara opinion.
+  Digital passages are provisional; the checked Mala citation retains
+  printed_passage_checked. Comparative implementation is
+  source_based_reconstruction.
+
+### Options and resulting judgment
+
+Use the existing cintamaniMoonModifiers geometry request and select
+compound_friendship_policy =
+cintamani_natural_jataka_parijata_241_46_d1_moon_to_lord;
+jupiter_aspect_policy =
+cintamani_673_jupiter_nonzero_sign (or cintamani_673_jupiter_full_sign);
+conditional_nature_policies.moon =
+kalakalamrta_6_ujjvala_ashtami_midpoint.
+Use existing computed Mercury nature option when needed.
+Computed modifiers and competing attested values reject rather than
+silently overwrite. Legacy attested and older computed paths remain.
+
+The named opt-in judgment krakaca_cintamani_141_relief_view
+uses context cintamani_cited_relief_view: selected and the existing
+krakacha_tithi_match / cintamani_141_cited_moon_condition fields.
+Absent target, specifically relieved, not relieved under this
+opinion, and unresolved are distinct outcomes. Only relief supplies
+favorable_indication_under_cited_moon_exception as traditional Phala.
+The raw predicate, unrelated restrictions, competing opinions and
+original citation-only judgment remain unchanged. No comprehensive
+activity suitability or empirical forecast asserted.
+
+### Verification
+
+All 29 registered suites passed on the pinned candidate in the
+isolated CommonJS/SVM harness (140 repository files verified against
+Git blob identities). 217,016 assertions = 212,300 + 4,716.
+Expanded geometry 15,331 = 10,615 + 4,048 compound friendship +
+436 Jupiter aspects + 197 midpoint boundaries + 35 cited relief.
+Gocara 20,852, Nirnaya 27,896, activity knowledge 998,
+architecture 640 unchanged. Completion audit false. Six-work
+241 executable, 282 registered; reference Cintamani 17 registered;
+23 named judgments, 153 activity-role fields, 46 plans, 29 suites.
+No new SVM instructions. Native Node, CI, full printed collation
+and empirical validation remain distinct outstanding gates.
