@@ -414,6 +414,120 @@ eq(alt.ruleIdentitiesByProvider[id][relief].snapshot_input_key===out.ruleIdentit
 eq(M.manifest(id).outputs[raw].dependencies.includes('martandaNakshatraInterval'),true)
 eq(M.manifest(id).outputs[relief].dependencies.includes('martandaVishaRelief'),true)
 eq(m.fields().includes(raw),false);eq(m.fields().includes(relief),false)
+
+cat='martanda_graha_nature'
+const MG=require('../runtime/muhurta-modules/martanda-graha.cjs')
+const allBodies=['sun','moon','mars','mercury','jupiter','venus','saturn','rahu','ketu']
+const fixedPapa=['sun','mars','saturn','rahu','ketu']
+const setupGraha=(moon='1')=>{
+ const c=make(moon)
+ c.phase={elongation_deg:'150'}
+ for(const b of allBodies.filter(b=>b!=='moon'))put(c,b,'61')
+ return c
+}
+for(let t=0;t<30;t++){
+ const c=setupGraha();c.phase={elongation_deg:String(12*t+1)}
+ const r=MG.nature(c),v=r.papa.moon,b=[7,22].includes(t)
+ eq(v.value,b?null:t<7||t>22);eq(v.status,b?'unavailable':'determined')
+ eq(v.tithi30,[t]);eq(v.possible_papa,b?[false,true]:[t<7||t>22])
+ for(const b of fixedPapa)eq(r.papa[b].value,true)
+ for(const b of ['jupiter','venus'])eq(r.saumya[b].value,true)
+}
+for(let m=0;m<12;m++)for(let other=0;other<12;other++)for(const body of [...fixedPapa,'moon','jupiter','venus'])for(const phase of ['30','150']){
+ const c=setupGraha(String(((m+3)%12)*30+1));c.phase={elongation_deg:phase}
+ for(const b of allBodies.filter(x=>x!=='moon'))put(c,b,String(((m+3)%12)*30+1))
+ put(c,'mercury',30*m+1);put(c,body,30*other+1)
+ const v=MG.nature(c).papa.mercury
+ const expected=(fixedPapa.includes(body)||body==='moon'&&phase==='30')&&other===m
+ eq(v.value,expected);eq(v.status,'determined')
+}
+for(const phase of ['90','270']){
+ const c=setupGraha();put(c,'mercury',1);c.phase={elongation_deg:phase}
+ const r=MG.nature(c)
+ eq(r.papa.moon.reason,'ashtami_boundary_ownership_unresolved');eq(r.papa.mercury.status,'unavailable');eq(r.papa.mercury.value,null)
+ put(c,'rahu',1);eq(MG.nature(c).papa.mercury.value,true)
+}
+const mc=setupGraha();put(mc,'mercury',1);delete mc.planet_positions.rahu
+eq(MG.nature(mc).papa.mercury.status,'unavailable')
+put(mc,'rahu',30,'1/3600');eq(MG.nature(mc).papa.mercury.status,'underdetermined')
+put(mc,'sun',1);eq(MG.nature(mc).papa.mercury.value,true)
+eq(MG.moonNature({...mc,phase:undefined}).status,'unavailable')
+eq(MG.nature({...mc,frame:'tropical'}),null)
+cat='martanda_friendship_aspects'
+const mat=['OFFNFEE','FONFNNN','FFOEFNN','FENONFN','FFFEOEN','EENFNOF','EEEFNFO'],lbl={O:'own',F:'friend',E:'enemy',N:'neutral'}
+for(let i=0;i<7;i++)for(let k=0;k<7;k++)eq(MG.friendship(MG.CLASSICAL[i],MG.CLASSICAL[k]),lbl[mat[i][k]])
+eq(MG.friendship('moon','rahu'),null)
+const special={mars:[4,8],jupiter:[5,9],saturn:[3,10]},baseFraction={3:'1/4',10:'1/4',5:'1/2',9:'1/2',4:'3/4',8:'3/4',7:'1'}
+for(const b of MG.CLASSICAL)for(let from=0;from<12;from++)for(let to=0;to<12;to++){
+ const house=(to-from+12)%12+1,v=(special[b]??[]).includes(house)?'1':baseFraction[house]??'0'
+ eq(MG.aspectFraction(b,from,to),v)
+ eq(MG.aspectMatch([from],[to],b,MG.NONZERO).value,v!=='0')
+ eq(MG.aspectMatch([from],[to],b,MG.FULL).value,v==='1')
+}
+fail(()=>MG.aspectFraction('rahu',0,1));fail(()=>MG.aspectMatch([0],[1],'jupiter','unknown'))
+eq(MG.aspectMatch(null,[1],'jupiter',MG.FULL).status,'unavailable')
+eq(MG.aspectMatch([0],[4,5],'jupiter',MG.FULL).status,'underdetermined')
+eq(MG.aspectMatch([0],[4,6],'jupiter',MG.FULL).value,true)
+cat='martanda_visha_computed'
+const computedOpts=(c,aspectPolicy=MG.NONZERO,direction='moon_to_aspector')=>{
+ const o=options(c)
+ delete o.martandaVishaRelief.lord_nature
+ if(aspectPolicy)delete o.martandaVishaRelief.moon_aspect
+ o.martandaVishaRelief.graha_policy={nature:MG.NATURE,...(aspectPolicy?{aspect:aspectPolicy,friendship_direction:direction}:{}),source:'synthetic selected printed source reconstruction'}
+ return o
+}
+for(let sign=0;sign<12;sign++){
+ const c=setupGraha(String(30*sign+1)),o=computedOpts(c,null),r=run(relief,c,o),body=lords[sign]
+ eq(r.condition_trace.benefic_moon_sign_lord.value,MG.nature(c).saumya[body].value)
+ eq(r.graha_trace.policy.nature,MG.NATURE)
+}
+const mercury=setupGraha();put(mercury,'mercury',301)
+let co=computedOpts(mercury),rv=run(relief,mercury,co)
+eq(rv.condition_trace.benefic_moon_sign_lord.value,false)
+eq(rv.condition_trace.friendly_benefic_aspect.value,true)
+eq(rv.condition_trace.friendly_benefic_aspect.agents.find(x=>x.body==='mercury').aspect.fractions,['1/4'])
+eq(rv.raw_match,true);eq(j(mercury,co).target_resolution.disposition,'relieved_by_listed_exception')
+eq(run(relief,mercury,computedOpts(mercury,MG.FULL)).raw_match,false)
+eq(run(relief,mercury,computedOpts(mercury,MG.NONZERO,'aspector_to_moon')).raw_match,false)
+put(mercury,'rahu',301);eq(run(relief,mercury,computedOpts(mercury)).raw_match,false)
+put(mercury,'rahu',61);put(mercury,'jupiter',121)
+eq(run(relief,mercury,computedOpts(mercury,MG.FULL,'aspector_to_moon')).raw_match,true)
+delete mercury.planet_positions.jupiter
+eq(run(relief,mercury,computedOpts(mercury,MG.FULL,'aspector_to_moon')).status,'unavailable')
+const boundary=setupGraha('94');boundary.phase={elongation_deg:'90'}
+eq(trace(boundary,computedOpts(boundary,null)).benefic_moon_sign_lord.status,'unavailable')
+const invalid=computedOpts(mercury)
+invalid.martandaVishaRelief.graha_policy.friendship_direction='unknown'
+eq(run(relief,mercury,invalid).status,'unavailable')
+const conflict=computedOpts(mercury);conflict.martandaVishaRelief.moon_aspect=aspect('qualifying_present')
+fail(()=>run(relief,mercury,conflict))
+const conflictNature=computedOpts(mercury);conflictNature.martandaVishaRelief.lord_nature={}
+fail(()=>run(relief,mercury,conflictNature))
+cat='martanda_aspect_reuse'
+const ar='marriage_moon_association_restriction',rr='marriage_moon_association_specific_relief',jr='marriage_moon_association_parihara'
+const assoc=(moon,policy)=>{
+ const c=mk(27,moon,27,121);put(c,'mars',moon)
+ const o={martandaBhava:geometry(27),martandaAssociatedMoonRelief:{policy:MT.ASSOCIATED_POLICY,frame,axis:'model_day',day:'1',body:'jupiter',target:'moon',aspect_policy:policy,source:'selected Martanda p.66 aspect'}}
+ const r=m.evaluate(c,{fields:[ar,rr],...o}),jud=N.evaluate(N.select(id,jr),r).results[jr]
+ return {c,o,r,jud}
+}
+for(const [moon,policy,expected,fraction] of [[121,MG.FULL,true,'1'],[91,MG.FULL,false,'3/4'],[91,MG.NONZERO,true,'3/4'],[31,MG.NONZERO,false,'0']]){
+ const z=assoc(moon,policy)
+ eq(z.r.results[ar].raw_match,true);eq(z.r.results[rr].raw_match,expected)
+ eq(z.r.results[rr].condition_trace.jupiter_aspect.fractions,[fraction])
+ eq(z.jud.target_resolution.disposition,expected?'relieved_by_listed_exception':'not_relieved_by_listed_exception')
+}
+const ac=assoc(121,MG.FULL);ac.o.martandaAssociatedMoonRelief.value='aspects'
+fail(()=>run(rr,ac.c,ac.o))
+cat='martanda_graha_facade'
+const cp=computedOpts(make(),MG.NONZERO).martandaVishaRelief
+const ci={martandaNakshatraInterval:inputs.martandaNakshatraInterval,martandaVishaRelief:{...cp,day}}
+const cv=L.muhurta({...req,modules:[{id:'martanda',judgments:judgment,inputs:ci}],ruleContext:rc})
+eq(cv.layers,out.layers);eq(cv.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+const vr=cv.rulesByProvider[id].results[relief]
+eq(vr.graha_trace.policy.nature,MG.NATURE);eq(vr.graha_trace.policy.aspect,MG.NONZERO)
+eq(vr.condition_trace.friendly_benefic_aspect.agents.length,6)
+
 }
 
 console.log('PASS '+count+' Moon Parihara and selected benefic assertions '+JSON.stringify(counts))
