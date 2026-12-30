@@ -69,12 +69,21 @@ function evaluate(c,o,d,interval,relief){
  for(const k of ['lord_nature','lagna_lord_strength','lagna_lord_location']){
   if(a[k]!=null&&(!object(a[k])||Object.keys(a[k]).some(b=>!LORDS.includes(b))))throw Error('invalid Visha subject evidence')
  }
+ const G=require('./martanda-graha.cjs'),policy=a.graha_policy
+ let computed=null
+ if(policy!==undefined){
+  if(!object(policy)||policy.nature!==G.NATURE||!nonblank(policy.source)||policy.aspect!==undefined&&(![G.NONZERO,G.FULL].includes(policy.aspect)||!G.DIRECTIONS.includes(policy.friendship_direction)))return missing('compatible_martanda_graha_policy_required')
+  if(Object.hasOwn(a,'lord_nature')||policy.aspect!==undefined&&Object.hasOwn(a,'moon_aspect'))throw Error('choose computed or attested Visha graha evidence, not both')
+  computed=G.nature(c)
+  if(!computed)return missing('compatible_martanda_graha_snapshot_required')
+ }
  const moon=B.bodyPosition(c,'moon'),L=B.bodyPosition(c,'lagna'),g=geometry(c,o,L)
+ const lordNature=b=>computed?computed.saumya[b]:fact(a.lord_nature?.[b],b,'saumya','anya')
  const moonLords=moon?[...new Set(moon.signs.map(i=>LORDS[i]))]:[]
- const nature=moonLords.length?union(moonLords.map(b=>fact(a.lord_nature?.[b],b,'saumya','anya'))):unknown('compatible_moon_position_required')
+ const nature=moonLords.length?union(moonLords.map(lordNature)):unknown('compatible_moon_position_required')
  // The negative aspect fact must refer to the complete eligible scope,
  // not absence of an aspect from just one selected planet.
- const aspect=a.moon_aspect?.scope==='all_other_classical_grahas'?fact(a.moon_aspect,'moon','qualifying_present','qualifying_absent'):unknown('complete_friendly_benefic_aspect_fact_required')
+ const aspect=computed&&policy.aspect?G.friendlyBeneficAspect(computed,policy.aspect,policy.friendship_direction):a.moon_aspect?.scope==='all_other_classical_grahas'?fact(a.moon_aspect,'moon','qualifying_present','qualifying_absent'):unknown('complete_friendly_benefic_aspect_fact_required')
  const d9=moon?C.sectors(str(moon.longitude),'10/3',str(moon.error)).indices:null
  const own=d9?{...union(d9.map(i=>known(i%12===3))),navamsa_cells:d9}:unknown('compatible_moon_position_required')
  const moonHouse=location(g,moon,MOON_HOUSES)
@@ -94,7 +103,7 @@ function evaluate(c,o,d,interval,relief){
  const state=combine(Object.values(trace),false)
  const semantic=v=>({status:v.status,value:v.value,...(v.house!=null?{house:v.house,fraction:v.fraction}:{}),...(v.navamsa_cells?{navamsa_cells:v.navamsa_cells}:{})})
  const pos=p=>p?{longitude:str(p.longitude),error:str(p.error)}:null
- const id={...raw.identity_input,moon:pos(moon),lagna:pos(L),mc_deg:g.mc_deg??null,moon_lords:moonLords,nature_facts:Object.fromEntries(moonLords.map(b=>[b,semantic(fact(a.lord_nature?.[b],b,'saumya','anya'))])),aspect:semantic(aspect),own_navamsa:semantic(own),moon_house:semantic(moonHouse),lagna_lords:lordBranches.map(v=>({body:v.body,position:v.position?{longitude:v.position.longitude,error:v.position.error}:null,location:semantic(v.location),strength:semantic(v.strength),permitted:semantic(v.permitted)}))}
- return {...raw,status:state.status,raw_match:state.value,...(state.reason?{reason:state.reason}:{}),identity_input:state.status==='determined'?id:null,source_event:{interval:raw.source_event,moon:moon?.source??null,lagna:L?.source??null,geometry:g.source??null,nature:Object.fromEntries(moonLords.map(b=>[b,fact(a.lord_nature?.[b],b,'saumya','anya').source??null])),aspect:aspect.source??null,lagna_lords:lordBranches.map(v=>({body:v.body,position:v.position?.source??null,strength:v.strength.source??null,permission:v.permitted.source??null}))},condition_trace:trace,relief_basis:Object.entries(trace).filter(([,v])=>v.value===true).map(([k])=>k),qualification:'Selected five alternative Visha relief conditions only. No automatic cancellation of other marriage restrictions.'}
+ const id={...raw.identity_input,...(computed?{graha_policy:{nature:policy.nature,aspect:policy.aspect??null,friendship_direction:policy.friendship_direction??null},graha_signs:computed.positions,graha_papa:Object.fromEntries(Object.entries(computed.papa).map(([k,v])=>[k,semantic(v)])),moon_nature_tithi30:computed.papa.moon.tithi30??null}:{}),moon:pos(moon),lagna:pos(L),mc_deg:g.mc_deg??null,moon_lords:moonLords,nature_facts:Object.fromEntries(moonLords.map(b=>[b,semantic(lordNature(b))])),aspect:semantic(aspect),own_navamsa:semantic(own),moon_house:semantic(moonHouse),lagna_lords:lordBranches.map(v=>({body:v.body,position:v.position?{longitude:v.position.longitude,error:v.position.error}:null,location:semantic(v.location),strength:semantic(v.strength),permitted:semantic(v.permitted)}))}
+ return {...raw,status:state.status,raw_match:state.value,...(state.reason?{reason:state.reason}:{}),identity_input:state.status==='determined'?id:null,source_event:{interval:raw.source_event,...(computed?{graha_policy:policy.source,graha_positions:computed.source_event,nature_authority:'Martanda 2.3 printed p.7',friendship_authority:'Martanda Marriage 4–5 printed pp.33–34',aspect_authority:'Martanda Marriage 34 printed p.66'}:{}),moon:moon?.source??null,lagna:L?.source??null,geometry:g.source??null,nature:Object.fromEntries(moonLords.map(b=>[b,lordNature(b).source??null])),aspect:aspect.source??null,lagna_lords:lordBranches.map(v=>({body:v.body,position:v.position?.source??null,strength:v.strength.source??null,permission:v.permitted.source??null}))},condition_trace:trace,...(computed?{graha_trace:{policy:{nature:policy.nature,aspect:policy.aspect??null,friendship_direction:policy.friendship_direction??null},papa:computed.papa,mercury_branches:computed.mercuryBranches,positions:computed.positions}}:{}),relief_basis:Object.entries(trace).filter(([,v])=>v.value===true).map(([k])=>k),qualification:'Selected five alternative Visha relief conditions only. No automatic cancellation of other marriage restrictions.'}
 }
 module.exports={evaluate,POLICY,MOON_HOUSES,LORD_HOUSES}

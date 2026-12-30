@@ -93,9 +93,14 @@ function associatedMoon(c,o,relief){
   }
  }
  const a=c.day!=null&&sameEvidence(c,o.martandaAssociatedMoonRelief,ASSOCIATED_POLICY)?o.martandaAssociatedMoonRelief:{}
- const aspect=a.target==='moon'?fact(a,'jupiter','aspects','does_not_aspect'):unknown('qualifying_jupiter_moon_aspect_required')
+ let aspect
+ if(a.aspect_policy!==undefined){
+  const G=require('./martanda-graha.cjs')
+  if(Object.hasOwn(a,'value')||Object.hasOwn(a,'status'))throw Error('choose computed or attested associated Moon aspect, not both')
+  aspect=a.body==='jupiter'&&a.target==='moon'&&[G.NONZERO,G.FULL].includes(a.aspect_policy)&&typeof a.source==='string'&&a.source.trim()?{...G.aspectMatch(p?.signs,moons,'jupiter',a.aspect_policy),policy:a.aspect_policy,source:a.source}:unknown('compatible_martanda_aspect_policy_required')
+ }else aspect=a.target==='moon'?fact(a,'jupiter','aspects','does_not_aspect'):unknown('qualifying_jupiter_moon_aspect_required')
  const state=combine([raw,location,own,aspect],true)
- const semantic=v=>({status:v.status,value:v.value,...(v.house!=null?{house:v.house,fraction:v.fraction}:{}),...(v.navamsa_cells?{navamsa_cells:v.navamsa_cells,navamsa_signs:v.navamsa_signs}:{})})
+ const semantic=v=>({status:v.status,value:v.value,...(v.house!=null?{house:v.house,fraction:v.fraction}:{}),...(v.navamsa_cells?{navamsa_cells:v.navamsa_cells,navamsa_signs:v.navamsa_signs}:{}),...(v.policy?{policy:v.policy,fractions:v.fractions??null}:{})})
  return result(state,{...input,geometry,jupiter_position:p?{longitude:str(p.longitude),error:str(p.error)}:null,kendra:semantic(location),own_navamsa:semantic(own),aspect:semantic(aspect)},{...sources,geometry:x?.source??null,ascendant:L?.source??null,jupiter:p?.source??null,aspect:aspect.source??null},{condition_trace:{association:raw,jupiter_kendra:location,jupiter_own_navamsa:own,jupiter_aspect:aspect},relief_basis:state.value===true?'associated_moon_kendra_own_navamsa_jupiter_aspect':null})
 }
 
