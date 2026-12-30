@@ -1,9 +1,27 @@
 'use strict'
 // Gocara 4.7 and Piyushadhara gloss, with explicitly selected
 // sign-projection reconstruction. No conjunction orb or full Bala.
-const O=require('./muhurta-operators.cjs'),C=require('./rule-certainty.cjs')
+const O=require('./muhurta-operators.cjs'),C=require('./rule-certainty.cjs'),E=require('./muhurta-engine.cjs')
 const POLICY='cintamani_v7_equal_sidereal_sign_d9'
 const NATURE='cintamani_132_fixed_core_conditional_luminary_mercury'
+const MOON_NATURE='vasishtha_519_between_ashtamis_interior'
+const MERCURY_NATURE='varaha_132_four_papa_same_sign'
+const FRIENDSHIP='cintamani_627_28_natural_directional'
+const friendship=Object.freeze({
+ sun:{friends:['mars','jupiter','moon'],enemies:['venus','saturn']},
+ moon:{friends:['mercury','sun'],enemies:[]},
+ mars:{friends:['moon','jupiter','sun'],enemies:['mercury']},
+ mercury:{friends:['venus','sun'],enemies:['moon']},
+ jupiter:{friends:['sun','mars','moon'],enemies:['mercury','venus']},
+ venus:{friends:['mercury','saturn'],enemies:['moon','sun']},
+ saturn:{friends:['venus','mercury'],enemies:['sun','moon','mars']}
+})
+function naturalFriendship(subject,other){
+ if(!Object.hasOwn(friendship,subject)||!Object.hasOwn(friendship,other))return null
+ if(subject===other)return 'own'
+ const row=friendship[subject]
+ return row.friends.includes(other)?'friend':row.enemies.includes(other)?'enemy':'neutral'
+}
 const bodies=['sun','mars','mercury','jupiter','venus','saturn','rahu','ketu']
 const fixed={sun:true,mars:true,saturn:true,rahu:true,ketu:true,jupiter:false,venus:false}
 const lords=['mars','venus','mercury','moon','sun','mercury','venus','mars','jupiter','saturn','saturn','jupiter']
@@ -16,6 +34,33 @@ function attestedNature(a,body){
  return x?.body===body&&x.status==='determined'&&['papa','saumya'].includes(x.value)&&typeof x.source==='string'&&x.source.trim()?{...known(x.value==='papa'),source:x.source}:unknown()
 }
 function nature(a,b){return Object.hasOwn(fixed,b)?known(fixed[b]):attestedNature(a,b)}
+// Vasistha quotation in 5.19–20: full between the two eighths
+// surrounding full moon, diminished between the eighths around new moon.
+// No choice of beginning/end of either Ashtami is authorized here.
+// Entire two eighth tithis remain unresolved even at exact longitude.
+function lunarNature(c){
+ const t=E.monthlyTithis(c)
+ if(t==null)return {...unknown(),tithi30:null,reason:'lunar_phase_required'}
+ const boundary=t.some(i=>i===7||i===22)
+ const values=unique(t.flatMap(i=>i===7||i===22?[false,true]:[i<7||i>22]))
+ return {values,missing:boundary,tithi30:t,reason:boundary?'ashtami_boundary_ownership_unresolved':null}
+}
+// Varaha's explicit list in 1.32: diminished Moon, Sun, Mars, Saturn.
+// Do NOT extend Mercury's association rule to nodes simply because
+// another quoted authority calls the nodes papa. This is a selected
+// same-sign reconstruction, not a physical conjunction threshold.
+function mercuryNature(positions,moons,moonNature){
+ const signs=positions.mercury
+ if(!signs)return {...unknown(),reason:'mercury_position_required'}
+ const possible=[]
+ for(const m of signs){
+  const at=b=>{const p=positions[b];return p?{values:unique(p.map(i=>i===m)),missing:false}:unknown()}
+  const contacts=['sun','mars','saturn'].map(at)
+  contacts.push(combine([moonNature,moons?{values:unique(moons.map(i=>i===m)),missing:false}:unknown()],true))
+  possible.push(combine(contacts,false))
+ }
+ return union(possible)
+}
 function combine(xs,and){
  if(xs.some(x=>x.values.length===1&&x.values[0]===!and))return known(!and)
  if(xs.every(x=>x.values.length===1&&x.values[0]===and))return known(and)
@@ -29,7 +74,15 @@ function geometry(c,a){
  const moons=O.signOfPosition(c,'moon')
  if(!moons)return null
  const positions=Object.fromEntries(bodies.map(b=>[b,O.signOfPosition(c,b)]))
+ const np=a.conditional_nature_policies
+ if(np!=null&&(!np||typeof np!=='object'||Array.isArray(np)||Object.keys(np).some(k=>!['moon','mercury'].includes(k))))throw Error('invalid conditional nature policy')
+ if(np?.moon!==undefined&&np.moon!==MOON_NATURE||np?.mercury!==undefined&&np.mercury!==MERCURY_NATURE)return null
+ for(const b of ['moon','mercury'])if(np?.[b]!==undefined&&Object.hasOwn(a.nature??{},b))throw Error('choose computed or attested conditional nature, not both')
+ if(a.friendship_reference!==undefined&&a.friendship_reference!==FRIENDSHIP)return null
  const natureStates=Object.fromEntries([...bodies,'moon'].map(b=>[b,nature(a,b)]))
+ if(np?.moon===MOON_NATURE)natureStates.moon=lunarNature(c)
+ if(np?.mercury===MERCURY_NATURE)natureStates.mercury=mercuryNature(positions,moons,natureStates.moon)
+ const conditionalTrace=Object.fromEntries(['moon','mercury'].map(b=>[b,{policy:np?.[b]??'caller_attested',possible_papa:natureStates[b].values,status:natureStates[b].values.length===1?'determined':natureStates[b].missing?'unavailable':'underdetermined',...(b==='moon'&&np?.moon?{tithi30:natureStates[b].tithi30,reason:natureStates[b].reason}:{} )}]))
  const traces=[]
  function contact(m,b,offset){
   const signs=positions[b],where=signs?{values:unique(signs.map(i=>(i-m+12)%12===offset)),missing:false}:unknown()
@@ -49,8 +102,8 @@ function geometry(c,a){
  const divisions=unique(cells.map(i=>i%12))
  const navamsa=union(divisions.map(i=>{const n=natureStates[lords[i]];return {values:n.values.map(x=>!x),missing:n.missing}}))
  const facts=Object.fromEntries(computed.slice(0,3).map(k=>[k,union(traces.map(x=>x[k]))]));facts.saumya_navamsa=navamsa
- const source={geometry:a.geometry_source,nature_authority:'Piyushadhara 1.32, fixed core of quoted Vasishtha and Varaha; conditional cases not merged',positions:Object.fromEntries(bodies.map(b=>[b,c.planet_positions?.[b]?.source??c.source_provenance?.[b]??null])),conditional_nature:Object.fromEntries(['mercury','moon'].map(b=>[b,natureStates[b].source??null]))}
- const semantic={geometry_policy:POLICY,nature_policy:NATURE,moon_signs:moons,positions,nature:Object.fromEntries(Object.entries(natureStates).map(([k,v])=>[k,{values:v.values,missing:v.missing}])),navamsa_cells:cells}
- return {facts,source,semantic,trace:{moon_signs:moons,navamsa_cells:cells,navamsa_signs:divisions,navamsa_lords:[...new Set(divisions.map(i=>lords[i]))],contacts:traces,possible:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.values])),qualification:'Conservative marginal enclosure over admitted positions. No angular conjunction orb or claim that all admitted combinations are jointly realizable.'}}
+ const source={geometry:a.geometry_source,nature_authority:'Piyushadhara 1.32, fixed core of quoted Vasishtha and Varaha; conditional cases not merged',positions:Object.fromEntries(bodies.map(b=>[b,c.planet_positions?.[b]?.source??c.source_provenance?.[b]??null])),conditional_nature:Object.fromEntries(['mercury','moon'].map(b=>[b,natureStates[b].source??(np?.[b]===MOON_NATURE?'Cintamani 5.19–20 p.181, Vasistha quotation':np?.[b]===MERCURY_NATURE?'Cintamani 1.32 p.24, Varaha quotation':null)])),...(np?.moon?{phase_sources:{sun:c.source_provenance?.sun??null,moon:c.source_provenance?.moon??null}}:{}),...(a.friendship_reference?{friendship_reference:'Cintamani 6.27–28, printed p.248'}:{})}
+ const semantic={geometry_policy:POLICY,nature_policy:NATURE,moon_signs:moons,positions,nature:Object.fromEntries(Object.entries(natureStates).map(([k,v])=>[k,{values:v.values,missing:v.missing}])),navamsa_cells:cells,...(np?{conditional_nature_policies:np,conditional_nature:conditionalTrace}:{}),...(a.friendship_reference?{friendship_reference:a.friendship_reference}:{})}
+ return {facts,source,semantic,trace:{moon_signs:moons,navamsa_cells:cells,navamsa_signs:divisions,navamsa_lords:[...new Set(divisions.map(i=>lords[i]))],contacts:traces,...(np?{conditional_nature:conditionalTrace}:{}),...(a.friendship_reference?{natural_friendship:divisions.map(i=>({navamsa_sign:i,lord:lords[i],moon_to_lord:naturalFriendship('moon',lords[i]),lord_to_moon:naturalFriendship(lords[i],'moon')})),adhimitra_inferred:false}:{}),possible:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.values])),qualification:'Conservative marginal enclosure over admitted positions. No angular conjunction orb or claim that all admitted combinations are jointly realizable.'}}
 }
-module.exports={geometry,POLICY,NATURE,computed}
+module.exports={geometry,POLICY,NATURE,MOON_NATURE,MERCURY_NATURE,FRIENDSHIP,naturalFriendship,lunarNature,mercuryNature,computed}
