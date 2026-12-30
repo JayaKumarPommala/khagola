@@ -103,6 +103,7 @@ function records(c,o,p,snapshot){
   if(r.vara)emit('vara','sunrise_weekday',['vara'],r.vara,r.vara.status,r.vara.index??null)
   if(r.tara)emit('tara','relative_nakshatra_offset',['nakshatra','natal_nakshatra'],r.tara,r.tara.status,r.tara.offset??null)
  }else if(p.provider==='muhurta-cintamani'){
+  for(const k of ['moon_gochara_position','moon_gochara_vedha_valence','moon_gochara_v7_valence'])if(r[k])emit(k,'cintamani_piyushadhara_'+k,['bala_field:'+k],r[k])
   for(const k of ['siddha_tithi','visa','dagdha','hutasana','yamaghanta','sarvarthasiddhi','utpata','mrtyu','kana','siddhi','utpata_group','tithi_deity']){
    if(!r[k])continue
    const semantic=k==='siddha_tithi'?'tithi_class_sunrise_weekday_pair':k==='visa'?'visa_weekday_tithi':'muhurta_cintamani_'+k

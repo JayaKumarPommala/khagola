@@ -6,7 +6,8 @@ const G=require('./rule-geometry.cjs')
 const raw=['siddha_tithi','visa','dagdha','hutasana','yamaghanta','sarvarthasiddhi']
 const group=['utpata','mrtyu','kana','siddhi']
 const DEFAULT=[...raw,'utpata_group']
-const FIELDS=[...DEFAULT,...group,'tithi_deity','amritasiddhi','vinasa']
+const GOCHARA=['moon_gochara_position','moon_gochara_vedha_valence','moon_gochara_v7_valence']
+const FIELDS=[...DEFAULT,...group,'tithi_deity','amritasiddhi','vinasa',...GOCHARA]
 const verses={'siddha_tithi':'1.4',visa:'1.8',dagdha:'1.8',hutasana:'1.8',yamaghanta:'1.9',sarvarthasiddhi:'1.28–29',utpata_group:'1.30',utpata:'1.30',mrtyu:'1.30',kana:'1.30',siddhi:'1.30',tithi_deity:'1.3'}
 let program
 function fields(value){
@@ -80,6 +81,7 @@ function evaluate(c={},options={},diag=null){
  }
  if(want('tithi_deity'))out.results.tithi_deity=t?{...C.collapse(t.map(i=>P.tithi_deities[i])),...metadata('tithi_deity'),basis:'paksha-independent tithi ordinal under declared reading'}:unresolved('tithi_deity','compatible_tithi_required')
  for(const k of ['amritasiddhi','vinasa'])if(want(k))out.results[k]={...unresolved(k,'edition_collation_pending'),source_tier:'unresolved'}
+ for(const k of GOCHARA)if(want(k))out.results[k]=require('./cintamani-gochara.cjs').evaluate(c,options,k)
  if(options.applicabilityPolicy!=null){for(const k of Object.keys(out.results))out.results[k]=effective(k,out.results[k],options.applicabilityPolicy)}
  if(diag)diag.event('rules',{provider:P.id,field_count:selected.length,determined:Object.values(out.results).filter(x=>x.status==='determined').length,unavailable:Object.values(out.results).filter(x=>x.status==='unavailable').length,underdetermined:Object.values(out.results).filter(x=>x.status==='underdetermined').length})
  return out

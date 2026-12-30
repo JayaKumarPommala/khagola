@@ -60,7 +60,7 @@ function select(request){
   const input=rawInput??{}
   object(input,'ruleInputs')
   if(multi){
-   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise','applicabilityPolicy']:p.manifest?.options??[]
+   const allowed=id==='atharvana'?['natalNakshatra','sunrise','daylight','metrology','geometry','muhurtaPolicy','shadowEvents']:id==='muhurta-cintamani'?['sunrise','applicabilityPolicy','janmaRashi','cintamaniGocara','cintamaniMoonModifiers']:p.manifest?.options??[]
    if(Object.keys(input).some(k=>!allowed.includes(k)))throw Error('ruleInputs contains unsupported provider option')
   }
   if(shared.observerGeometry&&['sunrise','daylight','shadowEvents','geometry'].some(k=>input[k]!=null))throw Error('automatic geometry conflicts with supplied rule geometry')
@@ -177,6 +177,6 @@ function apply(result,selection,diag){
  if(!selection)return result
  if(!result.layers)return Object.assign(result,unavailable(selection))
  const earth=result.layers.earth,b=result.layers.planets.bodies
- return Object.assign(result,evaluateContext({astronomical_provider:result.model,source_provenance:{sun:b.sun.source??null,moon:b.moon.source??null},day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,longitude:earth.longitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,angular_error_deg:result.layers.planets.angular_error_deg?{sun:result.layers.planets.angular_error_deg.sun,moon:result.layers.planets.angular_error_deg.moon}:undefined,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg},...((selection.shared.ruleIdentities||selection.entries.some(e=>classicalIds.includes(e.id)))?{planet_positions:Object.fromEntries(Object.entries(b).filter(([k,v])=>v.status==='known'&&!['sun','moon'].includes(k)).map(([k,v])=>[k,{longitude_deg:v.longitude_deg,source:v.source,angular_error_deg:v.angular_error_deg??'0'}]))}:{})},selection,diag,result.observerGeometry))
+ return Object.assign(result,evaluateContext({astronomical_provider:result.model,source_provenance:{sun:b.sun.source??null,moon:b.moon.source??null},day:earth.reference_day,day_axis:'model_day',epoch_julian_date:earth.time?.epoch_julian_date,latitude:earth.latitude_deg,longitude:earth.longitude_deg,frame:result.frame.output,phase:result.layers.planets.phase,angular_error_deg:result.layers.planets.angular_error_deg?{sun:result.layers.planets.angular_error_deg.sun,moon:result.layers.planets.angular_error_deg.moon}:undefined,nakshatra:result.panchanga.nakshatra,longitudes:{sun:b.sun.longitude_deg,moon:b.moon.longitude_deg},...((selection.shared.ruleIdentities||selection.entries.some(e=>classicalIds.includes(e.id)||e.id==='muhurta-cintamani'))?{planet_positions:Object.fromEntries(Object.entries(b).filter(([k,v])=>v.status==='known'&&!['sun','moon'].includes(k)).map(([k,v])=>[k,{longitude_deg:v.longitude_deg,source:v.source,angular_error_deg:v.angular_error_deg??'0'}]))}:{})},selection,diag,result.observerGeometry))
 }
 module.exports={select,apply,evaluateContext,comparisons,compareRecords,identities}
