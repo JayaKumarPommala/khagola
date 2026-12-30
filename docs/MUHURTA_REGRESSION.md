@@ -150,3 +150,18 @@ executable / 287 registered, 25 judgments, 157 role fields,
 See MUHURTA_MAHAPATA_PARIHARA.md. Selected printed source review,
 not full collation. Isolated runtime/compiler/SVM verification,
 not native Node, production CI or empirical validation.
+
+## Viṣaghaṭikā five-alternative target follow-up
+
+Tested 3b597a22d2ddcff87851f30089f84fc54a578b95: all 30 registered suites passed,
+243,891 assertions, 144 pinned Git blobs verified, zero failures.
+Moon Parihara 19,877 -> 23,110 (+3,233 = 2,336 intervals +
+869 alternatives + 12 guards + 16 activity/facade/identities).
+Activity knowledge 2,131 -> 2,139 (+8), architecture 656 -> 665 (+9).
+240,641 + 3,233 + 8 + 9 = 243,891. Other 27 suites unchanged.
+Two new fields, one judgment, two activity roles. Six-work
+248 executable / 289 registered, 26 judgments, 159 roles,
+46 plans; Cintamani 17 reference fields. Completion audit false.
+See MUHURTA_VISHA_PARIHARA.md. Selected printed passage review,
+not full collation. Isolated runtime/compiler/SVM verification,
+not native Node, production CI or empirical validation.

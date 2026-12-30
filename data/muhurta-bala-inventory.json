@@ -978,6 +978,41 @@
       ],
       "status": "implemented_reconstruction_with_attested_events_and_strength",
       "qualification": "The uploaded 1897 Marathi explanation of marriage v.21 refers Mahapata computation to astronomical works and identifies the occurrence times of Vyatipata and Vaidhrtipata in the panchanga. V.26 and commentary describe Lagna supported by Sun and Moon strength as removing patadika; Marathi commentary explicitly lists Mahapata. Only this target is wired. Half-open exact external event membership is computed; astronomical event generation and quantitative luminary strength remain unimplemented here. No nitya-yoga substitution, new Pata solver or SS change. No requirement that both luminaries occupy Lagna inferred. Mercury/Venus/Jupiter v.26 capacity claims remain independent criteria; 100/200/100000 not scored, summed or allocated to defects."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 22–23, Sanskrit and Marathi commentary; relevant marriage placement exclusions 24",
+        "printed_pages": [
+          53,
+          54,
+          55
+        ],
+        "pdf_pages": [
+          59,
+          60,
+          61
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_temporal_defect_and_alternative_positional_relational_exceptions",
+      "framework": "vishaghatika_five_alternative_relief",
+      "inputs": [
+        "exact complete current nakshatra transit and existing Visha timing table",
+        "current Moon sign and D9 admitted cells",
+        "source-scoped nature of the Moon sign lord",
+        "complete qualifying friendly benefic aspect attestation",
+        "current actual bhava geometry and Moon position",
+        "current Lagna lord, sufficient strength and matching permitted-house attestation"
+      ],
+      "existing_or_new_fields": [
+        "marriage_visha_interval_restriction",
+        "marriage_visha_specific_relief",
+        "marriage_visha_parihara"
+      ],
+      "status": "implemented_five_alternative_reconstruction_with_attested_conditions",
+      "qualification": "1897 pp.53–55/PDF59–61 root and commentary directly checked. Reuses existing nakshatra_visha_interval table/operator, no duplicate timing table or full table collation claim. Commentary explicitly names five alternatives and qualifies marriage applicability by excluding prohibited positions, including seventh. Actual bhava nonzero effect is a selected reconstruction; Moon houses 4/5/9/10; Lagna lord candidates 1/4/5/9/10 (first in Marathi gloss), additionally exclude explicit Moon-first and Mercury-tenth and require same-subject/house permitted-placement evidence for remaining candidates. No automatic import of planetary nature, friendship, aspect or sufficient-strength definitions. One determined true branch establishes relief of this specific active interval; missing evidence retained when material. No other restriction cleared."
     }
   ]
 }
