@@ -86,7 +86,7 @@ function evaluate(c,o,d,interval,relief){
   // evidence; do not infer permission merely from kendra membership.
   if(loc.house===1&&body==='moon'||loc.house===10&&body==='mercury')loc.value=false
   const strength=loc.value===false?unknown('not_required'):fact(a.lagna_lord_strength?.[body],body,'strong','not_strong')
-  const permitted=loc.value===false?unknown('not_required'):fact(a.lagna_lord_location?.[body],body,'permitted','prohibited')
+  const permitted=loc.value===false?unknown('not_required'):a.lagna_lord_location?.[body]?.house===loc.house&&Number.isInteger(loc.house)?fact(a.lagna_lord_location[body],body,'permitted','prohibited'):unknown('matching_lagna_lord_house_permission_required')
   return {body,position:p?{longitude:str(p.longitude),error:str(p.error),source:p.source}:null,location:loc,strength,permitted,criterion:combine([loc,strength,permitted],true)}
  })
  const lord=lordBranches.length?union(lordBranches.map(x=>x.criterion)):unknown('compatible_lagna_position_required')

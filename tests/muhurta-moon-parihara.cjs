@@ -300,4 +300,120 @@ eq(M.manifest(id).outputs[relief].dependencies.includes('martandaLuminaryStrengt
 eq(m.fields().includes(raw),false);eq(m.fields().includes(relief),false)
 }
 
+
+{
+const V=require('../runtime/muhurta-modules/martanda-visha-relief.cjs'),raw='marriage_visha_interval_restriction',relief='marriage_visha_specific_relief',judgment='marriage_visha_parihara'
+const ks=[50,24,30,40,14,21,30,20,32,30,20,18,21,20,14,14,10,14,56,24,20,10,10,18,16,24,30]
+const lords=['mars','venus','mercury','moon','sun','mercury','venus','mars','jupiter','saturn','saturn','jupiter']
+const grahas=[...new Set(lords)]
+const put=(c,b,lon,error='0')=>{if(['sun','moon'].includes(b)){c.longitudes[b]=String(lon);(c.angular_error_deg??={})[b]=error}else c.planet_positions[b]=pos(lon,error)}
+const make=(moon='1',lagna='0')=>{const n=Number(F.floor(F.div(G.q(moon),Q(40,3)))),day=str(Q(ks[n],60)),c={frame,day,day_axis:'model_day',activity:{id:'marriage'},longitudes:{sun:'60',moon:String(moon)},planet_positions:{lagna:pos(lagna)}};for(const b of grahas.filter(x=>!['sun','moon'].includes(x)))put(c,b,'60');return c}
+const transit=c=>({frame,axis:'model_day',start:'0',end:'1',index:Number(F.floor(F.div(G.q(c.longitudes.moon),Q(40,3)))),eventsComplete:true,start_error_days:'0',end_error_days:'0',source:'synthetic exact transit'})
+const aspect=value=>({...att('moon',value),scope:'all_other_classical_grahas'})
+const ev=c=>({policy:V.POLICY,frame,axis:'model_day',day:c.day,lord_nature:Object.fromEntries(grahas.map(b=>[b,att(b,'anya')])),moon_aspect:aspect('qualifying_absent'),lagna_lord_strength:Object.fromEntries(grahas.map(b=>[b,att(b,'not_strong')])),lagna_lord_location:{}})
+const options=c=>({martandaNakshatraInterval:transit(c),martandaBhava:{...geometry(0),day:c.day,mc_deg:str(mod(sub(G.q(c.planet_positions.lagna.longitude_deg),Q(90)),Q(360)))},martandaVishaRelief:ev(c)})
+const pair=(c,o=options(c))=>m.evaluate(c,{fields:[raw,relief],...o})
+const j=(c,o=options(c))=>N.evaluate(N.select(id,judgment),pair(c,o)).results[judgment]
+const trace=(c,o=options(c))=>run(relief,c,o).condition_trace
+cat='visha_interval'
+for(let i=0;i<27;i++)for(const width of ['1','3/2','2']){
+ const moon=str(add(F.mul(Q(i),Q(40,3)),Q(1))),c=make(moon),w=G.q(width),start=Q(2),end=add(start,w),lo=add(start,F.mul(w,Q(ks[i],60))),hi=add(lo,F.mul(w,Q(4,60))),eps=Q(1,86400)
+ for(const [t,expected] of [[sub(lo,eps),false],[lo,true],[add(lo,eps),true],[sub(hi,eps),true],[hi,false]]){
+  if(F.cmp(t,end)>=0)continue
+  c.day=str(t);const o={martandaNakshatraInterval:{...transit(c),start:str(start),end:str(end)}}
+  const v=run(raw,c,o),legacy=run('nakshatra_visha_interval',c,o)
+  eq(v.status,'determined');eq(v.raw_match,expected);eq(v.raw_match,legacy.raw_match)
+  eq(v.start,str(lo));eq(v.end,str(hi))
+  if(!expected){eq(run(relief,c,o).raw_match,false);eq(j(c,o).target_resolution.disposition,'target_absent')}
+ }
+}
+const c=make(),o=options(c)
+eq(run(raw,c,{}).status,'unavailable')
+for(const patch of [{start_error_days:undefined},{end_error_days:'1/86400'},{eventsComplete:false},{frame:'lahiri_sidereal'},{index:1}])eq(run(raw,c,{martandaNakshatraInterval:{...transit(c),...patch}}).status,'unavailable')
+fail(()=>run(raw,c,{martandaNakshatraInterval:{...transit(c),start_error_days:'-1'}}))
+eq(run(raw,{...c,activity:{id:'travel'}},o).status,'unavailable')
+cat='visha_alternatives'
+for(let i=0;i<108;i++){
+ const c=make(str(add(F.mul(Q(i),Q(10,3)),Q(1)))),o=options(c),t=trace(c,o)
+ eq(t.moon_own_navamsa.value,i%12===3);eq(t.moon_own_navamsa.navamsa_cells,[i])
+ eq(t.benefic_moon_sign_lord.lords,[lords[Math.floor(i/9)]])
+}
+for(let sign=0;sign<12;sign++)for(const value of ['saumya','anya',null]){
+ const c=make(String(30*sign+1)),o=options(c),b=lords[sign]
+ if(value===null)delete o.martandaVishaRelief.lord_nature[b];else o.martandaVishaRelief.lord_nature[b]=att(b,value)
+ const r=trace(c,o).benefic_moon_sign_lord
+ eq(r.value,value===null?null:value==='saumya');eq(r.status,value===null?'unavailable':'determined')
+}
+for(let h=1;h<=12;h++){
+ const c=make('1',str(mod(sub(Q(1),Q(30*(h-1))),Q(360)))),t=trace(c)
+ eq(t.moon_permitted_house.house,h);eq(t.moon_permitted_house.value,[4,5,9,10].includes(h))
+}
+for(let sign=0;sign<12;sign++)for(let h=1;h<=12;h++){
+ const lagna=30*sign+1,body=lords[sign],lon=(lagna+30*(h-1))%360,c=make(body==='moon'?String(lon):'1',String(lagna))
+ put(c,body,lon);const o=options(c)
+ o.martandaVishaRelief.lagna_lord_strength[body]=att(body,'strong')
+ o.martandaVishaRelief.lagna_lord_location[body]={...att(body,'permitted'),house:h}
+ const t=trace(c,o).strong_lagna_lord_permitted_house
+ const expected=[1,4,5,9,10].includes(h)&&!(body==='moon'&&h===1)&&!(body==='mercury'&&h===10)
+ eq(t.branches[0].body,body);eq(t.branches[0].location.house,h);eq(t.value,expected)
+}
+// Isolate each sufficient branch, including the geometry-only own D9.
+const falseBase=make(),fo=options(falseBase)
+eq(run(relief,falseBase,fo).raw_match,false)
+eq(j(falseBase,fo).target_resolution.disposition,'not_relieved_by_listed_exception')
+for(const key of ['nature','aspect','own','house','lord']){
+ let c=make(),o=options(c)
+ if(key==='nature')o.martandaVishaRelief.lord_nature.mars=att('mars','saumya')
+ if(key==='aspect')o.martandaVishaRelief.moon_aspect=aspect('qualifying_present')
+ if(key==='own'){c=make('11');o=options(c)}
+ if(key==='house'){c=make('1','241');o=options(c)}
+ if(key==='lord'){put(c,'mars',120);o=options(c);o.martandaVishaRelief.lagna_lord_strength.mars=att('mars','strong');o.martandaVishaRelief.lagna_lord_location.mars={...att('mars','permitted'),house:5}}
+ const r=run(relief,c,o)
+ eq(r.raw_match,true);eq(j(c,o).target_resolution.disposition,'relieved_by_listed_exception')
+ eq(j(c,o).traditional_phala[0].value,'vishaghatika_relief_under_listed_exception')
+}
+cat='visha_guards'
+const u=make(),uo=options(u)
+delete uo.martandaVishaRelief.lord_nature.mars
+eq(run(relief,u,uo).status,'unavailable');eq(j(u,uo).traditional_phala,[])
+uo.martandaVishaRelief.moon_aspect=aspect('qualifying_present');eq(run(relief,u,uo).raw_match,true)
+const a=make('10'),ao=options(a);a.angular_error_deg={moon:'1/3600'}
+eq(run(relief,a,ao).status,'underdetermined')
+eq(trace(a,ao).moon_own_navamsa.navamsa_cells,[2,3])
+const d=make(),doo=options(d);put(d,'mars',120);doo.martandaVishaRelief.lagna_lord_strength.mars=att('mars','strong')
+eq(run(relief,d,doo).status,'unavailable')
+doo.martandaVishaRelief.lagna_lord_location.mars={...att('mars','permitted'),house:4}
+eq(run(relief,d,doo).status,'unavailable')
+doo.martandaVishaRelief.lagna_lord_location.mars={...att('mars','prohibited'),house:5}
+eq(run(relief,d,doo).raw_match,false)
+const f=make(),fO=options(f)
+fO.martandaVishaRelief.moon_aspect={...aspect('qualifying_absent'),scope:'selected_jupiter'}
+eq(run(relief,f,fO).status,'unavailable')
+eq(run(relief,c,{...o,martandaVishaRelief:{...ev(c),day:'2'}}).status,'unavailable')
+const seventh=make('1','181'),so=options(seventh)
+eq(trace(seventh,so).moon_permitted_house.value,false)
+eq(run(relief,make('11'),{martandaNakshatraInterval:transit(make('11'))}).raw_match,true)
+cat='visha_activity_facade'
+const plan=N.planActivity(id,{id:'marriage'},{marriage_visha_view:'selected'})
+eq(plan.named.ids,[judgment])
+const good=make(),go=options(good);go.martandaVishaRelief.moon_aspect=aspect('qualifying_present')
+const r=N.evaluateActivity(plan,{provider:id,results:{...pair(good,go).results,marriage_moon_house_core_exclusion:{status:'determined',raw_match:true}}}).activity_assessment.resolution_summary
+eq(r.resolved_under_selected_opinions,[raw]);eq(r.remaining_listed_restrictions.includes('marriage_moon_house_core_exclusion'),true)
+eq(r.traditional_phala[0].target_field,raw);eq(r.full_activity_suitability,'not_evaluated')
+const day='7',plain=L.chart({day}),moon=G.q(plain.layers.planets.bodies.moon.longitude_deg),n=Number(F.floor(F.div(moon,Q(40,3)))),start=sub(G.q(day),Q(ks[n],60))
+const req={day,frame:'sidereal',longitudes:{lagna:'0',mars:'60'},diagnostics:true},rc={activity:{id:'marriage'},ruleIdentities:true}
+const inputs={martandaNakshatraInterval:{...transit(make()),index:n,start:str(start),end:str(add(start,Q(1)))},martandaVishaRelief:{...ev(good),day,moon_aspect:aspect('qualifying_present')}}
+const out=L.muhurta({...req,modules:[{id:'martanda',judgments:'activity',inputs,judgmentInputs:{marriage_visha_view:'selected'}}],ruleContext:rc})
+eq(out.layers,L.chart(req).layers);eq(out.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+eq(out.nirnayaByProvider[id].results[judgment].target_resolution.disposition,'relieved_by_listed_exception')
+eq(out.ruleIdentitiesByProvider[id][raw].value,true);eq(out.ruleIdentitiesByProvider[id][relief].value,true)
+const different={...inputs,martandaVishaRelief:{...inputs.martandaVishaRelief,moon_aspect:{...aspect('qualifying_present'),source:'different source'}}}
+const alt=L.muhurta({...req,modules:[{id:'martanda',judgments:judgment,inputs:different}],ruleContext:rc})
+eq(alt.ruleIdentitiesByProvider[id][relief].input_key,out.ruleIdentitiesByProvider[id][relief].input_key)
+eq(alt.ruleIdentitiesByProvider[id][relief].snapshot_input_key===out.ruleIdentitiesByProvider[id][relief].snapshot_input_key,false)
+eq(M.manifest(id).outputs[raw].dependencies.includes('martandaNakshatraInterval'),true)
+eq(M.manifest(id).outputs[relief].dependencies.includes('martandaVishaRelief'),true)
+eq(m.fields().includes(raw),false);eq(m.fields().includes(relief),false)
+}
+
 console.log('PASS '+count+' Moon Parihara and selected benefic assertions '+JSON.stringify(counts))
