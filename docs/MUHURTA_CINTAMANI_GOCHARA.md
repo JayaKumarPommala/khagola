@@ -452,3 +452,22 @@ reference context before using it in Cintamani 4.7. This is a
 research lead, not an implemented or source-authenticated convention.
 Jupiter's qualifying aspect and the two Ashtami boundary definitions
 remain unresolved. No new runtime fields or SVM instructions.
+
+Verification follow-up at fc07f53: expanded existing
+tests/muhurta-cintamani-geometry.cjs passed 10,593 assertions
+(previous 10,539 + 54 conditional_downstream checks).
+Both Ashtami cases propagate through computed Mercury contact
+and Moon-owned D9 to unavailable when material; known adverse
+contact remains decisive. Diminished Moon alone does not cause
+self-contact; computed Mercury's contact and distinct Vedha
+exemption are verified. Angular uncertainty propagates
+underdetermined; node classification remains separate from
+the Mercury association list. Previous 20,852-assertion
+tests/muhurta-cintamani-gochara.cjs also passed again.
+Actual retrieved runtime/compiler/SVM in isolated CommonJS
+with simulated filesystem/crypto; no full corpus/native CI
+run. Provisional expected aggregate 212,224 + 54 = 212,278
+across the existing 29 suites; last fully verified aggregate
+171,363 unchanged. No numerical runtime, field, judgment,
+activity role or suite count changes. Documentation and tests
+only; no fresh printed collation.
