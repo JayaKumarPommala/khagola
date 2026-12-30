@@ -34,6 +34,11 @@ function undertakingScope(c,o){
  return {status:'determined',value:x.classification,source_event:x.source,identity_input:{activity_id:act.id,classification:x.classification},qualification:'Explicit source-scope declaration; no inference of general suitability.'}
 }
 function evaluate(c,o,d){
+ if(d.component==='cintamani_cited_moon'){
+  if(o.cintamaniGocara?.citation!=='mala_244_cintamani_141')return unavailable('explicit_mala_244_citation_selection_required')
+  const r=require('../cintamani-gochara.cjs').evaluate(c,o,'moon_gochara_v7_valence')
+  return {status:r.status,raw_match:r.raw_match??null,value:r.value??null,...(r.reason?{reason:r.reason}:{}),identity_input:r.identity_input??null,source_event:r.source_event??null,cited_reference:r,qualification:'Cited lunar condition only; no automatic substitution for strong Moon or favorable full performer Gocara.'}
+ }
  if(d.component==='daylight_state')return daylightState(c,o)
  if(d.component==='undertaking_scope')return undertakingScope(c,o)
  if(d.component==='necessary_tuesday'){

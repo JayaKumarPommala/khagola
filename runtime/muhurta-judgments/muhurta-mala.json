@@ -1254,5 +1254,139 @@
         "phala": []
       }
     ]
+  },
+  "krakaca_cintamani_reference_view": {
+    "scope": "Explicitly selected Mālā 2.44 Cintāmaṇi citation, current lunar favorability subset only. No automatic replacement of the existing strong-Moon/performer-Gocara opinion or effective relief.",
+    "required": [
+      "krakacha_tithi_match",
+      "cintamani_141_cited_moon_condition"
+    ],
+    "context": [
+      "cintamani_reference_view"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "cintamani_piyushadhara_digital_002342",
+          "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+          "verse": "1.41 commentary; Gocara 4.1–5,7",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "Commentary links lunar favorability to Gocara. Selected current-sign and Vedha reading, with v.7 conditions separately attested."
+        },
+        "meaning": "Full strong Moon, complete performer Gocara, other source opinions and emergency fortnight-start assessment still unresolved."
+      }
+    ],
+    "cases": [
+      {
+        "id": "inactive",
+        "when": {
+          "field": "krakacha_tithi_match",
+          "equals": false
+        },
+        "value": "no_listed_krakaca",
+        "meaning": "This particular Krakaca predicate is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "2.44 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Explicit citation to Cintamani on a favorable Moon."
+          },
+          {
+            "source_witness_id": "cintamani_piyushadhara_digital_002342",
+            "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+            "verse": "1.41 commentary; Gocara 4.1–5,7",
+            "source_tier": "digital_transcription_provisional",
+            "reading": "Commentary links lunar favorability to Gocara. Selected current-sign and Vedha reading, with v.7 conditions separately attested."
+          }
+        ],
+        "phala": []
+      },
+      {
+        "id": "reference_met",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true
+            },
+            {
+              "field": "cintamani_141_cited_moon_condition",
+              "equals": true
+            }
+          ]
+        },
+        "value": "cited_moon_condition_established",
+        "meaning": "The selected cited lunar favorability condition is established. Full strength and effective relief are not established by this judgment.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "2.44 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Explicit citation to Cintamani on a favorable Moon."
+          },
+          {
+            "source_witness_id": "cintamani_piyushadhara_digital_002342",
+            "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+            "verse": "1.41 commentary; Gocara 4.1–5,7",
+            "source_tier": "digital_transcription_provisional",
+            "reading": "Commentary links lunar favorability to Gocara. Selected current-sign and Vedha reading, with v.7 conditions separately attested."
+          }
+        ],
+        "phala": []
+      },
+      {
+        "id": "reference_not_met",
+        "when": {
+          "all": [
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true
+            },
+            {
+              "field": "cintamani_141_cited_moon_condition",
+              "equals": false
+            }
+          ]
+        },
+        "value": "cited_moon_condition_not_established",
+        "meaning": "The selected cited lunar favorability condition does not hold. Other authorities remain independent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "2.44 commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Explicit citation to Cintamani on a favorable Moon."
+          },
+          {
+            "source_witness_id": "cintamani_piyushadhara_digital_002342",
+            "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+            "verse": "1.41 commentary; Gocara 4.1–5,7",
+            "source_tier": "digital_transcription_provisional",
+            "reading": "Commentary links lunar favorability to Gocara. Selected current-sign and Vedha reading, with v.7 conditions separately attested."
+          }
+        ],
+        "phala": []
+      }
+    ]
   }
 }

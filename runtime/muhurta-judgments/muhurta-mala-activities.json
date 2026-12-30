@@ -41,7 +41,8 @@
       "krakaca_lagna_shuddhi_view",
       "krakaca_daytime_prahara_view",
       "krakaca_journey_battle_view",
-      "necessary_tuesday_afternoon_view"
+      "necessary_tuesday_afternoon_view",
+      "krakaca_cintamani_reference_view"
     ],
     "unresolved_source_conditions": [
       "activity_rules",
@@ -51,7 +52,8 @@
       "lunar_age_visibility_and_alternate_opinion",
       "lunar_bala_definition",
       "performer_gochara_definition",
-      "remaining_243_244_scope_and_bala_definition"
+      "remaining_243_244_scope_and_bala_definition",
+      "cintamani_reference_full_bala_and_gocara"
     ],
     "relations": [
       {

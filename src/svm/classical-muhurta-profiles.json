@@ -7432,6 +7432,53 @@
         "opt_in": true,
         "note": "Tuesday raw predicate under existing enclosing sunrise convention, not a universal restriction or waiver. Explicit undertaking ID required; necessity remains independently attested.",
         "component": "necessary_tuesday"
+      },
+      "cintamani_141_cited_moon_condition": {
+        "verse": "2.44 commentary citing Cintamani 1.41",
+        "kind": "mala_bala_component",
+        "component": "cintamani_cited_moon",
+        "semantic": "mala_244_cintamani_141_cited_moon_condition",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "printed_pages": [
+            39
+          ],
+          "pdf_pages": [
+            70
+          ],
+          "verse": "2.44 Saundaryabodhinī commentary",
+          "reading": "The gloss names the strong Moon and favorable performer Gocara and cites Cintamani on relief from adverse yoga when Moon is favorable.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "reference_evidence": {
+          "witness": "cintamani_piyushadhara_digital_002342",
+          "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+          "verses": [
+            "1.41",
+            "4.1–5",
+            "4.7"
+          ],
+          "printed_pages": [
+            141,
+            143,
+            144,
+            150
+          ],
+          "archive_page_indices": [
+            157,
+            159,
+            160,
+            166
+          ],
+          "source_tier": "digital_transcription_provisional",
+          "qualification": "Digital commentary explicitly directs the reader from 1.41 to Gocara; only selected current-sign, Vedha and v.7 conventions implemented. Not printed collation or complete Bala."
+        },
+        "opt_in": true,
+        "note": "Explicit citation-only read-only dependency on Cintamani Gocara selected interpretation. Does not supply Mālā's complete strong-Moon or whole performer-Gocara fact; no automatic waiver or generic pipeline."
       }
     },
     "source_witnesses": {

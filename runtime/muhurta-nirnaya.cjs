@@ -23,7 +23,7 @@ function select(provider,requested,inputs={}){
   if(inputs[key]!==undefined&&(!values.includes(inputs[key])||typeof inputs[src]!=='string'||!inputs[src].trim()))throw Error('explicit '+key+' and provenance required')
   if(inputs[key]===undefined&&inputs[src]!==undefined)throw Error('evidence without '+key)
  }
- for(const key of ['prahara_view','journey_battle_view','marriage_25_view','marriage_benefic_eighth_view'])if(inputs[key]!==undefined&&inputs[key]!=='selected')throw Error('explicit selected alternate opinion required')
+ for(const key of ['prahara_view','journey_battle_view','marriage_25_view','marriage_benefic_eighth_view','cintamani_reference_view'])if(inputs[key]!==undefined&&inputs[key]!=='selected')throw Error('explicit selected alternate opinion required')
  return freeze({provider,ids:ids.slice(),inputs:{...inputs},fields:[...new Set(ids.flatMap(k=>defs[k].required))]})
 }
 const truth=(v,reason=null)=>({v,reason})
