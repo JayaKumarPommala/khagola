@@ -162,3 +162,75 @@ Completion remains false. Full Bala definitions, remaining target
 relationships, comprehensive activity-wide resolution and Phala,
 Padavī independent transcription and missing Kalpadruma/Darpaṇa sources
 remain outstanding. SS remains parked.
+
+## Follow-up audit: exact target and combustion convention
+
+Marriage v.24 is on printed p.55 (PDF61); the relevant root
+phrases are रिपौ शशिसितौ (Moon and Venus in the sixth) and
+अष्टमाः कुजशुभाः (Mars and benefics in the eighth).
+Marriage v.25 starts at the bottom of printed p.55 (PDF61)
+and concludes on p.56 (PDF62). The first half reads
+(with spacing normalized):
+
+    कन्यातौक्षिकशत्रुगेहगभृगुः षष्ठोऽपि नो भंगकृद्भौमो
+    मृत्युगतोऽपि शत्रुशशिनोर्गेहस्थितो वार्कगः ॥
+
+The printed commentary p.56 explicitly identifies Kanyā as
+Venus's debilitation sign and Taukṣika as Dhanu; the enemy signs
+are Siṃha and Karka. For Mars, the commentary identifies the
+enemy Mercury's signs Kanyā and Mithuna and the Moon's sign
+Karka, explicitly notes Karka as Mars's debilitation, and
+glosses arkagaḥ as astaṃgata. The Marathi explanation corroborates
+both exception lists. These are specific exceptions, not
+general declarations that debilitation confers strength.
+Verse 25's remaining Moon-related clauses are not implemented
+by these two targets.
+
+The operative restriction is the actual reconstructed bhāva,
+not the whole-sign relative house: v.26–27, printed pp.57–58
+(PDF63–64). It requires v.house === target_house AND
+v.fraction !== '0'. A sandhi has zero effect even if its
+half-open house assignment equals the target. The exception
+uses the same planet's current sidereal 30-degree rāśi,
+Aries-first, not its bhāva number, from that same compatible
+snapshot. Specific relief requires an active target and either
+a listed sign or (Mars only) accepted combustion evidence.
+Neither older whole-sign core nor any other target is cleared.
+
+Combustion is a caller-attested named condition, not a computed
+angular predicate. No numerical elongation, threshold (17 degrees
+or another value), motion-dependent threshold, or threshold
+uncertainty algorithm is implemented here. The raw geometry
+and planetary position come from the shared snapshot; the
+attestation is bound to its frame, axis and exact time and
+must be determined, identify Mars and carry a nonblank source.
+This is declared provenance, not independent authentication
+of the caller's combustion calculation. If threshold uncertainty
+prevents a determined attestation, or evidence is absent or
+incompatible, relief is unavailable unless the listed sign
+already establishes it. The source authority for the exception
+is printed v.25; an authorizing quantitative combustion
+definition remains unresolved. The four raw fields all have
+operative source_based_reconstruction tier and checked printed
+evidence; both named judgments cite printed_passage_checked
+evidence. The raw fields are opt-in in ordinary field selection
+and are dependencies of the selected marriage activity plan.
+The two judgments are selected by name, all, or the explicit
+marriage_25_view:'selected' activity opinion.
+
+The 42 combustion_and_guards assertions in the already passing
+suite are: 6 for two determined combustion states, 5 for absent
+combustion with active target, 14 for seven incompatible or
+unresolved attestations (day, frame, body, axis, status, source,
+value), 1 for sign relief without combustion, and 16 for the four
+fields' missing geometry, uncertain MC, wrong activity and invalid
+cardinal ordering. No numeric combustion threshold tests claimed.
+
+Expected next full regression (not yet verified): prior expected
+172070 + 3605 new Parihara assertions + 9 manifest dependency checks
+(2+2+2+3) + 16 dynamic activity knowledge checks (12 inventory
+and 4 shared-snapshot indications) = 175700 across 26 registered
+suites, assuming all other counts are unchanged. The previous
+last complete aggregate 171363 and separately verified suites
+remain the actual reported verification. This follow-up is
+documentation only, no fresh runtime or full-suite testing.
