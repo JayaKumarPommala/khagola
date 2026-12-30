@@ -31,9 +31,18 @@ function number(a,i){return Number(a[i])}
 function epochToZodiac(a,profile){return normalize(add(rational(a),rational(profile.origin)))}
 function zodiacToEpoch(a,profile){return normalize(add(rational(a),neg(rational(profile.origin))))}
 function zodiac(a,frame,profile){return frame==='epoch'?epochToZodiac(a,profile):normalize(rational(a))}
-function position(degree,source,frame,profile,selected=[],diag=null){
+// Shared point projection: same SVM program, no second astronomical snapshot.
+function projectPoint(a,selected,diag){
+ if(!Array.isArray(selected)||selected.some(d=>!DIV.includes(d))||new Set(selected).size!==selected.length)throw Error('invalid divisional projection')
  const mask=selected.reduce((m,d)=>m|(1<<DIV.indexOf(d)),0)
- const a=zodiac(degree,frame,profile),r=execute(diag,3,...a,mask),star=number(r,3),sign=number(r,2)
+ return execute(diag,3,...a,mask)
+}
+function projectVargas(longitude,selected,diag=null){
+ const r=projectPoint(normalize(rational(longitude)),selected,diag)
+ return Object.fromEntries(selected.map(d=>['D'+d,number(r,7+DIV.indexOf(d))]))
+}
+function position(degree,source,frame,profile,selected=[],diag=null){
+ const a=zodiac(degree,frame,profile),r=projectPoint(a,selected,diag),star=number(r,3),sign=number(r,2)
  const p={status:'known',source,longitude_deg:q(r,0),epoch_longitude_deg:text(zodiacToEpoch(q(r,0),profile)),sign:{index:sign,name:SIGNS[sign]},nakshatra:{index:star,name:NAK[star],pada:number(r,4),fraction:q(r,5)},vargas:Object.fromEntries(selected.map(d=>['D'+d,number(r,7+DIV.indexOf(d))]))}
  if(diag)checkPosition(p,diag)
  return p
@@ -185,5 +194,5 @@ function chart(request,options={}){
  catch(e){diag.error(e);diag.finish('error');if(enabled)e.diagnostics=diag.report();throw e}
 }
 function create(options={}){return {chart:request=>chart(request,options),birth:request=>chart(request,options)}}
-module.exports={chart,birth:chart,create,candidates,DIV}
+module.exports={chart,birth:chart,create,candidates,DIV,projectVargas}
 if(require.main===module){try{console.log(JSON.stringify(chart(JSON.parse(process.argv[2]??'{}')),null,2))}catch(e){console.error(e.message);process.exitCode=e.status||1}}

@@ -3278,11 +3278,39 @@ const profile=C.freeze({
       "opt_in": true,
       "activity": "marriage",
       "note": "Active interval and any of five alternatives. Current equal sidereal sign lords and D9; actual nonzero bhava effect, Moon 4/5/9/10, Lagna lord 1/4/5/9/10 with permitted placement and sufficient strength. Seventh excluded; no automatic import of benefic, friendship or aspect definitions."
+    },
+    "marriage_lagna_shadvarga_restriction": {
+      "verse": "Marriage 34–35",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_lagna_shadvarga",
+      "semantic": "martanda_marriage_lagna_shadvarga_restriction",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          66,
+          67
+        ],
+        "pdf_pages": [
+          72,
+          73
+        ],
+        "verse": "Marriage 34–35, root and Sanskrit/Marathi commentary",
+        "reading": "Six vargas; favorable divisions of benefics, alternative authority uses friends; Lagna should not have fewer than four. Rasi, Hora, Drekkana, Navamsa, Dvadasamsa and unequal Trimsamsa defined.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Fewer than four favorable divisions among D1/D2/D3/D9/D12/D30. Explicit primary benefic-lord or alternative natural-friend opinion; alternative reference direction declared, not total strength or cancellation. Existing SVM projections and joint closed angular error cells."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief"],"active")
-const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out})=>{
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga"],"active")
+const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out,diag})=>{
+   if(d.component==='marriage_lagna_shadvarga'){out.results[key]={...require('./martanda-shadvarga.cjs').evaluate(c,o,diag),...meta};return true}
    if(['marriage_visha_interval','marriage_visha_relief'].includes(d.component)){out.results[key]={...require('./martanda-visha-relief.cjs').evaluate(c,o,d,profile.fields.nakshatra_visha_interval,d.component==='marriage_visha_relief'),...meta};return true}
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
    if(d.kind==='martanda_transit_vedha'||d.kind==='martanda_ingress_window'){const m=require('./martanda-events.cjs');out.results[key]={...(d.kind==='martanda_transit_vedha'?m.vedha(c,o,d):m.ingressWindow(c,o,d)),...meta};return true}

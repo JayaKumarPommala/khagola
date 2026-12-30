@@ -171,7 +171,8 @@
           "marriage_selected_benefic_eighth_bhava_restriction",
           "marriage_moon_association_restriction",
           "marriage_mahapata_restriction",
-          "marriage_visha_interval_restriction"
+          "marriage_visha_interval_restriction",
+          "marriage_lagna_shadvarga_restriction"
         ],
         "support": [
           "marriage_nakshatra_match"
@@ -204,7 +205,8 @@
         "moon_favorable_varga_and_aspect_definitions",
         "complete_benefic_eighth_membership",
         "marriage_26_quantitative_luminary_strength_and_other_named_patadika_targets",
-        "marriage_23_benefic_friend_aspect_strength_and_permitted_lagna_lord_definition"
+        "marriage_23_benefic_friend_aspect_strength_and_permitted_lagna_lord_definition",
+        "marriage_34_friendship_reference_and_full_lagna_bala_definition"
       ],
       "optional_judgments": [
         "marriage_mercury_strength_criterion",

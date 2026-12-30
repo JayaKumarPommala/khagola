@@ -3276,6 +3276,33 @@
         "opt_in": true,
         "activity": "marriage",
         "note": "Active interval and any of five alternatives. Current equal sidereal sign lords and D9; actual nonzero bhava effect, Moon 4/5/9/10, Lagna lord 1/4/5/9/10 with permitted placement and sufficient strength. Seventh excluded; no automatic import of benefic, friendship or aspect definitions."
+      },
+      "marriage_lagna_shadvarga_restriction": {
+        "verse": "Marriage 34–35",
+        "kind": "martanda_bhava_component",
+        "component": "marriage_lagna_shadvarga",
+        "semantic": "martanda_marriage_lagna_shadvarga_restriction",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "source_witness_id": "martanda_1897",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "printed_pages": [
+            66,
+            67
+          ],
+          "pdf_pages": [
+            72,
+            73
+          ],
+          "verse": "Marriage 34–35, root and Sanskrit/Marathi commentary",
+          "reading": "Six vargas; favorable divisions of benefics, alternative authority uses friends; Lagna should not have fewer than four. Rasi, Hora, Drekkana, Navamsa, Dvadasamsa and unequal Trimsamsa defined.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "opt_in": true,
+        "activity": "marriage",
+        "note": "Fewer than four favorable divisions among D1/D2/D3/D9/D12/D30. Explicit primary benefic-lord or alternative natural-friend opinion; alternative reference direction declared, not total strength or cancellation. Existing SVM projections and joint closed angular error cells."
       }
     }
   },

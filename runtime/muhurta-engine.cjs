@@ -96,7 +96,7 @@ function create(id,p,adapter={},manifest=null){
     if(!Array.isArray(d.by_weekday)||d.by_weekday.length!==7)throw Error('invalid weekday star table')
     jobs.push({key,meta,admitted:a,target:d.by_weekday[w[0]]});continue
    }
-   if(adapter.evaluate?.({c,o,key,d,p,meta,out,jobs,get,missing}))continue
+   if(adapter.evaluate?.({c,o,key,d,p,meta,out,jobs,get,missing,diag}))continue
    if(d.kind==='indexed_predicate'){
     const a=get(d.origin),b=get(d.input)
     if(!a||!b){out.results[key]=missing(meta,'compatible_'+d.origin+'_and_'+d.input+'_required');continue}
