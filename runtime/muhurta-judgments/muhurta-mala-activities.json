@@ -42,7 +42,8 @@
       "krakaca_daytime_prahara_view",
       "krakaca_journey_battle_view",
       "necessary_tuesday_afternoon_view",
-      "krakaca_cintamani_reference_view"
+      "krakaca_cintamani_reference_view",
+      "krakaca_cintamani_141_relief_view"
     ],
     "unresolved_source_conditions": [
       "activity_rules",

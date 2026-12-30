@@ -1388,5 +1388,194 @@
         "phala": []
       }
     ]
+  },
+  "krakaca_cintamani_141_relief_view": {
+    "scope": "Explicitly selected Cintāmaṇi 1.41 cited opinion in Mālā 2.44, applied only to Mālā's Krakaca predicate through the selected 4.7 lunar-favorability interpretation. Comparative modifier policies retain their own provenance. No claim of complete Mālā Bala, performer-wide Gocara or activity suitability.",
+    "required": [
+      "krakacha_tithi_match",
+      "cintamani_141_cited_moon_condition"
+    ],
+    "context": [
+      "cintamani_cited_relief_view"
+    ],
+    "target_field": "krakacha_tithi_match",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "cintamani_piyushadhara_digital_002342",
+          "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+          "printed_pages": [
+            34,
+            150,
+            290
+          ],
+          "verse": "1.41 commentary; Gocara 4.1–5,7; 6.73",
+          "source_tier": "digital_transcription_provisional",
+          "reading": "The commentary explicitly includes Krakaca among yogas whose adverse indication is removed under its favorable-Moon opinion; it directs lunar favorability to Gocara."
+        },
+        "meaning": "Other authorities, emergency fortnight-start rule and broader performer transit/strength remain separate."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "all": [
+            {
+              "context": "cintamani_cited_relief_view",
+              "equals": "selected"
+            },
+            {
+              "field": "krakacha_tithi_match",
+              "equals": false
+            }
+          ]
+        },
+        "value": "target_absent",
+        "meaning": "Krakaca is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "2.44 Saundaryabodhinī",
+            "source_tier": "printed_passage_checked",
+            "reading": "Explicit Cintāmaṇi citation concerning favorable Moon and adverse yogas."
+          },
+          {
+            "source_witness_id": "cintamani_piyushadhara_digital_002342",
+            "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+            "printed_pages": [
+              34,
+              150,
+              290
+            ],
+            "verse": "1.41 commentary; Gocara 4.1–5,7; 6.73",
+            "source_tier": "digital_transcription_provisional",
+            "reading": "The commentary explicitly includes Krakaca among yogas whose adverse indication is removed under its favorable-Moon opinion; it directs lunar favorability to Gocara."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "context": "cintamani_cited_relief_view",
+              "equals": "selected"
+            },
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true
+            },
+            {
+              "field": "cintamani_141_cited_moon_condition",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_under_cited_opinion",
+        "meaning": "The selected favorable-Moon interpretation supplies the cited authority's specific Krakaca relief; raw yoga and unrelated restrictions remain intact.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "2.44 Saundaryabodhinī",
+            "source_tier": "printed_passage_checked",
+            "reading": "Explicit Cintāmaṇi citation concerning favorable Moon and adverse yogas."
+          },
+          {
+            "source_witness_id": "cintamani_piyushadhara_digital_002342",
+            "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+            "printed_pages": [
+              34,
+              150,
+              290
+            ],
+            "verse": "1.41 commentary; Gocara 4.1–5,7; 6.73",
+            "source_tier": "digital_transcription_provisional",
+            "reading": "The commentary explicitly includes Krakaca among yogas whose adverse indication is removed under its favorable-Moon opinion; it directs lunar favorability to Gocara."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_yoga_indication",
+            "value": "favorable_indication_under_cited_moon_exception",
+            "qualification": "Cintāmaṇi 1.41 commentary describes removal of adverse yoga indication and favorable result; no specific event or empirical forecast asserted."
+          }
+        ],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "context": "cintamani_cited_relief_view",
+              "equals": "selected"
+            },
+            {
+              "field": "krakacha_tithi_match",
+              "equals": true
+            },
+            {
+              "field": "cintamani_141_cited_moon_condition",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "The cited lunar condition does not hold; this opinion does not establish Krakaca relief.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "2.44 Saundaryabodhinī",
+            "source_tier": "printed_passage_checked",
+            "reading": "Explicit Cintāmaṇi citation concerning favorable Moon and adverse yogas."
+          },
+          {
+            "source_witness_id": "cintamani_piyushadhara_digital_002342",
+            "source": "https://jainqq.org/booktext/Muhurt_Chintamani/002342",
+            "printed_pages": [
+              34,
+              150,
+              290
+            ],
+            "verse": "1.41 commentary; Gocara 4.1–5,7; 6.73",
+            "source_tier": "digital_transcription_provisional",
+            "reading": "The commentary explicitly includes Krakaca among yogas whose adverse indication is removed under its favorable-Moon opinion; it directs lunar favorability to Gocara."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "krakacha_tithi_match",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }
