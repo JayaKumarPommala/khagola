@@ -419,3 +419,36 @@ suite, field, judgment, activity role or SVM opcode. Six-work
 241 executable, 282 registered, 22 judgments, 153 activity
 roles, 46 plans, reference Cintamani 17 registered, combined
 subtotal 299 not the whole registry. Completion false. SS parked.
+
+### Conditional nature propagation and scope clarification
+
+The two Ashtami cells retain possible_papa:[false,true] with
+status:unavailable, because the boundary ownership is textual
+rather than a settled mathematical convention. A material downstream
+modifier likewise retains both values; the final V7 result has
+status:unavailable and raw_match:null if that unresolved evidence
+prevents determination. Pure angular uncertainty under an established
+convention instead produces underdetermined when material. Decisive
+known conditions can still determine a branch.
+
+The Moon is the subject of 4.7, not one of its own adverse contacts.
+Its conditional nature is used for Mercury's diminished-Moon
+association and for Saumya Navamsa when Moon is the D9 lord.
+It cannot produce self-conjunction, self-enclosure or self-seventh
+contact. The V7 contact candidates are eight OTHER grahas:
+five fixed papa (Sun, Mars, Saturn, Rahu, Ketu), two fixed saumya
+(Jupiter, Venus), and conditional Mercury. Computed-papa Mercury
+can participate in the three contact predicates, although it remains
+exempt from lunar Vedha. Mercury's four-subject association list
+deliberately excludes the nodes. All contact geometry and Mercury
+association use equal sidereal signs, not angular orbs.
+
+For the prospective Adhimitra calculation, the commonly used
+compound friendship scheme combines natural friend and temporary
+friend into great friendship. The natural table alone does not
+establish this compound. Extract and authenticate the relevant
+temporary friendship positions, directional combination rule and
+reference context before using it in Cintamani 4.7. This is a
+research lead, not an implemented or source-authenticated convention.
+Jupiter's qualifying aspect and the two Ashtami boundary definitions
+remain unresolved. No new runtime fields or SVM instructions.

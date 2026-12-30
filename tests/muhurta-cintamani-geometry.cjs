@@ -172,4 +172,62 @@ eq(cMo.rulesByProvider[mala].results[mk].cited_reference.modifier_geometry,cRaw.
 eq(cMo.layers,cOut.layers)
 eq(cMo.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
 
+
+cat='conditional_downstream'
+// The Moon is the subject, not an eligible self-contact.
+// A textual boundary uncertainty remains unavailable when material,
+// whereas positional uncertainty under a fixed convention is underdetermined.
+for(const phase of ['90','270']){
+ const c=ctx(11);c.phase={elongation_deg:phase};put(c,'mercury',11)
+ const g=G.geometry(c,selectedNature)
+ eq(g.trace.conditional_nature.moon.status,'unavailable')
+ eq(g.trace.conditional_nature.mercury.status,'unavailable')
+ eq(g.facts.malefic_conjunction,{values:[false,true],missing:true})
+ const r=run(c,0,selectedNature)
+ eq(r.before_v7.value,'favorable');eq(r.status,'unavailable');eq(r.raw_match,null)
+ eq(r.modifier_facts.malefic_conjunction,null);eq(r.possible,['adverse','favorable'])
+ const d=ctx(11);d.phase={elongation_deg:phase}
+ const nd=run(d,9,selectedNature)
+ eq(nd.before_v7.value,'adverse');eq(nd.modifier_facts.saumya_navamsa,null)
+ eq(nd.status,'unavailable');eq(nd.raw_match,null)
+ // Independently known adverse contact can decide the favorable branch.
+ put(c,'mars',11);const hit=run(c,0,selectedNature)
+ eq(hit.status,'determined');eq(hit.raw_match,false)
+}
+for(const [phase,papa] of [['30',true],['150',false]]){
+ const c=ctx(11);c.phase={elongation_deg:phase};put(c,'mercury',11)
+ const r=run(c,0,selectedNature)
+ eq(r.modifier_geometry.conditional_nature.moon.possible_papa,[papa])
+ eq(r.modifier_geometry.conditional_nature.mercury.possible_papa,[papa])
+ eq(r.modifier_facts.malefic_conjunction,papa)
+ eq(r.status,'determined');eq(r.raw_match,!papa)
+ const d=ctx(11);d.phase={elongation_deg:phase}
+ const noSelf=run(d,0,selectedNature)
+ eq(noSelf.modifier_facts.malefic_conjunction,false)
+ eq(noSelf.modifier_facts.malefic_enclosure,false)
+ eq(noSelf.modifier_facts.malefic_seventh,false)
+ eq(noSelf.raw_match,true)
+}
+// A geometrically uncertain association under an established nature
+// convention propagates underdetermined to the final V7 indication.
+const uncertainContact=ctx(1);uncertainContact.phase={elongation_deg:'150'}
+put(uncertainContact,'mercury',1);put(uncertainContact,'mars',30,'1/3600')
+const uc=run(uncertainContact,0,selectedNature)
+eq(uc.modifier_geometry.conditional_nature.mercury.status,'underdetermined')
+eq(uc.status,'underdetermined');eq(uc.raw_match,null)
+// Nodes do not supply Varaha's Mercury association, but they do
+// participate as fixed papa contacts in V7.
+const nodes=ctx(1);nodes.phase={elongation_deg:'150'}
+put(nodes,'mercury',1);put(nodes,'rahu',1)
+const nr=run(nodes,0,selectedNature)
+eq(nr.modifier_geometry.conditional_nature.mercury.possible_papa,[false])
+eq(nr.modifier_facts.malefic_conjunction,true);eq(nr.raw_match,false)
+// The same Mercury at the ordinary Vedha blocker sign is exempt.
+// Use a complete blocker set in a distinct sign.
+const ve=ctx(1);ve.phase={elongation_deg:'30'}
+put(ve,'mercury',121)
+const vv=MC.evaluate(ve,{fields:'moon_gochara_vedha_valence',janmaRashi:natal(0),
+ cintamaniGocara:{...policy,convention:'narada_both_natal'}}).results.moon_gochara_vedha_valence
+eq(vv.branches[0].vedha,false);eq(vv.raw_match,true)
+
 console.log('PASS '+checks+' Cintamani computed V7 geometry assertions '+JSON.stringify(counts))
