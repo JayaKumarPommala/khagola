@@ -530,4 +530,117 @@ eq(vr.condition_trace.friendly_benefic_aspect.agents.length,6)
 
 }
 
+
+{
+const S=require('../runtime/muhurta-modules/martanda-shadvarga.cjs'),VC=require('../runtime/varga-cells.cjs'),SK=require('../runtime/sky.cjs'),MG=require('../runtime/muhurta-modules/martanda-graha.cjs')
+const key='marriage_lagna_shadvarga_restriction',divisions=[1,2,3,9,12,30],lords=['mars','venus','mercury','moon','sun','mercury','venus','mars','jupiter','saturn','saturn','jupiter']
+const oracle=longitude=>{
+ const a=G.q(longitude),s=Number(F.floor(F.div(a,Q(30)))),l=sub(a,Q(30*s)),i=d=>Number(F.floor(F.div(F.mul(l,Q(d)),Q(30))))
+ const h=i(2),cuts=s%2?[5,12,20,25]:[5,10,18,25],k=cuts.filter(x=>F.cmp(l,Q(x))>=0).length
+ const d30=(s%2?[1,5,11,9,7]:[0,10,8,2,6])[k]
+ return {D1:s,D2:s%2?3+h:4-h,D3:(s+4*i(3))%12,D9:(9*s+i(9))%12,D12:(s+i(12))%12,D30:d30}
+}
+const lordList=longitude=>Object.values(oracle(longitude)).map(i=>lords[i])
+const points=VC.representatives('0','180')
+cat='shadvarga_projection'
+// Independent exhaustive sixth-degree grid detects all changes in the
+// joint signature (all source boundaries lie on this exact grid).
+let previous='',expected=[]
+for(let i=0;i<2160;i++){
+ const x=str(Q(i,6)),v=JSON.stringify(oracle(x))
+ if(v!==previous)expected.push(x)
+ previous=v
+}
+eq(points,expected)
+for(let i=0;i<points.length;i++){
+ const a=G.q(points[i]),b=G.q(points[i+1]??'360'),middle=F.div(add(a,b),Q(2)),inside=sub(b,Q(1,3600))
+ for(const p of [a,middle,inside]){
+  const v=oracle(str(p)),actual=SK.projectVargas(str(p),divisions)
+  eq(actual,v)
+  eq(S.lordVector(str(p)).map(x=>x.sign),Object.values(v))
+ }
+}
+eq(VC.representatives('5','0'),['5'])
+eq(VC.representatives('0','1/3600'),['0','1295999/3600'])
+eq(VC.representatives('5','1/3600'),['17999/3600','5'])
+eq(VC.representatives('0','360'),points)
+eq(VC.representatives('15/2','0'),['15/2'])
+fail(()=>VC.representatives('360','0'));fail(()=>VC.representatives('0','-1'))
+fail(()=>SK.projectVargas('0',[1,1]));fail(()=>SK.projectVargas('0',[5]))
+cat='shadvarga_count'
+const ctx=(longitude='1',error='0',phase='150')=>{
+ const c=mk(longitude,'1')
+ c.longitudes.sun='61';c.phase=phase===null?undefined:{elongation_deg:phase};c.planet_positions.lagna=pos(longitude,error)
+ for(const b of ['mars','saturn','rahu','ketu'])c.planet_positions[b]=pos('91')
+ for(const b of ['jupiter','venus','mercury'])c.planet_positions[b]=pos('121')
+ return c
+}
+const opts=(qualification='benefic_lords',direction)=>({martandaShadvarga:{policy:S.POLICY,qualification,source:'synthetic selected opinion',...(direction?{friendship_direction:direction}:{})}})
+const benefics=['moon','mercury','jupiter','venus'],countAt=x=>lordList(x).filter(b=>benefics.includes(b)).length
+const mf=['OFFNFEE','FONFNNN','FFOEFNN','FENONFN','FFFEOEN','EENFNOF','EEEFNFO'],grahas=['sun','moon','mars','mercury','jupiter','venus','saturn']
+for(const p of points){
+ const r=run(key,ctx(p),opts()),k=countAt(p)
+ eq(r.raw_match,k<4);eq(r.qualification_match,k>=4);eq(r.possible_favorable_counts,[k]);eq(r.status,'determined')
+ eq(r.branches[0].vargas.map(x=>x.lord),lordList(p))
+ for(const d of ['lagna_lord_to_varga_lord','varga_lord_to_lagna_lord']){
+  const ll=grahas.indexOf(lordList(p)[0])
+  const count=lordList(p).filter(b=>{const z=grahas.indexOf(b);return(d==='lagna_lord_to_varga_lord'?mf[ll][z]:mf[z][ll])==='F'}).length
+  const a=run(key,ctx(p),opts('natural_friend_lords',d))
+  eq(a.possible_favorable_counts,[count]);eq(a.raw_match,count<4)
+ }
+}
+const three=points.find(p=>countAt(p)===3),four=points.find(p=>countAt(p)===4)
+eq(typeof three,'string');eq(typeof four,'string')
+eq(run(key,ctx(three),opts()).raw_match,true)
+eq(run(key,ctx(four),opts()).raw_match,false)
+const mock=['moon','moon','moon','venus','venus','mars'].map((lord,i)=>({lord,division:divisions[i]}))
+const unknown={status:'unavailable',value:null}
+const coupled=S.countPossibilities(mock,b=>b==='moon'?unknown:{status:'determined',value:b==='venus'})
+eq(coupled.counts,[2,5]);eq(coupled.status,'unavailable')
+const definite=S.countPossibilities(mock,b=>b==='mars'?unknown:{status:'determined',value:true})
+eq(definite.counts,[5,6]);eq(definite.status,'determined');eq(definite.possible,[false])
+cat='shadvarga_uncertainty'
+const edge=points.find((p,i)=>i>0&&(countAt(p)<4)!==(countAt(points[i-1])<4))
+const uncertain=run(key,ctx(edge,'1/3600'),opts())
+eq(uncertain.status,'underdetermined');eq(uncertain.raw_match,null)
+eq(uncertain.possible,[false,true])
+eq(uncertain.possible_favorable_counts,[...new Set(VC.representatives(edge,'1/3600').map(countAt))].sort((a,b)=>a-b))
+const all=run(key,ctx('0','180'),opts()),globalCounts=[...new Set(points.map(countAt))].sort((a,b)=>a-b)
+eq(all.possible_favorable_counts,globalCounts);eq(all.branches.length,points.length)
+eq(all.status,'underdetermined')
+const phasePoint=points.find(p=>{const ls=lordList(p),low=ls.filter(b=>['mercury','jupiter','venus'].includes(b)).length;return low<4&&countAt(p)>=4})
+eq(typeof phasePoint,'string')
+for(const phase of ['90','270',null]){
+ const r=run(key,ctx(phasePoint,'0',phase),opts())
+ eq(r.status,'unavailable');eq(r.raw_match,null);eq(r.possible,[false,true])
+}
+eq(run(key,ctx(),{}).reason,'explicit_shadvarga_opinion_required')
+eq(run(key,ctx(),opts('natural_friend_lords')).status,'unavailable')
+eq(run(key,ctx(),opts('unknown')).status,'unavailable')
+fail(()=>run(key,ctx(),opts('benefic_lords','lagna_lord_to_varga_lord')))
+const noLagna=ctx();delete noLagna.planet_positions.lagna
+eq(run(key,noLagna,opts()).status,'unavailable')
+eq(run(key,{...ctx(),frame:'tropical'},opts()).status,'unavailable')
+eq(run(key,{...ctx(),activity:{id:'travel'}},opts()).status,'unavailable')
+cat='shadvarga_facade'
+const day='7',req={day,frame:'sidereal',chartType:divisions,longitudes:{lagna:four,mercury:'121',jupiter:'121',venus:'121',mars:'91',saturn:'91',rahu:'91',ketu:'91'},diagnostics:true},rc={activity:{id:'marriage'},ruleIdentities:true}
+const out=L.muhurta({...req,modules:[{id:'martanda',fields:[key],inputs:opts('natural_friend_lords','lagna_lord_to_varga_lord')}],ruleContext:rc})
+const plain=L.chart(req),r=out.rulesByProvider[id].results[key]
+eq(out.layers,plain.layers);eq(out.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+eq(r.branches[0].vargas.map(v=>v.sign),divisions.map(d=>plain.layers.planets.bodies.lagna.vargas['D'+d]))
+eq(out.ruleIdentitiesByProvider[id][key].value,r.raw_match)
+const alternate=L.muhurta({...req,modules:[{id:'martanda',fields:[key],inputs:opts('natural_friend_lords','varga_lord_to_lagna_lord')}],ruleContext:rc})
+eq(alternate.ruleIdentitiesByProvider[id][key].input_key===out.ruleIdentitiesByProvider[id][key].input_key,false)
+const source=opts('natural_friend_lords','lagna_lord_to_varga_lord');source.martandaShadvarga.source='another provenance'
+const other=L.muhurta({...req,modules:[{id:'martanda',fields:[key],inputs:source}],ruleContext:rc})
+eq(other.ruleIdentitiesByProvider[id][key].input_key,out.ruleIdentitiesByProvider[id][key].input_key)
+eq(other.ruleIdentitiesByProvider[id][key].snapshot_input_key===out.ruleIdentitiesByProvider[id][key].snapshot_input_key,false)
+eq(M.manifest(id).outputs[key].dependencies.includes('martandaShadvarga'),true)
+eq(M.manifest(id).outputs[key].dependencies.includes('lagna_longitude'),true)
+eq(m.fields().includes(key),false)
+const a=N.planActivity(id,{id:'marriage'})
+const active=N.evaluateActivity(a,{provider:id,results:{[key]:run(key,ctx(three),opts())}}).activity_assessment.resolution_summary
+eq(active.remaining_listed_restrictions.includes(key),true);eq(active.full_activity_suitability,'not_evaluated')
+}
+
 console.log('PASS '+count+' Moon Parihara and selected benefic assertions '+JSON.stringify(counts))
