@@ -84,4 +84,92 @@ eq(mo.layers,out.layers)
 eq(mo.rulesByProvider[id],undefined)
 eq(mo.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
 eq(MC.fields().includes(key),false);eq(M.create(mala).fields().includes(mk),false)
+
+cat='conditional_nature'
+const selectedNature={...a,nature:{},conditional_nature_policies:{moon:G.MOON_NATURE,mercury:G.MERCURY_NATURE},friendship_reference:G.FRIENDSHIP}
+// All thirty tithis, including both unresolved boundary tithis.
+// The fixture's phase is supplied independently for rule testing.
+for(let i=0;i<30;i++){
+ const c=ctx(11);c.phase={elongation_deg:String(i*12+1)}
+ const r=G.geometry(c,selectedNature),t=r.trace.conditional_nature.moon
+ const boundary=i===7||i===22,papa=i<7||i>22
+ eq(t.possible_papa,boundary?[false,true]:[papa])
+ eq(t.status,boundary?'unavailable':'determined')
+ eq(t.tithi30,[i])
+ eq(val(r,'saumya_navamsa'),boundary?[false,true]:[!papa])
+}
+for(const [e,expected,status] of [['84',[false,true],'unavailable'],['96',[false,true],'unavailable'],['264',[false,true],'unavailable'],['276',[false,true],'unavailable'],['180',[false],'determined'],['0',[true],'determined']]){
+ const c=ctx(11);c.phase={elongation_deg:e,elongation_error_deg:'1/3600'}
+ const r=G.geometry(c,selectedNature).trace.conditional_nature.moon
+ eq(r.possible_papa,expected);eq(r.status,status)
+}
+const phaseMissing=ctx(11);delete phaseMissing.phase
+eq(G.geometry(phaseMissing,selectedNature).trace.conditional_nature.moon.status,'unavailable')
+// Mercury association: four source-listed bodies only, not the nodes.
+// Exhaustive independent Boolean oracle across all exact sign offsets,
+// for both diminished and full Moon. All other bodies are placed away.
+for(let m=0;m<12;m++)for(const bright of [false,true])for(let ms=0;ms<12;ms++)for(const b of ['sun','mars','saturn','rahu','ketu','jupiter','venus','moon']){
+ const c=ctx(30*m+1);c.phase={elongation_deg:bright?'150':'30'}
+ const mercury=(m+1)%12,off=(mercury+3)%12
+ for(const z of bodies)put(c,z,30*off+1)
+ put(c,'mercury',30*mercury+1)
+ if(b==='moon')c.longitudes.moon=String(30*ms+1)
+ else put(c,b,30*ms+1)
+ const x=G.geometry(c,selectedNature).trace.conditional_nature.mercury
+ const expected=['sun','mars','saturn'].includes(b)&&ms===mercury||!bright&&(b==='moon'?ms:m)===mercury
+ eq(x.possible_papa,[expected]);eq(x.status,'determined')
+}
+const mc=ctx(1);mc.phase={elongation_deg:'150'};for(const b of bodies)put(mc,b,91)
+put(mc,'mercury',31)
+delete mc.planet_positions.mars
+eq(G.geometry(mc,selectedNature).trace.conditional_nature.mercury.status,'unavailable')
+put(mc,'sun',31)
+eq(G.geometry(mc,selectedNature).trace.conditional_nature.mercury.possible_papa,[true])
+put(mc,'sun',91);put(mc,'mars',30,'1/3600')
+eq(G.geometry(mc,selectedNature).trace.conditional_nature.mercury.status,'underdetermined')
+const mb=ctx(1);mb.phase={elongation_deg:'90'};put(mb,'mercury',1)
+eq(G.geometry(mb,selectedNature).trace.conditional_nature.mercury.status,'unavailable')
+put(mb,'sun',1);eq(G.geometry(mb,selectedNature).trace.conditional_nature.mercury.possible_papa,[true])
+fail(()=>G.geometry(ctx(1),{...selectedNature,nature:{moon:att('moon','saumya')}}))
+fail(()=>G.geometry(ctx(1),{...selectedNature,nature:{mercury:att('mercury','saumya')}}))
+eq(G.geometry(ctx(1),{...selectedNature,conditional_nature_policies:{moon:'unknown'}}),null)
+eq(G.geometry(ctx(1),{...selectedNature,friendship_reference:'unknown'}),null)
+fail(()=>G.geometry(ctx(1),{...selectedNature,conditional_nature_policies:{mars:'unknown'}}))
+// Independent selection: computed Mercury may consume a separately
+// attested lunar nature; a computed Moon may coexist with attested Mercury.
+const mixed=ctx(1);put(mixed,'mercury',1)
+const mercuryOnly={...a,nature:{moon:att('moon','papa')},conditional_nature_policies:{mercury:G.MERCURY_NATURE}}
+eq(G.geometry(mixed,mercuryOnly).trace.conditional_nature.mercury.possible_papa,[true])
+const moonOnly={...a,nature:{mercury:att('mercury','saumya')},conditional_nature_policies:{moon:G.MOON_NATURE}}
+eq(G.geometry(ctx(1),moonOnly).trace.conditional_nature.mercury.possible_papa,[false])
+cat='natural_friendship'
+const grahas=['sun','moon','mars','mercury','jupiter','venus','saturn']
+// Explicit directed table, independently transcribed from 6.27–28.
+// Order Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn.
+const matrix=['OFFNFEE','FONFNNN','FFOEFNN','FENONFN','FFFEOEN','EENFNOF','EEEFNFO']
+const lookup={O:'own',F:'friend',E:'enemy',N:'neutral'}
+for(let i=0;i<7;i++)for(let j=0;j<7;j++)eq(G.naturalFriendship(grahas[i],grahas[j]),lookup[matrix[i][j]])
+eq(G.naturalFriendship('moon','rahu'),null)
+eq(G.naturalFriendship('moon','mercury'),'friend');eq(G.naturalFriendship('mercury','moon'),'enemy')
+const friendTrace=G.geometry(ctx(7),selectedNature).trace
+eq(friendTrace.natural_friendship,[{navamsa_sign:2,lord:'mercury',moon_to_lord:'friend',lord_to_moon:'enemy'}])
+eq(friendTrace.adhimitra_inferred,false)
+// Natural friendship cannot manufacture an Adhimitra truth value.
+const ft=ctx(17);ft.phase={elongation_deg:'150'}
+const fUnknown=run(ft,9,{...selectedNature,adhimitra_navamsa:undefined})
+eq(fUnknown.modifier_geometry.adhimitra_inferred,false)
+eq(fUnknown.modifier_facts.adhimitra_navamsa,null)
+cat='conditional_integration'
+const opts2={...opts,cintamaniMoonModifiers:{...selectedNature,day}}
+const cOut=L.chart({...req,rules:[id],ruleFields:{[id]:[key]},ruleInputs:{[id]:opts2},ruleContext:{ruleIdentities:true}})
+const cRaw=cOut.rulesByProvider[id].results[key]
+eq(cRaw.modifier_geometry.conditional_nature.moon.policy,G.MOON_NATURE)
+eq(cRaw.modifier_geometry.conditional_nature.mercury.policy,G.MERCURY_NATURE)
+eq(cRaw.modifier_geometry.adhimitra_inferred,false)
+eq(cOut.layers,out.layers);eq(cOut.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+const cMo=L.muhurta({...req,modules:[{id:'mala',fields:[mk],inputs:{...opts2,cintamaniGocara:{...policy,citation:'mala_244_cintamani_141'}}}],ruleContext:{ruleIdentities:true}})
+eq(cMo.rulesByProvider[mala].results[mk].cited_reference.modifier_geometry,cRaw.modifier_geometry)
+eq(cMo.layers,cOut.layers)
+eq(cMo.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+
 console.log('PASS '+checks+' Cintamani computed V7 geometry assertions '+JSON.stringify(counts))
