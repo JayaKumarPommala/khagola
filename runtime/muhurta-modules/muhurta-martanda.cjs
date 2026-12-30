@@ -3220,11 +3220,70 @@ const profile=C.freeze({
       "opt_in": true,
       "activity": "marriage",
       "note": "Active Mahapata target and compatible current Lagna/Sun/Moon with independently attested source-specific sufficient strength of both luminaries. No house requirement or count score. Other named defects unimplemented."
+    },
+    "marriage_visha_interval_restriction": {
+      "verse": "Marriage 22–23",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_visha_interval",
+      "semantic": "martanda_marriage_visha_interval_restriction",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          53,
+          54,
+          55
+        ],
+        "pdf_pages": [
+          59,
+          60,
+          61
+        ],
+        "verse": "Marriage 22–23 root and Sanskrit/Marathi commentary",
+        "reading": "Scale nakshatra onset and four ghatis by actual transit span. Five alternative relief conditions: Moon in benefic sign, aspected by a benefic friend, own navamsha, specified houses, or suitably strong Lagna lord in specified houses. Sanskrit commentary explicitly excludes prohibited marriage positions, discussing seventh; Marathi includes first for Lagna lord.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Reuses existing nakshatra_visha_interval definition and operator without copying the table. Requires explicit zero boundary errors for marriage judgment."
+    },
+    "marriage_visha_specific_relief": {
+      "verse": "Marriage 22–23",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_visha_relief",
+      "semantic": "martanda_marriage_visha_specific_relief",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          53,
+          54,
+          55
+        ],
+        "pdf_pages": [
+          59,
+          60,
+          61
+        ],
+        "verse": "Marriage 22–23 root and Sanskrit/Marathi commentary",
+        "reading": "Scale nakshatra onset and four ghatis by actual transit span. Five alternative relief conditions: Moon in benefic sign, aspected by a benefic friend, own navamsha, specified houses, or suitably strong Lagna lord in specified houses. Sanskrit commentary explicitly excludes prohibited marriage positions, discussing seventh; Marathi includes first for Lagna lord.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Active interval and any of five alternatives. Current equal sidereal sign lords and D9; actual nonzero bhava effect, Moon 4/5/9/10, Lagna lord 1/4/5/9/10 with permitted placement and sufficient strength. Seventh excluded; no automatic import of benefic, friendship or aspect definitions."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out})=>{
+   if(['marriage_visha_interval','marriage_visha_relief'].includes(d.component)){out.results[key]={...require('./martanda-visha-relief.cjs').evaluate(c,o,d,profile.fields.nakshatra_visha_interval,d.component==='marriage_visha_relief'),...meta};return true}
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
    if(d.kind==='martanda_transit_vedha'||d.kind==='martanda_ingress_window'){const m=require('./martanda-events.cjs');out.results[key]={...(d.kind==='martanda_transit_vedha'?m.vedha(c,o,d):m.ingressWindow(c,o,d)),...meta};return true}
    if(d.kind==='martanda_day_night'){out.results[key]={...require('../martanda-intervals.cjs').dayNight(c,o,d),...meta};return true}

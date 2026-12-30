@@ -3218,6 +3218,64 @@
         "opt_in": true,
         "activity": "marriage",
         "note": "Active Mahapata target and compatible current Lagna/Sun/Moon with independently attested source-specific sufficient strength of both luminaries. No house requirement or count score. Other named defects unimplemented."
+      },
+      "marriage_visha_interval_restriction": {
+        "verse": "Marriage 22–23",
+        "kind": "martanda_bhava_component",
+        "component": "marriage_visha_interval",
+        "semantic": "martanda_marriage_visha_interval_restriction",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "source_witness_id": "martanda_1897",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "printed_pages": [
+            53,
+            54,
+            55
+          ],
+          "pdf_pages": [
+            59,
+            60,
+            61
+          ],
+          "verse": "Marriage 22–23 root and Sanskrit/Marathi commentary",
+          "reading": "Scale nakshatra onset and four ghatis by actual transit span. Five alternative relief conditions: Moon in benefic sign, aspected by a benefic friend, own navamsha, specified houses, or suitably strong Lagna lord in specified houses. Sanskrit commentary explicitly excludes prohibited marriage positions, discussing seventh; Marathi includes first for Lagna lord.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "opt_in": true,
+        "activity": "marriage",
+        "note": "Reuses existing nakshatra_visha_interval definition and operator without copying the table. Requires explicit zero boundary errors for marriage judgment."
+      },
+      "marriage_visha_specific_relief": {
+        "verse": "Marriage 22–23",
+        "kind": "martanda_bhava_component",
+        "component": "marriage_visha_relief",
+        "semantic": "martanda_marriage_visha_specific_relief",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "source_witness_id": "martanda_1897",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "printed_pages": [
+            53,
+            54,
+            55
+          ],
+          "pdf_pages": [
+            59,
+            60,
+            61
+          ],
+          "verse": "Marriage 22–23 root and Sanskrit/Marathi commentary",
+          "reading": "Scale nakshatra onset and four ghatis by actual transit span. Five alternative relief conditions: Moon in benefic sign, aspected by a benefic friend, own navamsha, specified houses, or suitably strong Lagna lord in specified houses. Sanskrit commentary explicitly excludes prohibited marriage positions, discussing seventh; Marathi includes first for Lagna lord.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "opt_in": true,
+        "activity": "marriage",
+        "note": "Active interval and any of five alternatives. Current equal sidereal sign lords and D9; actual nonzero bhava effect, Moon 4/5/9/10, Lagna lord 1/4/5/9/10 with permitted placement and sufficient strength. Seventh excluded; no automatic import of benefic, friendship or aspect definitions."
       }
     }
   },

@@ -2001,5 +2001,158 @@
         }
       }
     ]
+  },
+  "marriage_visha_parihara": {
+    "scope": "Marriage 22–23 Viṣaghaṭikā only. Five alternative conditions, marriage-prohibited places excluded under selected actual-bhava reconstruction. No general cancellation.",
+    "required": [
+      "marriage_visha_interval_restriction",
+      "marriage_visha_specific_relief"
+    ],
+    "context": [
+      "marriage_visha_view"
+    ],
+    "target_field": "marriage_visha_interval_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            53,
+            54,
+            55
+          ],
+          "pdf_pages": [
+            59,
+            60,
+            61
+          ],
+          "verse": "Marriage 22–23 root and Sanskrit/Marathi commentary",
+          "source_tier": "printed_passage_checked",
+          "reading": "Scale nakshatra onset and four ghatis by actual transit span. Five alternative relief conditions: Moon in benefic sign, aspected by a benefic friend, own navamsha, specified houses, or suitably strong Lagna lord in specified houses. Sanskrit commentary explicitly excludes prohibited marriage positions, discussing seventh; Marathi includes first for Lagna lord."
+        },
+        "meaning": "Full source-specific benefic, friendship, aspect, Lagna lord strength and permitted-location definitions remain unresolved. Existing interval table retained; full edition collation not claimed."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_visha_interval_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This specific interval is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              53,
+              54,
+              55
+            ],
+            "pdf_pages": [
+              59,
+              60,
+              61
+            ],
+            "verse": "Marriage 22–23 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Scale nakshatra onset and four ghatis by actual transit span. Five alternative relief conditions: Moon in benefic sign, aspected by a benefic friend, own navamsha, specified houses, or suitably strong Lagna lord in specified houses. Sanskrit commentary explicitly excludes prohibited marriage positions, discussing seventh; Marathi includes first for Lagna lord."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_visha_interval_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_visha_interval_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_visha_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "At least one of the listed exceptions applies to the active interval.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              53,
+              54,
+              55
+            ],
+            "pdf_pages": [
+              59,
+              60,
+              61
+            ],
+            "verse": "Marriage 22–23 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Scale nakshatra onset and four ghatis by actual transit span. Five alternative relief conditions: Moon in benefic sign, aspected by a benefic friend, own navamsha, specified houses, or suitably strong Lagna lord in specified houses. Sanskrit commentary explicitly excludes prohibited marriage positions, discussing seventh; Marathi includes first for Lagna lord."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_defect_indication",
+            "value": "vishaghatika_relief_under_listed_exception",
+            "qualification": "Selected traditional removal of this defect, not comprehensive suitability or empirical prediction."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_visha_interval_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_visha_interval_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_visha_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "None of the five selected conditions establishes relief.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              53,
+              54,
+              55
+            ],
+            "pdf_pages": [
+              59,
+              60,
+              61
+            ],
+            "verse": "Marriage 22–23 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Scale nakshatra onset and four ghatis by actual transit span. Five alternative relief conditions: Moon in benefic sign, aspected by a benefic friend, own navamsha, specified houses, or suitably strong Lagna lord in specified houses. Sanskrit commentary explicitly excludes prohibited marriage positions, discussing seventh; Marathi includes first for Lagna lord."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_visha_interval_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }

@@ -170,7 +170,8 @@
           "marriage_moon_twelfth_bhava_restriction",
           "marriage_selected_benefic_eighth_bhava_restriction",
           "marriage_moon_association_restriction",
-          "marriage_mahapata_restriction"
+          "marriage_mahapata_restriction",
+          "marriage_visha_interval_restriction"
         ],
         "support": [
           "marriage_nakshatra_match"
@@ -188,7 +189,8 @@
           "marriage_moon_sixth_specific_relief",
           "marriage_moon_twelfth_specific_relief",
           "marriage_moon_association_specific_relief",
-          "marriage_mahapata_luminary_relief"
+          "marriage_mahapata_luminary_relief",
+          "marriage_visha_specific_relief"
         ],
         "classification": []
       },
@@ -201,7 +203,8 @@
         "marriage_25_association_geometry_and_jupiter_aspect_definition",
         "moon_favorable_varga_and_aspect_definitions",
         "complete_benefic_eighth_membership",
-        "marriage_26_quantitative_luminary_strength_and_other_named_patadika_targets"
+        "marriage_26_quantitative_luminary_strength_and_other_named_patadika_targets",
+        "marriage_23_benefic_friend_aspect_strength_and_permitted_lagna_lord_definition"
       ],
       "optional_judgments": [
         "marriage_mercury_strength_criterion",
@@ -213,7 +216,8 @@
         "marriage_moon_twelfth_parihara",
         "marriage_selected_benefic_eighth_indication",
         "marriage_moon_association_parihara",
-        "marriage_mahapata_luminary_parihara"
+        "marriage_mahapata_luminary_parihara",
+        "marriage_visha_parihara"
       ],
       "relations": [
         {
@@ -263,6 +267,14 @@
             "marriage_mahapata_luminary_relief"
           ],
           "scope": "Mahapata only, not ordinary nitya yoga, planetary placements or other patadika defects."
+        },
+        {
+          "judgment": "marriage_visha_parihara",
+          "fields": [
+            "marriage_visha_interval_restriction",
+            "marriage_visha_specific_relief"
+          ],
+          "scope": "Marriage 22–23 Viṣaghaṭikā only; older whole-sign waiver criterion remains independent."
         }
       ]
     },
