@@ -28,7 +28,10 @@ const lords=['mars','venus','mercury','moon','sun','mercury','venus','mars','jup
 const computed=['malefic_enclosure','malefic_conjunction','malefic_seventh','saumya_navamsa']
 const unique=xs=>[...new Set(xs)].sort((a,b)=>Number(a)-Number(b))
 const known=value=>({values:[value],missing:false})
-const unknown=()=>({values:[false,true],missing:true})
+// Cause annotations are diagnostics; they do not change admitted truth sets.
+const unknown=(reason='missing_required_evidence')=>({values:[false,true],missing:true,causes:[reason]})
+const causesOf=x=>x.values.length===1?[]:x.causes??[x.missing?'missing_required_evidence':'angular_uncertainty']
+const causeUnion=xs=>[...new Set(xs.flatMap(causesOf))].sort()
 function attestedNature(a,body){
  const x=a.nature?.[body]
  return x?.body===body&&x.status==='determined'&&['papa','saumya'].includes(x.value)&&typeof x.source==='string'&&x.source.trim()?{...known(x.value==='papa'),source:x.source}:unknown()
@@ -43,7 +46,7 @@ function lunarNature(c){
  if(t==null)return {...unknown(),tithi30:null,reason:'lunar_phase_required'}
  const boundary=t.some(i=>i===7||i===22)
  const values=unique(t.flatMap(i=>i===7||i===22?[false,true]:[i<7||i>22]))
- return {values,missing:boundary,tithi30:t,reason:boundary?'ashtami_boundary_ownership_unresolved':null}
+ return {values,missing:boundary,tithi30:t,reason:boundary?'ashtami_boundary_ownership_unresolved':null,...(boundary?{causes:['textual_boundary_unresolved']}:values.length>1?{causes:['angular_uncertainty']}: {})}
 }
 // Varaha's explicit list in 1.32: diminished Moon, Sun, Mars, Saturn.
 // Do NOT extend Mercury's association rule to nodes simply because
@@ -64,9 +67,15 @@ function mercuryNature(positions,moons,moonNature){
 function combine(xs,and){
  if(xs.some(x=>x.values.length===1&&x.values[0]===!and))return known(!and)
  if(xs.every(x=>x.values.length===1&&x.values[0]===and))return known(and)
- return {values:[false,true],missing:xs.some(x=>x.missing)}
+ return {values:[false,true],missing:xs.some(x=>x.missing),causes:causeUnion(xs)}
 }
-function union(xs){const values=unique(xs.flatMap(x=>x.values));return {values,missing:values.length>1&&xs.some(x=>x.missing)}}
+function union(xs){
+ const values=unique(xs.flatMap(x=>x.values))
+ if(values.length===1)return known(values[0])
+ const causes=causeUnion(xs)
+ if(xs.some(x=>x.values.length===1&&x.values[0])&&xs.some(x=>x.values.length===1&&!x.values[0]))causes.push('angular_uncertainty')
+ return {values,missing:xs.some(x=>x.missing),causes:[...new Set(causes.length?causes:['angular_uncertainty'])].sort()}
+}
 function geometry(c,a){
  if(a.geometry_policy!==POLICY||a.nature_policy!==NATURE||typeof a.geometry_source!=='string'||!a.geometry_source.trim())return null
  if(computed.some(k=>Object.hasOwn(a,k)))throw Error('choose computed or attested Moon geometry, not both')
@@ -100,7 +109,7 @@ function geometry(c,a){
  // sidereal D9 chart. Retain admitted cells rather than nominal chart value.
  const cells=C.sectors(c.longitudes.moon,'10/3',c.angular_error_deg?.moon??'0').indices
  const divisions=unique(cells.map(i=>i%12))
- const navamsa=union(divisions.map(i=>{const n=natureStates[lords[i]];return {values:n.values.map(x=>!x),missing:n.missing}}))
+ const navamsa=union(divisions.map(i=>{const n=natureStates[lords[i]];return {values:n.values.map(x=>!x),missing:n.missing,...(n.causes?{causes:n.causes}:{})}}))
  const facts=Object.fromEntries(computed.slice(0,3).map(k=>[k,union(traces.map(x=>x[k]))]));facts.saumya_navamsa=navamsa
  const source={geometry:a.geometry_source,nature_authority:'Piyushadhara 1.32, fixed core of quoted Vasishtha and Varaha; conditional cases not merged',positions:Object.fromEntries(bodies.map(b=>[b,c.planet_positions?.[b]?.source??c.source_provenance?.[b]??null])),conditional_nature:Object.fromEntries(['mercury','moon'].map(b=>[b,natureStates[b].source??(np?.[b]===MOON_NATURE?'Cintamani 5.19–20 p.181, Vasistha quotation':np?.[b]===MERCURY_NATURE?'Cintamani 1.32 p.24, Varaha quotation':null)])),...(np?.moon?{phase_sources:{sun:c.source_provenance?.sun??null,moon:c.source_provenance?.moon??null}}:{}),...(a.friendship_reference?{friendship_reference:'Cintamani 6.27–28, printed p.248'}:{})}
  const semantic={geometry_policy:POLICY,nature_policy:NATURE,moon_signs:moons,positions,nature:Object.fromEntries(Object.entries(natureStates).map(([k,v])=>[k,{values:v.values,missing:v.missing}])),navamsa_cells:cells,...(np?{conditional_nature_policies:np,conditional_nature:conditionalTrace}:{}),...(a.friendship_reference?{friendship_reference:a.friendship_reference}:{})}

@@ -17,10 +17,13 @@ const metadata={source_witness_id:WITNESS,source_tier:'digital_transcription_pro
 const rel=(x,origin)=>(x-origin+12)%12+1
 const own=(o,k)=>Object.hasOwn(o,k)
 const missing=(reason)=>({status:'unavailable',value:null,raw_match:null,reason,...metadata})
-const result=(values,missingUsed=false)=>{
+const causesOf=x=>x.values.length===1?[]:x.causes??[x.missing?'missing_required_evidence':'angular_uncertainty']
+const result=(values,missingUsed=false,causes=[])=>{
  const possible=[...new Set(values)].sort()
  const status=possible.length===1?'determined':missingUsed?'unavailable':'underdetermined'
- return {status,value:status==='determined'?possible[0]:null,raw_match:status==='determined'?possible[0]==='favorable':null,possible}
+ const reason_codes=status==='determined'?[]:[...new Set(causes.length?causes:[missingUsed?'missing_required_evidence':'angular_uncertainty'])].sort()
+ const reason=status==='determined'?null:['textual_boundary_unresolved','missing_required_evidence','angular_uncertainty'].find(k=>reason_codes.includes(k))??reason_codes[0]
+ return {status,value:status==='determined'?possible[0]:null,raw_match:status==='determined'?possible[0]==='favorable':null,possible,reason,reason_codes}
 }
 // Preserve conditional dependence between Moon sign, phase, row and
 // blocker origin. Do not independently XOR marginal raw/vedha sets.
@@ -74,7 +77,10 @@ function evaluate(c,o,key){
   const favorable=key==='moon_gochara_position'?s.forward:s.forward!==hit
   vals.push(favorable?'favorable':'adverse');details.push({house:s.natal_house,bright:s.bright,row:s.special?'bright_additional':'ordinary',direction:s.forward?'forward':'reverse',partner:s.partner,blocker_origin:s.origin,vedha:policy?hit:null,base_favorable:s.forward,after_vedha_favorable:favorable})
  }
- let usedMissing=z.states.some(x=>x.phase_missing||x.missingBlocker),r=result(vals,usedMissing)
+ let usedMissing=z.states.some(x=>x.phase_missing||x.missingBlocker)
+ const baseCauses=[...(usedMissing?['missing_required_evidence']:[]),...(z.targets.length>1||z.tithis&&new Set(z.tithis.map(i=>i<15)).size>1||z.states.some(x=>x.possible_vedha.length>1&&!x.missingBlocker)?['angular_uncertainty']:[])]
+ let r=result(vals,usedMissing,baseCauses)
+ const causes=r.reason_codes.slice()
  const identity_input=semantic(c,o,z,policy)
  const source_event={natal:o.janmaRashi?.source??null,moon:c.source_provenance?.moon??null,convention:policy?.source??null,positions:Object.fromEntries(Object.keys(z.positions).map(k=>[k,c.planet_positions?.[k]?.source??c.source_provenance?.[k]??null]))}
  const out={...r,...metadata,verses:key==='moon_gochara_position'?'4.1–4':'4.1–5',reference_basis:'natal_moon_sign',convention:policy?.convention??null,blocker_scope:policy?.scope??null,branches:details,missing_bodies:Object.entries(z.positions).filter(([,v])=>v==null).map(([k])=>k),identity_input:r.status==='determined'?identity_input:null,source_event,full_lunar_strength:'not_evaluated',performer_full_gochara:'not_evaluated',empirical_prediction_status:'not_established'}
@@ -94,16 +100,20 @@ function evaluate(c,o,key){
    const keys=['malefic_enclosure','malefic_conjunction','malefic_seventh'],f=keys.map(k=>facts[k])
    if(f.some(x=>x.values.length===1&&x.values[0]))final.push('adverse')
    else if(f.every(x=>x.values.length===1&&!x.values[0]))final.push('favorable')
-   else{final.push('favorable','adverse');usedMissing=usedMissing||f.some(x=>x.missing)}
+   else{final.push('favorable','adverse');usedMissing=usedMissing||f.some(x=>x.missing);causes.push(...f.flatMap(causesOf))}
   }else{
    const n=[facts.saumya_navamsa,facts.adhimitra_navamsa],j=facts.jupiter_aspect
    const nVals=[...new Set(n[0].values.flatMap(x=>n[1].values.map(y=>x||y)))]
    const restored=[...new Set(nVals.flatMap(x=>j.values.map(y=>x&&y)))]
    final.push(...restored.map(x=>x?'favorable':'adverse'))
-   if(restored.length>1)usedMissing=usedMissing||[...n,j].some(x=>x.missing)
+   if(restored.length>1){
+    usedMissing=usedMissing||[...n,j].some(x=>x.missing)
+    if(nVals.length>1&&j.values.includes(true))causes.push(...n.flatMap(causesOf))
+    if(j.values.length>1&&nVals.includes(true))causes.push(...causesOf(j))
+   }
   }
  }
- r=result(final,usedMissing)
- return {...out,...r,...(geo?{modifier_geometry:geo.trace}:{}),verses:'4.1–5,7',before_v7:{status:out.status,value:out.value,possible:out.possible},modifier_facts:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.values.length===1?v.values[0]:null])),identity_input:r.status==='determined'?{...identity_input,v7_policy:'piyushadhara_v7_conjunctive',...(geo?{modifier_geometry:geo.semantic}:{}),modifiers:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.values.length===1?v.values[0]:null]))}:null,source_event:{...source_event,...(geo?{modifier_geometry:geo.source}:{}),modifiers:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.source]))},alternatives:[{status:'unresolved',verse:'4.7 quoted Rājamārtaṇḍa',qualification:'Alternative wording of favorable division/Jupiter aspect not merged.'},{status:'unimplemented',verse:'4.8',qualification:'Separate emergency fortnight-start assessment requires event-specific snapshots.'}],qualification:geo?'Scoped positional/Vedha and v.7 interpretation using explicitly selected reconstructed sign/D9 geometry plus independently attested remaining modifiers. Not total Bala.':'Scoped positional/Vedha and v.7 interpretation using independently attested modifiers. Not the complete strength of Moon or every graha.'}
+ r=result(final,usedMissing,causes)
+ return {...out,...r,...(geo?{modifier_geometry:geo.trace}:{}),verses:'4.1–5,7',before_v7:{status:out.status,value:out.value,possible:out.possible,reason:out.reason,reason_codes:out.reason_codes},modifier_diagnostics:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,{status:v.values.length===1?'determined':v.missing?'unavailable':'underdetermined',possible:v.values,reason_codes:causesOf(v)}])),modifier_facts:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.values.length===1?v.values[0]:null])),identity_input:r.status==='determined'?{...identity_input,v7_policy:'piyushadhara_v7_conjunctive',...(geo?{modifier_geometry:geo.semantic}:{}),modifiers:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.values.length===1?v.values[0]:null]))}:null,source_event:{...source_event,...(geo?{modifier_geometry:geo.source}:{}),modifiers:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.source]))},alternatives:[{status:'unresolved',verse:'4.7 quoted Rājamārtaṇḍa',qualification:'Alternative wording of favorable division/Jupiter aspect not merged.'},{status:'unimplemented',verse:'4.8',qualification:'Separate emergency fortnight-start assessment requires event-specific snapshots.'}],qualification:geo?'Scoped positional/Vedha and v.7 interpretation using explicitly selected reconstructed sign/D9 geometry plus independently attested remaining modifiers. Not total Bala.':'Scoped positional/Vedha and v.7 interpretation using independently attested modifiers. Not the complete strength of Moon or every graha.'}
 }
 module.exports={fields,evaluate,POLICY,MODES,WITNESS}

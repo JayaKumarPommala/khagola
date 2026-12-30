@@ -182,7 +182,7 @@ for(const phase of ['90','270']){
  const g=G.geometry(c,selectedNature)
  eq(g.trace.conditional_nature.moon.status,'unavailable')
  eq(g.trace.conditional_nature.mercury.status,'unavailable')
- eq(g.facts.malefic_conjunction,{values:[false,true],missing:true})
+ eq(g.facts.malefic_conjunction,{values:[false,true],missing:true,causes:['textual_boundary_unresolved']})
  const r=run(c,0,selectedNature)
  eq(r.before_v7.value,'favorable');eq(r.status,'unavailable');eq(r.raw_match,null)
  eq(r.modifier_facts.malefic_conjunction,null);eq(r.possible,['adverse','favorable'])
@@ -230,4 +230,30 @@ const vv=MC.evaluate(ve,{fields:'moon_gochara_vedha_valence',janmaRashi:natal(0)
  cintamaniGocara:{...policy,convention:'narada_both_natal'}}).results.moon_gochara_vedha_valence
 eq(vv.branches[0].vedha,false);eq(vv.raw_match,true)
 
+
+cat='reason_codes'
+for(const phase of ['90','270']){
+ const c=ctx(11);c.phase={elongation_deg:phase};put(c,'mercury',11)
+ const rr=run(c,0,selectedNature)
+ eq(rr.reason,'textual_boundary_unresolved')
+ eq(rr.reason_codes,['textual_boundary_unresolved'])
+ eq(rr.modifier_diagnostics.malefic_conjunction,{status:'unavailable',possible:[false,true],reason_codes:['textual_boundary_unresolved']})
+ const d=ctx(11);d.phase={elongation_deg:phase}
+ const nd=run(d,9,selectedNature)
+ eq(nd.reason,'textual_boundary_unresolved')
+ eq(nd.modifier_diagnostics.saumya_navamsa.reason_codes,['textual_boundary_unresolved'])
+ put(c,'mars',11);const hit=run(c,0,selectedNature)
+ eq(hit.reason,null);eq(hit.reason_codes,[])
+}
+eq(uc.reason,'angular_uncertainty')
+eq(uc.reason_codes,['angular_uncertainty'])
+eq(uc.modifier_diagnostics.malefic_conjunction.status,'underdetermined')
+const absentBlock=ctx(1);delete absentBlock.planet_positions.rahu
+const ab=run(absentBlock)
+eq(ab.reason,'missing_required_evidence')
+eq(ab.modifier_diagnostics.malefic_conjunction.reason_codes,['missing_required_evidence'])
+const missingAspect=run(good,9,{...a,jupiter_aspect:undefined})
+eq(missingAspect.reason,'missing_required_evidence')
+eq(missingAspect.modifier_diagnostics.jupiter_aspect.status,'unavailable')
+eq(run(good,9,{...a,jupiter_aspect:f(false)}).reason,null)
 console.log('PASS '+checks+' Cintamani computed V7 geometry assertions '+JSON.stringify(counts))
