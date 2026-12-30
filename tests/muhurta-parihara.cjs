@@ -89,7 +89,7 @@ eq(results[v.raw].raw_match,true)
 fail(()=>N.select(id,v.j,{marriage_25_view:'automatic'}))
 fail(()=>N.evaluateActivity(plan,{provider:'muhurta-mala',results}))
 cat='identity_and_facade'
-const request={day:'915/62',diagnostics:true,longitudes:{lagna:'90',venus:'240',mars:'300'}}
+const request={day:'915/62',frame:'sidereal',diagnostics:true,longitudes:{lagna:'90',venus:'240',mars:'300'}}
 const reqGeometry={...geometry,day:request.day,mc_deg:'0'}
 const reqComb={...combustion('not_combust'),day:request.day}
 const plain=L.chart(request)
