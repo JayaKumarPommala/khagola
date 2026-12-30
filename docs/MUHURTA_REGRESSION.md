@@ -177,3 +177,18 @@ No new fields, judgments, roles, plans, suites or SVM opcodes.
 Completion audit false. See MUHURTA_MARTANDA_GRAHA.md.
 Selected printed source review; not full collation, native Node,
 production CI or empirical validation.
+
+## Mārtaṇḍa six-varga Lagna qualification follow-up
+
+Tested 6577dd366190c1a9732e7b0971263b53dced3e78: all 30 registered suites passed,
+255,465 assertions, 147 pinned Git blobs verified, zero failures.
+Moon Parihara 31,200 -> 34,675 (+3,475 = 1,378 projection +
+2,061 qualification + 24 uncertainty + 12 facade).
+Activity knowledge 2,139 -> 2,143 (+4); architecture 665 -> 670 (+5).
+251,981 + 3,475 + 4 + 5 = 255,465. Other 27 suite totals unchanged.
+One new field and restriction role; six-work 249 executable /
+290 registered, 26 judgments, 160 role fields, 46 plans.
+Cintamani 17 reference fields. No new suite or SVM opcode.
+Completion audit false. See MUHURTA_MARTANDA_SHADVARGA.md.
+Selected printed passage review, not full collation, native Node,
+production CI or empirical validation.

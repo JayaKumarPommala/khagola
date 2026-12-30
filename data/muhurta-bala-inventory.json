@@ -1045,6 +1045,37 @@
       ],
       "status": "implemented_optional_source_based_reconstruction",
       "qualification": "Printed 1897 pp.7,33–34,66 directly inspected. Nakshatra 2.3 includes diminished Moon, Sun, Mars, Saturn, Rahu and Ketu as papa; Mercury with those. Commentary bounds diminished Moon from dark Ashtami to bright Ashtami. Both eighth tithi ownership unresolved, interior-only policy. Equal-sign association reconstructed, no angular orb. Marriage 4–5 gives directional natural friendship (not compound), 34 gives ordinary fractional sign aspects with full special aspects. Visha 23 friend direction and qualifying fraction not uniquely established: explicit direction plus full/nonzero choice. Same source aspect reused for associated Moon 25 under independent explicit selection. Legacy attested inputs remain; quantitative strength, placement permissions and general Bala not inferred."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 34–35, with D9 construction in 31",
+        "printed_pages": [
+          63,
+          66,
+          67
+        ],
+        "pdf_pages": [
+          69,
+          72,
+          73
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_count_threshold_and_positional_qualification",
+      "framework": "martanda_lagna_four_of_six_varga",
+      "inputs": [
+        "compatible current Lagna longitude with exact rational angular uncertainty",
+        "explicit selected primary benefic-lord or alternative natural-friend opinion",
+        "same-witness planetary nature and current sign/phase evidence for primary opinion",
+        "explicit friendship direction for alternative reconstruction"
+      ],
+      "existing_or_new_fields": [
+        "marriage_lagna_shadvarga_restriction"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "1897 pp.66–67 visually checked; nabdhyunavarga tanuh sets minimum four favorable vargas. Primary benefic-lord classification and alternative friend-born classification preserved separately. D1,D2,D3,D9,D12,D30 use existing sky.kha SVM projections with exact joint angular cell coverage. D30 unequal planetary spans reversed by sign parity. Alternative friendship reference to Lagna lord/direction is declared rather than directly fixed by verse; own distinct from friend. Repeated varga lords share one nature in each branch. Conditional nature possibilities conservatively overapproximate correlation. This is a Lagna electional qualification only, not quantitative Lagna-lord/Graha Bala or authorization of any other waiver."
     }
   ]
 }
