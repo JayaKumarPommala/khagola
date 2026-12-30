@@ -223,4 +223,81 @@ eq(M.manifest(id).outputs[relief].dependencies.includes('martandaAssociatedMoonR
 eq(m.fields().includes(raw),false);eq(m.fields().includes(relief),false)
 }
 
+
+{
+const raw='marriage_mahapata_restriction',relief='marriage_mahapata_luminary_relief',judgment='marriage_mahapata_luminary_parihara'
+const pos=(longitude_deg,error='0')=>({longitude_deg:String(longitude_deg),angular_error_deg:error,source:'synthetic position',frame})
+const cx=(day='1')=>({frame,day,day_axis:'model_day',activity:{id:'marriage'},longitudes:{sun:'0',moon:'60'},planet_positions:{lagna:pos('90')}})
+const event=(kind,start,end)=>({kind,start,end,start_error_days:'0',end_error_days:'0',source:'synthetic event evidence'})
+const cover=(events=[event('vyatipata','1','2')])=>({policy:MT.MAHAPATA_POLICY,frame,axis:'model_day',start:'0',end:'3',start_error_days:'0',end_error_days:'0',eventsComplete:true,source:'synthetic complete coverage',events})
+const strength=(day='1',sun='strong',moon='strong')=>({policy:MT.LUMINARY_POLICY,frame,axis:'model_day',day,sun:sun===null?undefined:att('sun',sun),moon:moon===null?undefined:att('moon',moon)})
+const opts=(day='1',sun='strong',moon='strong',events)=>({martandaMahapata:cover(events),martandaLuminaryStrength:strength(day,sun,moon)})
+const evaluate=(c,o)=>m.evaluate(c,{fields:[raw,relief],...o})
+const judge=(c,o)=>N.evaluate(N.select(id,judgment),evaluate(c,o)).results[judgment]
+cat='mahapata_interval'
+for(const kind of ['vyatipata','vaidhrtipata'])for(const start of [1,2])for(const width of ['1/12','1/3','1/2']){
+ const lo=Q(start),hi=add(lo,G.q(width)),eps=Q(1,86400),events=[event(kind,str(lo),str(hi))]
+ for(const [time,expected] of [[sub(lo,eps),false],[lo,true],[add(lo,eps),true],[sub(hi,eps),true],[hi,false],[add(hi,eps),false]]){
+  const day=str(time),r=evaluate(cx(day),opts(day,'strong','strong',events)).results
+  eq(r[raw].status,'determined');eq(r[raw].raw_match,expected)
+  eq(r[raw].active_mahapata_types,expected?[kind]:[]);eq(r[relief].raw_match,expected)
+  eq(judge(cx(day),opts(day,'strong','strong',events)).target_resolution.disposition,expected?'relieved_by_listed_exception':'target_absent')
+ }
+}
+const overlap=[event('vyatipata','1','2'),event('vaidhrtipata','1','5/2')]
+eq(run(raw,cx(),opts('1','strong','strong',overlap)).active_mahapata_types,['vaidhrtipata','vyatipata'])
+eq(run(raw,cx(),{martandaMahapata:cover([])}).raw_match,false)
+eq(run(relief,cx(),{martandaMahapata:cover([])}).raw_match,false)
+eq(run(raw,cx('3'),opts('3')).status,'unavailable')
+eq(run(raw,cx(),{}).status,'unavailable')
+cat='mahapata_strength'
+for(const sun of ['strong','not_strong',null])for(const moon of ['strong','not_strong',null]){
+ const r=evaluate(cx(),opts('1',sun,moon)).results
+ const expected=sun==='not_strong'||moon==='not_strong'?false:sun===null||moon===null?null:true
+ eq(r[raw].raw_match,true);eq(r[relief].raw_match,expected)
+ eq(r[relief].status,expected===null?'unavailable':'determined')
+ const n=judge(cx(),opts('1',sun,moon))
+ eq(n.status,expected===null?'unavailable':'determined')
+ eq(n.target_resolution.disposition,expected===null?null:expected?'relieved_by_listed_exception':'not_relieved_by_listed_exception')
+ eq(n.traditional_phala.length,expected===true?1:0)
+}
+for(const patch of [{eventsComplete:false},{policy:'other'},{frame:'lahiri_sidereal'},{axis:'julian_date_ut'},{source:''},{start_error_days:'1/86400'},{end_error_days:null}]){
+ eq(run(raw,cx(),{martandaMahapata:{...cover(),...patch}}).status,'unavailable')
+}
+for(const patch of [{start_error_days:'1/86400'},{end_error_days:null}]){
+ eq(run(raw,cx(),{martandaMahapata:cover([{...event('vyatipata','1','2'),...patch}])}).status,'unavailable')
+}
+for(const patch of [{start_error_days:'-1'},{end:'0'}])fail(()=>run(raw,cx(),{martandaMahapata:{...cover(),...patch}}))
+for(const patch of [{kind:'nitya_yoga'},{start:'3'},{end:'0'},{source:''},{start_error_days:'-1'}])fail(()=>run(raw,cx(),{martandaMahapata:cover([{...event('vyatipata','1','2'),...patch}])}))
+for(const patch of [{day:'2'},{policy:'other'},{axis:'julian_date_ut'},{frame:'lahiri_sidereal'},{sun:att('mars','strong')},{moon:att('moon','strong','')}]){
+ eq(run(relief,cx(),{...opts(),martandaLuminaryStrength:{...strength(),...patch}}).status,'unavailable')
+}
+const noLagna=cx();delete noLagna.planet_positions.lagna
+eq(run(relief,noLagna,opts()).status,'unavailable')
+eq(run(relief,noLagna,opts('1','not_strong','strong')).raw_match,false)
+eq(run(raw,{...cx(),activity:{id:'travel'}},opts()).status,'unavailable')
+cat='mahapata_activity_facade'
+const plan=N.planActivity(id,{id:'marriage'},{marriage_mahapata_view:'selected'})
+eq(plan.named.ids,[judgment])
+const rawResults={...evaluate(cx(),opts()).results,marriage_moon_house_core_exclusion:{status:'determined',raw_match:true}}
+const r=N.evaluateActivity(plan,{provider:id,results:rawResults}).activity_assessment.resolution_summary
+eq(r.resolved_under_selected_opinions,[raw]);eq(r.remaining_listed_restrictions.includes('marriage_moon_house_core_exclusion'),true)
+eq(r.traditional_phala[0].target_field,raw);eq(r.full_activity_suitability,'not_evaluated')
+const req={day:'1',frame:'sidereal',longitudes:{lagna:'90'},diagnostics:true},rc={activity:{id:'marriage'},ruleIdentities:true}
+const out=L.muhurta({...req,modules:[{id:'martanda',judgments:'activity',inputs:opts(),judgmentInputs:{marriage_mahapata_view:'selected'}}],ruleContext:rc})
+eq(out.layers,L.chart(req).layers);eq(out.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+eq(out.nirnayaByProvider[id].results[judgment].target_resolution.disposition,'relieved_by_listed_exception')
+eq(out.ruleIdentitiesByProvider[id][raw].value,true);eq(out.ruleIdentitiesByProvider[id][relief].value,true)
+const changed=L.muhurta({...req,modules:[{id:'martanda',judgments:judgment,inputs:opts('1','not_strong','strong')}],ruleContext:rc})
+eq(changed.nirnayaByProvider[id].results[judgment].target_resolution.disposition,'not_relieved_by_listed_exception')
+eq(changed.ruleIdentitiesByProvider[id][relief].input_key===out.ruleIdentitiesByProvider[id][relief].input_key,false)
+const prov=opts();prov.martandaLuminaryStrength.sun.source='different strength evidence'
+const other=L.muhurta({...req,modules:[{id:'martanda',judgments:judgment,inputs:prov}],ruleContext:rc})
+eq(other.ruleIdentitiesByProvider[id][relief].input_key,out.ruleIdentitiesByProvider[id][relief].input_key)
+eq(other.ruleIdentitiesByProvider[id][relief].snapshot_input_key===out.ruleIdentitiesByProvider[id][relief].snapshot_input_key,false)
+eq(M.manifest(id).outputs[raw].dependencies.includes('martandaBhava'),false)
+eq(M.manifest(id).outputs[relief].dependencies.includes('martandaLuminaryStrength'),true)
+eq(m.fields().includes(raw),false);eq(m.fields().includes(relief),false)
+}
+
 console.log('PASS '+count+' Moon Parihara and selected benefic assertions '+JSON.stringify(counts))
