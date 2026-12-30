@@ -471,3 +471,60 @@ across the existing 29 suites; last fully verified aggregate
 171,363 unchanged. No numerical runtime, field, judgment,
 activity role or suite count changes. Documentation and tests
 only; no fresh printed collation.
+
+### API diagnostic reasons (follow-up)
+
+The status and admitted values are unchanged. Evaluated reference
+results now expose reason and reason_codes, with per-modifier
+modifier_diagnostics in the V7 field. A determined result has
+reason:null and reason_codes:[] even if some nondecisive
+modifier diagnostics remain unresolved.
+
+- textual_boundary_unresolved: includes either unresolved Ashtami
+  ownership, propagated through the computed Mercury association
+  or the Moon-owned D9 condition when material.
+- missing_required_evidence: required position, phase or attestation
+  is unavailable under the selected scope.
+- angular_uncertainty: admitted positions/phase allow different
+  outcomes under the chosen convention.
+
+Existing early validation guards retain their specific reason strings.
+For ambiguous results multiple reason_codes may be present. They
+describe contributing uncertainties in the existing conservative
+marginal evaluation, not a minimal causal proof or an assertion
+that every combination is jointly realizable. The primary reason
+prioritizes textual gap, missing evidence, then angular uncertainty.
+No change to truth values, evaluation status or semantic identity
+construction. The explicitly cited Mālā field retains the nested
+reference diagnostics and the unresolved primary reason through
+the existing adapter.
+
+The preceding 54 downstream assertions break down as 28 Ashtami
+and decisive-condition checks, 18 diminished/full nature and
+self-exclusion checks, 3 angular uncertainty checks, 3 node
+scope checks and 2 Mercury Vedha exemption checks.
+
+Next research target is the full fivefold friendship scheme.
+Candidate conventional temporary friend houses 2,3,4,10,11,12
+and enemy houses 1,5,6,7,8,9 must be confirmed against the
+relevant Cintamani authority, including same-sign and direction.
+Candidate compound table natural friend + temporary friend
+= great friend; natural friend + temporary enemy = neutral;
+natural neutral + temporary friend = friend; natural neutral
++ temporary enemy = enemy; natural enemy + temporary friend
+= neutral; natural enemy + temporary enemy = great enemy.
+Not an implemented source-authenticated scheme; no automatic
+Adhimitra inference. Jupiter aspect and Ashtami ownership remain
+unresolved.
+
+Verification at 103cf5f: tests/muhurta-cintamani-geometry.cjs
+passed 10,615 assertions (previous 10,593 + 22 reason_codes
+checks). tests/muhurta-cintamani-gochara.cjs passed 20,852
+again. Retrieved runtime/compiler/SVM in isolated JavaScript
+CommonJS harness with simulated FS/crypto, SHA256 abc checked.
+No full corpus run or native CI, no new textual collation.
+Expected full aggregate 212,278 + 22 = 212,300 across existing
+29 suites; last fully verified aggregate 171,363 unchanged.
+No added registered fields, judgments, activity roles, plans,
+suites or SVM opcodes. API diagnostic change only. Completion
+false; SS parked.
