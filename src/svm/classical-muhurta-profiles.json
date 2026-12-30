@@ -7479,6 +7479,131 @@
         },
         "opt_in": true,
         "note": "Explicit citation-only read-only dependency on Cintamani Gocara selected interpretation. Does not supply Mālā's complete strong-Moon or whole performer-Gocara fact; no automatic waiver or generic pipeline."
+      },
+      "mala_moon_gochara_522": {
+        "verse": "5.12,16–18,22; 1.77–78,95–96; 7.8–10",
+        "kind": "mala_bala_component",
+        "component": "native_lunar_gochara",
+        "semantic": "mala_522_native_current_sign_lunar_gochara",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "printed_pages": [
+            20,
+            25,
+            100,
+            101,
+            102,
+            103,
+            137,
+            138
+          ],
+          "pdf_pages": [
+            51,
+            56,
+            131,
+            132,
+            133,
+            134,
+            168,
+            169
+          ],
+          "verse": "1.77–78,95–96; 5.12,16–18,22; 7.8–10",
+          "reading": "5.22 commentary expressly directs Adhimitra definition to marriage chapter; 7.10 supplies temporal and compound relationships. 5.16 gives bright rows 2→5, 9→8, 5→4. Current-sign, D1-to-lord direction, aspect threshold and same-sign contact are selected reconstructions.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "opt_in": true,
+        "ordinary": {
+          "1": 5,
+          "3": 9,
+          "6": 12,
+          "7": 2,
+          "10": 4,
+          "11": 8
+        },
+        "bright": {
+          "2": 5,
+          "5": 4,
+          "9": 8
+        },
+        "fixed_papa": [
+          "sun",
+          "mars",
+          "saturn",
+          "rahu",
+          "ketu"
+        ],
+        "grahas": [
+          "sun",
+          "moon",
+          "mars",
+          "mercury",
+          "jupiter",
+          "venus",
+          "saturn"
+        ],
+        "natural_moon": [
+          "friend",
+          "own",
+          "neutral",
+          "friend",
+          "neutral",
+          "neutral",
+          "neutral"
+        ],
+        "lords": [
+          "mars",
+          "venus",
+          "mercury",
+          "moon",
+          "sun",
+          "mercury",
+          "venus",
+          "mars",
+          "jupiter",
+          "saturn",
+          "saturn",
+          "jupiter"
+        ],
+        "temporary_friends": [
+          2,
+          3,
+          4,
+          10,
+          11,
+          12
+        ],
+        "compound": {
+          "friend": [
+            "neutral",
+            "great_friend"
+          ],
+          "neutral": [
+            "enemy",
+            "friend"
+          ],
+          "enemy": [
+            "great_enemy",
+            "neutral"
+          ]
+        },
+        "aspect_fractions": {
+          "3": "1/4",
+          "4": "3/4",
+          "5": "1/2",
+          "7": "1",
+          "8": "3/4",
+          "9": "1/2",
+          "10": "1/4"
+        },
+        "jupiter_full": [
+          5,
+          9
+        ],
+        "note": "Independent Mālā current-sign lunar favorability, not the existing Cintamani cited condition; no automatic use as complete strength, performer Gocara or relief."
       }
     },
     "source_witnesses": {

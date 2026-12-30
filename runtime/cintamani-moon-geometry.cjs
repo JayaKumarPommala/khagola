@@ -17,13 +17,9 @@ const MOON_SOURCE='https://vishvasa.github.io/jyotiSham/observation/history/hind
 const ASPECT_SOURCE='https://jainqq.org/booktext/Muhurt_Chintamani/002342'
 const FRIEND_HOUSES=new Set([2,3,4,10,11,12])
 const COMBINATION=Object.freeze({friend:['neutral','great_friend'],neutral:['enemy','friend'],enemy:['great_enemy','neutral']})
-const relative=(from,to)=>{if(![from,to].every(i=>Number.isInteger(i)&&i>=0&&i<12))throw Error('invalid equal sidereal sign index');return (to-from+12)%12+1}
-function temporaryFriendship(from,to){return FRIEND_HOUSES.has(relative(from,to))?'friend':'enemy'}
-function compoundFriendship(natural,temporary){
- if(natural==='own')return 'own'
- if(!Object.hasOwn(COMBINATION,natural)||!['friend','enemy'].includes(temporary))return null
- return COMBINATION[natural][temporary==='friend'?1:0]
-}
+const R=require('./muhurta-relation-math.cjs'),relative=R.relative
+function temporaryFriendship(from,to){return R.temporary(from,to,FRIEND_HOUSES)}
+function compoundFriendship(natural,temporary){return R.compound(natural,temporary,COMBINATION)}
 // Cintamani 6.73: base quarters, Jupiter's trines full.
 function jupiterAspectQuarters(from,to){
  const h=relative(from,to)

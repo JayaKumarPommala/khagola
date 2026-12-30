@@ -34,6 +34,7 @@ function undertakingScope(c,o){
  return {status:'determined',value:x.classification,source_event:x.source,identity_input:{activity_id:act.id,classification:x.classification},qualification:'Explicit source-scope declaration; no inference of general suitability.'}
 }
 function evaluate(c,o,d){
+ if(d.component==='native_lunar_gochara')return require('./mala-lunar-gochara.cjs').evaluate(c,o,d)
  if(d.component==='cintamani_cited_moon'){
   if(o.cintamaniGocara?.citation!=='mala_244_cintamani_141')return unavailable('explicit_mala_244_citation_selection_required')
   const r=require('../cintamani-gochara.cjs').evaluate(c,o,'moon_gochara_v7_valence')
