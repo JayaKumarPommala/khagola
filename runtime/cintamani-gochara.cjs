@@ -80,6 +80,11 @@ function evaluate(c,o,key){
  const out={...r,...metadata,verses:key==='moon_gochara_position'?'4.1–4':'4.1–5',reference_basis:'natal_moon_sign',convention:policy?.convention??null,blocker_scope:policy?.scope??null,branches:details,missing_bodies:Object.entries(z.positions).filter(([,v])=>v==null).map(([k])=>k),identity_input:r.status==='determined'?identity_input:null,source_event,full_lunar_strength:'not_evaluated',performer_full_gochara:'not_evaluated',empirical_prediction_status:'not_established'}
  if(key!=='moon_gochara_v7_valence')return {...out,qualification:'Selected positional and Vedha indication only; not final lunar favorability or total Bala.'}
  const a=attested(c,o),facts=Object.fromEntries(['malefic_enclosure','malefic_conjunction','malefic_seventh','saumya_navamsa','adhimitra_navamsa','jupiter_aspect'].map(k=>[k,fact(a[k])]))
+ const geo=a.geometry_policy===undefined?null:require('./cintamani-moon-geometry.cjs').geometry(c,a)
+ if(a.geometry_policy!==undefined){
+  if(!geo)return {...out,...missing('compatible_v7_geometry_policy_required'),identity_input:null}
+  Object.assign(facts,geo.facts)
+ }
  const final=[]
  // Evaluate the commentary's conjunctive positive reading only:
  // (saumya OR adhimitra navamsa) AND Jupiter aspect.
@@ -89,16 +94,16 @@ function evaluate(c,o,key){
    const keys=['malefic_enclosure','malefic_conjunction','malefic_seventh'],f=keys.map(k=>facts[k])
    if(f.some(x=>x.values.length===1&&x.values[0]))final.push('adverse')
    else if(f.every(x=>x.values.length===1&&!x.values[0]))final.push('favorable')
-   else{final.push('favorable','adverse');usedMissing=true}
+   else{final.push('favorable','adverse');usedMissing=usedMissing||f.some(x=>x.missing)}
   }else{
    const n=[facts.saumya_navamsa,facts.adhimitra_navamsa],j=facts.jupiter_aspect
    const nVals=[...new Set(n[0].values.flatMap(x=>n[1].values.map(y=>x||y)))]
    const restored=[...new Set(nVals.flatMap(x=>j.values.map(y=>x&&y)))]
    final.push(...restored.map(x=>x?'favorable':'adverse'))
-   if(restored.length>1)usedMissing=true
+   if(restored.length>1)usedMissing=usedMissing||[...n,j].some(x=>x.missing)
   }
  }
  r=result(final,usedMissing)
- return {...out,...r,verses:'4.1–5,7',before_v7:{status:out.status,value:out.value,possible:out.possible},modifier_facts:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.values.length===1?v.values[0]:null])),identity_input:r.status==='determined'?{...identity_input,v7_policy:'piyushadhara_v7_conjunctive',modifiers:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.values.length===1?v.values[0]:null]))}:null,source_event:{...source_event,modifiers:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.source]))},alternatives:[{status:'unresolved',verse:'4.7 quoted Rājamārtaṇḍa',qualification:'Alternative wording of favorable division/Jupiter aspect not merged.'},{status:'unimplemented',verse:'4.8',qualification:'Separate emergency fortnight-start assessment requires event-specific snapshots.'}],qualification:'Scoped positional/Vedha and v.7 interpretation using independently attested modifiers. Not the complete strength of Moon or every graha.'}
+ return {...out,...r,...(geo?{modifier_geometry:geo.trace}:{}),verses:'4.1–5,7',before_v7:{status:out.status,value:out.value,possible:out.possible},modifier_facts:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.values.length===1?v.values[0]:null])),identity_input:r.status==='determined'?{...identity_input,v7_policy:'piyushadhara_v7_conjunctive',...(geo?{modifier_geometry:geo.semantic}:{}),modifiers:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.values.length===1?v.values[0]:null]))}:null,source_event:{...source_event,...(geo?{modifier_geometry:geo.source}:{}),modifiers:Object.fromEntries(Object.entries(facts).map(([k,v])=>[k,v.source]))},alternatives:[{status:'unresolved',verse:'4.7 quoted Rājamārtaṇḍa',qualification:'Alternative wording of favorable division/Jupiter aspect not merged.'},{status:'unimplemented',verse:'4.8',qualification:'Separate emergency fortnight-start assessment requires event-specific snapshots.'}],qualification:'Scoped positional/Vedha and v.7 interpretation using independently attested modifiers. Not the complete strength of Moon or every graha.'}
 }
 module.exports={fields,evaluate,POLICY,MODES,WITNESS}
