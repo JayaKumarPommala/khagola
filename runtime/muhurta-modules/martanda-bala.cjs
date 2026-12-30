@@ -8,7 +8,7 @@ const missing=reason=>({status:'unavailable',raw_match:null,reason})
 // The print names these qualitative conditions but does not quantify them.
 // Each attestation belongs to its own subject and the same prepared time/frame.
 const MOON_POLICY='martanda_25_moon_relief'
-const BENEFIC_POLICY='martanda_24_selected_saumnya'
+const BENEFIC_POLICY='martanda_24_selected_saumya'
 const known=v=>({status:'determined',value:v})
 const unknown=(reason,status='unavailable')=>({status,value:null,reason})
 function sameEvidence(c,x,policy){
@@ -47,8 +47,9 @@ function moonRelief(c,o,g,target,input,active){
  const state=combine([paksha,varga,aspect,canceller],true)
  const facts={paksha:{...paksha,tithi30:ts??null},varga,aspect,agents,canceller}
  // Record actual consumed facts; source_event is included in existing snapshot identity.
- const id={...input,moon_relief_facts:facts}
- return {...target,status:state.status,raw_match:state.value,...(state.reason?{reason:state.reason}:{}),identity_input:id,source_event:{varga:varga.source??null,aspect:aspect.source??null,agents:Object.fromEntries(Object.entries(agents).map(([k,v])=>[k,{position:v.location.source??null,strength:v.strength.source??null}]))},condition_trace:facts,relief_basis:state.value===true?'bright_moon_favorable_varga_aspect_strong_lagna_agent':null}
+ const semanticFact=x=>({status:x.status,value:x.value,...(x.house!=null?{house:x.house,fraction:x.fraction,longitude_deg:x.longitude_deg}:{}),...(x.not_required?{not_required:true}:{})})
+ const id={...input,moon_relief_facts:{paksha:{...semanticFact(paksha),tithi30:ts??null},varga:semanticFact(varga),aspect:semanticFact(aspect),agents:Object.fromEntries(Object.entries(agents).map(([k,v])=>[k,{location:semanticFact(v.location),strength:semanticFact(v.strength),criterion:semanticFact(v.criterion)}])),canceller:semanticFact(canceller)}}
+ return {...target,status:state.status,raw_match:state.value,...(state.reason?{reason:state.reason}:{}),identity_input:state.status==='determined'?id:null,source_event:{varga:varga.source??null,aspect:aspect.source??null,agents:Object.fromEntries(Object.entries(agents).map(([k,v])=>[k,{position:v.location.source??null,strength:v.strength.source??null}]))},condition_trace:facts,relief_basis:state.value===true?'bright_moon_favorable_varga_aspect_strong_lagna_agent':null}
 }
 
 function evaluate(c,o,d){
@@ -75,7 +76,7 @@ function evaluate(c,o,d){
  if(d.component==='marriage_selected_benefic_eighth'){
   const active=v.house===8&&v.fraction!=='0',nature=active?fact(benefic,body,'saumya','anya'):{...unknown('not_required'),not_required:true}
   const state=combine([known(active),nature],true)
-  return {...detail,status:state.status,raw_match:state.value,...(state.reason?{reason:state.reason}:{}),identity_input:{...input,nature},source_event:nature.source??null,selected_body:body,effective_match:null,effective_status:'unavailable',qualification:'One explicitly selected non-Mars classical body; not complete eighth-bhava occupancy or an effective prohibition.'}
+  return {...detail,status:state.status,raw_match:state.value,...(state.reason?{reason:state.reason}:{}),identity_input:state.status==='determined'?{...input,nature:{status:nature.status,value:nature.value,not_required:nature.not_required??false}}:null,source_event:nature.source??null,selected_body:body,effective_match:null,effective_status:'unavailable',qualification:'One explicitly selected non-Mars classical body; not complete eighth-bhava occupancy or an effective prohibition.'}
  }
  if(d.component==='marriage_moon_target_relief'){
   const active=v.fraction!=='0'&&v.house===d.target_house

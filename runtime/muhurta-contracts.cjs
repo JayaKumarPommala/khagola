@@ -21,7 +21,7 @@ const COMMON=freeze({
 const scoped=(semantic_id,convention,unit,coordinate_frame='not_applicable',uncertainty='declared_input_validation')=>({semantic_id,convention,unit,coordinate_frame,type:'module_input',uncertainty,provenance:'caller_or_module_witness',provenance_tier:'witness_or_caller_declared',scope:'witness',reusable:false})
 const LOCAL=freeze({
  martandaMoonRelief:scoped('martanda.moon_relief_qualitative_facts','martanda_25_moon_relief','structured',frame,'same_snapshot_subject_specific_attestation'),
- martandaBeneficNature:scoped('martanda.selected_saumnya','martanda_24_selected_saumnya','structured',frame,'same_snapshot_subject_specific_attestation'),
+ martandaBeneficNature:scoped('martanda.selected_saumya','martanda_24_selected_saumya','structured',frame,'same_snapshot_subject_specific_attestation'),
  martandaMarsCombustion:scoped('mars.astamgata_attestation','martanda_marriage_25_caller_attested','structured',frame,'same_snapshot_determined_attestation'),
  malaDaylight:scoped('mala.daylight_events','mala_daylight_quarters_and_midpoint','structured','same_snapshot_time_axis','complete_exact_events'),
  malaUndertaking:scoped('mala.undertaking_scope','mala_244_declared_activity_classification','structured','not_applicable'),
