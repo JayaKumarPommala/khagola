@@ -20,6 +20,8 @@ const COMMON=freeze({
 })
 const scoped=(semantic_id,convention,unit,coordinate_frame='not_applicable',uncertainty='declared_input_validation')=>({semantic_id,convention,unit,coordinate_frame,type:'module_input',uncertainty,provenance:'caller_or_module_witness',provenance_tier:'witness_or_caller_declared',scope:'witness',reusable:false})
 const LOCAL=freeze({
+ martandaMoonRelief:scoped('martanda.moon_relief_qualitative_facts','martanda_25_moon_relief','structured',frame,'same_snapshot_subject_specific_attestation'),
+ martandaBeneficNature:scoped('martanda.selected_saumnya','martanda_24_selected_saumnya','structured',frame,'same_snapshot_subject_specific_attestation'),
  martandaMarsCombustion:scoped('mars.astamgata_attestation','martanda_marriage_25_caller_attested','structured',frame,'same_snapshot_determined_attestation'),
  malaDaylight:scoped('mala.daylight_events','mala_daylight_quarters_and_midpoint','structured','same_snapshot_time_axis','complete_exact_events'),
  malaUndertaking:scoped('mala.undertaking_scope','mala_244_declared_activity_classification','structured','not_applicable'),
@@ -63,7 +65,7 @@ const extras={mala_bala_component:['malaBala'],martanda_bhava_component:['martan
 function dependencies(d){
  if(['pending','metadata'].includes(d.kind))return []
  const a=d.kind==='mala_bala_component'&&d.component==='necessary_tuesday'?['vara','activity_id']:d.kind==='mala_bala_component'&&d.component==='daylight_state'?['malaDaylight']:d.kind==='mala_bala_component'&&d.component==='undertaking_scope'?['malaUndertaking','activity_id']:d.kind==='mala_bala_component'&&d.component==='lunar_age'?['malaLunarAge']:d.kind==='conjunction_mask'?Object.keys(d.factors):extras[d.kind]??(d.kind==='indexed_predicate'?[d.origin,d.input,...(d.candidate_policy?['ghataVaraPolicy','dipakaVara']:[])]:['relative_cycle_category','relative_cycle_mask'].includes(d.kind)?[d.origin,'nakshatra']:d.kind==='solar_relative'?['sun_nakshatra','nakshatra']:d.kind==='rashi_tithi'?['solar_rashi',d.input]:d.kind==='nature_match'?['nakshatra','activity_nature']:[d.input])
- return [...new Set([...a,...(a.some(k=>k.startsWith('natal_house_'))?['janma_rashi']:[]),...(d.input?.startsWith('house_')?['housePolicy']:[]),...(a.includes('lunar_month_name')?['lunarMonth']:[]),...(d.input==='martanda_ingress_sign'?['martandaIngress']:[]),...(d.kind==='martanda_bhava_component'&&d.combustion_alternative?['martandaMarsCombustion']:[]),...(d.activity?['activity_id']:[])])]
+ return [...new Set([...a,...(a.some(k=>k.startsWith('natal_house_'))?['janma_rashi']:[]),...(d.input?.startsWith('house_')?['housePolicy']:[]),...(a.includes('lunar_month_name')?['lunarMonth']:[]),...(d.input==='martanda_ingress_sign'?['martandaIngress']:[]),...(d.kind==='martanda_bhava_component'&&d.combustion_alternative?['martandaMarsCombustion']:[]),...(d.component==='marriage_moon_target_relief'?['tithi30','martandaMoonRelief']:[]),...(d.component==='marriage_selected_benefic_eighth'?['martandaBeneficNature']:[]),...(d.activity?['activity_id']:[])])]
 }
 function manifest(id,module,witness,profile,options=[],role='active'){
  const inputs={},outputs={}

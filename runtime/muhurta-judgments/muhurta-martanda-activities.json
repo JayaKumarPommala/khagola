@@ -165,7 +165,10 @@
           "marriage_mars_house_core_exclusion",
           "marriage_mrityuda_weekday_star",
           "marriage_venus_sixth_bhava_restriction",
-          "marriage_mars_eighth_bhava_restriction"
+          "marriage_mars_eighth_bhava_restriction",
+          "marriage_moon_sixth_bhava_restriction",
+          "marriage_moon_twelfth_bhava_restriction",
+          "marriage_selected_benefic_eighth_bhava_restriction"
         ],
         "support": [
           "marriage_nakshatra_match"
@@ -179,7 +182,9 @@
           "marriage_venus_bhava_waiver_location",
           "marriage_jupiter_bhava_waiver_location",
           "marriage_venus_sixth_specific_relief",
-          "marriage_mars_eighth_specific_relief"
+          "marriage_mars_eighth_specific_relief",
+          "marriage_moon_sixth_specific_relief",
+          "marriage_moon_twelfth_specific_relief"
         ],
         "classification": []
       },
@@ -188,14 +193,20 @@
         "cancellation_rules",
         "planet_strength",
         "actual_bhava_geometry",
-        "waiver_target_and_applicability"
+        "waiver_target_and_applicability",
+        "marriage_25_moon_association_clause",
+        "moon_favorable_varga_and_aspect_definitions",
+        "complete_benefic_eighth_membership"
       ],
       "optional_judgments": [
         "marriage_mercury_strength_criterion",
         "marriage_venus_strength_criterion",
         "marriage_jupiter_strength_criterion",
         "marriage_venus_sixth_parihara",
-        "marriage_mars_eighth_parihara"
+        "marriage_mars_eighth_parihara",
+        "marriage_moon_sixth_parihara",
+        "marriage_moon_twelfth_parihara",
+        "marriage_selected_benefic_eighth_indication"
       ],
       "relations": [
         {
@@ -213,6 +224,22 @@
             "marriage_mars_eighth_specific_relief"
           ],
           "scope": "Marriage 24–27 exact bhava target only; not a whole-sign or universal override."
+        },
+        {
+          "judgment": "marriage_moon_sixth_parihara",
+          "fields": [
+            "marriage_moon_sixth_bhava_restriction",
+            "marriage_moon_sixth_specific_relief"
+          ],
+          "scope": "Specific actual Moon bhava and v.25 bright-Moon exception only."
+        },
+        {
+          "judgment": "marriage_moon_twelfth_parihara",
+          "fields": [
+            "marriage_moon_twelfth_bhava_restriction",
+            "marriage_moon_twelfth_specific_relief"
+          ],
+          "scope": "Specific actual Moon bhava and v.25 bright-Moon exception only."
         }
       ]
     },

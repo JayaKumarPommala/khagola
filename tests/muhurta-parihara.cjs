@@ -75,12 +75,12 @@ for(const x of def){
 }
 cat='activity_resolution'
 const input={marriage_25_view:'selected'},plan=N.planActivity(id,{id:'marriage'},input)
-eq(plan.named.ids,def.map(x=>x.j))
+eq(plan.named.ids,[...def.map(x=>x.j),'marriage_moon_sixth_parihara','marriage_moon_twelfth_parihara'])
 eq(N.planActivity(id,{id:'marriage'}).named,null)
 const bool=raw_match=>({status:'determined',raw_match})
 const results={marriage_venus_house_core_exclusion:bool(true),marriage_mars_house_core_exclusion:bool(true),marriage_moon_house_core_exclusion:bool(true),[v.raw]:bool(true),[v.relief]:bool(true),[d.raw]:bool(true),[d.relief]:{status:'unavailable'}}
 const a=N.evaluateActivity(plan,{provider:id,results}).activity_assessment
-eq(a.target_resolutions.map(x=>[x.target_field,x.status,x.disposition]),[[v.raw,'determined','relieved_by_listed_exception'],[d.raw,'unavailable',null]])
+eq(a.target_resolutions.map(x=>[x.target_field,x.status,x.disposition]),[[v.raw,'determined','relieved_by_listed_exception'],[d.raw,'unavailable',null],['marriage_moon_sixth_bhava_restriction','unavailable',null],['marriage_moon_twelfth_bhava_restriction','unavailable',null]])
 eq(a.indications.find(x=>x.field===v.raw).state,'matched')
 eq(a.indications.find(x=>x.field==='marriage_venus_house_core_exclusion').state,'matched')
 eq(a.indications.find(x=>x.field==='marriage_moon_house_core_exclusion').state,'matched')
@@ -98,7 +98,7 @@ eq(result.layers,plain.layers);eq(result.diagnostics.events.filter(x=>x.event===
 const nr=result.nirnayaByProvider[id]
 eq(nr.results[v.j].target_resolution.disposition,'relieved_by_listed_exception')
 eq(nr.results[d.j].target_resolution.disposition,'not_relieved_by_listed_exception')
-eq(nr.activity_assessment.target_resolutions.length,2)
+eq(nr.activity_assessment.target_resolutions.length,4)
 eq(nr.activity_assessment.full_activity_suitability,'not_evaluated')
 eq(result.ruleIdentitiesByProvider[id][v.raw].value,true)
 eq(result.ruleIdentitiesByProvider[id][d.relief].value,false)

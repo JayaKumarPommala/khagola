@@ -1101,5 +1101,541 @@
         }
       }
     ]
+  },
+  "marriage_moon_sixth_parihara": {
+    "scope": "Marriage 24–27 Moon actual bhava 6 only. Bright fortnight, favorable varga/aspect and strong Jupiter or Venus in Lagna are evaluated under the stated reconstruction. No global cancellation.",
+    "required": [
+      "marriage_moon_sixth_bhava_restriction",
+      "marriage_moon_sixth_specific_relief"
+    ],
+    "context": [
+      "marriage_25_view"
+    ],
+    "target_field": "marriage_moon_sixth_bhava_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            56
+          ],
+          "pdf_pages": [
+            62
+          ],
+          "verse": "Marriage 25 latter half, root and commentary",
+          "source_tier": "printed_passage_checked",
+          "reading": "अत्यारिविधुः; bright fortnight Moon in sixth or twelfth with favorable varga and favorable aspect; very strong Jupiter or Venus in selected Lagna; Moon gives favorable indication. Separate associated-Moon/Jupiter aspect clause not included."
+        },
+        "meaning": "Separate associated-Moon/Jupiter aspect clause and full strength/varga/aspect definitions still require extraction."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_moon_sixth_bhava_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This specific Moon target is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              56
+            ],
+            "pdf_pages": [
+              62
+            ],
+            "verse": "Marriage 25 latter half, root and commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "अत्यारिविधुः; bright fortnight Moon in sixth or twelfth with favorable varga and favorable aspect; very strong Jupiter or Venus in selected Lagna; Moon gives favorable indication. Separate associated-Moon/Jupiter aspect clause not included."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_moon_sixth_bhava_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relief",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_moon_sixth_bhava_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_moon_sixth_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "The stated Moon exception is established under the supplied source-scoped facts.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              56
+            ],
+            "pdf_pages": [
+              62
+            ],
+            "verse": "Marriage 25 latter half, root and commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "अत्यारिविधुः; bright fortnight Moon in sixth or twelfth with favorable varga and favorable aspect; very strong Jupiter or Venus in selected Lagna; Moon gives favorable indication. Separate associated-Moon/Jupiter aspect clause not included."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "favorable_moon_under_listed_exception",
+            "qualification": "The passage describes auspicious Moon effect; no empirical forecast."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_moon_sixth_bhava_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_moon_sixth_bhava_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_moon_sixth_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "This particular exception does not establish relief; other opinions remain unresolved.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              56
+            ],
+            "pdf_pages": [
+              62
+            ],
+            "verse": "Marriage 25 latter half, root and commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "अत्यारिविधुः; bright fortnight Moon in sixth or twelfth with favorable varga and favorable aspect; very strong Jupiter or Venus in selected Lagna; Moon gives favorable indication. Separate associated-Moon/Jupiter aspect clause not included."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "sorrow_indication_in_selected_rule",
+            "qualification": "Textual indication only; other exceptions not evaluated."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_moon_sixth_bhava_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "marriage_moon_twelfth_parihara": {
+    "scope": "Marriage 24–27 Moon actual bhava 12 only. Bright fortnight, favorable varga/aspect and strong Jupiter or Venus in Lagna are evaluated under the stated reconstruction. No global cancellation.",
+    "required": [
+      "marriage_moon_twelfth_bhava_restriction",
+      "marriage_moon_twelfth_specific_relief"
+    ],
+    "context": [
+      "marriage_25_view"
+    ],
+    "target_field": "marriage_moon_twelfth_bhava_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            56
+          ],
+          "pdf_pages": [
+            62
+          ],
+          "verse": "Marriage 25 latter half, root and commentary",
+          "source_tier": "printed_passage_checked",
+          "reading": "अत्यारिविधुः; bright fortnight Moon in sixth or twelfth with favorable varga and favorable aspect; very strong Jupiter or Venus in selected Lagna; Moon gives favorable indication. Separate associated-Moon/Jupiter aspect clause not included."
+        },
+        "meaning": "Separate associated-Moon/Jupiter aspect clause and full strength/varga/aspect definitions still require extraction."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_moon_twelfth_bhava_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This specific Moon target is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              56
+            ],
+            "pdf_pages": [
+              62
+            ],
+            "verse": "Marriage 25 latter half, root and commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "अत्यारिविधुः; bright fortnight Moon in sixth or twelfth with favorable varga and favorable aspect; very strong Jupiter or Venus in selected Lagna; Moon gives favorable indication. Separate associated-Moon/Jupiter aspect clause not included."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_moon_twelfth_bhava_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relief",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_moon_twelfth_bhava_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_moon_twelfth_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "The stated Moon exception is established under the supplied source-scoped facts.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              56
+            ],
+            "pdf_pages": [
+              62
+            ],
+            "verse": "Marriage 25 latter half, root and commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "अत्यारिविधुः; bright fortnight Moon in sixth or twelfth with favorable varga and favorable aspect; very strong Jupiter or Venus in selected Lagna; Moon gives favorable indication. Separate associated-Moon/Jupiter aspect clause not included."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "favorable_moon_under_listed_exception",
+            "qualification": "The passage describes auspicious Moon effect; no empirical forecast."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_moon_twelfth_bhava_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_moon_twelfth_bhava_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_moon_twelfth_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "This particular exception does not establish relief; other opinions remain unresolved.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              56
+            ],
+            "pdf_pages": [
+              62
+            ],
+            "verse": "Marriage 25 latter half, root and commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "अत्यारिविधुः; bright fortnight Moon in sixth or twelfth with favorable varga and favorable aspect; very strong Jupiter or Venus in selected Lagna; Moon gives favorable indication. Separate associated-Moon/Jupiter aspect clause not included."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "sorrow_indication_in_selected_rule",
+            "qualification": "Textual indication only; other exceptions not evaluated."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_moon_twelfth_bhava_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "marriage_selected_benefic_eighth_indication": {
+    "scope": "Marriage 24 selected non-Mars classical graha only, source-attested saumya nature and actual eighth bhava nonzero effect. Not a complete occupancy or cancellation judgment.",
+    "required": [
+      "marriage_selected_benefic_eighth_bhava_restriction"
+    ],
+    "context": [
+      "marriage_benefic_eighth_view"
+    ],
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "listed",
+        "when": {
+          "field": "marriage_selected_benefic_eighth_bhava_restriction",
+          "equals": true
+        },
+        "value": "selected_benefic_eighth_indication",
+        "meaning": "The selected body matches the listed eighth-bhava benefic restriction.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "sorrow_indication_in_selected_rule",
+            "qualification": "Raw listed indication; no overall outcome or effective prohibition."
+          }
+        ]
+      },
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_selected_benefic_eighth_bhava_restriction",
+          "equals": false
+        },
+        "value": "selected_benefic_target_not_matched",
+        "meaning": "This selected body does not match the listed condition. Other bodies not assessed.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              55
+            ],
+            "pdf_pages": [
+              61
+            ],
+            "verse": "Marriage 24",
+            "source_tier": "printed_passage_checked",
+            "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": []
+      }
+    ]
   }
 }

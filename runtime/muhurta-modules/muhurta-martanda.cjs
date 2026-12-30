@@ -2894,10 +2894,219 @@ const profile=C.freeze({
       ],
       "combustion_alternative": true,
       "note": "Same actual bhava target as raw restriction. Explicit independently attested Mars astaṃgata status required only if no listed sign applies. No inference about other house restrictions, general Bala or total marriage suitability."
+    },
+    "marriage_moon_sixth_bhava_restriction": {
+      "verse": "Marriage 24,26–27",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_target_restriction",
+      "semantic": "martanda_marriage_moon_sixth_bhava_restriction",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          55
+        ],
+        "pdf_pages": [
+          61
+        ],
+        "verse": "Marriage 24",
+        "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "geometry_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "moon",
+      "target_house": 6,
+      "activity": "marriage",
+      "note": "Specific actual Moon bhava and nonzero effect, independent of earlier whole-sign core."
+    },
+    "marriage_moon_sixth_specific_relief": {
+      "verse": "Marriage 25–27",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_moon_target_relief",
+      "semantic": "martanda_marriage_moon_sixth_specific_relief",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          56
+        ],
+        "pdf_pages": [
+          62
+        ],
+        "verse": "Marriage 25 latter half, root and commentary",
+        "reading": "अत्यारिविधुः; bright fortnight Moon in sixth or twelfth with favorable varga and favorable aspect; very strong Jupiter or Venus in selected Lagna; Moon gives favorable indication. Separate associated-Moon/Jupiter aspect clause not included.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "geometry_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "moon",
+      "target_house": 6,
+      "activity": "marriage",
+      "note": "Same target; bright paksha, independently attested favorable varga and aspect, and a strong Jupiter OR Venus in actual Lagna with nonzero effect. Complete source-specific strength, varga and aspect definitions unresolved."
+    },
+    "marriage_moon_twelfth_bhava_restriction": {
+      "verse": "Marriage 24,26–27",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_target_restriction",
+      "semantic": "martanda_marriage_moon_twelfth_bhava_restriction",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          55
+        ],
+        "pdf_pages": [
+          61
+        ],
+        "verse": "Marriage 24",
+        "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "geometry_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "moon",
+      "target_house": 12,
+      "activity": "marriage",
+      "note": "Specific actual Moon bhava and nonzero effect, independent of earlier whole-sign core."
+    },
+    "marriage_moon_twelfth_specific_relief": {
+      "verse": "Marriage 25–27",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_moon_target_relief",
+      "semantic": "martanda_marriage_moon_twelfth_specific_relief",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          56
+        ],
+        "pdf_pages": [
+          62
+        ],
+        "verse": "Marriage 25 latter half, root and commentary",
+        "reading": "अत्यारिविधुः; bright fortnight Moon in sixth or twelfth with favorable varga and favorable aspect; very strong Jupiter or Venus in selected Lagna; Moon gives favorable indication. Separate associated-Moon/Jupiter aspect clause not included.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "geometry_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "body": "moon",
+      "target_house": 12,
+      "activity": "marriage",
+      "note": "Same target; bright paksha, independently attested favorable varga and aspect, and a strong Jupiter OR Venus in actual Lagna with nonzero effect. Complete source-specific strength, varga and aspect definitions unresolved."
+    },
+    "marriage_selected_benefic_eighth_bhava_restriction": {
+      "verse": "Marriage 24,26–27",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_selected_benefic_eighth",
+      "semantic": "martanda_marriage_selected_benefic_eighth_bhava_restriction",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          55
+        ],
+        "pdf_pages": [
+          61
+        ],
+        "verse": "Marriage 24",
+        "reading": "रिपौ शशिसितौ; व्ययेऽब्जः; अष्टमाः कुजशुभाः. Commentary: sixth Moon/Venus, twelfth Moon, eighth Mars and saumya grahas, sorrow indications.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "geometry_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "target_house": 8,
+      "activity": "marriage",
+      "note": "Explicit selected non-Mars classical graha and source-attested saumya classification. Only one subject, not complete benefic membership or occupancy; no blanket waiver or borrowed Mālā table."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out})=>{
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
    if(d.kind==='martanda_transit_vedha'||d.kind==='martanda_ingress_window'){const m=require('./martanda-events.cjs');out.results[key]={...(d.kind==='martanda_transit_vedha'?m.vedha(c,o,d):m.ingressWindow(c,o,d)),...meta};return true}

@@ -4,13 +4,65 @@ const {Q,cmp,str}=F
 const POLICY='martanda_cardinal_trisection_midpoint_sandhi'
 const bodies=['sun','moon','mars','mercury','jupiter','venus','saturn']
 const missing=reason=>({status:'unavailable',raw_match:null,reason})
+
+// The print names these qualitative conditions but does not quantify them.
+// Each attestation belongs to its own subject and the same prepared time/frame.
+const MOON_POLICY='martanda_25_moon_relief'
+const BENEFIC_POLICY='martanda_24_selected_saumnya'
+const known=v=>({status:'determined',value:v})
+const unknown=(reason,status='unavailable')=>({status,value:null,reason})
+function sameEvidence(c,x,policy){
+ if(x==null)return false
+ if(typeof x!=='object'||Array.isArray(x))throw Error('invalid source-scoped evidence')
+ return x.policy===policy&&x.frame===c.frame&&x.axis===(c.day_axis??'model_day')&&x.day!=null&&cmp(q(x.day),q(c.day))===0
+}
+function fact(x,body,yes,no){
+ if(!x||x.body!==body||x.status!=='determined'||![yes,no].includes(x.value)||typeof x.source!=='string'||!x.source.trim())return unknown('determined_subject_specific_fact_required')
+ return {...known(x.value===yes),declared:x.value,source:x.source}
+}
+function combine(xs,and){
+ if(xs.some(x=>x.value===!and))return known(!and)
+ const unresolved=xs.filter(x=>x.value===null)
+ if(unresolved.length)return unknown('required_condition_unresolved',unresolved.some(x=>x.status==='unavailable')?'unavailable':'underdetermined')
+ return known(and)
+}
+function moonRelief(c,o,g,target,input,active){
+ if(!active)return {...target,status:'determined',raw_match:false,identity_input:input,relief_basis:null}
+ const a=sameEvidence(c,o.martandaMoonRelief,MOON_POLICY)?o.martandaMoonRelief:{}
+ const ts=require('../muhurta-engine.cjs').monthlyTithis(c)
+ const paksha=ts==null?unknown('lunar_phase_required'):ts.every(i=>i<15)?known(true):ts.every(i=>i>=15)?known(false):unknown('paksha_boundary_uncertainty','underdetermined')
+ const varga=fact(a.moon_varga,'moon','favorable','not_favorable'),aspect=fact(a.moon_aspect,'moon','favorable','not_favorable')
+ const agents={}
+ for(const body of ['jupiter','venus']){
+  const p=B.bodyPosition(c,body)
+  let location
+  if(!p)location=unknown('compatible_canceller_position_required')
+  else if(cmp(p.error,Q(0))!==0)location=unknown('exact_canceller_position_required','underdetermined')
+  else {const v=B.centerFraction(g,str(p.longitude));location={...known(v.house===1&&v.fraction!=='0'),house:v.house,fraction:v.fraction,longitude_deg:str(p.longitude),source:p.source}}
+  // A non-Lagna agent cannot satisfy this branch; its strength is immaterial.
+  const strength=location.value===false?{...unknown('not_required'),not_required:true}:fact(a[body+'_bala'],body,'strong','not_strong')
+  agents[body]={location,strength,criterion:combine([location,strength],true)}
+ }
+ const canceller=combine(Object.values(agents).map(x=>x.criterion),false)
+ const state=combine([paksha,varga,aspect,canceller],true)
+ const facts={paksha:{...paksha,tithi30:ts??null},varga,aspect,agents,canceller}
+ // Record actual consumed facts; source_event is included in existing snapshot identity.
+ const id={...input,moon_relief_facts:facts}
+ return {...target,status:state.status,raw_match:state.value,...(state.reason?{reason:state.reason}:{}),identity_input:id,source_event:{varga:varga.source??null,aspect:aspect.source??null,agents:Object.fromEntries(Object.entries(agents).map(([k,v])=>[k,{position:v.location.source??null,strength:v.strength.source??null}]))},condition_trace:facts,relief_basis:state.value===true?'bright_moon_favorable_varga_aspect_strong_lagna_agent':null}
+}
+
 function evaluate(c,o,d){
  const x=o.martandaBhava
  if(x==null||c.day==null)return missing('explicit_current_bhava_geometry_required')
  if(typeof x!=='object'||Array.isArray(x))throw Error('invalid bhava geometry input')
  if(!C.compatibleFrame(c)||x.policy!==POLICY||x.frame!==c.frame||x.axis!==(c.day_axis??'model_day')||x.day==null||x.mc_deg==null||x.mc_error_deg==null||typeof x.source!=='string'||!x.source.trim())return missing('compatible_same_snapshot_midheaven_required')
  if(cmp(q(x.day),q(c.day))!==0)return missing('bhava_geometry_epoch_mismatch')
- const body=d.body??x.body
+ let body=d.body??x.body,benefic=null
+ if(d.component==='marriage_selected_benefic_eighth'){
+  benefic=o.martandaBeneficNature
+  if(!sameEvidence(c,benefic,BENEFIC_POLICY)||!bodies.includes(benefic.body)||benefic.body==='mars')return missing('explicit_selected_benefic_subject_required')
+  body=benefic.body
+ }
  if(!bodies.includes(body))return missing('explicit_classical_graha_required')
  const L=B.bodyPosition(c,'lagna'),p=B.bodyPosition(c,body),mcError=q(x.mc_error_deg)
  if(cmp(mcError,Q(0))<0)throw Error('negative midheaven uncertainty')
@@ -20,6 +72,15 @@ function evaluate(c,o,d){
  const input={policy:POLICY,body,lagna_deg:str(L.longitude),mc_deg:str(B.angle(x.mc_deg)),body_deg:str(p.longitude),frame:c.frame}
  const detail={...v,body,identity_input:input,source_geometry:x.source,position_source:p.source,ascendant_source:L.source,qualification:'Traditional bhava effect fraction, not a measure of total graha Bala or empirical predictive probability.'}
  if(d.component==='effect')return {...detail,status:'determined',value:v.fraction}
+ if(d.component==='marriage_selected_benefic_eighth'){
+  const active=v.house===8&&v.fraction!=='0',nature=active?fact(benefic,body,'saumya','anya'):{...unknown('not_required'),not_required:true}
+  const state=combine([known(active),nature],true)
+  return {...detail,status:state.status,raw_match:state.value,...(state.reason?{reason:state.reason}:{}),identity_input:{...input,nature},source_event:nature.source??null,selected_body:body,effective_match:null,effective_status:'unavailable',qualification:'One explicitly selected non-Mars classical body; not complete eighth-bhava occupancy or an effective prohibition.'}
+ }
+ if(d.component==='marriage_moon_target_relief'){
+  const active=v.fraction!=='0'&&v.house===d.target_house
+  return moonRelief(c,o,g,{...detail,target_house:d.target_house,effective_match:null,effective_status:'unavailable'},input,active)
+ }
  // Marriage 24-25: these targets use the SAME actual-bhava geometry.
  // They deliberately do not override the older whole-sign predicates.
  if(d.component==='marriage_target_restriction'||d.component==='marriage_target_relief'){
@@ -46,4 +107,4 @@ function evaluate(c,o,d){
  }
  throw Error('unknown Martanda bhava component')
 }
-module.exports={evaluate,POLICY}
+module.exports={evaluate,POLICY,MOON_POLICY,BENEFIC_POLICY}
