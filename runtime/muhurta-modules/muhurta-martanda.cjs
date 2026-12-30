@@ -3103,10 +3103,75 @@ const profile=C.freeze({
       "target_house": 8,
       "activity": "marriage",
       "note": "Explicit selected non-Mars classical graha and source-attested saumya classification. Only one subject, not complete benefic membership or occupancy; no blanket waiver or borrowed Mālā table."
+    },
+    "marriage_moon_association_restriction": {
+      "verse": "Marriage 13,25",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_moon_association",
+      "semantic": "martanda_marriage_moon_association_restriction",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          56
+        ],
+        "pdf_pages": [
+          62
+        ],
+        "verse": "Marriage 25 latter clause and commentary, referring to earlier prohibition",
+        "reading": "The commentary glosses sagraha as Moon accompanied by other planets apart from Mercury and Jupiter; Jupiter in kendra and its own amsha aspecting such a Moon makes it auspicious. Marathi explanation explicitly says own navamsha.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Declared same-rashi nine-graha projection, excluding Moon self, Mercury and Jupiter; six possible associates. Missing positions do not prove absence."
+    },
+    "marriage_moon_association_specific_relief": {
+      "verse": "Marriage 13,25,26–27",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_moon_association_relief",
+      "semantic": "martanda_marriage_moon_association_specific_relief",
+      "source": "https://commons.wikimedia.org/wiki/File:मुहुर्तमार्तंड-स्वकृत_मार्तंडवल्लभा_टीका-मराठी_भाषांतर_यांसहित.pdf",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          56
+        ],
+        "pdf_pages": [
+          62
+        ],
+        "verse": "Marriage 25 latter clause and commentary, referring to earlier prohibition",
+        "reading": "The commentary glosses sagraha as Moon accompanied by other planets apart from Mercury and Jupiter; Jupiter in kendra and its own amsha aspecting such a Moon makes it auspicious. Marathi explanation explicitly says own navamsha.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "geometry_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          57,
+          58
+        ],
+        "pdf_pages": [
+          63,
+          64
+        ],
+        "verse": "Marriage 26–27",
+        "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Same association target AND Jupiter in actual kendra with nonzero effect, own D9 (Sagittarius/Pisces), and independently attested qualifying Jupiter-to-Moon aspect. No borrowed aspect threshold."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out})=>{
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
    if(d.kind==='martanda_transit_vedha'||d.kind==='martanda_ingress_window'){const m=require('./martanda-events.cjs');out.results[key]={...(d.kind==='martanda_transit_vedha'?m.vedha(c,o,d):m.ingressWindow(c,o,d)),...meta};return true}

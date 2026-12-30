@@ -168,7 +168,8 @@
           "marriage_mars_eighth_bhava_restriction",
           "marriage_moon_sixth_bhava_restriction",
           "marriage_moon_twelfth_bhava_restriction",
-          "marriage_selected_benefic_eighth_bhava_restriction"
+          "marriage_selected_benefic_eighth_bhava_restriction",
+          "marriage_moon_association_restriction"
         ],
         "support": [
           "marriage_nakshatra_match"
@@ -184,7 +185,8 @@
           "marriage_venus_sixth_specific_relief",
           "marriage_mars_eighth_specific_relief",
           "marriage_moon_sixth_specific_relief",
-          "marriage_moon_twelfth_specific_relief"
+          "marriage_moon_twelfth_specific_relief",
+          "marriage_moon_association_specific_relief"
         ],
         "classification": []
       },
@@ -194,7 +196,7 @@
         "planet_strength",
         "actual_bhava_geometry",
         "waiver_target_and_applicability",
-        "marriage_25_moon_association_clause",
+        "marriage_25_association_geometry_and_jupiter_aspect_definition",
         "moon_favorable_varga_and_aspect_definitions",
         "complete_benefic_eighth_membership"
       ],
@@ -206,7 +208,8 @@
         "marriage_mars_eighth_parihara",
         "marriage_moon_sixth_parihara",
         "marriage_moon_twelfth_parihara",
-        "marriage_selected_benefic_eighth_indication"
+        "marriage_selected_benefic_eighth_indication",
+        "marriage_moon_association_parihara"
       ],
       "relations": [
         {
@@ -240,6 +243,14 @@
             "marriage_moon_twelfth_specific_relief"
           ],
           "scope": "Specific actual Moon bhava and v.25 bright-Moon exception only."
+        },
+        {
+          "judgment": "marriage_moon_association_parihara",
+          "fields": [
+            "marriage_moon_association_restriction",
+            "marriage_moon_association_specific_relief"
+          ],
+          "scope": "Associated Moon target only; independent of Moon sixth/twelfth and other placements."
         }
       ]
     },

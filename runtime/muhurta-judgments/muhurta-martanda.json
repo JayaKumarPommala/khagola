@@ -1637,5 +1637,190 @@
         "phala": []
       }
     ]
+  },
+  "marriage_moon_association_parihara": {
+    "scope": "Marriage 25 latter clause: associated Moon only, not the separate sixth/twelfth bright-Moon rule. Explicit selected sign and bhava reconstruction and attested qualifying aspect.",
+    "required": [
+      "marriage_moon_association_restriction",
+      "marriage_moon_association_specific_relief"
+    ],
+    "context": [
+      "marriage_associated_moon_view"
+    ],
+    "target_field": "marriage_moon_association_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            56
+          ],
+          "pdf_pages": [
+            62
+          ],
+          "verse": "Marriage 25 latter clause and commentary, referring to earlier prohibition",
+          "source_tier": "printed_passage_checked",
+          "reading": "The commentary glosses sagraha as Moon accompanied by other planets apart from Mercury and Jupiter; Jupiter in kendra and its own amsha aspecting such a Moon makes it auspicious. Marathi explanation explicitly says own navamsha."
+        },
+        "meaning": "Source-specific conjunction/aspect geometry beyond selected sign projection and independently supplied aspect remains unresolved."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_moon_association_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "The selected association is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              56
+            ],
+            "pdf_pages": [
+              62
+            ],
+            "verse": "Marriage 25 latter clause and commentary, referring to earlier prohibition",
+            "source_tier": "printed_passage_checked",
+            "reading": "The commentary glosses sagraha as Moon accompanied by other planets apart from Mercury and Jupiter; Jupiter in kendra and its own amsha aspecting such a Moon makes it auspicious. Marathi explanation explicitly says own navamsha."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_moon_association_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_moon_association_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_moon_association_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "The associated Moon is favorable under the specified Jupiter exception.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              56
+            ],
+            "pdf_pages": [
+              62
+            ],
+            "verse": "Marriage 25 latter clause and commentary, referring to earlier prohibition",
+            "source_tier": "printed_passage_checked",
+            "reading": "The commentary glosses sagraha as Moon accompanied by other planets apart from Mercury and Jupiter; Jupiter in kendra and its own amsha aspecting such a Moon makes it auspicious. Marathi explanation explicitly says own navamsha."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "favorable_associated_moon_under_jupiter_exception",
+            "qualification": "Selected textual indication; not a comprehensive marriage forecast."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_moon_association_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_moon_association_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_moon_association_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "This exception does not establish relief of the associated Moon; no other target is cleared.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              56
+            ],
+            "pdf_pages": [
+              62
+            ],
+            "verse": "Marriage 25 latter clause and commentary, referring to earlier prohibition",
+            "source_tier": "printed_passage_checked",
+            "reading": "The commentary glosses sagraha as Moon accompanied by other planets apart from Mercury and Jupiter; Jupiter in kendra and its own amsha aspecting such a Moon makes it auspicious. Marathi explanation explicitly says own navamsha."
+          },
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              57,
+              58
+            ],
+            "pdf_pages": [
+              63,
+              64
+            ],
+            "verse": "Marriage 26–27",
+            "source_tier": "printed_passage_checked",
+            "reading": "At center full bhava effect, at junction none; proportional interpolation and cardinal trisection."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_placement_indication",
+            "value": "adverse_associated_moon_indication",
+            "qualification": "Selected traditional indication, not a prediction of actual marital outcome."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_moon_association_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }

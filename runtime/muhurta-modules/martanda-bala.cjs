@@ -52,7 +52,56 @@ function moonRelief(c,o,g,target,input,active){
  return {...target,status:state.status,raw_match:state.value,...(state.reason?{reason:state.reason}:{}),identity_input:state.status==='determined'?id:null,source_event:{varga:varga.source??null,aspect:aspect.source??null,agents:Object.fromEntries(Object.entries(agents).map(([k,v])=>[k,{position:v.location.source??null,strength:v.strength.source??null}]))},condition_trace:facts,relief_basis:state.value===true?'bright_moon_favorable_varga_aspect_strong_lagna_agent':null}
 }
 
+
+// Marriage 13 and 25 (1897 commentary p.56): associated Moon,
+// excluding Mercury and Jupiter. Declared nine-graha sign projection.
+const ASSOCIATED_POLICY='martanda_25_associated_moon_jupiter'
+const ASSOCIATES=['sun','mars','venus','saturn','rahu','ketu']
+function associatedMoon(c,o,relief){
+ const O=require('../muhurta-operators.cjs')
+ const moons=O.signOfPosition(c,'moon')
+ if(!moons)return missing('compatible_current_moon_required')
+ const signs=Object.fromEntries(ASSOCIATES.map(b=>[b,O.signOfPosition(c,b)]))
+ const branches=moons.map(m=>{
+  const contacts=Object.fromEntries(ASSOCIATES.map(b=>[b,signs[b]==null?unknown('compatible_associate_position_required'):signs[b].every(x=>x===m)?known(true):signs[b].every(x=>x!==m)?known(false):unknown('association_sign_uncertainty','underdetermined')]))
+  return {moon_sign:m,contacts,association:combine(Object.values(contacts),false)}
+ })
+ const vals=branches.map(b=>b.association)
+ const raw=vals.every(v=>v.value===true)?known(true):vals.every(v=>v.value===false)?known(false):unknown('association_unresolved',vals.some(v=>v.status==='unavailable')?'unavailable':'underdetermined')
+ const input={policy:ASSOCIATED_POLICY,association_convention:'equal_sidereal_12_same_sign_nine_grahas',moon_signs:moons,associate_signs:signs}
+ const sources={moon:c.source_provenance?.moon??null,associates:Object.fromEntries(ASSOCIATES.map(b=>[b,b==='sun'?c.source_provenance?.sun??null:c.planet_positions?.[b]?.source??null]))}
+ const detail={association_branches:branches,associate_scope:ASSOCIATES.slice(),excluded_associates:['mercury','jupiter'],effective_match:null,effective_status:'unavailable',qualification:'Selected sign-based reconstruction of associated Moon; no angular conjunction orb or whole marriage conclusion.'}
+ const result=(v,identity,source,trace={})=>({...detail,...trace,status:v.status,raw_match:v.value,...(v.reason?{reason:v.reason}:{}),identity_input:v.status==='determined'?identity:null,source_event:source})
+ if(!relief)return result(raw,input,sources)
+ // Absence of the target makes every relief criterion immaterial.
+ if(raw.value===false)return result(known(false),input,sources,{relief_basis:null})
+ const x=o.martandaBhava,p=B.bodyPosition(c,'jupiter'),L=B.bodyPosition(c,'lagna')
+ let location=unknown('compatible_current_bhava_geometry_required'),own=unknown('compatible_jupiter_position_required'),geometry=null
+ if(p){
+  const cells=C.sectors(str(p.longitude),'10/3',str(p.error)).indices
+  const admitted=[...new Set(cells.map(i=>i%12))].sort((a,b)=>a-b)
+  own={...(admitted.every(i=>[8,11].includes(i))?known(true):admitted.every(i=>![8,11].includes(i))?known(false):unknown('jupiter_navamsa_uncertainty','underdetermined')),navamsa_cells:cells,navamsa_signs:admitted}
+ }
+ if(x!=null&&(typeof x!=='object'||Array.isArray(x)))throw Error('invalid bhava geometry input')
+ if(x&&c.day!=null&&C.compatibleFrame(c)&&x.policy===POLICY&&x.frame===c.frame&&x.axis===(c.day_axis??'model_day')&&x.day!=null&&x.mc_deg!=null&&x.mc_error_deg!=null&&typeof x.source==='string'&&x.source.trim()&&cmp(q(x.day),q(c.day))===0&&L&&p){
+  const err=q(x.mc_error_deg);if(cmp(err,Q(0))<0)throw Error('negative midheaven uncertainty')
+  if([err,L.error,p.error].some(e=>cmp(e,Q(0))!==0))location=unknown('exact_bhava_geometry_and_body_required','underdetermined')
+  else {
+   const g=B.cardinalTrisection(str(L.longitude),x.mc_deg),v=B.centerFraction(g,str(p.longitude))
+   geometry={lagna_deg:str(L.longitude),mc_deg:str(B.angle(x.mc_deg)),jupiter_deg:str(p.longitude)}
+   location={...known([1,4,7,10].includes(v.house)&&v.fraction!=='0'),house:v.house,fraction:v.fraction}
+  }
+ }
+ const a=c.day!=null&&sameEvidence(c,o.martandaAssociatedMoonRelief,ASSOCIATED_POLICY)?o.martandaAssociatedMoonRelief:{}
+ const aspect=a.target==='moon'?fact(a,'jupiter','aspects','does_not_aspect'):unknown('qualifying_jupiter_moon_aspect_required')
+ const state=combine([raw,location,own,aspect],true)
+ const semantic=v=>({status:v.status,value:v.value,...(v.house!=null?{house:v.house,fraction:v.fraction}:{}),...(v.navamsa_cells?{navamsa_cells:v.navamsa_cells,navamsa_signs:v.navamsa_signs}:{})})
+ return result(state,{...input,geometry,jupiter_position:p?{longitude:str(p.longitude),error:str(p.error)}:null,kendra:semantic(location),own_navamsa:semantic(own),aspect:semantic(aspect)},{...sources,geometry:x?.source??null,ascendant:L?.source??null,jupiter:p?.source??null,aspect:aspect.source??null},{condition_trace:{association:raw,jupiter_kendra:location,jupiter_own_navamsa:own,jupiter_aspect:aspect},relief_basis:state.value===true?'associated_moon_kendra_own_navamsa_jupiter_aspect':null})
+}
+
 function evaluate(c,o,d){
+ if(d.component==='marriage_moon_association')return associatedMoon(c,o,false)
+ if(d.component==='marriage_moon_association_relief')return associatedMoon(c,o,true)
  const x=o.martandaBhava
  if(x==null||c.day==null)return missing('explicit_current_bhava_geometry_required')
  if(typeof x!=='object'||Array.isArray(x))throw Error('invalid bhava geometry input')
@@ -108,4 +157,4 @@ function evaluate(c,o,d){
  }
  throw Error('unknown Martanda bhava component')
 }
-module.exports={evaluate,POLICY,MOON_POLICY,BENEFIC_POLICY}
+module.exports={evaluate,POLICY,MOON_POLICY,BENEFIC_POLICY,ASSOCIATED_POLICY}
