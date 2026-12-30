@@ -61,7 +61,7 @@ function attested(c,o){
 }
 function fact(x){return x?.status==='determined'&&typeof x.value==='boolean'&&typeof x.source==='string'&&x.source.trim()?{values:[x.value],missing:false,source:x.source}:{values:[false,true],missing:true,source:null}}
 function semantic(c,o,z,policy){
- return {natal:z.natal,moon_signs:z.targets,paksha:z.tithis===null?null:[...new Set(z.tithis.map(i=>i<15))],...(policy?{convention:policy.convention,scope:policy.scope,positions:z.positions}:{})}
+ return {policy:policy?POLICY+':'+policy.convention:POLICY+':position_only',natal:z.natal,moon_signs:z.targets,paksha:z.tithis===null?null:[...new Set(z.tithis.map(i=>i<15))],...(policy?{convention:policy.convention,scope:policy.scope,positions:z.positions}:{})}
 }
 function evaluate(c,o,key){
  if(!fields.includes(key))throw Error('unknown Cintamani Gocara field')
@@ -72,7 +72,7 @@ function evaluate(c,o,key){
  const vals=[],details=[]
  for(const s of z.states)for(const hit of s.possible_vedha){
   const favorable=key==='moon_gochara_position'?s.forward:s.forward!==hit
-  vals.push(favorable?'favorable':'adverse');details.push({house:s.natal_house,bright:s.bright,row:s.special?'bright_additional':'ordinary',direction:s.forward?'forward':'reverse',partner:s.partner,blocker_origin:s.origin,vedha:hit,base_favorable:s.forward,after_vedha_favorable:favorable})
+  vals.push(favorable?'favorable':'adverse');details.push({house:s.natal_house,bright:s.bright,row:s.special?'bright_additional':'ordinary',direction:s.forward?'forward':'reverse',partner:s.partner,blocker_origin:s.origin,vedha:policy?hit:null,base_favorable:s.forward,after_vedha_favorable:favorable})
  }
  let usedMissing=z.states.some(x=>x.phase_missing||x.missingBlocker),r=result(vals,usedMissing)
  const identity_input=semantic(c,o,z,policy)
