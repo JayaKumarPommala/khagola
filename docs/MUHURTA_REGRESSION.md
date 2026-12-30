@@ -1,0 +1,81 @@
+# Complete selected Muhūrta regression reconciliation
+
+Tested commit: fa2049947a68b52cc3592155db7806e563a10a66
+Previous active baseline: a2f00f5aee5f8d41f071886b2161ab71ab6a3515
+
+All 29 suites listed in tools/classical-completion.cjs passed in
+a complete isolated JavaScript/SVM harness: 212,300 assertions,
+exactly equal to the previously expected aggregate. 140 retrieved
+or reconstructed repository files were checked against their Git
+blob SHA-1 identities in the pinned commit tree; zero mismatches.
+The reconstruction used contiguous ancestor comparisons with
+validated hunk counts and context, and direct retrieval for the
+remaining seven files. Actual repository compiler, runtime and
+SVM interpreter were executed with a fresh simulated CommonJS
+module cache for each suite. Filesystem, node:assert/strict and
+node:crypto interfaces were supplied by the isolated harness;
+SHA-1 and SHA-256 were checked against the abc test vectors.
+This is not a native Node process/OS loader or production CI run.
+
+Initial complete attempt at a2f00f5 passed 28 suites (204,749
+assertions). The Bala suite stopped because two added test
+fixtures imported ../rule-geometry.cjs instead of
+../runtime/rule-geometry.cjs. Corrected only these two import
+paths at fa20499; all 29 suites then passed from that candidate.
+No assertion expectation, astronomical runtime, mathematical
+formula or source interpretation was changed by this fix.
+
+| Suite | Passing assertions |
+|---|---:|
+| tests/classical-muhurta.cjs | 8,162 |
+| tests/solar-dagdha.cjs | 2,936 |
+| tests/martanda-intervals.cjs | 221 |
+| tests/martanda-house.cjs | 3,191 |
+| tests/kalpadruma-year.cjs | 22,512 |
+| tests/dipaka-cycles.cjs | 3,095 |
+| tests/dipaka-windows.cjs | 25,425 |
+| tests/dipaka-ghata-vedha.cjs | 4,633 |
+| tests/dipaka-activities.cjs | 1,781 |
+| tests/dipaka-temporal.cjs | 5,801 |
+| tests/muhurta-consolidated.cjs | 5,415 |
+| tests/muhurta-source-recovery.cjs | 1,958 |
+| tests/muhurta-corpus-continuation.cjs | 8,933 |
+| tests/muhurta-candidate-closure.cjs | 18,449 |
+| tests/muhurta-extraction-closure.cjs | 16,283 |
+| tests/muhurta-nirnaya.cjs | 27,896 |
+| tests/muhurta-activity-knowledge.cjs | 998 |
+| tests/muhurta-bala.cjs | 7,551 |
+| tests/muhurta-relief.cjs | 248 |
+| tests/muhurta-parihara.cjs | 3,605 |
+| tests/muhurta-moon-parihara.cjs | 5,093 |
+| tests/muhurta-cintamani-gochara.cjs | 20,852 |
+| tests/muhurta-cintamani-geometry.cjs | 10,615 |
+| tests/muhurta-architecture.cjs | 640 |
+| tests/muhurta-engine.cjs | 37 |
+| tests/shared-engine.cjs | 40 |
+| tests/padavi-quoted.cjs | 1,282 |
+| tests/mala-numerals.cjs | 3,599 |
+| tests/padavi-chronogram.cjs | 1,049 |
+| **Total** | **212,300** |
+
+Previously fully verified aggregate: 171,363.
+Accumulated verified increase: 40,937.
+Expected aggregate before execution: 212,300.
+Observed aggregate: 212,300. Delta: 0.
+Architecture: 640 checks; activity knowledge: 998 checks.
+No additional suite or assertion count was introduced in this pass.
+
+The completion audit ran successfully and returned complete:false.
+Nine active witnesses across six work families: 241 executable
+fields + 10 metadata + 31 pending = 282 registered. 22 named
+judgments, 153 activity-role fields and 46 plans remain unchanged.
+Cintamani separately has 17 registered reference fields; the
+combined subtotal 299 is not the entire registry.
+
+Native checkout still fails DNS resolution. The ordinary
+make classical-completion / make muhurta-completion-check targets
+remain available for native execution. Native cold-loading,
+production CI, HTTP/C/WASM verification, full printed collation
+and empirical predictive validation are not established by
+this harness run. Strict textual completion remains false.
+SS remains parked.
