@@ -895,6 +895,24 @@
       ],
       "status": "implemented_selected_subject_subset",
       "qualification": "Commentary v.24 p.55/PDF61 identifies shubha with saumya grahas. The selected-subject predicate is implemented; no complete benefic classification, multi-body occupancy, or specific effective relief is claimed. No Mālā nature import."
+    },
+    {
+      "provider": "muhurta-mala",
+      "locator": "Deccan 1892 accession 025268; 1.77–78,95–96; 5.12,16–18,22; 7.8–10; printed pp.20,25,100–103,137–138 / PDF51,56,131–134,168–169",
+      "classification": "explicit_relational_and_positional_components",
+      "framework": "mala_independent_lunar_gochara",
+      "inputs": [
+        "janma_rashi",
+        "current_lunar_longitude",
+        "tithi30",
+        "compatible_current_planet_positions",
+        "malaMoonGocara"
+      ],
+      "existing_or_new_fields": [
+        "mala_moon_gochara_522"
+      ],
+      "status": "selected_native_current_sign_subset_implemented",
+      "qualification": "Checked printed Mālā 5.22 internal reference to Adhimitra in marriage chapter; 7.8–10 own friendship tables. 5.16 bright row 2→5 distinct from Cintamani 2→6. Same-sign geometry, reference direction and Jupiter aspect thresholds declared reconstructions. No automatic substitute for Mālā 2.44 complete strong Moon or performer Gocara; no automatic cancellation. See docs/MUHURTA_MALA_LUNAR_GOCHARA.md"
     }
   ]
 }

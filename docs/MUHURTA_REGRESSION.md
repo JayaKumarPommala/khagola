@@ -95,3 +95,16 @@ not native Node or production CI, printed collation or empirical
 predictive validation. The earlier import defect was detected in
 the reconstructed harness; native checkout remains a separate gate.
 SS parked.
+
+## Native Mālā lunar Gocara follow-up
+
+Tested f38ffbb5760a3bc4a32f0854d006747ff1d4c45c: all 30 registered suites passed,
+224,713 assertions. Previous verified 217,016 + 7,692
+muhurta-mala-lunar-gochara.cjs + 5 manifest checks = 224,713.
+Architecture 640→645; existing Cintamani geometry 15,331 and
+Gocara 20,852 unchanged and rerun. 143 pinned Git blobs verified,
+no mismatches. New field 242 executable / 283 registered across
+six works, 23 named judgments, 153 role fields, 46 plans.
+Full inventory otherwise unchanged. Completion audit false.
+See MUHURTA_MALA_LUNAR_GOCHARA.md. Isolated runtime/compiler/SVM
+with simulated CommonJS, filesystem and crypto; not native CI.
