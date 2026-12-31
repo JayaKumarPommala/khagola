@@ -2291,5 +2291,295 @@
         }
       }
     ]
+  },
+  "marriage_jamitra_lagna_parihara": {
+    "scope": "Marriage 33–34, seventh from lagna, selected classical whole-sign reconstruction and three listed positional exceptions only.",
+    "required": [
+      "marriage_jamitra_lagna_restriction",
+      "marriage_jamitra_lagna_specific_relief"
+    ],
+    "context": [
+      "marriage_jamitra_view"
+    ],
+    "target_field": "marriage_jamitra_lagna_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            65,
+            66
+          ],
+          "pdf_pages": [
+            71,
+            72
+          ],
+          "verse": "Marriage 33–34",
+          "source_tier": "printed_passage_checked",
+          "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented."
+        },
+        "meaning": "Degree-dependent threshold, complete varga readings and wider body scope not implemented; no conclusion about the other reference."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_jamitra_lagna_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "No classical body in the selected seventh sign.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              65,
+              66
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "Marriage 33–34",
+            "source_tier": "printed_passage_checked",
+            "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_jamitra_lagna_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_jamitra_lagna_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_jamitra_lagna_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "A selected positional exception holds.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              65,
+              66
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "Marriage 33–34",
+            "source_tier": "printed_passage_checked",
+            "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_defect_indication",
+            "value": "jamitra_relief_under_selected_positional_exception",
+            "qualification": "Only this reference and selected textual subset; not actual marital outcome."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_jamitra_lagna_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_jamitra_lagna_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_jamitra_lagna_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "No implemented exception established; other source clauses remain open.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              65,
+              66
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "Marriage 33–34",
+            "source_tier": "printed_passage_checked",
+            "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_jamitra_lagna_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "marriage_jamitra_moon_parihara": {
+    "scope": "Marriage 33–34, seventh from moon, selected classical whole-sign reconstruction and three listed positional exceptions only.",
+    "required": [
+      "marriage_jamitra_moon_restriction",
+      "marriage_jamitra_moon_specific_relief"
+    ],
+    "context": [
+      "marriage_jamitra_view"
+    ],
+    "target_field": "marriage_jamitra_moon_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            65,
+            66
+          ],
+          "pdf_pages": [
+            71,
+            72
+          ],
+          "verse": "Marriage 33–34",
+          "source_tier": "printed_passage_checked",
+          "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented."
+        },
+        "meaning": "Degree-dependent threshold, complete varga readings and wider body scope not implemented; no conclusion about the other reference."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_jamitra_moon_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "No classical body in the selected seventh sign.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              65,
+              66
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "Marriage 33–34",
+            "source_tier": "printed_passage_checked",
+            "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_jamitra_moon_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_jamitra_moon_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_jamitra_moon_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "A selected positional exception holds.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              65,
+              66
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "Marriage 33–34",
+            "source_tier": "printed_passage_checked",
+            "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_defect_indication",
+            "value": "jamitra_relief_under_selected_positional_exception",
+            "qualification": "Only this reference and selected textual subset; not actual marital outcome."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_jamitra_moon_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_jamitra_moon_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_jamitra_moon_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "No implemented exception established; other source clauses remain open.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              65,
+              66
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "Marriage 33–34",
+            "source_tier": "printed_passage_checked",
+            "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_jamitra_moon_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }

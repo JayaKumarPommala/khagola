@@ -111,7 +111,8 @@
           "travel_bright_pratipada_exclusion"
         ],
         "support": [
-          "travel_nakshatra_match"
+          "travel_nakshatra_match",
+          "travel_selected_natal_dignity_support"
         ],
         "waiver_candidate": [
           "travel_any_direction_exception_star"
@@ -120,7 +121,8 @@
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "travel_10_other_planets_and_independent_restrictions"
       ]
     },
     "coronation": {
@@ -173,7 +175,9 @@
           "marriage_mahapata_restriction",
           "marriage_visha_interval_restriction",
           "marriage_lagna_shadvarga_restriction",
-          "marriage_jupiter_natal_adverse_restriction"
+          "marriage_jupiter_natal_adverse_restriction",
+          "marriage_jamitra_lagna_restriction",
+          "marriage_jamitra_moon_restriction"
         ],
         "support": [
           "marriage_nakshatra_match"
@@ -193,7 +197,9 @@
           "marriage_moon_association_specific_relief",
           "marriage_mahapata_luminary_relief",
           "marriage_visha_specific_relief",
-          "marriage_jupiter_natal_dignity_relief"
+          "marriage_jupiter_natal_dignity_relief",
+          "marriage_jamitra_lagna_specific_relief",
+          "marriage_jamitra_moon_specific_relief"
         ],
         "classification": []
       },
@@ -209,7 +215,8 @@
         "marriage_26_quantitative_luminary_strength_and_other_named_patadika_targets",
         "marriage_23_benefic_friend_aspect_strength_and_permitted_lagna_lord_definition",
         "marriage_34_friendship_reference_and_full_lagna_bala_definition",
-        "samskara_15_worship_and_complete_jupiter_transit_strength"
+        "samskara_15_worship_and_complete_jupiter_transit_strength",
+        "marriage_33_degree_dependent_and_wider_jamitra_scope"
       ],
       "optional_judgments": [
         "marriage_mercury_strength_criterion",
@@ -223,7 +230,9 @@
         "marriage_moon_association_parihara",
         "marriage_mahapata_luminary_parihara",
         "marriage_visha_parihara",
-        "marriage_jupiter_natal_dignity_parihara"
+        "marriage_jupiter_natal_dignity_parihara",
+        "marriage_jamitra_lagna_parihara",
+        "marriage_jamitra_moon_parihara"
       ],
       "relations": [
         {
@@ -289,6 +298,22 @@
             "marriage_jupiter_natal_dignity_relief"
           ],
           "scope": "Bride's natal-relative Jupiter sign target only; no current-bhava or Vedha override."
+        },
+        {
+          "judgment": "marriage_jamitra_lagna_parihara",
+          "fields": [
+            "marriage_jamitra_lagna_restriction",
+            "marriage_jamitra_lagna_specific_relief"
+          ],
+          "scope": "Selected lagna reference only; no other target cleared."
+        },
+        {
+          "judgment": "marriage_jamitra_moon_parihara",
+          "fields": [
+            "marriage_jamitra_moon_restriction",
+            "marriage_jamitra_moon_specific_relief"
+          ],
+          "scope": "Selected moon reference only; no other target cleared."
         }
       ]
     },
@@ -415,14 +440,16 @@
         ],
         "support": [
           "upanayana_bright_paksha_match",
-          "upanayana_lunar_month_match"
+          "upanayana_lunar_month_match",
+          "upanayana_selected_graha_dignity_support"
         ],
         "waiver_candidate": [],
         "classification": []
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "samskara_17_complete_graha_ensemble_and_strong_veda_lord"
       ]
     }
   }

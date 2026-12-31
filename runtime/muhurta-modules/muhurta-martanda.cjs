@@ -3379,12 +3379,175 @@ const profile=C.freeze({
       "opt_in": true,
       "activity": "marriage",
       "note": "Same admitted Jupiter sign satisfies both the target and own/exalted sign membership. No worship or Vedha inference."
+    },
+    "upanayana_selected_graha_dignity_support": {
+      "verse": "Saṃskāra 17",
+      "kind": "martanda_bhava_component",
+      "component": "thread_dignity_support",
+      "semantic": "martanda_upanayana_selected_graha_dignity_support",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          35
+        ],
+        "verse": "Saṃskāra 17",
+        "reading": "Veda lords Jupiter, Venus, Mars, Mercury; benefics and Veda lord in own/exalted divisions and kendra/trikona. Separate strong Veda lord criterion.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "upanayana",
+      "note": "Selected benefic or explicitly chosen Veda lord, own/exalted sign or own D9 plus whole-sign kendra/trikona; not full Bala or collective Phala."
+    },
+    "travel_selected_natal_dignity_support": {
+      "verse": "Travel 10–11",
+      "kind": "martanda_bhava_component",
+      "component": "travel_natal_dignity_support",
+      "semantic": "martanda_travel_selected_natal_dignity_support",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          117
+        ],
+        "pdf_pages": [
+          123
+        ],
+        "verse": "Travel 10–11",
+        "reading": "Commentary specifies natal own, exalted or friend sign of the adverse graha and its presence in travel Lagna. Independent adverse conditions retained.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "travel",
+      "note": "Fixed classical papa subset Sun/Mars/Saturn; independently sourced natal own/exalted/friend sign and current Lagna occupancy. No universal cancellation."
+    },
+    "marriage_jamitra_lagna_restriction": {
+      "verse": "Marriage 33–34",
+      "kind": "martanda_bhava_component",
+      "component": "jamitra_core_target",
+      "semantic": "martanda_marriage_jamitra_lagna_restriction",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          65,
+          66
+        ],
+        "pdf_pages": [
+          71,
+          72
+        ],
+        "verse": "Marriage 33–34",
+        "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Declared whole-sign classical subset; target-specific only. Degree-dependent and broader varga interpretations pending.",
+      "reference": "lagna"
+    },
+    "marriage_jamitra_lagna_specific_relief": {
+      "verse": "Marriage 33–34",
+      "kind": "martanda_bhava_component",
+      "component": "jamitra_core_relief",
+      "semantic": "martanda_marriage_jamitra_lagna_specific_relief",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          65,
+          66
+        ],
+        "pdf_pages": [
+          71,
+          72
+        ],
+        "verse": "Marriage 33–34",
+        "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Declared whole-sign classical subset; target-specific only. Degree-dependent and broader varga interpretations pending.",
+      "reference": "lagna"
+    },
+    "marriage_jamitra_moon_restriction": {
+      "verse": "Marriage 33–34",
+      "kind": "martanda_bhava_component",
+      "component": "jamitra_core_target",
+      "semantic": "martanda_marriage_jamitra_moon_restriction",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          65,
+          66
+        ],
+        "pdf_pages": [
+          71,
+          72
+        ],
+        "verse": "Marriage 33–34",
+        "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Declared whole-sign classical subset; target-specific only. Degree-dependent and broader varga interpretations pending.",
+      "reference": "moon"
+    },
+    "marriage_jamitra_moon_specific_relief": {
+      "verse": "Marriage 33–34",
+      "kind": "martanda_bhava_component",
+      "component": "jamitra_core_relief",
+      "semantic": "martanda_marriage_jamitra_moon_specific_relief",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          65,
+          66
+        ],
+        "pdf_pages": [
+          71,
+          72
+        ],
+        "verse": "Marriage 33–34",
+        "reading": "Seventh from Lagna or Moon, with distinct exceptions: qualified benefic full aspect to seventh; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 full aspect to Moon. Degree-dependent clause remains unimplemented.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Declared whole-sign classical subset; target-specific only. Degree-dependent and broader varga interpretations pending.",
+      "reference": "moon"
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out,diag})=>{
    if(['graha_own_or_exalted_sign','marriage_jupiter_natal_adverse','marriage_jupiter_natal_dignity_relief'].includes(d.component)){out.results[key]={...require('./martanda-dignity.cjs').evaluate(c,o,d),...meta};return true}
+   if(['thread_dignity_support','travel_natal_dignity_support','jamitra_core_target','jamitra_core_relief'].includes(d.component)){out.results[key]={...require('./martanda-activity-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(d.component==='marriage_lagna_shadvarga'){out.results[key]={...require('./martanda-shadvarga.cjs').evaluate(c,o,diag),...meta};return true}
    if(['marriage_visha_interval','marriage_visha_relief'].includes(d.component)){out.results[key]={...require('./martanda-visha-relief.cjs').evaluate(c,o,d,profile.fields.nakshatra_visha_interval,d.component==='marriage_visha_relief'),...meta};return true}
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
