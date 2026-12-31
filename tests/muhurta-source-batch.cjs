@@ -210,4 +210,147 @@ const identity=require('../runtime/rule-identities.cjs').records(lc,{},rr,{conte
 eq(identity.shunya_tithi_lagna_exclusion.value,true);eq(identity.shunya_tithi_lagna_exclusion.inputs_complete,true)
 }
 
+
+{
+const T=require('../runtime/muhurta-modules/mala-temporal.cjs'),D=require('../runtime/muhurta-modules/travel-direction.cjs'),DV=require('../runtime/dipaka-vara.cjs')
+const {sub,div,cmp}=F
+const star=i=>str(Q(40*i+1,3))
+const phase=(c,h)=>{c.phase={elongation_deg:String(h*6+1)};return c}
+const month=(name,basis='amanta')=>({name,basis,source:'synthetic month'})
+const transit=(policy,index,start='0',end='1')=>({policy,index,frame,axis:'model_day',start,end,start_error_days:'0',end_error_days:'0',eventsComplete:true,source:'synthetic exact transit'})
+const judge=(name,results,inputs={})=>N.evaluate(N.select(mala,name,inputs),{provider:mala,results}).results[name]
+cat='third_mala_yoga'
+const hal=[[4,12],[5,4],[6,0],[7,16],[8,7],[9,26],[10,3]]
+const ts={1:20,2:16,3:11,5:9,6:3,7:12,8:24,9:2,11:3,12:8,13:13}
+for(let w=0;w<7;w++)for(let t=0;t<30;t++)for(let k=0;k<27;k++){
+ const c=phase(ctx(1,star(k)),2*t)
+ const r=ml.evaluate(c,{fields:['halahala_weekday_tithi_star','tithi_star_exclusion'],sunrise:sunrise(w)}).results
+ eq(r.halahala_weekday_tithi_star.raw_match,t%15===hal[w][0]&&k===hal[w][1])
+ eq(r.tithi_star_exclusion.raw_match,ts[t%15+1]===k)
+}
+eq(run(ml,'halahala_weekday_tithi_star',ctx(1)).status,'unavailable')
+const nadi={1:'janma',10:'karma',16:'sanghatika',18:'samudaya',23:'vinashaka',25:'manasa'}
+for(let n=0;n<27;n++)for(let k=0;k<27;k++){
+ const r=run(ml,'natal_nadi_star_label',ctx(1,star(k)),{natalNakshatra:{index:n,frame,source:'synthetic natal'}})
+ eq(r.value,nadi[(k-n+27)%27+1]??'unlisted')
+}
+cat='third_mala_randhra'
+const thresholds={4:8,6:9,8:14,9:25,12:10,14:9}
+for(let t=0;t<30;t++){
+ const k=thresholds[t%15+1]??0
+ for(const at of [Q(0),Q(k,60),Q(59,60)]){
+  const c=phase(ctx(1,1,str(at)),2*t),o={malaTithiInterval:transit(T.FIXED,t)}
+  const r=ml.evaluate(c,{fields:['paksha_randhra_exclusion','paksha_randhra_elapsed_relief'],...o}).results
+  const expected=k>0&&cmp(at,Q(k,60))>=0
+  eq(r.paksha_randhra_exclusion.raw_match,k>0);eq(r.paksha_randhra_elapsed_relief.raw_match,expected)
+  eq(judge('randhra_elapsed_view',r).target_resolution.disposition,!k?'target_absent':expected?'relieved_by_listed_exception':'not_relieved_by_listed_exception')
+ }
+ if(k){const c=phase(ctx(1,1,str(sub(Q(k,60),Q(1,86400)))),2*t);eq(run(ml,'paksha_randhra_elapsed_relief',c,{malaTithiInterval:transit(T.FIXED,t)}).raw_match,false)}
+}
+const rc=phase(ctx(1),6)
+eq(run(ml,'paksha_randhra_elapsed_relief',rc).status,'unavailable')
+eq(run(ml,'paksha_randhra_elapsed_relief',rc,{malaTithiInterval:{...transit(T.FIXED,3),start_error_days:'1/86400'}}).status,'unavailable')
+fail(()=>run(ml,'paksha_randhra_elapsed_relief',rc,{malaTithiInterval:{...transit(T.FIXED,3),start_error_days:'-1'}}))
+cat='third_mala_bhadra'
+const vis=[7,14,21,28,35,42,49,56],realm=['heaven','heaven','heaven','human','human','underworld','underworld','heaven','underworld','underworld','human','human']
+for(let h=0;h<60;h++)for(let m=0;m<12;m++){
+ const c=phase(ctx(1,30*m+1),h),active=vis.includes(h)
+ const r=ml.evaluate(c,{fields:['bhadra_vishti_restriction','bhadra_realm','bhadra_nonhuman_realm_relief']}).results
+ eq(r.bhadra_vishti_restriction.raw_match,active)
+ eq(r.bhadra_realm.value,active?realm[m]:'absent')
+ eq(r.bhadra_nonhuman_realm_relief.raw_match,active&&realm[m]!=='human')
+ eq(judge('bhadra_realm_view',r).target_resolution.disposition,!active?'target_absent':realm[m]==='human'?'not_relieved_by_listed_exception':'relieved_by_listed_exception')
+}
+for(let h=0;h<60;h++)for(const time of ['0','1/8','1/4','3/8','1/2','3/4']){
+ const c=phase(ctx(1,1,time),h),o={sunrise:sunrise(0),malaPhysicalCycle:cycle()}
+ const r=ml.evaluate(c,{fields:['bhadra_vishti_restriction','bhadra_day_night_relief','bhadra_after_midday_relief'],...o}).results
+ const active=vis.includes(h),day=cmp(F.parse(time),Q(1,2))<0
+ const p=active&&(h%2===0?!day:day),m=active&&h%2===0&&day&&cmp(F.parse(time),Q(1,4))>=0
+ eq(r.bhadra_day_night_relief.raw_match,p);eq(r.bhadra_after_midday_relief.raw_match,m)
+ eq(judge('bhadra_day_night_view',r).target_resolution.disposition,!active?'target_absent':p?'relieved_by_listed_exception':'not_relieved_by_listed_exception')
+ eq(judge('bhadra_midday_view',r).target_resolution.disposition,!active?'target_absent':m?'relieved_by_listed_exception':'not_relieved_by_listed_exception')
+}
+const bc=phase(ctx(1,120),7);bc.angular_error_deg={moon:'1/3600'}
+eq(run(ml,'bhadra_nonhuman_realm_relief',bc).raw_match,false)
+bc.longitudes.moon='90'
+eq(run(ml,'bhadra_nonhuman_realm_relief',bc).status,'underdetermined')
+eq(run(ml,'bhadra_day_night_relief',bc).status,'unavailable')
+eq(run(ml,'bhadra_after_midday_relief',bc).raw_match,false)
+cat='third_mala_face_tail'
+const face=[1,2,3,4,4,3,2,1],tail=[4,1,2,3,3,2,1,4],epsilon=Q(1,86400)
+for(let i=0;i<8;i++)for(const span of [Q(1,2),Q(2,3),Q(1)]){
+ const h=vis[i],q=div(span,Q(4)),fa=mul(q,Q(face[i]-1)),fb=add(fa,mul(span,Q(5,30))),tb=mul(q,Q(tail[i])),ta=sub(tb,mul(span,Q(3,30)))
+ for(const [key,a,b] of [['bhadra_face_exclusion',fa,fb],['bhadra_tail_relief',ta,tb]])for(const t of [sub(a,epsilon),a,add(a,epsilon),sub(b,epsilon),b,add(b,epsilon)]){
+  if(cmp(t,Q(0))<0||cmp(t,span)>=0)continue
+  const c=phase(ctx(1,1,str(t)),h),o={malaBhadraInterval:transit(T.SEGMENT,h,'0',str(span))}
+  const r=run(ml,key,c,o)
+  eq(r.status,'determined');eq(r.raw_match,cmp(t,a)>=0&&cmp(t,b)<0);eq(r.start,str(a));eq(r.end,str(b))
+ }
+}
+eq(run(ml,'bhadra_face_exclusion',phase(ctx(1),7)).status,'unavailable')
+eq(run(ml,'bhadra_tail_relief',phase(ctx(1),0)).raw_match,false)
+cat='third_mala_visha'
+const ks=[50,24,30,40,14,21,30,20,32,30,20,18,21,20,14,14,10,14,56,24,20,10,10,18,16,24,30]
+for(let n=0;n<27;n++)for(const span of [Q(1),Q(21,20),Q(3,4)]){
+ const a=mul(span,Q(ks[n],60)),b=add(a,mul(span,Q(4,60)))
+ for(const t of [sub(a,epsilon),a,add(a,epsilon),sub(b,epsilon),b]){
+  if(cmp(t,span)>=0)continue
+  const c=ctx(1,star(n),str(t)),o={malaNakshatraInterval:transit('mala_2_60_62_scaled_nakshatra_transit',n,'0',str(span))}
+  const r=run(ml,'nakshatra_visha_interval',c,o)
+  eq(r.status,'determined');eq(r.raw_match,cmp(t,a)>=0&&cmp(t,b)<0);eq(r.start,str(a));eq(r.end,str(b))
+ }
+}
+eq(run(ml,'nakshatra_visha_interval',ctx(1)).status,'unavailable')
+cat='third_mala_region'
+for(const [name,target] of [['shunya_month_tithi_region_view','shunya_month_tithi_exclusion'],['shunya_tithi_lagna_region_view','shunya_tithi_lagna_exclusion']])for(const raw of [true,false])for(const region of ['madhyadesha','outside_madhyadesha']){
+ const r=judge(name,{[target]:{status:'determined',raw_match:raw}},{shunya_region:region,shunya_region_source:'synthetic selected historical region'})
+ eq(r.target_resolution.disposition,!raw?'target_absent':region==='outside_madhyadesha'?'not_applicable_under_selected_region':'not_relieved_by_listed_exception')
+}
+fail(()=>N.select(mala,'shunya_month_tithi_region_view',{shunya_region:'outside_madhyadesha'}))
+fail(()=>N.select(mala,'shunya_month_tithi_region_view',{shunya_region:'other',shunya_region_source:'synthetic'}))
+eq(judge('shunya_month_tithi_region_view',{shunya_month_tithi_exclusion:{status:'determined',raw_match:true}}).status,'unavailable')
+cat='third_martanda_travel'
+const set=(c,b,x,err='0')=>{if(b==='sun'||b==='moon'){c.longitudes[b]=String(x);(c.angular_error_deg??={})[b]=err}else c.planet_positions[b]=pos(x,err)}
+const tc=s=>{const c=ctx(30*s+1);c.activity={id:'travel'};return c}
+const dirs=['east','southeast','south','southwest','west','northwest','north','northeast'],agents=['sun','venus','mars','rahu','saturn','moon','mercury','jupiter'],targets=[[1],[11,12],[10],[8,9],[7],[5,6],[4],[2,3]]
+for(let d=0;d<8;d++)for(let s=0;s<12;s++)for(let h=1;h<=12;h++){
+ const c=tc(s);set(c,agents[d],30*((s+h-1)%12)+1)
+ const o={housePolicy:O.HOUSE,martandaTravelDirection:{policy:D.MART,direction:dirs[d],source:'synthetic direction'}}
+ const r=ms.evaluate(c,{fields:['travel_direction_lalatagata_exclusion','travel_direction_lord_kendra_support'],...o}).results
+ eq(r.travel_direction_lalatagata_exclusion.raw_match,targets[d].includes(h))
+ eq(r.travel_direction_lord_kendra_support.raw_match,[1,4,7,10].includes(h)&&!targets[d].includes(h))
+}
+for(let n=0;n<12;n++)for(let s=0;s<12;s++){
+ const c=tc(s),o={housePolicy:O.HOUSE,janmaRashi:{index:n,frame,convention:'equal_sidereal_12_v1',source:'synthetic natal'}}
+ eq(run(ms,'travel_lagna_natal_nonupachaya_exclusion',c,o).raw_match,![3,6,10,11].includes((s-n+12)%12+1))
+ eq(run(ms,'travel_lagna_aquarius_exclusion',c).raw_match,s===10)
+ eq(run(ms,'travel_lagna_prishthodaya_exclusion',c).raw_match,[0,1,3,8,9].includes(s))
+}
+eq(run(ms,'travel_direction_lalatagata_exclusion',tc(0)).status,'unavailable')
+cat='third_dipaka_travel'
+const cardinal=['east','south','west','north'],weekdays=[[6,1],[4],[5,0],[3,2]],stars=[[17,18],[21,22,23,24,25,26],[7,3],[11,12]]
+const geom=w=>({policy:DV.POLICY,intervalPolicy:DV.INTERVAL_POLICY,axis:'model_day',source:'synthetic exact cycles',cycles:[-2,-1,0,1].map(i=>({sunrise:String(i),sunset:str(add(Q(i),Q(1,2))),next_sunrise:String(i+1),weekday:(w+i+7)%7}))})
+for(let d=0;d<4;d++){
+ const policy={policy:D.DIP,direction:cardinal[d],source:'synthetic selected direction'}
+ for(let w=0;w<7;w++)eq(run(ds,'travel_direction_weekday_exclusion',tc(0),{dipakaTravelDirection:policy,dipakaVara:geom(w)}).raw_match,weekdays[d].includes(w))
+ for(let k=0;k<27;k++){const c=tc(0);c.longitudes.moon=star(k)
+  eq(run(ds,'travel_direction_star_exclusion',c,{dipakaTravelDirection:policy}).raw_match,stars[d].includes(k))
+  eq(run(ds,'travel_nakshatra_core_match',c).raw_match,[0,4,6,7,12,16,21,22,26].includes(k))
+ }
+}
+for(let t=0;t<30;t++)eq(run(ds,'travel_rikta_exclusion',phase(tc(0),2*t)).raw_match,[3,8,13].includes(t%15))
+eq(run(ds,'travel_direction_weekday_exclusion',tc(0),{dipakaTravelDirection:{policy:D.DIP,direction:'east',source:'synthetic'}}).status,'unavailable')
+cat='third_integration'
+const mp=N.planActivity(mala,{id:'travel'},{mala_bhadra_realm_view:'selected',shunya_region:'outside_madhyadesha',shunya_region_source:'synthetic'})
+eq(mp.named.ids.includes('bhadra_realm_view'),true);eq(mp.named.ids.includes('shunya_month_tithi_region_view'),true)
+const r={provider:mala,results:{bhadra_vishti_restriction:{status:'determined',raw_match:true},bhadra_nonhuman_realm_relief:{status:'determined',raw_match:true},shunya_month_tithi_exclusion:{status:'determined',raw_match:true},shunya_tithi_lagna_exclusion:{status:'determined',raw_match:false},ghata_tithi:{status:'determined',raw_match:true}}}
+const summary=N.evaluateActivity(mp,r).activity_assessment.resolution_summary
+eq(summary.resolved_under_selected_opinions.includes('bhadra_vishti_restriction'),true)
+eq(summary.resolved_under_selected_opinions.includes('shunya_month_tithi_exclusion'),true)
+eq(summary.remaining_listed_restrictions.includes('ghata_tithi'),true)
+eq(summary.full_activity_suitability,'not_evaluated')
+eq(N.planActivity(dip,{id:'travel'}).fields.includes('tara_raw_exclusion'),true)
+eq(N.planActivity(mart,{id:'travel'}).fields.includes('travel_direction_lalatagata_exclusion'),true)
+}
+
 console.log('PASS '+count+' consolidated source batch assertions '+JSON.stringify(counts))
