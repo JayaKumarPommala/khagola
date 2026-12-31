@@ -353,4 +353,57 @@ eq(N.planActivity(dip,{id:'travel'}).fields.includes('tara_raw_exclusion'),true)
 eq(N.planActivity(mart,{id:'travel'}).fields.includes('travel_direction_lalatagata_exclusion'),true)
 }
 
+
+{
+const star=i=>str(Q(40*i+1,3)),groups={fixed:[3,11,20,25],moving:[6,14,21,22,23],fierce:[1,9,10,19,24],mixed:[2,15],quick:[0,7,12],soft:[4,13,16,26],sharp:[5,8,17,18]}
+cat='mala_activity_nature'
+for(let i=0;i<27;i++){
+ const c=ctx(1,star(i)),nature=Object.keys(groups).find(k=>groups[k].includes(i))
+ eq(run(ml,'nakshatra_nature',c).value,nature)
+ for(const n of Object.keys(groups)){c.activity={id:'clothing',nature:n};eq(run(ml,'activity_nakshatra_match',c).raw_match,n===nature)}
+}
+for(let w=0;w<7;w++)eq(run(ml,'weekday_nature',ctx(1),{sunrise:sunrise(w)}).value,Object.keys(groups)[w])
+eq(run(ml,'activity_nakshatra_match',ctx(1)).status,'unavailable')
+cat='mala_activity_chapter3'
+const excluded=[1,2,3,9,11,15,16,17,20,25,26],fixed=[3,11,20,25]
+const stars={
+ clothing:{clothing_nakshatra_match:[0,3,6,7,11,12,13,14,15,16,20,22,25,26]},
+ vidyarambha:{vidyarambha_nakshatra_exclusion:excluded,vidyarambha_nakshatra_match:Array.from({length:27},(_,i)=>i).filter(i=>!excluded.includes(i)),vidyarambha_alternate_star_relief:[...fixed,16,26]},
+ jewellery_making:{jewellery_making_nakshatra_match:[...groups.moving,...groups.quick,...groups.fixed]},
+ boat_building:{boat_building_nakshatra_match:Array.from({length:27},(_,i)=>i).filter(i=>![9,1,2,3,17,8,5,15].includes(i))}
+}
+const weekdays={clothing:{clothing_weekday_exclusion:[1,2,6]},vidyarambha:{vidyarambha_weekday_exclusion:[0,1,2,6],vidyarambha_alternate_sunday_relief:[0]},jewellery_making:{jewellery_making_weekday_exclusion:[0,2,6]},boat_building:{boat_building_weekday_match:[0,4,5]}}
+for(const act of Object.keys(stars)){
+ const plan=N.planActivity(mala,{id:act})
+ eq(plan.fields.includes('bhadra_vishti_restriction'),true);eq(plan.fields.includes('nakshatra_nature'),true)
+ eq(new Set(plan.fields).size,plan.fields.length)
+ for(let k=0;k<27;k++){const c=ctx(1,star(k));c.activity={id:act};for(const [key,list] of Object.entries(stars[act]))eq(run(ml,key,c).raw_match,list.includes(k))}
+ for(let w=0;w<7;w++){const c=ctx(1);c.activity={id:act};for(const [key,list] of Object.entries(weekdays[act]))eq(run(ml,key,c,{sunrise:sunrise(w)}).raw_match,list.includes(w))}
+}
+for(let t=0;t<30;t++){
+ const c=ctx(1);c.activity={id:'clothing'};c.phase={elongation_deg:String(12*t+1)}
+ eq(run(ml,'clothing_rikta_exclusion',c).raw_match,t%5===3)
+ c.activity={id:'vidyarambha'};eq(run(ml,'vidyarambha_tithi_match',c).raw_match,[1,2,4,5,9,10,11].includes(t%15))
+}
+eq(run(ml,'clothing_nakshatra_match',ctx(1)).status,'unavailable')
+eq(N.planActivity(mala,{id:'boat_travel'}).fields.includes('boat_building_nakshatra_match'),false)
+eq(N.planActivity(mala,{id:'marriage'}).fields.includes('vidyarambha_tithi_match'),false)
+cat='mala_activity_alternate_views'
+for(const [key,target,waiver] of [['vidyarambha_alternate_star_view','vidyarambha_nakshatra_exclusion','vidyarambha_alternate_star_relief'],['vidyarambha_alternate_sunday_view','vidyarambha_weekday_exclusion','vidyarambha_alternate_sunday_relief'],['jewellery_tripushkara_weekday_view','jewellery_making_weekday_exclusion','tripushkara_match']])for(const a of [true,false])for(const b of [true,false]){
+ const r=N.evaluate(N.select(mala,key),{provider:mala,results:{[target]:{status:'determined',raw_match:a},[waiver]:{status:'determined',raw_match:b}}}).results[key]
+ eq(r.target_resolution.disposition,!a?'target_absent':b?'relieved_by_listed_exception':'not_relieved_by_listed_exception')
+}
+const plan=N.planActivity(mala,{id:'vidyarambha'},{mala_study_star_view:'selected',mala_study_sunday_view:'selected'})
+eq(plan.named.ids.includes('vidyarambha_alternate_star_view'),true);eq(plan.named.ids.includes('vidyarambha_alternate_sunday_view'),true)
+const c=ctx(1,star(16));c.activity={id:'vidyarambha'}
+const r=ml.evaluate(c,{fields:plan.fields,sunrise:sunrise(0)})
+const summary=N.evaluateActivity(plan,r).activity_assessment.resolution_summary
+eq(summary.resolved_under_selected_opinions.includes('vidyarambha_nakshatra_exclusion'),true)
+eq(summary.resolved_under_selected_opinions.includes('vidyarambha_weekday_exclusion'),true)
+eq(summary.full_activity_suitability,'not_evaluated')
+const jplan=N.planActivity(mala,{id:'jewellery_making'},{mala_jewellery_tripushkara_view:'selected'})
+eq(jplan.named.ids.includes('jewellery_tripushkara_weekday_view'),true)
+eq(jplan.fields.filter(k=>k==='tripushkara_match').length,1)
+}
+
 console.log('PASS '+count+' consolidated source batch assertions '+JSON.stringify(counts))
