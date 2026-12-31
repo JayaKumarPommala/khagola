@@ -43,7 +43,8 @@
         "amrita_rikta_weekday_match",
         "amrita_purna_weekday_match",
         "sarvartha_siddhi_weekday_star",
-        "siddha_weekday_tithi"
+        "siddha_weekday_tithi",
+        "activity_nakshatra_match"
       ],
       "waiver_candidate": [
         "ravi_yoga_raw_match",
@@ -61,7 +62,9 @@
         "dvipushkara_match",
         "shunya_month_rashi",
         "bhadra_realm",
-        "natal_nadi_star_label"
+        "natal_nadi_star_label",
+        "nakshatra_nature",
+        "weekday_nature"
       ]
     },
     "judgments": [
@@ -204,5 +207,128 @@
         "scope": "2.46 independent regional scope for this named Shunya predicate only; no star or month-rashi exemption inferred."
       }
     ]
+  },
+  "activities": {
+    "clothing": {
+      "scope": "Mālā 3.6 selected general clothing/ornament wearing, inheriting general calendar and contextual rules.",
+      "inherit_general": true,
+      "roles": {
+        "restriction": [
+          "clothing_weekday_exclusion",
+          "clothing_rikta_exclusion"
+        ],
+        "support": [
+          "clothing_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "optional_judgments": [],
+      "relations": [],
+      "unresolved_source_conditions": [
+        "mala_3_7_separate_historical_person_scope_and_bathing",
+        "mala_3_6_sattithi_definition"
+      ]
+    },
+    "vidyarambha": {
+      "scope": "Mālā 3.19–20 selected study commencement, inheriting general rules.",
+      "inherit_general": true,
+      "roles": {
+        "restriction": [
+          "vidyarambha_nakshatra_exclusion",
+          "vidyarambha_weekday_exclusion"
+        ],
+        "support": [
+          "vidyarambha_nakshatra_match",
+          "vidyarambha_tithi_match"
+        ],
+        "waiver_candidate": [
+          "vidyarambha_alternate_star_relief",
+          "vidyarambha_alternate_sunday_relief"
+        ],
+        "classification": []
+      },
+      "judgments": [],
+      "optional_judgments": [
+        "vidyarambha_alternate_star_view",
+        "vidyarambha_alternate_sunday_view"
+      ],
+      "relations": [
+        {
+          "judgment": "vidyarambha_alternate_star_view",
+          "fields": [
+            "vidyarambha_nakshatra_exclusion",
+            "vidyarambha_alternate_star_relief"
+          ],
+          "scope": "Mālā 3.20 alternate star view only; no relief of other study restrictions."
+        },
+        {
+          "judgment": "vidyarambha_alternate_sunday_view",
+          "fields": [
+            "vidyarambha_weekday_exclusion",
+            "vidyarambha_alternate_sunday_relief"
+          ],
+          "scope": "Mālā 3.20 Sunday alternate only."
+        }
+      ],
+      "unresolved_source_conditions": [
+        "mala_3_19_benefic_ensemble_kendra_trikona",
+        "mala_3_20_anadhyaya_pradosha_and_strength_definition",
+        "mala_3_20_alternate_authority_scope"
+      ]
+    },
+    "jewellery_making": {
+      "scope": "Mālā 3.13 fabrication of ornaments, not wearing ornaments, with general context.",
+      "inherit_general": true,
+      "roles": {
+        "restriction": [
+          "jewellery_making_weekday_exclusion"
+        ],
+        "support": [
+          "jewellery_making_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "optional_judgments": [
+        "jewellery_tripushkara_weekday_view"
+      ],
+      "relations": [
+        {
+          "judgment": "jewellery_tripushkara_weekday_view",
+          "fields": [
+            "jewellery_making_weekday_exclusion",
+            "tripushkara_match"
+          ],
+          "scope": "Mālā 3.13 expressly refers to its own Tripushkara; no other restriction cleared."
+        }
+      ],
+      "unresolved_source_conditions": [
+        "mala_3_13_sattithi_definition",
+        "mala_3_14_material_specific_conditions"
+      ]
+    },
+    "boat_building": {
+      "scope": "Mālā 3.18 boat construction, not boat travel or launch, inheriting general conditions.",
+      "inherit_general": true,
+      "roles": {
+        "restriction": [],
+        "support": [
+          "boat_building_nakshatra_match",
+          "boat_building_weekday_match"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "optional_judgments": [],
+      "relations": [],
+      "unresolved_source_conditions": [
+        "mala_3_18_quoted_launch_travel_rules",
+        "mala_3_18_complete_craft_training_conditions"
+      ]
+    }
   }
 }

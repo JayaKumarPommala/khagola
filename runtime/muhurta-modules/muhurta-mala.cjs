@@ -3280,6 +3280,601 @@ const profile=C.freeze({
       ],
       "width_nadika": 4,
       "note": "Independent printed Mala onset table; generic shared transit scaling. Explicit exact star-transit evidence required. Quoted relief clause not silently borrowed from Martanda."
+    },
+    "nakshatra_nature": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.nakshatra_nature",
+      "verse": "3.2–5",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.2–5",
+        "printed_pages": [
+          59,
+          60
+        ],
+        "pdf_pages": [
+          90,
+          91
+        ],
+        "reading": "Fixed Rohini and three Uttaras; moving Svati Punarvasu Shravana-triad; fierce Bharani Magha three Purvas; mixed Krttika Vishakha; quick Hasta Abhijit Pushya Ashvini; soft Anuradha Mrgashirsa Revati Citra; sharp Ashlesha Jyeshtha Mula Ardra. Weekdays Sun-first fixed moving fierce mixed quick soft sharp.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "category",
+      "input": "nakshatra",
+      "groups": {
+        "fixed": [
+          3,
+          11,
+          20,
+          25
+        ],
+        "moving": [
+          6,
+          14,
+          21,
+          22,
+          23
+        ],
+        "fierce": [
+          1,
+          9,
+          10,
+          19,
+          24
+        ],
+        "mixed": [
+          2,
+          15
+        ],
+        "quick": [
+          0,
+          7,
+          12
+        ],
+        "soft": [
+          4,
+          13,
+          16,
+          26
+        ],
+        "sharp": [
+          5,
+          8,
+          17,
+          18
+        ]
+      },
+      "note": "Independent 27-star projection of Mālā list; Abhijit explicitly quick in source but omitted from this projection, not replaced or forced into another sector."
+    },
+    "weekday_nature": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.weekday_nature",
+      "verse": "3.2–5",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.2–5",
+        "printed_pages": [
+          59,
+          60
+        ],
+        "pdf_pages": [
+          90,
+          91
+        ],
+        "reading": "Fixed Rohini and three Uttaras; moving Svati Punarvasu Shravana-triad; fierce Bharani Magha three Purvas; mixed Krttika Vishakha; quick Hasta Abhijit Pushya Ashvini; soft Anuradha Mrgashirsa Revati Citra; sharp Ashlesha Jyeshtha Mula Ardra. Weekdays Sun-first fixed moving fierce mixed quick soft sharp.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "category",
+      "input": "vara",
+      "groups": {
+        "fixed": [
+          0
+        ],
+        "moving": [
+          1
+        ],
+        "fierce": [
+          2
+        ],
+        "mixed": [
+          3
+        ],
+        "quick": [
+          4
+        ],
+        "soft": [
+          5
+        ],
+        "sharp": [
+          6
+        ]
+      },
+      "note": "Sun-first, enclosing-sunrise weekday."
+    },
+    "activity_nakshatra_match": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.activity_nakshatra_match",
+      "verse": "3.2–5",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.2–5",
+        "printed_pages": [
+          59,
+          60
+        ],
+        "pdf_pages": [
+          90,
+          91
+        ],
+        "reading": "Fixed Rohini and three Uttaras; moving Svati Punarvasu Shravana-triad; fierce Bharani Magha three Purvas; mixed Krttika Vishakha; quick Hasta Abhijit Pushya Ashvini; soft Anuradha Mrgashirsa Revati Citra; sharp Ashlesha Jyeshtha Mula Ardra. Weekdays Sun-first fixed moving fierce mixed quick soft sharp.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "nature_match",
+      "input": "nakshatra",
+      "note": "Caller declares traditional activity nature; no arbitrary automatic mapping or actual outcome prediction."
+    },
+    "clothing_nakshatra_match": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.clothing_nakshatra_match",
+      "verse": "3.6–7",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.6–7",
+        "printed_pages": [
+          60
+        ],
+        "pdf_pages": [
+          91
+        ],
+        "reading": "Clothing and ornament wearing: fixed four, Ashvini, Hasta through Anuradha (five), Punarvasu/Pushya, Revati, Dhanishtha. Avoid Saturn/Mars/Moon weekdays and Rikta tithis. Verse 7 records a separate historical scope for married women's clothing and bathing.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "nakshatra",
+      "matches": [
+        0,
+        3,
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        20,
+        22,
+        25,
+        26
+      ],
+      "note": "Selected 27-star list, no claim that omitted stars are categorically prohibited.",
+      "activity": "clothing"
+    },
+    "clothing_weekday_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.clothing_weekday_exclusion",
+      "verse": "3.6–7",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.6–7",
+        "printed_pages": [
+          60
+        ],
+        "pdf_pages": [
+          91
+        ],
+        "reading": "Clothing and ornament wearing: fixed four, Ashvini, Hasta through Anuradha (five), Punarvasu/Pushya, Revati, Dhanishtha. Avoid Saturn/Mars/Moon weekdays and Rikta tithis. Verse 7 records a separate historical scope for married women's clothing and bathing.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "vara",
+      "matches": [
+        1,
+        2,
+        6
+      ],
+      "note": "Three explicitly excluded weekdays.",
+      "activity": "clothing"
+    },
+    "clothing_rikta_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.clothing_rikta_exclusion",
+      "verse": "3.6–7",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.6–7",
+        "printed_pages": [
+          60
+        ],
+        "pdf_pages": [
+          91
+        ],
+        "reading": "Clothing and ornament wearing: fixed four, Ashvini, Hasta through Anuradha (five), Punarvasu/Pushya, Revati, Dhanishtha. Avoid Saturn/Mars/Moon weekdays and Rikta tithis. Verse 7 records a separate historical scope for married women's clothing and bathing.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "tithi_class",
+      "matches": [
+        3
+      ],
+      "note": "Rikta tithi class, either fortnight.",
+      "activity": "clothing"
+    },
+    "vidyarambha_nakshatra_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.vidyarambha_nakshatra_exclusion",
+      "verse": "3.19–20",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.19–20",
+        "printed_pages": [
+          64
+        ],
+        "pdf_pages": [
+          95
+        ],
+        "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "nakshatra",
+      "matches": [
+        1,
+        2,
+        3,
+        9,
+        11,
+        15,
+        16,
+        17,
+        20,
+        25,
+        26
+      ],
+      "note": "Eleven explicit exclusions; alternate view evaluated separately.",
+      "activity": "vidyarambha"
+    },
+    "vidyarambha_nakshatra_match": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.vidyarambha_nakshatra_match",
+      "verse": "3.19–20",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.19–20",
+        "printed_pages": [
+          64
+        ],
+        "pdf_pages": [
+          95
+        ],
+        "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "nakshatra",
+      "matches": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24
+      ],
+      "note": "Remaining sixteen stars under primary view.",
+      "activity": "vidyarambha"
+    },
+    "vidyarambha_tithi_match": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.vidyarambha_tithi_match",
+      "verse": "3.19–20",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.19–20",
+        "printed_pages": [
+          64
+        ],
+        "pdf_pages": [
+          95
+        ],
+        "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "tithi15",
+      "matches": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      "note": "Seven named within-fortnight tithis; no assertion that this completes anadhyaya.",
+      "activity": "vidyarambha"
+    },
+    "vidyarambha_weekday_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.vidyarambha_weekday_exclusion",
+      "verse": "3.19–20",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.19–20",
+        "printed_pages": [
+          64
+        ],
+        "pdf_pages": [
+          95
+        ],
+        "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "vara",
+      "matches": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "note": "Complement of primary three weekdays; Sunday alternate separately selectable.",
+      "activity": "vidyarambha"
+    },
+    "vidyarambha_alternate_star_relief": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.vidyarambha_alternate_star_relief",
+      "verse": "3.19–20",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.19–20",
+        "printed_pages": [
+          64
+        ],
+        "pdf_pages": [
+          95
+        ],
+        "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "nakshatra",
+      "matches": [
+        3,
+        11,
+        16,
+        20,
+        25,
+        26
+      ],
+      "note": "Mitra (Anuradha), fixed four, Antya (Revati); only star-target relief under alternate opinion.",
+      "activity": "vidyarambha"
+    },
+    "vidyarambha_alternate_sunday_relief": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.vidyarambha_alternate_sunday_relief",
+      "verse": "3.19–20",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.19–20",
+        "printed_pages": [
+          64
+        ],
+        "pdf_pages": [
+          95
+        ],
+        "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "vara",
+      "matches": [
+        0
+      ],
+      "note": "Sunday alone; distinct alternate authority.",
+      "activity": "vidyarambha"
+    },
+    "jewellery_making_nakshatra_match": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.jewellery_making_nakshatra_match",
+      "verse": "3.13",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.13",
+        "printed_pages": [
+          62
+        ],
+        "pdf_pages": [
+          93
+        ],
+        "reading": "Making ornaments: moving, quick, fixed stars; Monday Mercury Jupiter Venus weekdays. Other weekdays also permitted if Tripushkara. Commentary explicitly refers to earlier Tripushkara.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "nakshatra",
+      "matches": [
+        0,
+        3,
+        6,
+        7,
+        11,
+        12,
+        14,
+        20,
+        21,
+        22,
+        23,
+        25
+      ],
+      "note": "Selected 27-star projection; Abhijit omitted from quick group as before.",
+      "activity": "jewellery_making"
+    },
+    "jewellery_making_weekday_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.jewellery_making_weekday_exclusion",
+      "verse": "3.13",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.13",
+        "printed_pages": [
+          62
+        ],
+        "pdf_pages": [
+          93
+        ],
+        "reading": "Making ornaments: moving, quick, fixed stars; Monday Mercury Jupiter Venus weekdays. Other weekdays also permitted if Tripushkara. Commentary explicitly refers to earlier Tripushkara.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "vara",
+      "matches": [
+        0,
+        2,
+        6
+      ],
+      "note": "Other weekdays are specifically qualified by Tripushkara; raw weekday membership only.",
+      "activity": "jewellery_making"
+    },
+    "boat_building_nakshatra_match": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.boat_building_nakshatra_match",
+      "verse": "3.18",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.18",
+        "printed_pages": [
+          63
+        ],
+        "pdf_pages": [
+          94
+        ],
+        "reading": "Boat construction in nineteen stars excluding Magha, Bharani, Krttika, Rohini, Jyeshtha, Ashlesha, Ardra, Vishakha; Sunday Thursday Friday. Separate boat launch/travel conditions quoted from Dipika; not borrowed.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "nakshatra",
+      "matches": [
+        0,
+        4,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "note": "Nineteen selected stars; independent construction scope.",
+      "activity": "boat_building"
+    },
+    "boat_building_weekday_match": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.boat_building_weekday_match",
+      "verse": "3.18",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.18",
+        "printed_pages": [
+          63
+        ],
+        "pdf_pages": [
+          94
+        ],
+        "reading": "Boat construction in nineteen stars excluding Magha, Bharani, Krttika, Rohini, Jyeshtha, Ashlesha, Ardra, Vishakha; Sunday Thursday Friday. Separate boat launch/travel conditions quoted from Dipika; not borrowed.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "vara",
+      "matches": [
+        0,
+        4,
+        5
+      ],
+      "note": "Three named weekdays.",
+      "activity": "boat_building"
     }
   },
   "source_witnesses": {

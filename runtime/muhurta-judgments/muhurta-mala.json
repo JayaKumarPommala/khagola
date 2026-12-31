@@ -2482,5 +2482,347 @@
         }
       }
     ]
+  },
+  "vidyarambha_alternate_star_view": {
+    "scope": "Mālā 3.20 alternate star view only; no relief of other study restrictions.",
+    "required": [
+      "vidyarambha_nakshatra_exclusion",
+      "vidyarambha_alternate_star_relief"
+    ],
+    "context": [
+      "mala_study_star_view"
+    ],
+    "target_field": "vidyarambha_nakshatra_exclusion",
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "vidyarambha_nakshatra_exclusion",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "Selected raw target absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              64
+            ],
+            "pdf_pages": [
+              95
+            ],
+            "verse": "3.19–20",
+            "source_tier": "printed_passage_checked",
+            "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "vidyarambha_nakshatra_exclusion",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "vidyarambha_nakshatra_exclusion",
+              "equals": true
+            },
+            {
+              "field": "vidyarambha_alternate_star_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected alternative establishes this qualification.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              64
+            ],
+            "pdf_pages": [
+              95
+            ],
+            "verse": "3.19–20",
+            "source_tier": "printed_passage_checked",
+            "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "vidyarambha_nakshatra_exclusion",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "vidyarambha_nakshatra_exclusion",
+              "equals": true
+            },
+            {
+              "field": "vidyarambha_alternate_star_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected qualification does not hold; other restrictions remain.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              64
+            ],
+            "pdf_pages": [
+              95
+            ],
+            "verse": "3.19–20",
+            "source_tier": "printed_passage_checked",
+            "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "vidyarambha_nakshatra_exclusion",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "vidyarambha_alternate_sunday_view": {
+    "scope": "Mālā 3.20 Sunday alternate only.",
+    "required": [
+      "vidyarambha_weekday_exclusion",
+      "vidyarambha_alternate_sunday_relief"
+    ],
+    "context": [
+      "mala_study_sunday_view"
+    ],
+    "target_field": "vidyarambha_weekday_exclusion",
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "vidyarambha_weekday_exclusion",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "Selected raw target absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              64
+            ],
+            "pdf_pages": [
+              95
+            ],
+            "verse": "3.19–20",
+            "source_tier": "printed_passage_checked",
+            "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "vidyarambha_weekday_exclusion",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "vidyarambha_weekday_exclusion",
+              "equals": true
+            },
+            {
+              "field": "vidyarambha_alternate_sunday_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected alternative establishes this qualification.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              64
+            ],
+            "pdf_pages": [
+              95
+            ],
+            "verse": "3.19–20",
+            "source_tier": "printed_passage_checked",
+            "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "vidyarambha_weekday_exclusion",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "vidyarambha_weekday_exclusion",
+              "equals": true
+            },
+            {
+              "field": "vidyarambha_alternate_sunday_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected qualification does not hold; other restrictions remain.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              64
+            ],
+            "pdf_pages": [
+              95
+            ],
+            "verse": "3.19–20",
+            "source_tier": "printed_passage_checked",
+            "reading": "Study starts in remaining sixteen stars, excluding Anuradha, Magha, four fixed stars, Revati, Jyeshtha, Vishakha, Krttika, Bharani. Tithis 10/6/5/2/3/12/11, Venus/Mercury/Jupiter weekdays; benefics in kendra/trikona. Alternate authority praises Mitra/fixed/Antya stars or Sunday; anadhyaya/pradosha and deficient Moon/Tara remain separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "vidyarambha_weekday_exclusion",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "jewellery_tripushkara_weekday_view": {
+    "scope": "Mālā 3.13 expressly refers to its own Tripushkara; no other restriction cleared.",
+    "required": [
+      "jewellery_making_weekday_exclusion",
+      "tripushkara_match"
+    ],
+    "context": [
+      "mala_jewellery_tripushkara_view"
+    ],
+    "target_field": "jewellery_making_weekday_exclusion",
+    "alternatives": [],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "jewellery_making_weekday_exclusion",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "Selected raw target absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              62
+            ],
+            "pdf_pages": [
+              93
+            ],
+            "verse": "3.13",
+            "source_tier": "printed_passage_checked",
+            "reading": "Making ornaments: moving, quick, fixed stars; Monday Mercury Jupiter Venus weekdays. Other weekdays also permitted if Tripushkara. Commentary explicitly refers to earlier Tripushkara."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "jewellery_making_weekday_exclusion",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "jewellery_making_weekday_exclusion",
+              "equals": true
+            },
+            {
+              "field": "tripushkara_match",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected alternative establishes this qualification.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              62
+            ],
+            "pdf_pages": [
+              93
+            ],
+            "verse": "3.13",
+            "source_tier": "printed_passage_checked",
+            "reading": "Making ornaments: moving, quick, fixed stars; Monday Mercury Jupiter Venus weekdays. Other weekdays also permitted if Tripushkara. Commentary explicitly refers to earlier Tripushkara."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "jewellery_making_weekday_exclusion",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "jewellery_making_weekday_exclusion",
+              "equals": true
+            },
+            {
+              "field": "tripushkara_match",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected qualification does not hold; other restrictions remain.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              62
+            ],
+            "pdf_pages": [
+              93
+            ],
+            "verse": "3.13",
+            "source_tier": "printed_passage_checked",
+            "reading": "Making ornaments: moving, quick, fixed stars; Monday Mercury Jupiter Venus weekdays. Other weekdays also permitted if Tripushkara. Commentary explicitly refers to earlier Tripushkara."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "jewellery_making_weekday_exclusion",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }
