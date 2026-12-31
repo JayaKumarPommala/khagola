@@ -28,7 +28,12 @@
         "shunya_month_tithi_exclusion",
         "shunya_month_nakshatra_exclusion",
         "shunya_tithi_lagna_exclusion",
-        "activity_weekday_star_exclusion"
+        "activity_weekday_star_exclusion",
+        "halahala_weekday_tithi_star",
+        "tithi_star_exclusion",
+        "bhadra_vishti_restriction",
+        "bhadra_face_exclusion",
+        "nakshatra_visha_interval"
       ],
       "support": [
         "amritasiddhi_weekday_star",
@@ -41,7 +46,12 @@
         "siddha_weekday_tithi"
       ],
       "waiver_candidate": [
-        "ravi_yoga_raw_match"
+        "ravi_yoga_raw_match",
+        "paksha_randhra_elapsed_relief",
+        "bhadra_day_night_relief",
+        "bhadra_after_midday_relief",
+        "bhadra_nonhuman_realm_relief",
+        "bhadra_tail_relief"
       ],
       "classification": [
         "tithi_class",
@@ -49,7 +59,9 @@
         "karana_nature",
         "tripushkara_match",
         "dvipushkara_match",
-        "shunya_month_rashi"
+        "shunya_month_rashi",
+        "bhadra_realm",
+        "natal_nadi_star_label"
       ]
     },
     "judgments": [
@@ -64,7 +76,14 @@
       "krakaca_journey_battle_view",
       "necessary_tuesday_afternoon_view",
       "krakaca_cintamani_reference_view",
-      "krakaca_cintamani_141_relief_view"
+      "krakaca_cintamani_141_relief_view",
+      "randhra_elapsed_view",
+      "bhadra_day_night_view",
+      "bhadra_midday_view",
+      "bhadra_realm_view",
+      "bhadra_tail_view",
+      "shunya_month_tithi_region_view",
+      "shunya_tithi_lagna_region_view"
     ],
     "unresolved_source_conditions": [
       "activity_rules",
@@ -77,7 +96,11 @@
       "remaining_243_244_scope_and_bala_definition",
       "cintamani_reference_full_bala_and_gocara",
       "mala_2_11_day_scope_and_2_12_saturday_additional_slot",
-      "mala_2_14_month_rashi_referent_and_month_ownership"
+      "mala_2_14_month_rashi_referent_and_month_ownership",
+      "mala_2_52_permitted_historical_activity_mapping",
+      "mala_2_53_fixed_vs_scaled_ghati",
+      "mala_2_60_62_quoted_visha_relief_reading",
+      "mala_2_63_64_eclipse_boundary_and_month_ownership"
     ],
     "relations": [
       {
@@ -125,6 +148,60 @@
           "cintamani_141_cited_moon_condition"
         ],
         "scope": "Explicit selected Krakaca target only; do not merge authorities, extend to other targets or infer complete activity suitability."
+      },
+      {
+        "judgment": "randhra_elapsed_view",
+        "fields": [
+          "paksha_randhra_exclusion",
+          "paksha_randhra_elapsed_relief"
+        ],
+        "scope": "2.39 only, selected fixed-ghati timing relief; no other tithi restriction cleared."
+      },
+      {
+        "judgment": "bhadra_day_night_view",
+        "fields": [
+          "bhadra_vishti_restriction",
+          "bhadra_day_night_relief"
+        ],
+        "scope": "Independent bhadra_day_night_view opinion for Viṣṭi only; no automatic union or unrelated cancellation."
+      },
+      {
+        "judgment": "bhadra_midday_view",
+        "fields": [
+          "bhadra_vishti_restriction",
+          "bhadra_after_midday_relief"
+        ],
+        "scope": "Independent bhadra_midday_view opinion for Viṣṭi only; no automatic union or unrelated cancellation."
+      },
+      {
+        "judgment": "bhadra_realm_view",
+        "fields": [
+          "bhadra_vishti_restriction",
+          "bhadra_nonhuman_realm_relief"
+        ],
+        "scope": "Independent bhadra_realm_view opinion for Viṣṭi only; no automatic union or unrelated cancellation."
+      },
+      {
+        "judgment": "bhadra_tail_view",
+        "fields": [
+          "bhadra_vishti_restriction",
+          "bhadra_tail_relief"
+        ],
+        "scope": "Independent bhadra_tail_view opinion for Viṣṭi only; no automatic union or unrelated cancellation."
+      },
+      {
+        "judgment": "shunya_month_tithi_region_view",
+        "fields": [
+          "shunya_month_tithi_exclusion"
+        ],
+        "scope": "2.46 independent regional scope for this named Shunya predicate only; no star or month-rashi exemption inferred."
+      },
+      {
+        "judgment": "shunya_tithi_lagna_region_view",
+        "fields": [
+          "shunya_tithi_lagna_exclusion"
+        ],
+        "scope": "2.46 independent regional scope for this named Shunya predicate only; no star or month-rashi exemption inferred."
       }
     ]
   }

@@ -10,8 +10,9 @@ function observed(c,x,label){
  if(cmp(a,b)>=0)throw Error(label+' requires ordered boundaries')
  return cmp(t,a)>=0&&cmp(t,b)<0?{a,b,t}:null
 }
-function visha(c,o,d){
- const x=o.martandaNakshatraInterval,z=observed(c,x,'nakshatra interval')
+function visha(c,o,d){return vishaTransit(c,o.martandaNakshatraInterval,d)}
+function vishaTransit(c,x,d){
+ const z=observed(c,x,'nakshatra interval')
  if(!z)return missing('enclosing_nakshatra_transit_required')
  if(x.frame!==c.frame||!C.compatibleFrame(c)||!Number.isInteger(x.index)||x.index<0||x.index>26)return missing('compatible_nakshatra_interval_required')
  const n=C.nakshatras(c)
@@ -51,4 +52,4 @@ function dayNight(c,o,d){
  const r=require('./rule-geometry.cjs').proportional(c.day,{start:isDay?str(z.a):str(s),end:isDay?str(s):str(z.b)},names)
  return {...r,value:r.name,part,policy:DAY_NIGHT_POLICY,ordinal:r.index+1,source_event:x.source,axis:x.axis,basis:'proportional_physical_half_15_reconstruction'}
 }
-module.exports={visha,lunation,dayNight,DAY_NIGHT_POLICY}
+module.exports={visha,vishaTransit,lunation,dayNight,DAY_NIGHT_POLICY}

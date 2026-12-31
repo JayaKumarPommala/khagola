@@ -9978,6 +9978,550 @@
           "full_edition_collation": false
         },
         "note": "Explicit activity ids, weekday-star conjunction. Unlisted undertaking has no listed combination under this field; no other activity aliases inferred."
+      },
+      "halahala_weekday_tithi_star": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.halahala_weekday_tithi_star",
+        "verse": "2.35–36",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "printed_passage_checked",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.35–36",
+          "printed_pages": [
+            36
+          ],
+          "pdf_pages": [
+            67
+          ],
+          "reading": "Sunday Hasta Panchami, Monday Mrgashirsa Shashthi, Tuesday Ashvini Saptami, Wednesday Anuradha Ashtami, Thursday Pushya Navami, Friday Revati Dashami, Saturday Rohini Ekadashi. Halahala despite ordinary Amrtasiddhi.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "weekday_tithi_star_set",
+        "input": "tithi15",
+        "by_weekday": [
+          [
+            4,
+            12
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            9,
+            26
+          ],
+          [
+            10,
+            3
+          ]
+        ],
+        "note": "Within-paksa ordinals; each row requires weekday AND tithi AND star, not generic cancellation."
+      },
+      "tithi_star_exclusion": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.tithi_star_exclusion",
+        "verse": "2.37",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "printed_passage_checked",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.37",
+          "printed_pages": [
+            36,
+            37
+          ],
+          "pdf_pages": [
+            67,
+            68
+          ],
+          "reading": "Pratipad Uttarashada; Dvitiya Anuradha; Tritiya Uttaraphalguni; Panchami Magha; Shashthi Rohini; Saptami Hasta; Ashtami Purvabhadrapada; Navami Krttika; Ekadashi Rohini; Dvadashi Ashlesha; Trayodashi Citra. Gloss skips fourth/tenth; later unspecified tithis have no listed pair.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "indexed_set_predicate",
+        "origin": "tithi15",
+        "input": "nakshatra",
+        "domain": 27,
+        "table": [
+          [
+            20
+          ],
+          [
+            16
+          ],
+          [
+            11
+          ],
+          [],
+          [
+            9
+          ],
+          [
+            3
+          ],
+          [
+            12
+          ],
+          [
+            24
+          ],
+          [
+            2
+          ],
+          [],
+          [
+            3
+          ],
+          [
+            8
+          ],
+          [
+            13
+          ],
+          [],
+          []
+        ],
+        "note": "Listed tithi-star combinations in either fortnight. Empty rows mean no listed match only."
+      },
+      "paksha_randhra_elapsed_relief": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.paksha_randhra_elapsed_relief",
+        "verse": "2.39",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.39",
+          "printed_pages": [
+            37
+          ],
+          "pdf_pages": [
+            68
+          ],
+          "reading": "Initial ghatis on 4/6/8/9/12/14 are 8/9/14/25/10/9 respectively (commentary numerals). Heading specifically Paksharandhra relief.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mala_temporal_component",
+        "component": "randhra_relief",
+        "initial_ghati": [
+          0,
+          0,
+          0,
+          8,
+          0,
+          9,
+          0,
+          14,
+          25,
+          0,
+          0,
+          10,
+          0,
+          9,
+          0
+        ],
+        "note": "Target-specific timing relief only after fixed nominal ghatis from a supplied exact enclosing tithi transit; policy explicitly selected. No necessity or broader relief inferred."
+      },
+      "bhadra_vishti_restriction": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.bhadra_vishti_restriction",
+        "verse": "2.49–51",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "printed_passage_checked",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.49–51",
+          "printed_pages": [
+            40,
+            41
+          ],
+          "pdf_pages": [
+            71,
+            72
+          ],
+          "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mask",
+        "input": "half_tithi",
+        "matches": [
+          7,
+          14,
+          21,
+          28,
+          35,
+          42,
+          49,
+          56
+        ],
+        "note": "Raw Vishti, independently read from Mala 2.49; not a judgment that all activities are forbidden."
+      },
+      "bhadra_realm": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.bhadra_realm",
+        "verse": "2.49–51",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.49–51",
+          "printed_pages": [
+            40,
+            41
+          ],
+          "pdf_pages": [
+            71,
+            72
+          ],
+          "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mala_temporal_component",
+        "component": "bhadra_realm",
+        "note": "When Vishti is active, classify Moon's sign into human, heaven or underworld. No Bhadra means absent."
+      },
+      "bhadra_day_night_relief": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.bhadra_day_night_relief",
+        "verse": "2.49–51",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.49–51",
+          "printed_pages": [
+            40,
+            41
+          ],
+          "pdf_pages": [
+            71,
+            72
+          ],
+          "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mala_temporal_component",
+        "component": "bhadra_day_night",
+        "note": "Selected former-half at night, latter-half in physical daytime."
+      },
+      "bhadra_after_midday_relief": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.bhadra_after_midday_relief",
+        "verse": "2.49–51",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.49–51",
+          "printed_pages": [
+            40,
+            41
+          ],
+          "pdf_pages": [
+            71,
+            72
+          ],
+          "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mala_temporal_component",
+        "component": "bhadra_midday",
+        "note": "Separate alternate authority: former-half in daytime at or after physical midday under declared half-open convention. No nighttime inference."
+      },
+      "bhadra_nonhuman_realm_relief": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.bhadra_nonhuman_realm_relief",
+        "verse": "2.49–51",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.49–51",
+          "printed_pages": [
+            40,
+            41
+          ],
+          "pdf_pages": [
+            71,
+            72
+          ],
+          "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mala_temporal_component",
+        "component": "bhadra_realm_relief",
+        "note": "Specific nonhuman realm exception; source explicitly says fruit there, not here."
+      },
+      "bhadra_face_exclusion": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.bhadra_face_exclusion",
+        "verse": "2.53",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.53",
+          "printed_pages": [
+            42
+          ],
+          "pdf_pages": [
+            73
+          ],
+          "reading": "Bhadra face first five ghatis of quarter 1,2,3,4,4,3,2,1 in chronological eight occurrences; tail final three ghatis of quarter 4,1,2,3,3,2,1,4. Commentary states face not favorable, tail favorable.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mala_temporal_component",
+        "component": "bhadra_face",
+        "note": "Explicit normalized 30-ghati transit reconstruction: quarter-specific first 5/30 of exact Bhadra transit. Not an asserted fixed physical duration."
+      },
+      "bhadra_tail_relief": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.bhadra_tail_relief",
+        "verse": "2.53",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.53",
+          "printed_pages": [
+            42
+          ],
+          "pdf_pages": [
+            73
+          ],
+          "reading": "Bhadra face first five ghatis of quarter 1,2,3,4,4,3,2,1 in chronological eight occurrences; tail final three ghatis of quarter 4,1,2,3,3,2,1,4. Commentary states face not favorable, tail favorable.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mala_temporal_component",
+        "component": "bhadra_tail",
+        "note": "Quarter-specific final 3/30 of exact Bhadra transit, selected normalized policy. Scoped to Vishti, not another restriction."
+      },
+      "natal_nadi_star_label": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.natal_nadi_star_label",
+        "verse": "2.58–59",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "printed_passage_checked",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.58–59",
+          "printed_pages": [
+            43,
+            44
+          ],
+          "pdf_pages": [
+            74,
+            75
+          ],
+          "reading": "Six individual natal-relative nadi stars: Janma 1, Karma 10, Sanghatika 16, Samudaya 18, Vinashaka 23, Manasa 25. Other desha/jati/abhisheka stars distinct; commentary qualifies adverse nature by affliction.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "relative_cycle_category",
+        "input": "natal_moon_relative",
+        "origin": "natal_nakshatra",
+        "cycle": 27,
+        "partition": [
+          [
+            "janma",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "karma",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "sanghatika",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "samudaya",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "vinashaka",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "manasa",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ],
+          [
+            "unlisted",
+            1
+          ]
+        ],
+        "note": "Individual six natal-relative labels only; not Nadi compatibility, caste identification or automatic adversity."
+      },
+      "nakshatra_visha_interval": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.nakshatra_visha_interval",
+        "verse": "2.60–62",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_witness_id": "mala_deccan_025268",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.60–62",
+          "printed_pages": [
+            44,
+            45
+          ],
+          "pdf_pages": [
+            75,
+            76
+          ],
+          "reading": "Explicit Ashvini-first 27 onset ghati values; width four; commentary multiplies both by actual star-transit span and divides by 60; example Ashvini span 63 gives onset 52:30 and width 4:12.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mala_temporal_component",
+        "component": "visha_interval",
+        "table": [
+          50,
+          24,
+          30,
+          40,
+          14,
+          21,
+          30,
+          20,
+          32,
+          30,
+          20,
+          18,
+          21,
+          20,
+          14,
+          14,
+          10,
+          14,
+          56,
+          24,
+          20,
+          10,
+          10,
+          18,
+          16,
+          24,
+          30
+        ],
+        "width_nadika": 4,
+        "note": "Independent printed Mala onset table; generic shared transit scaling. Explicit exact star-transit evidence required. Quoted relief clause not silently borrowed from Martanda."
       }
     },
     "source_witnesses": {

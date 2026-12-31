@@ -98,6 +98,13 @@ function create(id,p,adapter={},manifest=null){
     jobs.push({key,meta,admitted:a,target:d.by_weekday[w[0]]});continue
    }
    if(adapter.evaluate?.({c,o,key,d,p,meta,out,jobs,get,missing,diag}))continue
+   if(d.kind==='weekday_tithi_star_set'){
+    const w=get('vara'),t=get('tithi15'),n=get('nakshatra')
+    if(!w||!t||!n){out.results[key]=missing(meta,'compatible_weekday_tithi_star_required');continue}
+    const row=d.by_weekday[w[0]]
+    if(!Array.isArray(row)||row.length!==2||!Number.isInteger(row[0])||row[0]<0||row[0]>=15||!Number.isInteger(row[1])||row[1]<0||row[1]>=27)throw Error('invalid weekday tithi star row')
+    jobs.push({key,meta,admitted:Operators.conjunction([{admitted:t,target:[row[0]]},{admitted:n,target:[row[1]]}]),target:[1]});continue
+   }
    if(d.kind==='indexed_set_predicate'){
     const a=get(d.origin),b=get(d.input)
     if(!a||!b){out.results[key]=missing(meta,'compatible_'+d.origin+'_and_'+d.input+'_required');continue}

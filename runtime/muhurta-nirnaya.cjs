@@ -18,12 +18,14 @@ function select(provider,requested,inputs={}){
  if(!object(inputs)||Object.keys(inputs).some(k=>!allowed.has(k)))throw Error('unsupported Nirnaya context')
  if(inputs.region!==undefined&&(!['huna','vanga','khasha','other'].includes(inputs.region)||typeof inputs.region_source!=='string'||!inputs.region_source.trim()))throw Error('explicit traditional region and source required')
  if(inputs.region===undefined&&inputs.region_source!==undefined)throw Error('region evidence without region')
+ if(inputs.shunya_region!==undefined&&(!['madhyadesha','outside_madhyadesha'].includes(inputs.shunya_region)||typeof inputs.shunya_region_source!=='string'||!inputs.shunya_region_source.trim()))throw Error('explicit Shunya region and source required')
+ if(inputs.shunya_region===undefined&&inputs.shunya_region_source!==undefined)throw Error('Shunya region evidence without region')
  for(const [key,values] of [['lunar_bala',['strong','not_strong']],['performer_gochara',['favorable','not_favorable']],['lagna_shuddhi',['established','not_established']],['undertaking_necessity',['established','not_established']],...['mercury','venus','jupiter'].map(body=>[body+'_bala',['strong','not_strong']])]){
   const src=key+'_source'
   if(inputs[key]!==undefined&&(!values.includes(inputs[key])||typeof inputs[src]!=='string'||!inputs[src].trim()))throw Error('explicit '+key+' and provenance required')
   if(inputs[key]===undefined&&inputs[src]!==undefined)throw Error('evidence without '+key)
  }
- for(const key of ['prahara_view','journey_battle_view','marriage_25_view','marriage_benefic_eighth_view','marriage_associated_moon_view','marriage_mahapata_view','marriage_visha_view','marriage_jupiter_dignity_view','marriage_jamitra_view','marriage_kartari_view','martanda_pancaka_view','marriage_natal_eighth_view','marriage_shuddhi32_view','cintamani_reference_view','cintamani_cited_relief_view'])if(inputs[key]!==undefined&&inputs[key]!=='selected')throw Error('explicit selected alternate opinion required')
+ for(const key of ['prahara_view','journey_battle_view','marriage_25_view','marriage_benefic_eighth_view','marriage_associated_moon_view','marriage_mahapata_view','marriage_visha_view','marriage_jupiter_dignity_view','marriage_jamitra_view','marriage_kartari_view','martanda_pancaka_view','marriage_natal_eighth_view','marriage_shuddhi32_view','mala_randhra_elapsed_view','mala_bhadra_day_night_view','mala_bhadra_midday_view','mala_bhadra_realm_view','mala_bhadra_tail_view','cintamani_reference_view','cintamani_cited_relief_view'])if(inputs[key]!==undefined&&inputs[key]!=='selected')throw Error('explicit selected alternate opinion required')
  return freeze({provider,ids:ids.slice(),inputs:{...inputs},fields:[...new Set(ids.flatMap(k=>defs[k].required))]})
 }
 // An established exception, precedence and nonapplication are distinct.

@@ -1654,5 +1654,833 @@
         }
       }
     ]
+  },
+  "randhra_elapsed_view": {
+    "scope": "2.39 only, selected fixed-ghati timing relief; no other tithi restriction cleared.",
+    "required": [
+      "paksha_randhra_exclusion",
+      "paksha_randhra_elapsed_relief"
+    ],
+    "context": [
+      "mala_randhra_elapsed_view"
+    ],
+    "alternatives": [],
+    "target_field": "paksha_randhra_exclusion",
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "paksha_randhra_exclusion",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This selected target is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              37
+            ],
+            "pdf_pages": [
+              68
+            ],
+            "verse": "2.39",
+            "source_tier": "printed_passage_checked",
+            "reading": "Initial ghatis on 4/6/8/9/12/14 are 8/9/14/25/10/9 respectively (commentary numerals). Heading specifically Paksharandhra relief."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "paksha_randhra_exclusion",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "paksha_randhra_exclusion",
+              "equals": true
+            },
+            {
+              "field": "paksha_randhra_elapsed_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected source-specific qualification established.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              37
+            ],
+            "pdf_pages": [
+              68
+            ],
+            "verse": "2.39",
+            "source_tier": "printed_passage_checked",
+            "reading": "Initial ghatis on 4/6/8/9/12/14 are 8/9/14/25/10/9 respectively (commentary numerals). Heading specifically Paksharandhra relief."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "paksha_randhra_exclusion",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "paksha_randhra_exclusion",
+              "equals": true
+            },
+            {
+              "field": "paksha_randhra_elapsed_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected qualification does not hold; other opinions remain independent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              37
+            ],
+            "pdf_pages": [
+              68
+            ],
+            "verse": "2.39",
+            "source_tier": "printed_passage_checked",
+            "reading": "Initial ghatis on 4/6/8/9/12/14 are 8/9/14/25/10/9 respectively (commentary numerals). Heading specifically Paksharandhra relief."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "paksha_randhra_exclusion",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "bhadra_day_night_view": {
+    "scope": "Independent bhadra_day_night_view opinion for Viṣṭi only; no automatic union or unrelated cancellation.",
+    "required": [
+      "bhadra_vishti_restriction",
+      "bhadra_day_night_relief"
+    ],
+    "context": [
+      "mala_bhadra_day_night_view"
+    ],
+    "alternatives": [],
+    "target_field": "bhadra_vishti_restriction",
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "bhadra_vishti_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This selected target is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              40,
+              41
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "2.49–51",
+            "source_tier": "printed_passage_checked",
+            "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "bhadra_vishti_restriction",
+              "equals": true
+            },
+            {
+              "field": "bhadra_day_night_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected source-specific qualification established.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              40,
+              41
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "2.49–51",
+            "source_tier": "printed_passage_checked",
+            "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "bhadra_vishti_restriction",
+              "equals": true
+            },
+            {
+              "field": "bhadra_day_night_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected qualification does not hold; other opinions remain independent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              40,
+              41
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "2.49–51",
+            "source_tier": "printed_passage_checked",
+            "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "bhadra_midday_view": {
+    "scope": "Independent bhadra_midday_view opinion for Viṣṭi only; no automatic union or unrelated cancellation.",
+    "required": [
+      "bhadra_vishti_restriction",
+      "bhadra_after_midday_relief"
+    ],
+    "context": [
+      "mala_bhadra_midday_view"
+    ],
+    "alternatives": [],
+    "target_field": "bhadra_vishti_restriction",
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "bhadra_vishti_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This selected target is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              40,
+              41
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "2.49–51",
+            "source_tier": "printed_passage_checked",
+            "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "bhadra_vishti_restriction",
+              "equals": true
+            },
+            {
+              "field": "bhadra_after_midday_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected source-specific qualification established.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              40,
+              41
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "2.49–51",
+            "source_tier": "printed_passage_checked",
+            "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "bhadra_vishti_restriction",
+              "equals": true
+            },
+            {
+              "field": "bhadra_after_midday_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected qualification does not hold; other opinions remain independent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              40,
+              41
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "2.49–51",
+            "source_tier": "printed_passage_checked",
+            "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "bhadra_realm_view": {
+    "scope": "Independent bhadra_realm_view opinion for Viṣṭi only; no automatic union or unrelated cancellation.",
+    "required": [
+      "bhadra_vishti_restriction",
+      "bhadra_nonhuman_realm_relief"
+    ],
+    "context": [
+      "mala_bhadra_realm_view"
+    ],
+    "alternatives": [],
+    "target_field": "bhadra_vishti_restriction",
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "bhadra_vishti_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This selected target is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              40,
+              41
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "2.49–51",
+            "source_tier": "printed_passage_checked",
+            "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "bhadra_vishti_restriction",
+              "equals": true
+            },
+            {
+              "field": "bhadra_nonhuman_realm_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected source-specific qualification established.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              40,
+              41
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "2.49–51",
+            "source_tier": "printed_passage_checked",
+            "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "not_applicable_under_selected_region"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "bhadra_vishti_restriction",
+              "equals": true
+            },
+            {
+              "field": "bhadra_nonhuman_realm_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected qualification does not hold; other opinions remain independent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              40,
+              41
+            ],
+            "pdf_pages": [
+              71,
+              72
+            ],
+            "verse": "2.49–51",
+            "source_tier": "printed_passage_checked",
+            "reading": "Vishti half-tithis: bright 4 latter,8 former,11 latter,15 former; dark 3 latter,7 former,10 latter,14 former. Some authorities allow former-half at night and latter-half by day; others former-half after midday. Human realm: Leo Aquarius Pisces Cancer; heaven Aries Taurus Scorpio Gemini; otherwise underworld."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "bhadra_tail_view": {
+    "scope": "Independent bhadra_tail_view opinion for Viṣṭi only; no automatic union or unrelated cancellation.",
+    "required": [
+      "bhadra_vishti_restriction",
+      "bhadra_tail_relief"
+    ],
+    "context": [
+      "mala_bhadra_tail_view"
+    ],
+    "alternatives": [],
+    "target_field": "bhadra_vishti_restriction",
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "bhadra_vishti_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This selected target is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              42
+            ],
+            "pdf_pages": [
+              73
+            ],
+            "verse": "2.53",
+            "source_tier": "printed_passage_checked",
+            "reading": "Bhadra face first five ghatis of quarter 1,2,3,4,4,3,2,1 in chronological eight occurrences; tail final three ghatis of quarter 4,1,2,3,3,2,1,4. Commentary states face not favorable, tail favorable."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "bhadra_vishti_restriction",
+              "equals": true
+            },
+            {
+              "field": "bhadra_tail_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected source-specific qualification established.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              42
+            ],
+            "pdf_pages": [
+              73
+            ],
+            "verse": "2.53",
+            "source_tier": "printed_passage_checked",
+            "reading": "Bhadra face first five ghatis of quarter 1,2,3,4,4,3,2,1 in chronological eight occurrences; tail final three ghatis of quarter 4,1,2,3,3,2,1,4. Commentary states face not favorable, tail favorable."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "bhadra_vishti_restriction",
+              "equals": true
+            },
+            {
+              "field": "bhadra_tail_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected qualification does not hold; other opinions remain independent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              42
+            ],
+            "pdf_pages": [
+              73
+            ],
+            "verse": "2.53",
+            "source_tier": "printed_passage_checked",
+            "reading": "Bhadra face first five ghatis of quarter 1,2,3,4,4,3,2,1 in chronological eight occurrences; tail final three ghatis of quarter 4,1,2,3,3,2,1,4. Commentary states face not favorable, tail favorable."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "bhadra_vishti_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "shunya_month_tithi_region_view": {
+    "scope": "2.46 independent regional scope for this named Shunya predicate only; no star or month-rashi exemption inferred.",
+    "required": [
+      "shunya_month_tithi_exclusion"
+    ],
+    "context": [
+      "shunya_region",
+      "shunya_region_source"
+    ],
+    "alternatives": [],
+    "target_field": "shunya_month_tithi_exclusion",
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "shunya_month_tithi_exclusion",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This selected target is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39,
+              40
+            ],
+            "pdf_pages": [
+              70,
+              71
+            ],
+            "verse": "2.46",
+            "source_tier": "printed_passage_checked",
+            "reading": "Month-designated Shunya tithis and tithi-designated Shunya Lagnas censured in Madhyadesha and not defective in other regions. Commentary gives a historical region definition; no present geography inferred."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "shunya_month_tithi_exclusion",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "shunya_month_tithi_exclusion",
+              "equals": true
+            },
+            {
+              "context": "shunya_region",
+              "equals": "outside_madhyadesha"
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected source-specific qualification established.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39,
+              40
+            ],
+            "pdf_pages": [
+              70,
+              71
+            ],
+            "verse": "2.46",
+            "source_tier": "printed_passage_checked",
+            "reading": "Month-designated Shunya tithis and tithi-designated Shunya Lagnas censured in Madhyadesha and not defective in other regions. Commentary gives a historical region definition; no present geography inferred."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "shunya_month_tithi_exclusion",
+          "disposition": "not_applicable_under_selected_region"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "shunya_month_tithi_exclusion",
+              "equals": true
+            },
+            {
+              "context": "shunya_region",
+              "equals": "madhyadesha"
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected qualification does not hold; other opinions remain independent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39,
+              40
+            ],
+            "pdf_pages": [
+              70,
+              71
+            ],
+            "verse": "2.46",
+            "source_tier": "printed_passage_checked",
+            "reading": "Month-designated Shunya tithis and tithi-designated Shunya Lagnas censured in Madhyadesha and not defective in other regions. Commentary gives a historical region definition; no present geography inferred."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "shunya_month_tithi_exclusion",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "shunya_tithi_lagna_region_view": {
+    "scope": "2.46 independent regional scope for this named Shunya predicate only; no star or month-rashi exemption inferred.",
+    "required": [
+      "shunya_tithi_lagna_exclusion"
+    ],
+    "context": [
+      "shunya_region",
+      "shunya_region_source"
+    ],
+    "alternatives": [],
+    "target_field": "shunya_tithi_lagna_exclusion",
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "shunya_tithi_lagna_exclusion",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "This selected target is absent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39,
+              40
+            ],
+            "pdf_pages": [
+              70,
+              71
+            ],
+            "verse": "2.46",
+            "source_tier": "printed_passage_checked",
+            "reading": "Month-designated Shunya tithis and tithi-designated Shunya Lagnas censured in Madhyadesha and not defective in other regions. Commentary gives a historical region definition; no present geography inferred."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "shunya_tithi_lagna_exclusion",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "shunya_tithi_lagna_exclusion",
+              "equals": true
+            },
+            {
+              "context": "shunya_region",
+              "equals": "outside_madhyadesha"
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected source-specific qualification established.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39,
+              40
+            ],
+            "pdf_pages": [
+              70,
+              71
+            ],
+            "verse": "2.46",
+            "source_tier": "printed_passage_checked",
+            "reading": "Month-designated Shunya tithis and tithi-designated Shunya Lagnas censured in Madhyadesha and not defective in other regions. Commentary gives a historical region definition; no present geography inferred."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "shunya_tithi_lagna_exclusion",
+          "disposition": "not_applicable_under_selected_region"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "shunya_tithi_lagna_exclusion",
+              "equals": true
+            },
+            {
+              "context": "shunya_region",
+              "equals": "madhyadesha"
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected qualification does not hold; other opinions remain independent.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              39,
+              40
+            ],
+            "pdf_pages": [
+              70,
+              71
+            ],
+            "verse": "2.46",
+            "source_tier": "printed_passage_checked",
+            "reading": "Month-designated Shunya tithis and tithi-designated Shunya Lagnas censured in Madhyadesha and not defective in other regions. Commentary gives a historical region definition; no present geography inferred."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "shunya_tithi_lagna_exclusion",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }
