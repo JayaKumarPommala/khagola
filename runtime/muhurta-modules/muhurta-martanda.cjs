@@ -3541,13 +3541,182 @@ const profile=C.freeze({
       "activity": "marriage",
       "note": "Declared whole-sign classical subset; target-specific only. Degree-dependent and broader varga interpretations pending.",
       "reference": "moon"
+    },
+    "marriage_kartari_lagna_restriction": {
+      "verse": "Marriage 28",
+      "kind": "martanda_bhava_component",
+      "component": "kartari_target",
+      "semantic": "martanda_marriage_kartari_lagna_restriction",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          60,
+          61
+        ],
+        "pdf_pages": [
+          66,
+          67
+        ],
+        "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+        "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "reference": "lagna",
+      "note": "Two distinct adverse bodies in adjacent twelfth and second signs; nine-graha nature from Martanda 2.3."
+    },
+    "marriage_mahakartari_lagna_match": {
+      "verse": "Marriage 28",
+      "kind": "martanda_bhava_component",
+      "component": "kartari_maha",
+      "semantic": "martanda_marriage_mahakartari_lagna_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          60,
+          61
+        ],
+        "pdf_pages": [
+          66,
+          67
+        ],
+        "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+        "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "reference": "lagna",
+      "note": "Active pair plus direct twelfth and retrograde second; exact same-snapshot attested motion, no inferred node motion."
+    },
+    "marriage_kartari_lagna_specific_relief": {
+      "verse": "Marriage 28",
+      "kind": "martanda_bhava_component",
+      "component": "kartari_relief",
+      "semantic": "martanda_marriage_kartari_lagna_specific_relief",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          60,
+          61
+        ],
+        "pdf_pages": [
+          66,
+          67
+        ],
+        "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+        "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "reference": "lagna",
+      "note": "Six listed alternatives, selected current-Lagna reference for positional exceptions; both-debilitated evaluated per active pair, no node dignity invented."
+    },
+    "marriage_kartari_moon_restriction": {
+      "verse": "Marriage 28",
+      "kind": "martanda_bhava_component",
+      "component": "kartari_target",
+      "semantic": "martanda_marriage_kartari_moon_restriction",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          60,
+          61
+        ],
+        "pdf_pages": [
+          66,
+          67
+        ],
+        "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+        "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "reference": "moon",
+      "note": "Two distinct adverse bodies in adjacent twelfth and second signs; nine-graha nature from Martanda 2.3."
+    },
+    "marriage_mahakartari_moon_match": {
+      "verse": "Marriage 28",
+      "kind": "martanda_bhava_component",
+      "component": "kartari_maha",
+      "semantic": "martanda_marriage_mahakartari_moon_match",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          60,
+          61
+        ],
+        "pdf_pages": [
+          66,
+          67
+        ],
+        "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+        "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "reference": "moon",
+      "note": "Active pair plus direct twelfth and retrograde second; exact same-snapshot attested motion, no inferred node motion."
+    },
+    "marriage_kartari_moon_specific_relief": {
+      "verse": "Marriage 28",
+      "kind": "martanda_bhava_component",
+      "component": "kartari_relief",
+      "semantic": "martanda_marriage_kartari_moon_specific_relief",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          60,
+          61
+        ],
+        "pdf_pages": [
+          66,
+          67
+        ],
+        "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+        "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "reference": "moon",
+      "note": "Six listed alternatives, selected current-Lagna reference for positional exceptions; both-debilitated evaluated per active pair, no node dignity invented."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out,diag})=>{
    if(['graha_own_or_exalted_sign','marriage_jupiter_natal_adverse','marriage_jupiter_natal_dignity_relief'].includes(d.component)){out.results[key]={...require('./martanda-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(['thread_dignity_support','travel_natal_dignity_support','jamitra_core_target','jamitra_core_relief'].includes(d.component)){out.results[key]={...require('./martanda-activity-dignity.cjs').evaluate(c,o,d),...meta};return true}
+   if(['kartari_target','kartari_maha','kartari_relief'].includes(d.component)){out.results[key]={...require('./martanda-kartari.cjs').evaluate(c,o,d),...meta};return true}
    if(d.component==='marriage_lagna_shadvarga'){out.results[key]={...require('./martanda-shadvarga.cjs').evaluate(c,o,diag),...meta};return true}
    if(['marriage_visha_interval','marriage_visha_relief'].includes(d.component)){out.results[key]={...require('./martanda-visha-relief.cjs').evaluate(c,o,d,profile.fields.nakshatra_visha_interval,d.component==='marriage_visha_relief'),...meta};return true}
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}

@@ -2581,5 +2581,295 @@
         }
       }
     ]
+  },
+  "marriage_kartari_lagna_parihara": {
+    "scope": "Marriage 28, selected lagna whole-sign Kartari only, six scoped alternatives. Positional relief uses current Lagna; multi-pair interpretation declared.",
+    "required": [
+      "marriage_kartari_lagna_restriction",
+      "marriage_kartari_lagna_specific_relief"
+    ],
+    "context": [
+      "marriage_kartari_view"
+    ],
+    "target_field": "marriage_kartari_lagna_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            60,
+            61
+          ],
+          "pdf_pages": [
+            66,
+            67
+          ],
+          "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+          "source_tier": "printed_passage_checked",
+          "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna."
+        },
+        "meaning": "Exact bhava/motion geometry, node dignity and alternative reference interpretation remain unresolved."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_kartari_lagna_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "No selected Kartari enclosure.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              60,
+              61
+            ],
+            "pdf_pages": [
+              66,
+              67
+            ],
+            "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_kartari_lagna_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_kartari_lagna_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_kartari_lagna_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected enclosure relieved under the listed exceptions.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              60,
+              61
+            ],
+            "pdf_pages": [
+              66,
+              67
+            ],
+            "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_defect_indication",
+            "value": "kartari_relief_under_listed_exception",
+            "qualification": "Specific traditional removal of this defect, not a marriage forecast."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_kartari_lagna_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_kartari_lagna_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_kartari_lagna_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "No complete relief under selected interpretation.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              60,
+              61
+            ],
+            "pdf_pages": [
+              66,
+              67
+            ],
+            "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_kartari_lagna_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "marriage_kartari_moon_parihara": {
+    "scope": "Marriage 28, selected moon whole-sign Kartari only, six scoped alternatives. Positional relief uses current Lagna; multi-pair interpretation declared.",
+    "required": [
+      "marriage_kartari_moon_restriction",
+      "marriage_kartari_moon_specific_relief"
+    ],
+    "context": [
+      "marriage_kartari_view"
+    ],
+    "target_field": "marriage_kartari_moon_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            60,
+            61
+          ],
+          "pdf_pages": [
+            66,
+            67
+          ],
+          "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+          "source_tier": "printed_passage_checked",
+          "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna."
+        },
+        "meaning": "Exact bhava/motion geometry, node dignity and alternative reference interpretation remain unresolved."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_kartari_moon_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "No selected Kartari enclosure.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              60,
+              61
+            ],
+            "pdf_pages": [
+              66,
+              67
+            ],
+            "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_kartari_moon_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_kartari_moon_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_kartari_moon_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Selected enclosure relieved under the listed exceptions.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              60,
+              61
+            ],
+            "pdf_pages": [
+              66,
+              67
+            ],
+            "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_defect_indication",
+            "value": "kartari_relief_under_listed_exception",
+            "qualification": "Specific traditional removal of this defect, not a marriage forecast."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_kartari_moon_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_kartari_moon_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_kartari_moon_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "No complete relief under selected interpretation.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              60,
+              61
+            ],
+            "pdf_pages": [
+              66,
+              67
+            ],
+            "verse": "Marriage 28 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Krura planets in twelfth and second from Moon or Lagna; second retrograde and twelfth direct make Mahakartari. Relief: Jupiter twelfth, benefic Lagna, Moon second, benefic second, Jupiter/Venus/Mercury in kendra/trikona, or both causative planets debilitated. Commentary glosses tanu as Lagna."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_kartari_moon_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }
