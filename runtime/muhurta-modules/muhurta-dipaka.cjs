@@ -2662,9 +2662,93 @@ const profile=C.freeze({
         "review_status": "selected_printed_passage_checked",
         "full_edition_collation": false
       }
+    },
+    "marriage_human_navamsa_support": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.marriage_human_navamsa_support",
+      "kind": "dipaka_geometry_component",
+      "component": "human_navamsa",
+      "activity": "marriage",
+      "verse": "Continuous verse 15",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "dipaka_1937",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 15",
+        "printed_pages": [
+          19,
+          20
+        ],
+        "pdf_pages": [
+          19,
+          20
+        ],
+        "reading": "Gloss explicitly names Mithuna, Kanya, Tula, Dhanu for selected human-sign Navamsa; seventh-position Moon and Jupiter are neutral, other seven grahas adverse. No inference of aspect or total marriage suitability.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Four whole D9 signs explicitly named by the gloss. No claim regarding the separate human D1 sign halves."
+    },
+    "marriage_rahu_seventh_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.marriage_rahu_seventh_exclusion",
+      "kind": "dipaka_geometry_component",
+      "component": "node_seventh",
+      "body": "rahu",
+      "activity": "marriage",
+      "verse": "Continuous verse 15",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "dipaka_1937",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 15",
+        "printed_pages": [
+          19,
+          20
+        ],
+        "pdf_pages": [
+          19,
+          20
+        ],
+        "reading": "Gloss explicitly names Mithuna, Kanya, Tula, Dhanu for selected human-sign Navamsa; seventh-position Moon and Jupiter are neutral, other seven grahas adverse. No inference of aspect or total marriage suitability.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected nine-graha interpretation of other seven; whole-sign seventh only."
+    },
+    "marriage_ketu_seventh_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.marriage_ketu_seventh_exclusion",
+      "kind": "dipaka_geometry_component",
+      "component": "node_seventh",
+      "body": "ketu",
+      "activity": "marriage",
+      "verse": "Continuous verse 15",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "dipaka_1937",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 15",
+        "printed_pages": [
+          19,
+          20
+        ],
+        "pdf_pages": [
+          19,
+          20
+        ],
+        "reading": "Gloss explicitly names Mithuna, Kanya, Tula, Dhanu for selected human-sign Navamsa; seventh-position Moon and Jupiter are neutral, other seven grahas adverse. No inference of aspect or total marriage suitability.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected nine-graha interpretation of other seven; whole-sign seventh only."
     }
   }
 })
 const manifest=C.manifest("muhurta-dipaka","dipaka","mahadeva-mohanabodhini",profile,["dipakaVara","natalNakshatra","janmaRashi","ghataVaraPolicy","vedha28","abhijitPolicy","horaPolicy","dipakaPancaka","dipakaGandanta","housePolicy","lunarMonth","yogaTransit"],"active")
-const adapter=require('./dipaka.cjs')
+const baseAdapter=require('./dipaka.cjs')
+const adapter={...baseAdapter,evaluate(args){if(args.d.kind==='dipaka_geometry_component'){args.out.results[args.key]={...require('./consolidated-dipaka.cjs').evaluate(args.c,args.o,args.d),...args.meta};return true}return baseAdapter.evaluate(args)}}
 module.exports={profile,manifest,adapter}

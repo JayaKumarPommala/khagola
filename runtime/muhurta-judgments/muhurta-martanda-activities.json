@@ -362,10 +362,15 @@
           "marriage_jamitra_moon_restriction",
           "marriage_kartari_lagna_restriction",
           "marriage_kartari_moon_restriction",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "marriage_birth_moon_eighth_restriction",
+          "marriage_birth_lagna_eighth_restriction",
+          "marriage_final_navamsa_nonvargottama_exclusion",
+          "marriage_movable_navamsa_moon_condition_exclusion"
         ],
         "support": [
-          "marriage_nakshatra_match"
+          "marriage_nakshatra_match",
+          "marriage_lagna_navamsa_praised_sign"
         ],
         "waiver_candidate": [
           "visha_moon_house_waiver_match",
@@ -387,7 +392,9 @@
           "marriage_jamitra_moon_specific_relief",
           "marriage_kartari_lagna_specific_relief",
           "marriage_kartari_moon_specific_relief",
-          "martanda_pancaka_lagna_relief"
+          "martanda_pancaka_lagna_relief",
+          "marriage_birth_moon_eighth_specific_relief",
+          "marriage_birth_lagna_eighth_specific_relief"
         ],
         "classification": [
           "marriage_mahakartari_lagna_match",
@@ -410,7 +417,9 @@
         "samskara_15_worship_and_complete_jupiter_transit_strength",
         "marriage_33_degree_dependent_and_wider_jamitra_scope",
         "marriage_28_motion_source_node_dignity_and_relief_reference",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "marriage_30_remaining_eighth_lord_occupant_vargas_and_bala",
+        "marriage_31_five_favorable_planets_definition"
       ],
       "optional_judgments": [
         "marriage_mercury_strength_criterion",
@@ -429,7 +438,9 @@
         "marriage_jamitra_moon_parihara",
         "marriage_kartari_lagna_parihara",
         "marriage_kartari_moon_parihara",
-        "martanda_pancaka_qualification"
+        "martanda_pancaka_qualification",
+        "marriage_birth_moon_eighth_parihara",
+        "marriage_birth_lagna_eighth_parihara"
       ],
       "relations": [
         {
@@ -536,6 +547,22 @@
             "martanda_pancaka_lagna_relief"
           ],
           "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        },
+        {
+          "judgment": "marriage_birth_moon_eighth_parihara",
+          "fields": [
+            "marriage_birth_moon_eighth_restriction",
+            "marriage_birth_moon_eighth_specific_relief"
+          ],
+          "scope": "This independently sourced natal reference only."
+        },
+        {
+          "judgment": "marriage_birth_lagna_eighth_parihara",
+          "fields": [
+            "marriage_birth_lagna_eighth_restriction",
+            "marriage_birth_lagna_eighth_specific_relief"
+          ],
+          "scope": "This independently sourced natal reference only."
         }
       ]
     },

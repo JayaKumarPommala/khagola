@@ -9,7 +9,19 @@
         "solar_dagdha",
         "yoga_initial_window",
         "krakacha_tithi_match",
-        "lunar_age_core"
+        "lunar_age_core",
+        "samvarta_weekday_tithi",
+        "dagdha_weekday_tithi",
+        "visha_weekday_tithi",
+        "vahnijihva_weekday_tithi",
+        "dagdha_weekday_star",
+        "janma_weekday_tithi",
+        "mrtyu_weekday_star",
+        "yamaghanta_weekday_star",
+        "yamaghanta_day_core",
+        "kulika_day_core",
+        "kulika_night_core",
+        "ardhayama_day_core"
       ],
       "support": [
         "amritasiddhi_weekday_star",
@@ -18,7 +30,8 @@
         "amrita_jaya_weekday_match",
         "amrita_rikta_weekday_match",
         "amrita_purna_weekday_match",
-        "sarvartha_siddhi_weekday_star"
+        "sarvartha_siddhi_weekday_star",
+        "siddha_weekday_tithi"
       ],
       "waiver_candidate": [
         "ravi_yoga_raw_match"
@@ -54,7 +67,8 @@
       "lunar_bala_definition",
       "performer_gochara_definition",
       "remaining_243_244_scope_and_bala_definition",
-      "cintamani_reference_full_bala_and_gocara"
+      "cintamani_reference_full_bala_and_gocara",
+      "mala_2_11_day_scope_and_2_12_saturday_additional_slot"
     ],
     "relations": [
       {

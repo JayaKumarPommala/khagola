@@ -1725,6 +1725,565 @@ const profile=C.freeze({
           "own"
         ]
       ]
+    },
+    "samvarta_weekday_tithi": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.samvarta_weekday_tithi",
+      "kind": "weekday_tithi_set",
+      "input": "tithi15",
+      "by_weekday": [
+        [
+          6
+        ],
+        [],
+        [],
+        [
+          0
+        ],
+        [],
+        [],
+        []
+      ],
+      "verse": "2.6 commentary",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "printed_passage_checked",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.6 commentary",
+        "printed_pages": [
+          28
+        ],
+        "pdf_pages": [
+          59
+        ],
+        "reading": "Wednesday Pratipada and Sunday Saptami called Samvarta.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+    },
+    "dagdha_weekday_tithi": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.dagdha_weekday_tithi",
+      "kind": "weekday_tithi_set",
+      "input": "tithi15",
+      "by_weekday": [
+        [
+          11
+        ],
+        [
+          10
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "verse": "2.7",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "printed_passage_checked",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.7",
+        "printed_pages": [
+          28
+        ],
+        "pdf_pages": [
+          59
+        ],
+        "reading": "Dagdha: 12,11,5,3,6,8,9.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+    },
+    "visha_weekday_tithi": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.visha_weekday_tithi",
+      "kind": "weekday_tithi_set",
+      "input": "tithi15",
+      "by_weekday": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          1
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          6
+        ]
+      ],
+      "verse": "2.7",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "printed_passage_checked",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.7",
+        "printed_pages": [
+          28
+        ],
+        "pdf_pages": [
+          59
+        ],
+        "reading": "Visha: 4,6,7,2,8,9,7.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+    },
+    "vahnijihva_weekday_tithi": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.vahnijihva_weekday_tithi",
+      "kind": "weekday_tithi_set",
+      "input": "tithi15",
+      "by_weekday": [
+        [
+          11
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ]
+      ],
+      "verse": "2.7",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "printed_passage_checked",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.7",
+        "printed_pages": [
+          28
+        ],
+        "pdf_pages": [
+          59
+        ],
+        "reading": "Vahnijihva: 12,6,7,8,9,10,11.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+    },
+    "dagdha_weekday_star": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.dagdha_weekday_star",
+      "kind": "weekday_star_set",
+      "input": "nakshatra",
+      "by_weekday": [
+        [
+          1
+        ],
+        [
+          13
+        ],
+        [
+          20
+        ],
+        [
+          22
+        ],
+        [
+          11
+        ],
+        [
+          17
+        ],
+        [
+          26
+        ]
+      ],
+      "verse": "2.8",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "printed_passage_checked",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.8",
+        "printed_pages": [
+          28
+        ],
+        "pdf_pages": [
+          59
+        ],
+        "reading": "Bharani, Citra, Uttarashada, Dhanishtha, Uttaraphalguni, Jyeshtha, Revati.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected enclosing sunrise weekday; canonical 27-star projection. Raw source predicate, not automatic cancellation."
+    },
+    "janma_weekday_tithi": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.janma_weekday_tithi",
+      "kind": "weekday_tithi_set",
+      "input": "tithi15",
+      "by_weekday": [
+        [
+          6
+        ],
+        [
+          13
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ],
+        [
+          10
+        ],
+        [
+          8
+        ],
+        [
+          7
+        ]
+      ],
+      "verse": "2.9",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "printed_passage_checked",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.9",
+        "printed_pages": [
+          28
+        ],
+        "pdf_pages": [
+          59
+        ],
+        "reading": "Named janmatithi sequence by weekday, not a natal input.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+    },
+    "mrtyu_weekday_star": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.mrtyu_weekday_star",
+      "kind": "weekday_star_set",
+      "input": "nakshatra",
+      "by_weekday": [
+        [
+          16
+        ],
+        [
+          20
+        ],
+        [
+          23
+        ],
+        [
+          0
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ],
+        [
+          12
+        ]
+      ],
+      "verse": "2.10",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "printed_passage_checked",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.10",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          60
+        ],
+        "reading": "Maitra Anuradha, Vaisva Uttarashada, Satabhishaj, Asvini, Candra Mrgasirsa, Sarpa Aslesa, Hasta.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected enclosing sunrise weekday; canonical 27-star projection. Raw source predicate, not automatic cancellation."
+    },
+    "yamaghanta_weekday_star": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.yamaghanta_weekday_star",
+      "kind": "weekday_star_set",
+      "input": "nakshatra",
+      "by_weekday": [
+        [
+          9
+        ],
+        [
+          15
+        ],
+        [
+          5
+        ],
+        [
+          18
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          12
+        ]
+      ],
+      "verse": "2.11",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "printed_passage_checked",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.11",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          60
+        ],
+        "reading": "Magha, Visakha, Ardra, Mula, Krttika, Rohini, Hasta.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected enclosing sunrise weekday; canonical 27-star projection. Raw source predicate, not automatic cancellation."
+    },
+    "siddha_weekday_tithi": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.siddha_weekday_tithi",
+      "kind": "weekday_tithi_set",
+      "input": "tithi15",
+      "by_weekday": [
+        [],
+        [],
+        [
+          2,
+          7,
+          12
+        ],
+        [
+          1,
+          6,
+          11
+        ],
+        [
+          4,
+          9,
+          14
+        ],
+        [
+          0,
+          5,
+          10
+        ],
+        [
+          3,
+          8,
+          13
+        ]
+      ],
+      "verse": "2.13",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "printed_passage_checked",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.13",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          60
+        ],
+        "reading": "Nanda Friday, Bhadra Wednesday, Jaya Tuesday, Rikta Saturday, Purna Thursday.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+    },
+    "yamaghanta_day_core": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.yamaghanta_day_core",
+      "kind": "source_time_component",
+      "component": "slot",
+      "part": "day",
+      "slots": [
+        10,
+        8,
+        6,
+        4,
+        2,
+        14,
+        12
+      ],
+      "divisions": 15,
+      "verse": "2.11",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.11",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          60
+        ],
+        "reading": "Printed weekday day-slot ordinals 10,8,6,4,2,14,12; daytime scope selected.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected exact physical cycle and proportional partition; no broader exception or complete temporal restriction claim."
+    },
+    "kulika_day_core": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.kulika_day_core",
+      "kind": "source_time_component",
+      "component": "slot",
+      "part": "day",
+      "slots": [
+        14,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "divisions": 15,
+      "verse": "2.12",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.12",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          60
+        ],
+        "reading": "Explicit day Kulika ordinals; additional Saturday final slot retained unresolved.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected exact physical cycle and proportional partition; no broader exception or complete temporal restriction claim."
+    },
+    "kulika_night_core": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.kulika_night_core",
+      "kind": "source_time_component",
+      "component": "slot",
+      "part": "night",
+      "slots": [
+        13,
+        11,
+        9,
+        7,
+        5,
+        3,
+        1
+      ],
+      "divisions": 15,
+      "verse": "2.12",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.12",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          60
+        ],
+        "reading": "Explicit night Kulika ordinals; additional Saturday final slot retained unresolved.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected exact physical cycle and proportional partition; no broader exception or complete temporal restriction claim."
+    },
+    "ardhayama_day_core": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.ardhayama_day_core",
+      "kind": "source_time_component",
+      "component": "slot",
+      "part": "day",
+      "slots": [
+        4,
+        7,
+        2,
+        5,
+        8,
+        3,
+        6
+      ],
+      "divisions": 8,
+      "verse": "2.13",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "mala_deccan_025268",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.13",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          60
+        ],
+        "reading": "Explicit half-prahara ordinals; equal eighths of physical day selected.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected exact physical cycle and proportional partition; no broader exception or complete temporal restriction claim."
     }
   },
   "source_witnesses": {
@@ -1786,6 +2345,6 @@ const profile=C.freeze({
     }
   }
 })
-const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge","malaDaylight","malaUndertaking","cintamaniGocara","cintamaniMoonModifiers","malaMoonGocara"],"active")
-const adapter={evaluate:({c,o,d,meta,out,key,p})=>{if(d.kind==='mala_bala_component'){out.results[key]={...require('./mala-bala.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
+const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge","malaDaylight","malaUndertaking","cintamaniGocara","cintamaniMoonModifiers","malaMoonGocara","malaPhysicalCycle","sunrise"],"active")
+const adapter={evaluate:({c,o,d,meta,out,key,p})=>{if(d.kind==='source_time_component'){out.results[key]={...require('./consolidated-source-time.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_bala_component'){out.results[key]={...require('./mala-bala.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
 module.exports={profile,manifest,adapter}

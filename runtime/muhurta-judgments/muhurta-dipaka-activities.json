@@ -15,10 +15,13 @@
           "marriage_mercury_house_exclusion",
           "marriage_jupiter_house_exclusion",
           "marriage_venus_house_exclusion",
-          "marriage_saturn_house_exclusion"
+          "marriage_saturn_house_exclusion",
+          "marriage_rahu_seventh_exclusion",
+          "marriage_ketu_seventh_exclusion"
         ],
         "support": [
-          "marriage_nakshatra_match"
+          "marriage_nakshatra_match",
+          "marriage_human_navamsa_support"
         ],
         "waiver_candidate": [],
         "classification": []

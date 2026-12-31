@@ -168,6 +168,30 @@ const profile=C.freeze({
         "review_status": "selected_printed_passage_checked",
         "full_edition_collation": false
       }
+    },
+    "gulika_rise_times_1952": {
+      "opt_in": true,
+      "semantic": "muhurta-padavi-purushottama.gulika_rise_times_1952",
+      "kind": "source_time_component",
+      "component": "gulika",
+      "verse": "1952 commentary Nityadosha item 4",
+      "source": "https://artifacts.keraladigitalarchive.org/public/1952-muhurthapadavi/1952-muhurthapadavi.pdf#page=16",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "vasudeva_sharma_1952_indexed_commentary",
+      "printed_evidence": {
+        "witness": "padavi_1952",
+        "verse": "Nityadosha item 4 Gulika",
+        "printed_pages": [
+          4
+        ],
+        "pdf_pages": [
+          16
+        ],
+        "reading": "1952 commentary states daytime offsets Sunday-first 26,22,18,14,10,6,2; night uses fifth weekday inclusively (Sunday night 10). Scale by actual day/night duration divided by 30. Avoided sign requires a separate Lagna event calculation; no duration inferred.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Explicitly 1952 commentary, not authentication of the Purushottama root or other Padavi witnesses. Returns two exact instants only; no Gulika adverse time window or rising sign inferred."
     }
   },
   "source_witnesses": {
@@ -182,6 +206,6 @@ const profile=C.freeze({
     }
   }
 })
-const manifest=C.manifest("muhurta-padavi-purushottama","padavi","purushottama",profile,["housePolicy","padaviEclipse"],"active")
-const adapter={inputs:{house_moon:(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,'moon')},evaluate:({c,o,key,d,meta,out})=>{if(d.kind==='padavi_eclipse_days'){out.results[key]={...require('./padavi-events.cjs').evaluate(c,o),...meta};return true}return false}}
+const manifest=C.manifest("muhurta-padavi-purushottama","padavi","purushottama",profile,["housePolicy","padaviEclipse","padaviGulika","sunrise"],"active")
+const adapter={inputs:{house_moon:(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,'moon')},evaluate:({c,o,key,d,meta,out})=>{if(d.kind==='source_time_component'){out.results[key]={...require('./consolidated-source-time.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='padavi_eclipse_days'){out.results[key]={...require('./padavi-events.cjs').evaluate(c,o),...meta};return true}return false}}
 module.exports={profile,manifest,adapter}

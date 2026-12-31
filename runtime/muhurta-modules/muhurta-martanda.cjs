@@ -3787,15 +3787,195 @@ const profile=C.freeze({
       },
       "opt_in": true,
       "note": "Active contextual target AND independently attested not-weak Lagna, not inferred from four favorable vargas."
+    },
+    "marriage_birth_moon_eighth_restriction": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_birth_moon_eighth_restriction",
+      "kind": "martanda_bhava_component",
+      "component": "natal_eighth",
+      "reference": "birth_moon",
+      "activity": "marriage",
+      "verse": "Marriage 30",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "martanda_1897",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 30",
+        "printed_pages": [
+          62
+        ],
+        "pdf_pages": [
+          68
+        ],
+        "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected direct eighth-sign subset only; independent natal reference; same or mutually naturally friendly natal/eighth sign lords. Other eighth-lord/occupant vargas and strength remain unresolved."
+    },
+    "marriage_birth_moon_eighth_specific_relief": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_birth_moon_eighth_specific_relief",
+      "kind": "martanda_bhava_component",
+      "component": "natal_eighth_relief",
+      "reference": "birth_moon",
+      "activity": "marriage",
+      "verse": "Marriage 30",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "martanda_1897",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 30",
+        "printed_pages": [
+          62
+        ],
+        "pdf_pages": [
+          68
+        ],
+        "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected direct eighth-sign subset only; independent natal reference; same or mutually naturally friendly natal/eighth sign lords. Other eighth-lord/occupant vargas and strength remain unresolved."
+    },
+    "marriage_birth_lagna_eighth_restriction": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_birth_lagna_eighth_restriction",
+      "kind": "martanda_bhava_component",
+      "component": "natal_eighth",
+      "reference": "birth_lagna",
+      "activity": "marriage",
+      "verse": "Marriage 30",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "martanda_1897",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 30",
+        "printed_pages": [
+          62
+        ],
+        "pdf_pages": [
+          68
+        ],
+        "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected direct eighth-sign subset only; independent natal reference; same or mutually naturally friendly natal/eighth sign lords. Other eighth-lord/occupant vargas and strength remain unresolved."
+    },
+    "marriage_birth_lagna_eighth_specific_relief": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_birth_lagna_eighth_specific_relief",
+      "kind": "martanda_bhava_component",
+      "component": "natal_eighth_relief",
+      "reference": "birth_lagna",
+      "activity": "marriage",
+      "verse": "Marriage 30",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "martanda_1897",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 30",
+        "printed_pages": [
+          62
+        ],
+        "pdf_pages": [
+          68
+        ],
+        "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected direct eighth-sign subset only; independent natal reference; same or mutually naturally friendly natal/eighth sign lords. Other eighth-lord/occupant vargas and strength remain unresolved."
+    },
+    "marriage_lagna_navamsa_praised_sign": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_lagna_navamsa_praised_sign",
+      "kind": "martanda_bhava_component",
+      "component": "praised_navamsa",
+      "activity": "marriage",
+      "verse": "Marriage 30",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "martanda_1897",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 30",
+        "printed_pages": [
+          62
+        ],
+        "pdf_pages": [
+          68
+        ],
+        "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Four listed D9 signs only, not a universal favorable Lagna."
+    },
+    "marriage_final_navamsa_nonvargottama_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_final_navamsa_nonvargottama_exclusion",
+      "kind": "martanda_bhava_component",
+      "component": "final_navamsa",
+      "activity": "marriage",
+      "verse": "Marriage 31",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "martanda_1897",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 31",
+        "printed_pages": [
+          63
+        ],
+        "pdf_pages": [
+          69
+        ],
+        "reading": "Final Navamsa except Vargottama; movable Navamsa in movable sign with Moon in Tula/Makara; commentary clarifies conditional scope. Five-planet qualification and other degree/time clauses not inferred.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Ninth D9 cell of the current D1 sign, except D1=D9."
+    },
+    "marriage_movable_navamsa_moon_condition_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_movable_navamsa_moon_condition_exclusion",
+      "kind": "martanda_bhava_component",
+      "component": "movable_navamsa",
+      "activity": "marriage",
+      "verse": "Marriage 31",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_tier": "source_based_reconstruction",
+      "source_witness_id": "martanda_1897",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 31",
+        "printed_pages": [
+          63
+        ],
+        "pdf_pages": [
+          69
+        ],
+        "reading": "Final Navamsa except Vargottama; movable Navamsa in movable sign with Moon in Tula/Makara; commentary clarifies conditional scope. Five-planet qualification and other degree/time clauses not inferred.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Movable D1 and movable D9 with Moon in Libra or Capricorn; selected conditional commentary interpretation."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari","martandaPancaka","sunrise"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari","martandaPancaka","sunrise","martandaNatalMarriage"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out,diag})=>{
    if(['graha_own_or_exalted_sign','marriage_jupiter_natal_adverse','marriage_jupiter_natal_dignity_relief'].includes(d.component)){out.results[key]={...require('./martanda-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(['thread_dignity_support','travel_natal_dignity_support','jamitra_core_target','jamitra_core_relief'].includes(d.component)){out.results[key]={...require('./martanda-activity-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(['kartari_target','kartari_maha','kartari_relief'].includes(d.component)){out.results[key]={...require('./martanda-kartari.cjs').evaluate(c,o,d),...meta};return true}
    if(['pancaka_category','pancaka_context','pancaka_lagna_relief'].includes(d.component)){out.results[key]={...require('./martanda-pancaka.cjs').evaluate(c,o,d,profile.fields["day_night_muhurta"]),...meta};return true}
+   if(['natal_eighth','natal_eighth_relief','praised_navamsa','final_navamsa','movable_navamsa'].includes(d.component)){out.results[key]={...require('./consolidated-martanda.cjs').evaluate(c,o,d),...meta};return true}
    if(d.component==='marriage_lagna_shadvarga'){out.results[key]={...require('./martanda-shadvarga.cjs').evaluate(c,o,diag),...meta};return true}
    if(['marriage_visha_interval','marriage_visha_relief'].includes(d.component)){out.results[key]={...require('./martanda-visha-relief.cjs').evaluate(c,o,d,profile.fields.nakshatra_visha_interval,d.component==='marriage_visha_relief'),...meta};return true}
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}

@@ -3785,6 +3785,185 @@
         },
         "opt_in": true,
         "note": "Active contextual target AND independently attested not-weak Lagna, not inferred from four favorable vargas."
+      },
+      "marriage_birth_moon_eighth_restriction": {
+        "opt_in": true,
+        "semantic": "muhurta-martanda.marriage_birth_moon_eighth_restriction",
+        "kind": "martanda_bhava_component",
+        "component": "natal_eighth",
+        "reference": "birth_moon",
+        "activity": "marriage",
+        "verse": "Marriage 30",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "martanda_1897",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Marriage 30",
+          "printed_pages": [
+            62
+          ],
+          "pdf_pages": [
+            68
+          ],
+          "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected direct eighth-sign subset only; independent natal reference; same or mutually naturally friendly natal/eighth sign lords. Other eighth-lord/occupant vargas and strength remain unresolved."
+      },
+      "marriage_birth_moon_eighth_specific_relief": {
+        "opt_in": true,
+        "semantic": "muhurta-martanda.marriage_birth_moon_eighth_specific_relief",
+        "kind": "martanda_bhava_component",
+        "component": "natal_eighth_relief",
+        "reference": "birth_moon",
+        "activity": "marriage",
+        "verse": "Marriage 30",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "martanda_1897",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Marriage 30",
+          "printed_pages": [
+            62
+          ],
+          "pdf_pages": [
+            68
+          ],
+          "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected direct eighth-sign subset only; independent natal reference; same or mutually naturally friendly natal/eighth sign lords. Other eighth-lord/occupant vargas and strength remain unresolved."
+      },
+      "marriage_birth_lagna_eighth_restriction": {
+        "opt_in": true,
+        "semantic": "muhurta-martanda.marriage_birth_lagna_eighth_restriction",
+        "kind": "martanda_bhava_component",
+        "component": "natal_eighth",
+        "reference": "birth_lagna",
+        "activity": "marriage",
+        "verse": "Marriage 30",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "martanda_1897",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Marriage 30",
+          "printed_pages": [
+            62
+          ],
+          "pdf_pages": [
+            68
+          ],
+          "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected direct eighth-sign subset only; independent natal reference; same or mutually naturally friendly natal/eighth sign lords. Other eighth-lord/occupant vargas and strength remain unresolved."
+      },
+      "marriage_birth_lagna_eighth_specific_relief": {
+        "opt_in": true,
+        "semantic": "muhurta-martanda.marriage_birth_lagna_eighth_specific_relief",
+        "kind": "martanda_bhava_component",
+        "component": "natal_eighth_relief",
+        "reference": "birth_lagna",
+        "activity": "marriage",
+        "verse": "Marriage 30",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "martanda_1897",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Marriage 30",
+          "printed_pages": [
+            62
+          ],
+          "pdf_pages": [
+            68
+          ],
+          "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected direct eighth-sign subset only; independent natal reference; same or mutually naturally friendly natal/eighth sign lords. Other eighth-lord/occupant vargas and strength remain unresolved."
+      },
+      "marriage_lagna_navamsa_praised_sign": {
+        "opt_in": true,
+        "semantic": "muhurta-martanda.marriage_lagna_navamsa_praised_sign",
+        "kind": "martanda_bhava_component",
+        "component": "praised_navamsa",
+        "activity": "marriage",
+        "verse": "Marriage 30",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "martanda_1897",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Marriage 30",
+          "printed_pages": [
+            62
+          ],
+          "pdf_pages": [
+            68
+          ],
+          "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Four listed D9 signs only, not a universal favorable Lagna."
+      },
+      "marriage_final_navamsa_nonvargottama_exclusion": {
+        "opt_in": true,
+        "semantic": "muhurta-martanda.marriage_final_navamsa_nonvargottama_exclusion",
+        "kind": "martanda_bhava_component",
+        "component": "final_navamsa",
+        "activity": "marriage",
+        "verse": "Marriage 31",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "martanda_1897",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Marriage 31",
+          "printed_pages": [
+            63
+          ],
+          "pdf_pages": [
+            69
+          ],
+          "reading": "Final Navamsa except Vargottama; movable Navamsa in movable sign with Moon in Tula/Makara; commentary clarifies conditional scope. Five-planet qualification and other degree/time clauses not inferred.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Ninth D9 cell of the current D1 sign, except D1=D9."
+      },
+      "marriage_movable_navamsa_moon_condition_exclusion": {
+        "opt_in": true,
+        "semantic": "muhurta-martanda.marriage_movable_navamsa_moon_condition_exclusion",
+        "kind": "martanda_bhava_component",
+        "component": "movable_navamsa",
+        "activity": "marriage",
+        "verse": "Marriage 31",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "martanda_1897",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Marriage 31",
+          "printed_pages": [
+            63
+          ],
+          "pdf_pages": [
+            69
+          ],
+          "reading": "Final Navamsa except Vargottama; movable Navamsa in movable sign with Moon in Tula/Makara; commentary clarifies conditional scope. Five-planet qualification and other degree/time clauses not inferred.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Movable D1 and movable D9 with Moon in Libra or Capricorn; selected conditional commentary interpretation."
       }
     }
   },
@@ -6449,6 +6628,89 @@
           "review_status": "selected_printed_passage_checked",
           "full_edition_collation": false
         }
+      },
+      "marriage_human_navamsa_support": {
+        "opt_in": true,
+        "semantic": "muhurta-dipaka.marriage_human_navamsa_support",
+        "kind": "dipaka_geometry_component",
+        "component": "human_navamsa",
+        "activity": "marriage",
+        "verse": "Continuous verse 15",
+        "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "dipaka_1937",
+        "printed_evidence": {
+          "witness": "dipaka_1937",
+          "verse": "Continuous verse 15",
+          "printed_pages": [
+            19,
+            20
+          ],
+          "pdf_pages": [
+            19,
+            20
+          ],
+          "reading": "Gloss explicitly names Mithuna, Kanya, Tula, Dhanu for selected human-sign Navamsa; seventh-position Moon and Jupiter are neutral, other seven grahas adverse. No inference of aspect or total marriage suitability.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Four whole D9 signs explicitly named by the gloss. No claim regarding the separate human D1 sign halves."
+      },
+      "marriage_rahu_seventh_exclusion": {
+        "opt_in": true,
+        "semantic": "muhurta-dipaka.marriage_rahu_seventh_exclusion",
+        "kind": "dipaka_geometry_component",
+        "component": "node_seventh",
+        "body": "rahu",
+        "activity": "marriage",
+        "verse": "Continuous verse 15",
+        "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "dipaka_1937",
+        "printed_evidence": {
+          "witness": "dipaka_1937",
+          "verse": "Continuous verse 15",
+          "printed_pages": [
+            19,
+            20
+          ],
+          "pdf_pages": [
+            19,
+            20
+          ],
+          "reading": "Gloss explicitly names Mithuna, Kanya, Tula, Dhanu for selected human-sign Navamsa; seventh-position Moon and Jupiter are neutral, other seven grahas adverse. No inference of aspect or total marriage suitability.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected nine-graha interpretation of other seven; whole-sign seventh only."
+      },
+      "marriage_ketu_seventh_exclusion": {
+        "opt_in": true,
+        "semantic": "muhurta-dipaka.marriage_ketu_seventh_exclusion",
+        "kind": "dipaka_geometry_component",
+        "component": "node_seventh",
+        "body": "ketu",
+        "activity": "marriage",
+        "verse": "Continuous verse 15",
+        "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "dipaka_1937",
+        "printed_evidence": {
+          "witness": "dipaka_1937",
+          "verse": "Continuous verse 15",
+          "printed_pages": [
+            19,
+            20
+          ],
+          "pdf_pages": [
+            19,
+            20
+          ],
+          "reading": "Gloss explicitly names Mithuna, Kanya, Tula, Dhanu for selected human-sign Navamsa; seventh-position Moon and Jupiter are neutral, other seven grahas adverse. No inference of aspect or total marriage suitability.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected nine-graha interpretation of other seven; whole-sign seventh only."
       }
     }
   },
@@ -8344,6 +8606,565 @@
             "own"
           ]
         ]
+      },
+      "samvarta_weekday_tithi": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.samvarta_weekday_tithi",
+        "kind": "weekday_tithi_set",
+        "input": "tithi15",
+        "by_weekday": [
+          [
+            6
+          ],
+          [],
+          [],
+          [
+            0
+          ],
+          [],
+          [],
+          []
+        ],
+        "verse": "2.6 commentary",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "printed_passage_checked",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.6 commentary",
+          "printed_pages": [
+            28
+          ],
+          "pdf_pages": [
+            59
+          ],
+          "reading": "Wednesday Pratipada and Sunday Saptami called Samvarta.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+      },
+      "dagdha_weekday_tithi": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.dagdha_weekday_tithi",
+        "kind": "weekday_tithi_set",
+        "input": "tithi15",
+        "by_weekday": [
+          [
+            11
+          ],
+          [
+            10
+          ],
+          [
+            4
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ]
+        ],
+        "verse": "2.7",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "printed_passage_checked",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.7",
+          "printed_pages": [
+            28
+          ],
+          "pdf_pages": [
+            59
+          ],
+          "reading": "Dagdha: 12,11,5,3,6,8,9.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+      },
+      "visha_weekday_tithi": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.visha_weekday_tithi",
+        "kind": "weekday_tithi_set",
+        "input": "tithi15",
+        "by_weekday": [
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            1
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            6
+          ]
+        ],
+        "verse": "2.7",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "printed_passage_checked",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.7",
+          "printed_pages": [
+            28
+          ],
+          "pdf_pages": [
+            59
+          ],
+          "reading": "Visha: 4,6,7,2,8,9,7.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+      },
+      "vahnijihva_weekday_tithi": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.vahnijihva_weekday_tithi",
+        "kind": "weekday_tithi_set",
+        "input": "tithi15",
+        "by_weekday": [
+          [
+            11
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ]
+        ],
+        "verse": "2.7",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "printed_passage_checked",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.7",
+          "printed_pages": [
+            28
+          ],
+          "pdf_pages": [
+            59
+          ],
+          "reading": "Vahnijihva: 12,6,7,8,9,10,11.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+      },
+      "dagdha_weekday_star": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.dagdha_weekday_star",
+        "kind": "weekday_star_set",
+        "input": "nakshatra",
+        "by_weekday": [
+          [
+            1
+          ],
+          [
+            13
+          ],
+          [
+            20
+          ],
+          [
+            22
+          ],
+          [
+            11
+          ],
+          [
+            17
+          ],
+          [
+            26
+          ]
+        ],
+        "verse": "2.8",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "printed_passage_checked",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.8",
+          "printed_pages": [
+            28
+          ],
+          "pdf_pages": [
+            59
+          ],
+          "reading": "Bharani, Citra, Uttarashada, Dhanishtha, Uttaraphalguni, Jyeshtha, Revati.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected enclosing sunrise weekday; canonical 27-star projection. Raw source predicate, not automatic cancellation."
+      },
+      "janma_weekday_tithi": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.janma_weekday_tithi",
+        "kind": "weekday_tithi_set",
+        "input": "tithi15",
+        "by_weekday": [
+          [
+            6
+          ],
+          [
+            13
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ],
+          [
+            10
+          ],
+          [
+            8
+          ],
+          [
+            7
+          ]
+        ],
+        "verse": "2.9",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "printed_passage_checked",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.9",
+          "printed_pages": [
+            28
+          ],
+          "pdf_pages": [
+            59
+          ],
+          "reading": "Named janmatithi sequence by weekday, not a natal input.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+      },
+      "mrtyu_weekday_star": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.mrtyu_weekday_star",
+        "kind": "weekday_star_set",
+        "input": "nakshatra",
+        "by_weekday": [
+          [
+            16
+          ],
+          [
+            20
+          ],
+          [
+            23
+          ],
+          [
+            0
+          ],
+          [
+            4
+          ],
+          [
+            8
+          ],
+          [
+            12
+          ]
+        ],
+        "verse": "2.10",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "printed_passage_checked",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.10",
+          "printed_pages": [
+            29
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "reading": "Maitra Anuradha, Vaisva Uttarashada, Satabhishaj, Asvini, Candra Mrgasirsa, Sarpa Aslesa, Hasta.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected enclosing sunrise weekday; canonical 27-star projection. Raw source predicate, not automatic cancellation."
+      },
+      "yamaghanta_weekday_star": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.yamaghanta_weekday_star",
+        "kind": "weekday_star_set",
+        "input": "nakshatra",
+        "by_weekday": [
+          [
+            9
+          ],
+          [
+            15
+          ],
+          [
+            5
+          ],
+          [
+            18
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            12
+          ]
+        ],
+        "verse": "2.11",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "printed_passage_checked",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.11",
+          "printed_pages": [
+            29
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "reading": "Magha, Visakha, Ardra, Mula, Krttika, Rohini, Hasta.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected enclosing sunrise weekday; canonical 27-star projection. Raw source predicate, not automatic cancellation."
+      },
+      "siddha_weekday_tithi": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.siddha_weekday_tithi",
+        "kind": "weekday_tithi_set",
+        "input": "tithi15",
+        "by_weekday": [
+          [],
+          [],
+          [
+            2,
+            7,
+            12
+          ],
+          [
+            1,
+            6,
+            11
+          ],
+          [
+            4,
+            9,
+            14
+          ],
+          [
+            0,
+            5,
+            10
+          ],
+          [
+            3,
+            8,
+            13
+          ]
+        ],
+        "verse": "2.13",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "printed_passage_checked",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.13",
+          "printed_pages": [
+            29
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "reading": "Nanda Friday, Bhadra Wednesday, Jaya Tuesday, Rikta Saturday, Purna Thursday.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected enclosing sunrise weekday; within-paksa tithi ordinal in either fortnight. Raw source predicate, not automatic cancellation."
+      },
+      "yamaghanta_day_core": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.yamaghanta_day_core",
+        "kind": "source_time_component",
+        "component": "slot",
+        "part": "day",
+        "slots": [
+          10,
+          8,
+          6,
+          4,
+          2,
+          14,
+          12
+        ],
+        "divisions": 15,
+        "verse": "2.11",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.11",
+          "printed_pages": [
+            29
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "reading": "Printed weekday day-slot ordinals 10,8,6,4,2,14,12; daytime scope selected.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected exact physical cycle and proportional partition; no broader exception or complete temporal restriction claim."
+      },
+      "kulika_day_core": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.kulika_day_core",
+        "kind": "source_time_component",
+        "component": "slot",
+        "part": "day",
+        "slots": [
+          14,
+          12,
+          10,
+          8,
+          6,
+          4,
+          2
+        ],
+        "divisions": 15,
+        "verse": "2.12",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.12",
+          "printed_pages": [
+            29
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "reading": "Explicit day Kulika ordinals; additional Saturday final slot retained unresolved.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected exact physical cycle and proportional partition; no broader exception or complete temporal restriction claim."
+      },
+      "kulika_night_core": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.kulika_night_core",
+        "kind": "source_time_component",
+        "component": "slot",
+        "part": "night",
+        "slots": [
+          13,
+          11,
+          9,
+          7,
+          5,
+          3,
+          1
+        ],
+        "divisions": 15,
+        "verse": "2.12",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.12",
+          "printed_pages": [
+            29
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "reading": "Explicit night Kulika ordinals; additional Saturday final slot retained unresolved.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected exact physical cycle and proportional partition; no broader exception or complete temporal restriction claim."
+      },
+      "ardhayama_day_core": {
+        "opt_in": true,
+        "semantic": "muhurta-mala.ardhayama_day_core",
+        "kind": "source_time_component",
+        "component": "slot",
+        "part": "day",
+        "slots": [
+          4,
+          7,
+          2,
+          5,
+          8,
+          3,
+          6
+        ],
+        "divisions": 8,
+        "verse": "2.13",
+        "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "mala_deccan_025268",
+        "printed_evidence": {
+          "witness": "mala_deccan_025268",
+          "verse": "2.13",
+          "printed_pages": [
+            29
+          ],
+          "pdf_pages": [
+            60
+          ],
+          "reading": "Explicit half-prahara ordinals; equal eighths of physical day selected.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Selected exact physical cycle and proportional partition; no broader exception or complete temporal restriction claim."
       }
     },
     "source_witnesses": {
@@ -8572,6 +9393,30 @@
           "review_status": "selected_printed_passage_checked",
           "full_edition_collation": false
         }
+      },
+      "gulika_rise_times_1952": {
+        "opt_in": true,
+        "semantic": "muhurta-padavi-purushottama.gulika_rise_times_1952",
+        "kind": "source_time_component",
+        "component": "gulika",
+        "verse": "1952 commentary Nityadosha item 4",
+        "source": "https://artifacts.keraladigitalarchive.org/public/1952-muhurthapadavi/1952-muhurthapadavi.pdf#page=16",
+        "source_tier": "source_based_reconstruction",
+        "source_witness_id": "vasudeva_sharma_1952_indexed_commentary",
+        "printed_evidence": {
+          "witness": "padavi_1952",
+          "verse": "Nityadosha item 4 Gulika",
+          "printed_pages": [
+            4
+          ],
+          "pdf_pages": [
+            16
+          ],
+          "reading": "1952 commentary states daytime offsets Sunday-first 26,22,18,14,10,6,2; night uses fifth weekday inclusively (Sunday night 10). Scale by actual day/night duration divided by 30. Avoided sign requires a separate Lagna event calculation; no duration inferred.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "note": "Explicitly 1952 commentary, not authentication of the Purushottama root or other Padavi witnesses. Returns two exact instants only; no Gulika adverse time window or rising sign inferred."
       }
     },
     "source_witnesses": {

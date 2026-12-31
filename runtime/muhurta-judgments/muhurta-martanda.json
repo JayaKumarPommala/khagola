@@ -3218,5 +3218,267 @@
         }
       }
     ]
+  },
+  "marriage_birth_moon_eighth_parihara": {
+    "scope": "Selected direct eighth-sign restriction from birth_moon; same or mutually naturally friendly sign lords; other verse 30 configurations not inferred.",
+    "required": [
+      "marriage_birth_moon_eighth_restriction",
+      "marriage_birth_moon_eighth_specific_relief"
+    ],
+    "context": [
+      "marriage_natal_eighth_view"
+    ],
+    "target_field": "marriage_birth_moon_eighth_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            62
+          ],
+          "pdf_pages": [
+            68
+          ],
+          "verse": "Marriage 30",
+          "source_tier": "printed_passage_checked",
+          "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate."
+        },
+        "meaning": "Eighth-lord/occupant varga conditions, other reference and complete strength dependent consequences remain separate."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_birth_moon_eighth_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "Direct eighth-sign target absent.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              62
+            ],
+            "pdf_pages": [
+              68
+            ],
+            "verse": "Marriage 30",
+            "source_tier": "printed_passage_checked",
+            "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_birth_moon_eighth_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_birth_moon_eighth_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_birth_moon_eighth_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Same or mutually friendly lords under selected interpretation.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              62
+            ],
+            "pdf_pages": [
+              68
+            ],
+            "verse": "Marriage 30",
+            "source_tier": "printed_passage_checked",
+            "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_birth_moon_eighth_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_birth_moon_eighth_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_birth_moon_eighth_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected exception not satisfied; not a full prohibition.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              62
+            ],
+            "pdf_pages": [
+              68
+            ],
+            "verse": "Marriage 30",
+            "source_tier": "printed_passage_checked",
+            "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_birth_moon_eighth_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
+  },
+  "marriage_birth_lagna_eighth_parihara": {
+    "scope": "Selected direct eighth-sign restriction from birth_lagna; same or mutually naturally friendly sign lords; other verse 30 configurations not inferred.",
+    "required": [
+      "marriage_birth_lagna_eighth_restriction",
+      "marriage_birth_lagna_eighth_specific_relief"
+    ],
+    "context": [
+      "marriage_natal_eighth_view"
+    ],
+    "target_field": "marriage_birth_lagna_eighth_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            62
+          ],
+          "pdf_pages": [
+            68
+          ],
+          "verse": "Marriage 30",
+          "source_tier": "printed_passage_checked",
+          "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate."
+        },
+        "meaning": "Eighth-lord/occupant varga conditions, other reference and complete strength dependent consequences remain separate."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_birth_lagna_eighth_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "Direct eighth-sign target absent.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              62
+            ],
+            "pdf_pages": [
+              68
+            ],
+            "verse": "Marriage 30",
+            "source_tier": "printed_passage_checked",
+            "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_birth_lagna_eighth_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_birth_lagna_eighth_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_birth_lagna_eighth_specific_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Same or mutually friendly lords under selected interpretation.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              62
+            ],
+            "pdf_pages": [
+              68
+            ],
+            "verse": "Marriage 30",
+            "source_tier": "printed_passage_checked",
+            "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_birth_lagna_eighth_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_birth_lagna_eighth_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_birth_lagna_eighth_specific_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Selected exception not satisfied; not a full prohibition.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              62
+            ],
+            "pdf_pages": [
+              68
+            ],
+            "verse": "Marriage 30",
+            "source_tier": "printed_passage_checked",
+            "reading": "Birth Moon and birth ascendant each have an eighth sign; same or mutually friendly lords provide the explicit selected exception. Favorable Navamsa of Kumbha, Kanya, Mithuna and Dhanu. Other eighth-lord/occupant varga clauses and weakness are separate."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_birth_lagna_eighth_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }
