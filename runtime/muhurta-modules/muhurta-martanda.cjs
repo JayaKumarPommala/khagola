@@ -4326,10 +4326,64 @@ const profile=C.freeze({
         ]
       ],
       "note": "7.7–8 explicit direction lord and selected whole-sign positions. Kendra support requires absence of that direction's Lalatagata condition; does not cancel unrelated restrictions."
+    },
+    "marriage_godhuli_window_match": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_godhuli_window_match",
+      "verse": "Marriage 38",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 38",
+        "printed_pages": [
+          70,
+          71
+        ],
+        "pdf_pages": [
+          76,
+          77
+        ],
+        "reading": "Evening Godhuli, 15 palas before and 15 after sunset according to Marathi gloss; stated historical activity scope and panchanga shuddhi; further adverse placements and exceptions separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "marriage",
+      "kind": "martanda_bhava_component",
+      "component": "godhuli_window",
+      "note": "Exact supplied sunset ±1/240 model/UT day, half-open. Fixed 60-ghati day and 60-pala ghati reconstruction. Timing only, no marital eligibility or general waiver."
+    },
+    "marriage_godhuli_selected_scope_support": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_godhuli_selected_scope_support",
+      "verse": "Marriage 38",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 38",
+        "printed_pages": [
+          70,
+          71
+        ],
+        "pdf_pages": [
+          76,
+          77
+        ],
+        "reading": "Evening Godhuli, 15 palas before and 15 after sunset according to Marathi gloss; stated historical activity scope and panchanga shuddhi; further adverse placements and exceptions separate.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "marriage",
+      "kind": "martanda_bhava_component",
+      "component": "godhuli_support",
+      "note": "Active window plus independently attested applicable source scope and Panchanga shuddhi. No inference of historical social identity or other cancellation."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari","martandaPancaka","sunrise","martandaNatalMarriage","martandaMarriage32","martandaGeometricHora","martandaTravelDirection","janmaRashi","housePolicy"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari","martandaPancaka","sunrise","martandaNatalMarriage","martandaMarriage32","martandaGeometricHora","martandaTravelDirection","janmaRashi","housePolicy","martandaGodhuli"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out,diag})=>{
    if(['graha_own_or_exalted_sign','marriage_jupiter_natal_adverse','marriage_jupiter_natal_dignity_relief'].includes(d.component)){out.results[key]={...require('./martanda-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(['thread_dignity_support','travel_natal_dignity_support','jamitra_core_target','jamitra_core_relief'].includes(d.component)){out.results[key]={...require('./martanda-activity-dignity.cjs').evaluate(c,o,d),...meta};return true}
@@ -4338,6 +4392,7 @@ const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','j
    if(['natal_eighth','natal_eighth_relief','praised_navamsa','final_navamsa','movable_navamsa'].includes(d.component)){out.results[key]={...require('./consolidated-martanda.cjs').evaluate(c,o,d),...meta};return true}
    if(['marriage32_shuddhi','marriage32_hora'].includes(d.component)){out.results[key]={...require('./martanda-marriage32.cjs').evaluate(c,o,d),...meta};return true}
    if(d.kind==='travel_direction_component'){out.results[key]={...require('./travel-direction.cjs').evaluate(c,o,d),...meta};return true}
+   if(['godhuli_window','godhuli_support'].includes(d.component)){out.results[key]={...require('./martanda-godhuli.cjs').evaluate(c,o,d),...meta};return true}
    if(d.component==='marriage_lagna_shadvarga'){out.results[key]={...require('./martanda-shadvarga.cjs').evaluate(c,o,diag),...meta};return true}
    if(['marriage_visha_interval','marriage_visha_relief'].includes(d.component)){out.results[key]={...require('./martanda-visha-relief.cjs').evaluate(c,o,d,profile.fields.nakshatra_visha_interval,d.component==='marriage_visha_relief'),...meta};return true}
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}

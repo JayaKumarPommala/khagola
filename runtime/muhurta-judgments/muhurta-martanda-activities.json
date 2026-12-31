@@ -397,7 +397,8 @@
           "marriage_nakshatra_match",
           "marriage_lagna_navamsa_praised_sign",
           "marriage_udaya_shuddhi_support",
-          "marriage_asta_shuddhi_support"
+          "marriage_asta_shuddhi_support",
+          "marriage_godhuli_selected_scope_support"
         ],
         "waiver_candidate": [
           "visha_moon_house_waiver_match",
@@ -449,7 +450,8 @@
         "marriage_30_remaining_eighth_lord_occupant_vargas_and_bala",
         "marriage_31_five_favorable_planets_definition",
         "dark_terminal_civil_day_ownership",
-        "marriage_32_qualifying_aspect_and_hora_valence"
+        "marriage_32_qualifying_aspect_and_hora_valence",
+        "marriage_38_godhuli_remaining_placement_and_panchanga_shuddhi"
       ],
       "optional_judgments": [
         "marriage_mercury_strength_criterion",

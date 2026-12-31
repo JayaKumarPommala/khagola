@@ -3875,6 +3875,326 @@ const profile=C.freeze({
       ],
       "note": "Three named weekdays.",
       "activity": "boat_building"
+    },
+    "reservoir_excavation_planetary_support": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.reservoir_excavation_planetary_support",
+      "verse": "3.25",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.25",
+        "printed_pages": [
+          66
+        ],
+        "pdf_pages": [
+          97
+        ],
+        "reading": "Jupiter or Mercury in Lagna, Venus in tenth (khe), Moon in water signs; further malefic qualification is separate. Star list and Abhijit convention not settled.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "reservoir_excavation",
+      "kind": "mala_activity_component",
+      "component": "reservoir_support",
+      "note": "Selected joint whole-sign support: Jupiter or Mercury in 1, Venus in 10, Moon in Cancer/Scorpio/Pisces (declared water-sign convention). Does not infer the remaining malefic qualification or overall suitability."
+    },
+    "shaving_weekday_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.shaving_weekday_exclusion",
+      "verse": "3.26, 3.30–31",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.26, 3.30–31",
+        "printed_pages": [
+          66,
+          67
+        ],
+        "pdf_pages": [
+          97,
+          98
+        ],
+        "reading": "Shaving excluded on Sun/Mars/Saturn weekdays, at night or twilight; after anointing, eating, bathing, adornment; at commencement of battle or on journey. Natal star praised generally but not in shaving. Selected scope only.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "shaving",
+      "kind": "mask",
+      "input": "vara",
+      "matches": [
+        0,
+        2,
+        6
+      ],
+      "note": "Three explicitly excluded weekdays under enclosing sunrise."
+    },
+    "shaving_night_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.shaving_night_exclusion",
+      "verse": "3.26, 3.30–31",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.26, 3.30–31",
+        "printed_pages": [
+          66,
+          67
+        ],
+        "pdf_pages": [
+          97,
+          98
+        ],
+        "reading": "Shaving excluded on Sun/Mars/Saturn weekdays, at night or twilight; after anointing, eating, bathing, adornment; at commencement of battle or on journey. Natal star praised generally but not in shaving. Selected scope only.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "shaving",
+      "kind": "mala_activity_component",
+      "component": "night",
+      "note": "Physical night, sunset inclusive."
+    },
+    "shaving_twilight_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.shaving_twilight_exclusion",
+      "verse": "3.26, 3.30–31",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.26, 3.30–31",
+        "printed_pages": [
+          66,
+          67
+        ],
+        "pdf_pages": [
+          97,
+          98
+        ],
+        "reading": "Shaving excluded on Sun/Mars/Saturn weekdays, at night or twilight; after anointing, eating, bathing, adornment; at commencement of battle or on journey. Natal star praised generally but not in shaving. Selected scope only.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "shaving",
+      "kind": "mala_activity_component",
+      "component": "twilight",
+      "note": "Independently supplied current twilight/not twilight; no duration inferred."
+    },
+    "shaving_circumstance_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.shaving_circumstance_exclusion",
+      "verse": "3.26, 3.30–31",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.26, 3.30–31",
+        "printed_pages": [
+          66,
+          67
+        ],
+        "pdf_pages": [
+          97,
+          98
+        ],
+        "reading": "Shaving excluded on Sun/Mars/Saturn weekdays, at night or twilight; after anointing, eating, bathing, adornment; at commencement of battle or on journey. Natal star praised generally but not in shaving. Selected scope only.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "shaving",
+      "kind": "mala_activity_component",
+      "component": "circumstances",
+      "note": "Six independently attested circumstances: after anointing/eating/bathing/adornment, battle commencement or journey. Known true determines the raw OR, complete explicit negatives needed for false."
+    },
+    "shaving_natal_star_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.shaving_natal_star_exclusion",
+      "verse": "3.26, 3.30–31",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.26, 3.30–31",
+        "printed_pages": [
+          66,
+          67
+        ],
+        "pdf_pages": [
+          97,
+          98
+        ],
+        "reading": "Shaving excluded on Sun/Mars/Saturn weekdays, at night or twilight; after anointing, eating, bathing, adornment; at commencement of battle or on journey. Natal star praised generally but not in shaving. Selected scope only.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "shaving",
+      "kind": "mala_activity_component",
+      "component": "natal_star",
+      "note": "Current star equals independently supplied natal star in compatible 27-star convention. No general natal-star restriction inferred."
+    },
+    "crop_transplanting_nakshatra_match": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.crop_transplanting_nakshatra_match",
+      "verse": "3.40–41",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.40–41",
+        "printed_pages": [
+          70
+        ],
+        "pdf_pages": [
+          101
+        ],
+        "reading": "Transplanting lists Vishakha, Uttaraphalguni, Uttarabhadrapada, Mula, Rohini, Shatataraka. Following verse gives four internal then three external from Krittika, including Abhijit among the external group.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "crop_transplanting",
+      "kind": "mask",
+      "input": "nakshatra",
+      "matches": [
+        3,
+        11,
+        15,
+        18,
+        23,
+        25
+      ],
+      "note": "Six named stars only; no other condition inferred."
+    },
+    "crop_work_nakshatra_site": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.crop_work_nakshatra_site",
+      "verse": "3.40–41",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.40–41",
+        "printed_pages": [
+          70
+        ],
+        "pdf_pages": [
+          101
+        ],
+        "reading": "Transplanting lists Vishakha, Uttaraphalguni, Uttarabhadrapada, Mula, Rohini, Shatataraka. Following verse gives four internal then three external from Krittika, including Abhijit among the external group.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "crop_transplanting",
+      "kind": "category",
+      "input": "nakshatra",
+      "groups": {
+        "interior": [
+          2,
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          16,
+          17,
+          18,
+          19,
+          22,
+          23,
+          24,
+          25
+        ],
+        "exterior": [
+          0,
+          1,
+          6,
+          7,
+          8,
+          13,
+          14,
+          15,
+          20,
+          21,
+          26
+        ]
+      },
+      "note": "Classify four internal and three external in 28-star order beginning Krittika, including Abhijit in external group. Canonical 27-star projection omits Abhijit after classification, not before grouping. Label only, no physical site inferred."
+    },
+    "grain_harvesting_fixed_lagna_support": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.grain_harvesting_fixed_lagna_support",
+      "verse": "3.49",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.49",
+        "printed_pages": [
+          71,
+          72
+        ],
+        "pdf_pages": [
+          102,
+          103
+        ],
+        "reading": "Harvesting grain in fixed Lagna; commentary excludes Tuesday and Saturday. Full star list not selected in this pass.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "grain_harvesting",
+      "kind": "mask",
+      "input": "lagna_sign",
+      "matches": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "note": "Four fixed signs; not complete harvest suitability."
+    },
+    "grain_harvesting_weekday_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.grain_harvesting_weekday_exclusion",
+      "verse": "3.49",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.49",
+        "printed_pages": [
+          71,
+          72
+        ],
+        "pdf_pages": [
+          102,
+          103
+        ],
+        "reading": "Harvesting grain in fixed Lagna; commentary excludes Tuesday and Saturday. Full star list not selected in this pass.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "activity": "grain_harvesting",
+      "kind": "mask",
+      "input": "vara",
+      "matches": [
+        2,
+        6
+      ],
+      "note": "Mars/Saturn weekdays."
     }
   },
   "source_witnesses": {
@@ -3936,6 +4256,6 @@ const profile=C.freeze({
     }
   }
 })
-const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge","malaDaylight","malaUndertaking","cintamaniGocara","cintamaniMoonModifiers","malaMoonGocara","malaPhysicalCycle","sunrise","lunarMonth","malaTithiInterval","malaBhadraInterval","malaNakshatraInterval"],"active")
-const adapter={evaluate:({c,o,d,meta,out,key,p})=>{if(d.kind==='mala_temporal_component'){out.results[key]={...require('./mala-temporal.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='source_time_component'){out.results[key]={...require('./consolidated-source-time.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_bala_component'){out.results[key]={...require('./mala-bala.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
+const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge","malaDaylight","malaUndertaking","cintamaniGocara","cintamaniMoonModifiers","malaMoonGocara","malaPhysicalCycle","sunrise","lunarMonth","malaTithiInterval","malaBhadraInterval","malaNakshatraInterval","malaShavingContext","housePolicy","natalNakshatra"],"active")
+const adapter={evaluate:({c,o,d,meta,out,key,p})=>{if(d.kind==='mala_activity_component'){out.results[key]={...require('./mala-activity-core.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_temporal_component'){out.results[key]={...require('./mala-temporal.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='source_time_component'){out.results[key]={...require('./consolidated-source-time.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_bala_component'){out.results[key]={...require('./mala-bala.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
 module.exports={profile,manifest,adapter}

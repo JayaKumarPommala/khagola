@@ -329,6 +329,90 @@
         "mala_3_18_quoted_launch_travel_rules",
         "mala_3_18_complete_craft_training_conditions"
       ]
+    },
+    "reservoir_excavation": {
+      "scope": "Mālā 3.25 selected planetary support for excavation of water reservoirs, not general house construction.",
+      "inherit_general": true,
+      "roles": {
+        "restriction": [],
+        "support": [
+          "reservoir_excavation_planetary_support"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "optional_judgments": [],
+      "relations": [],
+      "unresolved_source_conditions": [
+        "mala_3_25_star_list_and_abhijit_convention",
+        "mala_3_25_malefic_qualification_and_water_sign_definition"
+      ]
+    },
+    "shaving": {
+      "scope": "Mālā 3.26,30–31 shaving, inheriting general calendar rules; no general personal eligibility inference.",
+      "inherit_general": true,
+      "roles": {
+        "restriction": [
+          "shaving_weekday_exclusion",
+          "shaving_night_exclusion",
+          "shaving_twilight_exclusion",
+          "shaving_circumstance_exclusion",
+          "shaving_natal_star_exclusion"
+        ],
+        "support": [],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "optional_judgments": [],
+      "relations": [],
+      "unresolved_source_conditions": [
+        "mala_3_26_complete_star_yoga_tithi_exception_set",
+        "mala_3_27_29_remaining_star_and_activity_rules",
+        "mala_3_32_regional_relief_scope"
+      ]
+    },
+    "crop_transplanting": {
+      "scope": "Mālā 3.40–41 selected planting stars and internal/external work classification.",
+      "inherit_general": true,
+      "roles": {
+        "restriction": [],
+        "support": [
+          "crop_transplanting_nakshatra_match"
+        ],
+        "waiver_candidate": [],
+        "classification": [
+          "crop_work_nakshatra_site"
+        ]
+      },
+      "judgments": [],
+      "optional_judgments": [],
+      "relations": [],
+      "unresolved_source_conditions": [
+        "mala_3_40_sattithi_and_weekday_collation",
+        "mala_3_41_exact_site_application"
+      ]
+    },
+    "grain_harvesting": {
+      "scope": "Mālā 3.49 selected harvest Lagna and weekday criteria.",
+      "inherit_general": true,
+      "roles": {
+        "restriction": [
+          "grain_harvesting_weekday_exclusion"
+        ],
+        "support": [
+          "grain_harvesting_fixed_lagna_support"
+        ],
+        "waiver_candidate": [],
+        "classification": []
+      },
+      "judgments": [],
+      "optional_judgments": [],
+      "relations": [],
+      "unresolved_source_conditions": [
+        "mala_3_49_complete_nakshatra_exclusion_list"
+      ]
     }
   }
 }
