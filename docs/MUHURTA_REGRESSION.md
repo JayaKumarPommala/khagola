@@ -207,3 +207,19 @@ Cintamani 17 reference fields. Completion false. No new suite
 or opcode. See MUHURTA_MARTANDA_DIGNITY.md. Selected printed
 passage review, not full collation, native Node, production CI
 or empirical validation.
+
+## Mārtaṇḍa activity-specific dignity follow-up
+
+Tested d645b1e8a8dec6ce0c44ff823cae7209577df6e9: all 30 registered suites passed,
+269,969 assertions, 149 pinned Git blobs verified, zero failures.
+Moon Parihara 36,240 -> 49,106 (+12,866 = 7,783 Upanayana +
+1,305 travel + 3,766 Jāmitra + 12 facade).
+Activity knowledge 2,151 -> 2,173 (+22); architecture 680 -> 713 (+33).
+257,048 + 12,866 + 22 + 33 = 269,969. Other 27 suites unchanged.
+Initial fixture error corrected (Mars Cancer friend-sign/debilitation
+intersection); no production rule changed for the fixture repair.
+Six fields, two judgments, six roles. Six-work 258 executable /
+299 registered, 29 judgments, 168 role fields, 46 plans.
+Cintamani 17 reference fields. No new suite/opcode. Completion false.
+See MUHURTA_MARTANDA_ACTIVITY_DIGNITY.md. Selected printed source
+review, not full collation, native Node, CI or empirical validation.

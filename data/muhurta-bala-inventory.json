@@ -1109,6 +1109,91 @@
       ],
       "status": "implemented_source_based_reconstruction",
       "qualification": "Saṃskāra 15 names adverse Jupiter 12/4/8 from birth sign and own/exalted sign exception, extends to girl's birth sign. Commentary identifies Sagittarius/Pisces and Cancer, quotes seven classical exaltation signs. Equal sidereal sign membership, opposite debilitation, own-sign and directional sign-lord relation recorded, not an exact peak degree or numerical Ucca Bala formula. Target and relief evaluated jointly per admitted Jupiter sign. Worship alternatives, Vedha, complete favorable transit and sufficient/very strong Bala for other clauses remain independent. No assertion that own/exalted alone satisfies other strength requirements."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Saṃskāra 17, root and commentary",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          35
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional_support",
+      "framework": "martanda_upanayana_selected_dignity_support",
+      "inputs": [
+        "selected Veda lord or classical benefic subject",
+        "current compatible Lagna, graha longitude and admitted D9 cells",
+        "same-witness nature for selected benefic"
+      ],
+      "existing_or_new_fields": [
+        "upanayana_selected_graha_dignity_support"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "Veda mapping Jupiter/Rgveda, Venus/Yajurveda, Mars/Samaveda, Mercury/Atharvaveda. Selected one-agent support: own or exalted sign or own D9 and whole-sign kendra/trikona. The Marathi gloss and Sanskrit permit this scoped positional reconstruction; exalted/other varga readings, complete ensemble and independently sufficient Veda-lord strength remain separate. No Phala for a single selected agent or inferred total Bala."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Travel 10–11, root and commentary",
+        "printed_pages": [
+          117
+        ],
+        "pdf_pages": [
+          123
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "natal_dignity_and_current_position_support",
+      "framework": "martanda_travel_natal_dignity_support",
+      "inputs": [
+        "fixed classical papa subject Sun/Mars/Saturn",
+        "explicit independently sourced natal sign of the same body",
+        "current compatible Lagna and subject positions"
+      ],
+      "existing_or_new_fields": [
+        "travel_selected_natal_dignity_support"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "Print p.117 commentary expressly says janmani: own/exalted/friend sign at birth, with current travel Lagna occupancy. Do not substitute current dignity for natal dignity. Selected fixed classical papa subset, not nodes or unresolved conditional Moon/Mercury nature. Directed natural friend counts; Mars in Cancer can satisfy friend-sign condition even while debilitated. No debilitation veto inferred from this clause; does not cancel other independent Travel 7/9/11 restrictions."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 33–34, root and commentary",
+        "printed_pages": [
+          65,
+          66
+        ],
+        "pdf_pages": [
+          71,
+          72
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_reference_specific_target_and_alternative_relief",
+      "framework": "martanda_jamitra_separate_reference_positional_relief",
+      "inputs": [
+        "compatible current Lagna, Moon and classical graha positions",
+        "same-witness conditional planetary nature",
+        "admitted D1/D9 geometry and source-specific full sign aspect"
+      ],
+      "existing_or_new_fields": [
+        "marriage_jamitra_lagna_restriction",
+        "marriage_jamitra_lagna_specific_relief",
+        "marriage_jamitra_moon_restriction",
+        "marriage_jamitra_moon_specific_relief",
+        "marriage_jamitra_lagna_parihara",
+        "marriage_jamitra_moon_parihara"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "Selected whole-sign seventh from Lagna or Moon evaluated separately. Classical graha subset excludes reference subject for lunar target; node rules unimplemented. Three positional alternatives: benefic with own/exalted/friend sign or own D9 and full aspect to selected seventh sign; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 from Lagna giving full aspect to Moon. Whole-sign projection and directional natural friend/own-D9 subset explicitly declared, not exact degree-based Jāmitra or complete interpretation of every varga condition. Earlier degree-dependent fourth exception remains unresolved. Missing relevant positions/nature unresolved; definite evidence can decide. Specific relief not universal or a cross-reference override."
     }
   ]
 }
