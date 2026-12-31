@@ -2871,5 +2871,352 @@
         }
       }
     ]
+  },
+  "martanda_pancaka_qualification": {
+    "scope": "Marriage 29 listed contextual Pañcaka and nonweak Lagna qualification. Traditional labels only, not empirical events.",
+    "required": [
+      "martanda_pancaka_category",
+      "martanda_pancaka_context_restriction",
+      "martanda_pancaka_lagna_relief"
+    ],
+    "context": [
+      "martanda_pancaka_view"
+    ],
+    "target_field": "martanda_pancaka_context_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            61,
+            62
+          ],
+          "pdf_pages": [
+            67,
+            68
+          ],
+          "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+          "source_tier": "printed_passage_checked",
+          "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna."
+        },
+        "meaning": "Complete Lagna strength, twilight duration and exact boundaries of house-work/service scope remain open."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "martanda_pancaka_context_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "No listed contextual Pañcaka restriction.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              61,
+              62
+            ],
+            "pdf_pages": [
+              67,
+              68
+            ],
+            "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "martanda_pancaka_context_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "martanda_pancaka_context_restriction",
+              "equals": true
+            },
+            {
+              "field": "martanda_pancaka_lagna_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Nonweak Lagna qualification established for the active context.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              61,
+              62
+            ],
+            "pdf_pages": [
+              67,
+              68
+            ],
+            "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "martanda_pancaka_context_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "mrtyu",
+        "when": {
+          "all": [
+            {
+              "field": "martanda_pancaka_context_restriction",
+              "equals": true
+            },
+            {
+              "field": "martanda_pancaka_lagna_relief",
+              "equals": false
+            },
+            {
+              "field": "martanda_pancaka_category",
+              "property": "value",
+              "equals": "mrtyu"
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Listed Pañcaka under weak Lagna; traditional category, not predicted event.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              61,
+              62
+            ],
+            "pdf_pages": [
+              67,
+              68
+            ],
+            "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_pancaka_indication",
+            "value": "mrtyu",
+            "qualification": "Classical adverse label only, not prediction of death, fire, theft, illness or other actual event."
+          }
+        ],
+        "parihara": {
+          "target_field": "martanda_pancaka_context_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "agni",
+        "when": {
+          "all": [
+            {
+              "field": "martanda_pancaka_context_restriction",
+              "equals": true
+            },
+            {
+              "field": "martanda_pancaka_lagna_relief",
+              "equals": false
+            },
+            {
+              "field": "martanda_pancaka_category",
+              "property": "value",
+              "equals": "agni"
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Listed Pañcaka under weak Lagna; traditional category, not predicted event.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              61,
+              62
+            ],
+            "pdf_pages": [
+              67,
+              68
+            ],
+            "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_pancaka_indication",
+            "value": "agni",
+            "qualification": "Classical adverse label only, not prediction of death, fire, theft, illness or other actual event."
+          }
+        ],
+        "parihara": {
+          "target_field": "martanda_pancaka_context_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "raja",
+        "when": {
+          "all": [
+            {
+              "field": "martanda_pancaka_context_restriction",
+              "equals": true
+            },
+            {
+              "field": "martanda_pancaka_lagna_relief",
+              "equals": false
+            },
+            {
+              "field": "martanda_pancaka_category",
+              "property": "value",
+              "equals": "raja"
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Listed Pañcaka under weak Lagna; traditional category, not predicted event.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              61,
+              62
+            ],
+            "pdf_pages": [
+              67,
+              68
+            ],
+            "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_pancaka_indication",
+            "value": "raja",
+            "qualification": "Classical adverse label only, not prediction of death, fire, theft, illness or other actual event."
+          }
+        ],
+        "parihara": {
+          "target_field": "martanda_pancaka_context_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "chora",
+        "when": {
+          "all": [
+            {
+              "field": "martanda_pancaka_context_restriction",
+              "equals": true
+            },
+            {
+              "field": "martanda_pancaka_lagna_relief",
+              "equals": false
+            },
+            {
+              "field": "martanda_pancaka_category",
+              "property": "value",
+              "equals": "chora"
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Listed Pañcaka under weak Lagna; traditional category, not predicted event.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              61,
+              62
+            ],
+            "pdf_pages": [
+              67,
+              68
+            ],
+            "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_pancaka_indication",
+            "value": "chora",
+            "qualification": "Classical adverse label only, not prediction of death, fire, theft, illness or other actual event."
+          }
+        ],
+        "parihara": {
+          "target_field": "martanda_pancaka_context_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "roga",
+        "when": {
+          "all": [
+            {
+              "field": "martanda_pancaka_context_restriction",
+              "equals": true
+            },
+            {
+              "field": "martanda_pancaka_lagna_relief",
+              "equals": false
+            },
+            {
+              "field": "martanda_pancaka_category",
+              "property": "value",
+              "equals": "roga"
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "Listed Pañcaka under weak Lagna; traditional category, not predicted event.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              61,
+              62
+            ],
+            "pdf_pages": [
+              67,
+              68
+            ],
+            "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_pancaka_indication",
+            "value": "roga",
+            "qualification": "Classical adverse label only, not prediction of death, fire, theft, illness or other actual event."
+          }
+        ],
+        "parihara": {
+          "target_field": "martanda_pancaka_context_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }

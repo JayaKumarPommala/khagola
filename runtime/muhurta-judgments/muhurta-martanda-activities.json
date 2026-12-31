@@ -8,16 +8,36 @@
           "vedic_study_pausha_tithi_core_exclusion",
           "vedic_study_phalguna_tithi_core_exclusion",
           "vedic_study_magha_tithi_core_exclusion",
-          "vedic_study_kartika_tithi_core_exclusion"
+          "vedic_study_kartika_tithi_core_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
         "adjacent_day_ownership",
-        "other_study_restrictions"
+        "other_study_restrictions",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "naming": {
@@ -25,30 +45,71 @@
       "roles": {
         "restriction": [
           "naming_tithi_exclusion",
-          "naming_weekday_exclusion"
+          "naming_weekday_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "cradle_rite": {
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
-        "restriction": [],
+        "restriction": [
+          "martanda_pancaka_context_restriction"
+        ],
         "support": [
           "cradle_nakshatra_match"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "ear_rite": {
@@ -56,50 +117,111 @@
       "roles": {
         "restriction": [
           "ear_rite_weekday_exclusion",
-          "ear_rite_tithi_core_exclusion"
+          "ear_rite_tithi_core_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [
           "ear_rite_nakshatra_core_match",
           "ear_rite_lunar_month_match"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "ploughing": {
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
         "restriction": [
-          "ploughing_weekday_exclusion"
+          "ploughing_weekday_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [
           "ploughing_tithi_match"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "dancing": {
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
-        "restriction": [],
+        "restriction": [
+          "martanda_pancaka_context_restriction"
+        ],
         "support": [
           "dancing_nakshatra_match"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "travel": {
@@ -108,52 +230,112 @@
         "restriction": [
           "travel_nakshatra_exclusion",
           "travel_tithi_core_exclusion",
-          "travel_bright_pratipada_exclusion"
+          "travel_bright_pratipada_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [
           "travel_nakshatra_match",
           "travel_selected_natal_dignity_support"
         ],
         "waiver_candidate": [
-          "travel_any_direction_exception_star"
+          "travel_any_direction_exception_star",
+          "martanda_pancaka_lagna_relief"
         ],
-        "classification": []
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "travel_10_other_planets_and_independent_restrictions"
+        "travel_10_other_planets_and_independent_restrictions",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "coronation": {
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
         "restriction": [
-          "coronation_weekday_exclusion"
+          "coronation_weekday_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "new_clothes": {
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
-        "restriction": [],
+        "restriction": [
+          "martanda_pancaka_context_restriction"
+        ],
         "support": [
           "new_clothes_weekday_match",
           "new_clothes_nakshatra_match"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "marriage": {
@@ -179,7 +361,8 @@
           "marriage_jamitra_lagna_restriction",
           "marriage_jamitra_moon_restriction",
           "marriage_kartari_lagna_restriction",
-          "marriage_kartari_moon_restriction"
+          "marriage_kartari_moon_restriction",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [
           "marriage_nakshatra_match"
@@ -203,11 +386,13 @@
           "marriage_jamitra_lagna_specific_relief",
           "marriage_jamitra_moon_specific_relief",
           "marriage_kartari_lagna_specific_relief",
-          "marriage_kartari_moon_specific_relief"
+          "marriage_kartari_moon_specific_relief",
+          "martanda_pancaka_lagna_relief"
         ],
         "classification": [
           "marriage_mahakartari_lagna_match",
-          "marriage_mahakartari_moon_match"
+          "marriage_mahakartari_moon_match",
+          "martanda_pancaka_category"
         ]
       },
       "judgments": [],
@@ -224,7 +409,8 @@
         "marriage_34_friendship_reference_and_full_lagna_bala_definition",
         "samskara_15_worship_and_complete_jupiter_transit_strength",
         "marriage_33_degree_dependent_and_wider_jamitra_scope",
-        "marriage_28_motion_source_node_dignity_and_relief_reference"
+        "marriage_28_motion_source_node_dignity_and_relief_reference",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
       ],
       "optional_judgments": [
         "marriage_mercury_strength_criterion",
@@ -242,7 +428,8 @@
         "marriage_jamitra_lagna_parihara",
         "marriage_jamitra_moon_parihara",
         "marriage_kartari_lagna_parihara",
-        "marriage_kartari_moon_parihara"
+        "marriage_kartari_moon_parihara",
+        "martanda_pancaka_qualification"
       ],
       "relations": [
         {
@@ -340,6 +527,15 @@
             "marriage_kartari_moon_specific_relief"
           ],
           "scope": "Selected moon Kartari target only. Mahakartari remains a separate severity classification."
+        },
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
         }
       ]
     },
@@ -347,17 +543,37 @@
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
         "restriction": [
-          "house_building_solar_relative_exclusion"
+          "house_building_solar_relative_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [
           "house_building_nakshatra_match"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "pillar_raising": {
@@ -365,15 +581,35 @@
       "roles": {
         "restriction": [
           "house_pillar_rikta_exclusion",
-          "house_pillar_weekday_exclusion"
+          "house_pillar_weekday_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "house_entry": {
@@ -381,80 +617,182 @@
       "roles": {
         "restriction": [
           "house_entry_solar_relative_exclusion",
-          "house_entry_additional_solar_relative_exclusion"
+          "house_entry_additional_solar_relative_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "sacred_fire": {
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
-        "restriction": [],
+        "restriction": [
+          "martanda_pancaka_context_restriction"
+        ],
         "support": [
           "sacred_fire_nakshatra_match"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "annaprashana": {
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
         "restriction": [
-          "annaprashana_tithi_core_exclusion"
+          "annaprashana_tithi_core_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [
           "annaprashana_nakshatra_core_match"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "choula": {
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
         "restriction": [
-          "choula_tithi_core_exclusion"
+          "choula_tithi_core_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [
           "choula_lunar_month_core_match",
           "choula_nakshatra_match"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "aksharambha": {
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
-        "restriction": [],
+        "restriction": [
+          "martanda_pancaka_context_restriction"
+        ],
         "support": [
           "aksharambha_nakshatra_match"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     },
     "upanayana": {
@@ -462,20 +800,40 @@
       "roles": {
         "restriction": [
           "upanayana_tithi_core_exclusion",
-          "upanayana_nakshatra_exclusion"
+          "upanayana_nakshatra_exclusion",
+          "martanda_pancaka_context_restriction"
         ],
         "support": [
           "upanayana_bright_paksha_match",
           "upanayana_lunar_month_match",
           "upanayana_selected_graha_dignity_support"
         ],
-        "waiver_candidate": [],
-        "classification": []
+        "waiver_candidate": [
+          "martanda_pancaka_lagna_relief"
+        ],
+        "classification": [
+          "martanda_pancaka_category"
+        ]
       },
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "samskara_17_complete_graha_ensemble_and_strong_veda_lord"
+        "samskara_17_complete_graha_ensemble_and_strong_veda_lord",
+        "martanda_29_lagna_strength_twilight_and_activity_scope"
+      ],
+      "optional_judgments": [
+        "martanda_pancaka_qualification"
+      ],
+      "relations": [
+        {
+          "judgment": "martanda_pancaka_qualification",
+          "fields": [
+            "martanda_pancaka_category",
+            "martanda_pancaka_context_restriction",
+            "martanda_pancaka_lagna_relief"
+          ],
+          "scope": "Marriage 29 explicitly listed activity/time/weekday contexts and independent Lagna strength; no other target."
+        }
       ]
     }
   }

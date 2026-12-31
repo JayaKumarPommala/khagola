@@ -3709,14 +3709,93 @@ const profile=C.freeze({
       "activity": "marriage",
       "reference": "moon",
       "note": "Six listed alternatives, selected current-Lagna reference for positional exceptions; both-debilitated evaluated per active pair, no node dignity invented."
+    },
+    "martanda_pancaka_category": {
+      "verse": "Marriage 29",
+      "kind": "martanda_bhava_component",
+      "component": "pancaka_category",
+      "semantic": "martanda_martanda_pancaka_category",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          61,
+          62
+        ],
+        "pdf_pages": [
+          67,
+          68
+        ],
+        "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+        "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "note": "Bright-first completed tithis plus one-based Lagna modulo nine. No imported month/weekday/nakshatra arithmetic."
+    },
+    "martanda_pancaka_context_restriction": {
+      "verse": "Marriage 29",
+      "kind": "martanda_bhava_component",
+      "component": "pancaka_context",
+      "semantic": "martanda_martanda_pancaka_context_restriction",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          61,
+          62
+        ],
+        "pdf_pages": [
+          67,
+          68
+        ],
+        "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+        "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "note": "OR of the listed weekday, day/night/twilight and activity scopes. House-work mapping explicitly selected."
+    },
+    "martanda_pancaka_lagna_relief": {
+      "verse": "Marriage 29",
+      "kind": "martanda_bhava_component",
+      "component": "pancaka_lagna_relief",
+      "semantic": "martanda_martanda_pancaka_lagna_relief",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          61,
+          62
+        ],
+        "pdf_pages": [
+          67,
+          68
+        ],
+        "verse": "Marriage 29 root and Sanskrit/Marathi commentary",
+        "reading": "Completed tithis from bright Pratipada plus one-based Lagna, modulo nine. Example 14 + Scorpio 8 = 22, remainder 4 Raja. Residues 8 disease, 2 fire, 4 king, 6 thief, 1 death; 0,3,5,7 none. Contextual weekday/time/undertaking alternatives. Hine tanau: weak Lagna condition, commentary says not harmful with nondeficient Lagna.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "note": "Active contextual target AND independently attested not-weak Lagna, not inferred from four favorable vargas."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari","martandaPancaka","sunrise"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out,diag})=>{
    if(['graha_own_or_exalted_sign','marriage_jupiter_natal_adverse','marriage_jupiter_natal_dignity_relief'].includes(d.component)){out.results[key]={...require('./martanda-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(['thread_dignity_support','travel_natal_dignity_support','jamitra_core_target','jamitra_core_relief'].includes(d.component)){out.results[key]={...require('./martanda-activity-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(['kartari_target','kartari_maha','kartari_relief'].includes(d.component)){out.results[key]={...require('./martanda-kartari.cjs').evaluate(c,o,d),...meta};return true}
+   if(['pancaka_category','pancaka_context','pancaka_lagna_relief'].includes(d.component)){out.results[key]={...require('./martanda-pancaka.cjs').evaluate(c,o,d,profile.fields["day_night_muhurta"]),...meta};return true}
    if(d.component==='marriage_lagna_shadvarga'){out.results[key]={...require('./martanda-shadvarga.cjs').evaluate(c,o,diag),...meta};return true}
    if(['marriage_visha_interval','marriage_visha_relief'].includes(d.component)){out.results[key]={...require('./martanda-visha-relief.cjs').evaluate(c,o,d,profile.fields.nakshatra_visha_interval,d.component==='marriage_visha_relief'),...meta};return true}
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
