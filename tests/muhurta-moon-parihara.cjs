@@ -814,4 +814,108 @@ eq(M.manifest(id).outputs[relief('lagna')].dependencies.includes('martandaJamitr
 for(const k of [thread,travel,raw('lagna'),relief('lagna'),raw('moon'),relief('moon')])eq(m.fields().includes(k),false)
 }
 
+
+{
+const K=require('../runtime/muhurta-modules/martanda-kartari.cjs')
+const bodies=['sun','moon','mars','mercury','jupiter','venus','saturn','rahu','ketu']
+const fixed=['sun','mars','saturn','rahu','ketu']
+const raw=r=>'marriage_kartari_'+r+'_restriction',maha=r=>'marriage_mahakartari_'+r+'_match',relief=r=>'marriage_kartari_'+r+'_specific_relief',judgment=r=>'marriage_kartari_'+r+'_parihara'
+const put=(c,b,lon,error='0')=>{if(['sun','moon'].includes(b)){c.longitudes[b]=String(lon);(c.angular_error_deg??={})[b]=error}else c.planet_positions[b]=pos(lon,error)}
+const deg=s=>30*((s+12)%12)+1
+const ctx=(r=0,ref='lagna')=>{
+ const l=ref==='lagna'?r:(r+4)%12,m=ref==='moon'?r:(r+4)%12,c=mk(deg(l),deg(m),deg(l+2),deg(l+2),{elongation_deg:'150'})
+ for(const b of bodies.filter(b=>b!=='moon'))put(c,b,deg(r+2))
+ return c
+}
+const opts=(motions={},patch={})=>({martandaKartari:{policy:K.POLICY,source:'synthetic selected Kartari scope',relief_reference:'current_lagna',motion:{frame,axis:'model_day',day:'1',bodies:Object.fromEntries(Object.entries(motions).map(([b,v])=>[b,att(b,v)])),...patch}}})
+const evaluate=(ref,c,o=opts())=>m.evaluate(c,{fields:[raw(ref),maha(ref),relief(ref)],...o})
+const judge=(ref,c,o=opts())=>N.evaluate(N.select(id,judgment(ref)),evaluate(ref,c,o)).results[judgment(ref)]
+cat='kartari_pairs'
+for(const ref of ['lagna','moon'])for(let r=0;r<12;r++)for(const left of fixed)for(const right of fixed){
+ if(left===right)continue
+ const c=ctx(r,ref);put(c,left,deg(r-1));put(c,right,deg(r+1))
+ const o=opts({[left]:'direct',[right]:'retrograde'})
+ const t=run(raw(ref),c,o),h=run(maha(ref),c,o)
+ eq(t.status,'determined');eq(t.raw_match,true)
+ eq(t.condition_trace.branches[0].pairs.filter(p=>p.active.value===true).map(p=>[p.twelfth,p.second]),[[left,right]])
+ eq(h.status,'determined');eq(h.raw_match,true)
+ // The same body cannot occupy both sides.
+ put(c,right,deg(r+2))
+ eq(run(raw(ref),c,o).raw_match,false);eq(run(maha(ref),c,o).raw_match,false)
+}
+const isolated=ctx();put(isolated,'mars',deg(11));put(isolated,'saturn',deg(1))
+for(const l of ['direct','retrograde','stationary',null])for(const r of ['direct','retrograde','stationary',null]){
+ const motion={};if(l)motion.mars=l;if(r)motion.saturn=r
+ const expected=l&&l!=='direct'||r&&r!=='retrograde'?false:l===null||r===null?null:true
+ const v=run(maha('lagna'),isolated,opts(motion))
+ eq(v.raw_match,expected);eq(v.status,expected===null?'unavailable':'determined')
+}
+eq(run(maha('lagna'),isolated,opts({mars:'direct',saturn:'retrograde'},{day:'2'})).status,'unavailable')
+eq(run(maha('lagna'),isolated,opts({mars:'direct',saturn:'retrograde'},{frame:'lahiri_sidereal'})).status,'unavailable')
+const wrong=opts({mars:'direct',saturn:'retrograde'});wrong.martandaKartari.motion.bodies.mars.body='sun'
+eq(run(maha('lagna'),isolated,wrong).status,'unavailable')
+cat='kartari_relief'
+eq(run(relief('lagna'),isolated,opts()).raw_match,false)
+eq(judge('lagna',isolated).target_resolution.disposition,'not_relieved_by_listed_exception')
+for(const [key,changes] of [
+ ['jupiter_twelfth',{jupiter:11}],
+ ['benefic_lagna',{venus:0}],
+ ['moon_second',{moon:1}],
+ ['benefic_second',{venus:1}],
+ ['jupiter_venus_mercury_kendra_trikona',{jupiter:3,venus:4,mercury:9}]
+]){
+ const c=ctx();put(c,'mars',deg(11));put(c,'saturn',deg(1))
+ for(const [b,s] of Object.entries(changes))put(c,b,deg(s))
+ const v=run(relief('lagna'),c,opts())
+ eq(v.condition_trace.branches[0].common_exceptions[key].value,true)
+ eq(v.raw_match,true);eq(judge('lagna',c).target_resolution.disposition,'relieved_by_listed_exception')
+ eq(judge('lagna',c).traditional_phala[0].value,'kartari_relief_under_listed_exception')
+}
+const incomplete=ctx();put(incomplete,'mars',deg(11));put(incomplete,'saturn',deg(1));put(incomplete,'jupiter',deg(3));put(incomplete,'venus',deg(4))
+eq(run(relief('lagna'),incomplete,opts()).condition_trace.branches[0].common_exceptions.jupiter_venus_mercury_kendra_trikona.value,false)
+// No pair of known classical adverse debilitation signs differs by 2.
+const debil={sun:6,moon:7,mars:3,mercury:11,saturn:0}
+for(const [a,l] of Object.entries(debil))for(const [b,r] of Object.entries(debil))if(a!==b)eq((r-l+12)%12===2,false)
+// Node dignity stays unknown when material. A definite nondebilitated
+// cause still establishes that pair's dignity exception false.
+const node=ctx(4);put(node,'mars',deg(3));put(node,'rahu',deg(5))
+eq(run(relief('lagna'),node,opts()).status,'unavailable')
+put(node,'jupiter',deg(3));eq(run(relief('lagna'),node,opts()).raw_match,true)
+const multi=ctx(4);put(multi,'mars',deg(3));put(multi,'rahu',deg(5));put(multi,'saturn',deg(5))
+eq(run(relief('lagna'),multi,opts()).raw_match,false)
+cat='kartari_guards'
+// An uncertain body alone cannot fill both adjacent signs.
+const only=ctx();put(only,'mars','0','30');eq(run(raw('lagna'),only,opts()).raw_match,false)
+const missing=ctx();put(missing,'mars',deg(11));delete missing.planet_positions.saturn
+eq(run(raw('lagna'),missing,opts()).status,'unavailable')
+put(missing,'rahu',deg(1));eq(run(raw('lagna'),missing,opts()).raw_match,true)
+const edge=ctx();put(edge,'mars',deg(11));put(edge,'saturn','30','1/3600')
+eq(run(raw('lagna'),edge,opts()).status,'underdetermined')
+const boundary=ctx();put(boundary,'mars',deg(11));put(boundary,'moon',deg(1));boundary.phase={elongation_deg:'90'}
+eq(run(raw('lagna'),boundary,opts()).status,'unavailable')
+eq(run(raw('lagna'),ctx(),{}).status,'unavailable')
+eq(run(raw('lagna'),{...ctx(),activity:{id:'travel'}},opts()).status,'unavailable')
+const split=ctx(0);put(split,'mars',deg(11));put(split,'saturn',deg(1))
+eq(run(raw('lagna'),split,opts()).raw_match,true);eq(run(raw('moon'),split,opts()).raw_match,false)
+put(split,'venus',deg(0))
+eq(run(relief('lagna'),split,opts()).raw_match,true);eq(run(relief('moon'),split,opts()).raw_match,false)
+const lunar=ctx(0,'moon');put(lunar,'mars',deg(11));put(lunar,'saturn',deg(1));put(lunar,'venus',deg(4))
+eq(run(raw('moon'),lunar,opts()).raw_match,true);eq(run(raw('lagna'),lunar,opts()).raw_match,false)
+eq(run(relief('moon'),lunar,opts()).raw_match,true)
+cat='kartari_facade'
+const plan=N.planActivity(id,{id:'marriage'},{marriage_kartari_view:'selected'})
+eq(plan.named.ids,[judgment('lagna'),judgment('moon')])
+const summary=N.evaluateActivity(plan,{provider:id,results:{...evaluate('lagna',split).results,...evaluate('moon',split).results,marriage_moon_house_core_exclusion:{status:'determined',raw_match:true}}}).activity_assessment.resolution_summary
+eq(summary.resolved_under_selected_opinions.includes(raw('lagna')),true)
+eq(summary.remaining_listed_restrictions.includes('marriage_moon_house_core_exclusion'),true)
+eq(summary.full_activity_suitability,'not_evaluated')
+const req={day:'7',frame:'sidereal',longitudes:{lagna:'1',mars:'331',saturn:'31',venus:'1',mercury:'61',jupiter:'61',rahu:'61',ketu:'241'},diagnostics:true},rc={activity:{id:'marriage'},ruleIdentities:true}
+const out=L.muhurta({...req,modules:[{id:'martanda',fields:[raw('lagna'),relief('lagna')],inputs:opts()}],ruleContext:rc})
+eq(out.layers,L.chart(req).layers);eq(out.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+eq(out.ruleIdentitiesByProvider[id][raw('lagna')].value,true)
+eq(out.ruleIdentitiesByProvider[id][relief('lagna')].value,true)
+eq(M.manifest(id).outputs[maha('lagna')].dependencies.includes('martandaKartari'),true)
+for(const ref of ['lagna','moon'])for(const k of [raw(ref),maha(ref),relief(ref)])eq(m.fields().includes(k),false)
+}
+
 console.log('PASS '+count+' Moon Parihara and selected benefic assertions '+JSON.stringify(counts))
