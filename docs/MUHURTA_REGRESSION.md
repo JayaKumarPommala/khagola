@@ -192,3 +192,18 @@ Cintamani 17 reference fields. No new suite or SVM opcode.
 Completion audit false. See MUHURTA_MARTANDA_SHADVARGA.md.
 Selected printed passage review, not full collation, native Node,
 production CI or empirical validation.
+
+## Mārtaṇḍa individual dignity and Jupiter natal exception
+
+Tested fc58177be6e43adbb61128b86f6924025706950e: all 30 registered suites passed,
+257,048 assertions, 148 pinned Git blobs verified, zero failures.
+Moon Parihara 34,675 -> 36,240 (+1,565 = 672 dignity + 864
+Jupiter natal pairs + 16 guards + 13 facade). Activity knowledge
+2,143 -> 2,151 (+8); architecture 670 -> 680 (+10).
+255,465 + 1,565 + 8 + 10 = 257,048. Other 27 suites unchanged.
+Three fields, one judgment, two roles. Six-work 252 executable /
+293 registered, 27 judgments, 162 roles, 46 plans.
+Cintamani 17 reference fields. Completion false. No new suite
+or opcode. See MUHURTA_MARTANDA_DIGNITY.md. Selected printed
+passage review, not full collation, native Node, production CI
+or empirical validation.

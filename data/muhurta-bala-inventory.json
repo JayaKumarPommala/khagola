@@ -1076,6 +1076,39 @@
       ],
       "status": "implemented_source_based_reconstruction",
       "qualification": "1897 pp.66–67 visually checked; nabdhyunavarga tanuh sets minimum four favorable vargas. Primary benefic-lord classification and alternative friend-born classification preserved separately. D1,D2,D3,D9,D12,D30 use existing sky.kha SVM projections with exact joint angular cell coverage. D30 unequal planetary spans reversed by sign parity. Alternative friendship reference to Lagna lord/direction is declared rather than directly fixed by verse; own distinct from friend. Repeated varga lords share one nature in each branch. Conditional nature possibilities conservatively overapproximate correlation. This is a Lagna electional qualification only, not quantitative Lagna-lord/Graha Bala or authorization of any other waiver."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Saṃskāra 15, commentary and Bṛhajjātaka quotation; Marriage 4–5 sign lord table",
+        "printed_pages": [
+          27,
+          33,
+          34
+        ],
+        "pdf_pages": [
+          33,
+          39,
+          40
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_positional_dignity_and_target_specific_exception",
+      "framework": "martanda_own_exalted_jupiter_natal_relief",
+      "inputs": [
+        "compatible current classical graha sign set",
+        "explicit selected dignity subject",
+        "independently sourced bride natal Moon sign under explicit marriage reference policy"
+      ],
+      "existing_or_new_fields": [
+        "graha_own_or_exalted_sign",
+        "marriage_jupiter_natal_adverse_restriction",
+        "marriage_jupiter_natal_dignity_relief",
+        "marriage_jupiter_natal_dignity_parihara"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "Saṃskāra 15 names adverse Jupiter 12/4/8 from birth sign and own/exalted sign exception, extends to girl's birth sign. Commentary identifies Sagittarius/Pisces and Cancer, quotes seven classical exaltation signs. Equal sidereal sign membership, opposite debilitation, own-sign and directional sign-lord relation recorded, not an exact peak degree or numerical Ucca Bala formula. Target and relief evaluated jointly per admitted Jupiter sign. Worship alternatives, Vedha, complete favorable transit and sufficient/very strong Bala for other clauses remain independent. No assertion that own/exalted alone satisfies other strength requirements."
     }
   ]
 }
