@@ -850,8 +850,7 @@ for(const l of ['direct','retrograde','stationary',null])for(const r of ['direct
  const v=run(maha('lagna'),isolated,opts(motion))
  eq(v.raw_match,expected);eq(v.status,expected===null?'unavailable':'determined')
 }
-eq(run(maha('lagna'),isolated,opts({mars:'direct',saturn:'retrograde'},{day:'2'})).status,'unavailable')
-eq(run(maha('lagna'),isolated,opts({mars:'direct',saturn:'retrograde'},{frame:'lahiri_sidereal'})).status,'unavailable')
+for(const patch of [{day:'2'},{frame:'lahiri_sidereal'}]){const o=opts({mars:'direct',saturn:'retrograde'});Object.assign(o.martandaKartari.motion,patch);eq(run(maha('lagna'),isolated,o).status,'unavailable')}
 const wrong=opts({mars:'direct',saturn:'retrograde'});wrong.martandaKartari.motion.bodies.mars.body='sun'
 eq(run(maha('lagna'),isolated,wrong).status,'unavailable')
 cat='kartari_relief'
