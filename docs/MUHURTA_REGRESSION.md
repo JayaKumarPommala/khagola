@@ -239,3 +239,17 @@ Six fields, two judgments, six roles. Six-work 264 executable /
 reference fields. Completion false; no new suite or opcode.
 See MUHURTA_MARTANDA_KARTARI.md. Selected printed passage review,
 not full collation, native Node, CI or empirical validation.
+
+## Mārtaṇḍa Pañcaka context and Lagna qualification
+
+Tested 6b26473ef82cb2791a27625f95f301d80369d7ad: all 30 registered suites passed,
+285,215 assertions; 151 pinned Git blobs verified, zero failures.
+Moon Parihara 52,576 -> 64,164 (+11,588 = 1,445 arithmetic +
+10,080 context + 31 uncertainty + 32 facade).
+Activity knowledge 2,199 -> 2,310 (+111); architecture 749 -> 764
+(+15). 273,501 + 11,588 + 111 + 15 = 285,215. Other 27 suites unchanged.
+Three fields, one judgment, three roles. Six-work 267 executable /
+308 registered, 32 judgments, 177 roles, 46 plans. Cintamani 17
+reference fields. Completion false; no new suite or opcode.
+See MUHURTA_MARTANDA_PANCAKA.md. Selected printed passage review,
+not full collation, native Node, CI or empirical validation.

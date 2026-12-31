@@ -1231,6 +1231,39 @@
       ],
       "status": "implemented_source_based_reconstruction",
       "qualification": "Printed p.60–61/PDF66–67 directly examined; digital 4.28 root corroborated. Two distinct krura grahas occupy twelfth and second from Lagna or Moon. Selected Mahakartari conjunction direct twelfth AND retrograde second; no motion solver, stationary distinct, source ambiguity concerning alternate motion wording retained for collation. Six listed relief alternatives: Jupiter twelfth; benefic Lagna; Moon second; benefic second; Jupiter/Venus/Mercury all kendra/trikona; both causative grahas debilitated. Commentary glosses tanu as Lagna; counting all positional relief clauses from current Lagna even for lunar target is explicitly selected reconstruction. Multi-pair dignity exception requires every active pair to be relieved (conservative policy); one pair's dignity cannot clear unrelated active pair. Under current classical nature and opposite-sign debilitation table no two classical adverse debilitation signs are separated by two signs, so this last branch cannot be satisfied by two known classical adverse agents in the selected whole-sign model. Node dignity unresolved, not false. No exact-bhava or actual planetary-motion solver, total Bala or empirical forecast."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 29, root and Sanskrit/Marathi commentary",
+        "printed_pages": [
+          61,
+          62
+        ],
+        "pdf_pages": [
+          67,
+          68
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_modular_category_contextual_restriction_and_strength_qualification",
+      "framework": "martanda_29_pancaka_context_lagna",
+      "inputs": [
+        "completed bright-first monthly tithi from current phase",
+        "one-based admitted current Lagna signs",
+        "compatible enclosing weekday and physical day/night cycle",
+        "declared undertaking scope; independently attested twilight when material",
+        "same-snapshot independent not-weak Lagna evidence"
+      ],
+      "existing_or_new_fields": [
+        "martanda_pancaka_category",
+        "martanda_pancaka_context_restriction",
+        "martanda_pancaka_lagna_relief",
+        "martanda_pancaka_qualification"
+      ],
+      "status": "implemented_source_based_reconstruction_with_attested_strength",
+      "qualification": "1897 printed p.61 example completed tithi 14 + Scorpio 8 = 22 remainder 4 Raja; modulo nine table 1 Mrtyu,2 Agni,4 Raja,6 Chora,8 Roga, others none. Listed weekday/time/undertaking conditions evaluated as alternatives. House-work mapping to house_building/pillar_raising/house_entry declared, service direct explicit activity, no unregistered activity alias. Reuses exact physical day/night and sunrise weekday; twilight attested without invented duration. Nonweak Lagna is independently attested, not inferred from four-of-six, sign dignity or generic numerical Bala. Negative traditional label only when active context, weak Lagna and unique category are established. Uncertain category remains unresolved for category-specific judgment even if contextual target itself is determined. No imported Dipaka monthly convention, other cancellation, or actual outcome forecast."
     }
   ]
 }
