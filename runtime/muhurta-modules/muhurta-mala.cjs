@@ -4195,6 +4195,106 @@ const profile=C.freeze({
         6
       ],
       "note": "Mars/Saturn weekdays."
+    },
+    "agni_vasa_residence": {
+      "kind": "mala_agni_vasa",
+      "component": "residence",
+      "semantic": "muhurta-mala.agni_vasa_residence",
+      "verse": "3.61–62 root and Saundaryabodhini commentary",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.61–62 root and Saundaryabodhini commentary",
+        "printed_pages": [
+          75
+        ],
+        "pdf_pages": [
+          106
+        ],
+        "reading": "Current tithi counted from bright Pratipada, increased by one and joined with current weekday, divided by four. Commentary: zero or three earth, two underworld, one heaven. Earth homa is associated with happiness; underworld with loss of wealth, heaven with loss of life. The passage excludes samskara, nitya and naimittika rites from this consideration; other historical exclusions remain to be collated.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "sacred_fire",
+      "note": "One-based bright-first monthly tithi and one-based Sunday-first enclosing weekday; add one, modulo four. Weekday origin and sunrise boundary are declared computational conventions."
+    },
+    "agni_vasa_applicable": {
+      "kind": "mala_agni_vasa",
+      "component": "applicable",
+      "semantic": "muhurta-mala.agni_vasa_applicable",
+      "verse": "3.61–62 root and Saundaryabodhini commentary",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.61–62 root and Saundaryabodhini commentary",
+        "printed_pages": [
+          75
+        ],
+        "pdf_pages": [
+          106
+        ],
+        "reading": "Current tithi counted from bright Pratipada, increased by one and joined with current weekday, divided by four. Commentary: zero or three earth, two underworld, one heaven. Earth homa is associated with happiness; underworld with loss of wealth, heaven with loss of life. The passage excludes samskara, nitya and naimittika rites from this consideration; other historical exclusions remain to be collated.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "sacred_fire",
+      "note": "Explicit ritual scope: elective_homa only; samskara/nitya/naimittika exempt. Other scopes unresolved, not forced into elective homa."
+    },
+    "agni_vasa_adverse_restriction": {
+      "kind": "mala_agni_vasa",
+      "component": "adverse",
+      "semantic": "muhurta-mala.agni_vasa_adverse_restriction",
+      "verse": "3.61–62 root and Saundaryabodhini commentary",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.61–62 root and Saundaryabodhini commentary",
+        "printed_pages": [
+          75
+        ],
+        "pdf_pages": [
+          106
+        ],
+        "reading": "Current tithi counted from bright Pratipada, increased by one and joined with current weekday, divided by four. Commentary: zero or three earth, two underworld, one heaven. Earth homa is associated with happiness; underworld with loss of wealth, heaven with loss of life. The passage excludes samskara, nitya and naimittika rites from this consideration; other historical exclusions remain to be collated.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "sacred_fire",
+      "note": "Selected applicable homa with heaven or underworld residence. No forecast of actual harm."
+    },
+    "agni_vasa_earth_support": {
+      "kind": "mala_agni_vasa",
+      "component": "support",
+      "semantic": "muhurta-mala.agni_vasa_earth_support",
+      "verse": "3.61–62 root and Saundaryabodhini commentary",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.61–62 root and Saundaryabodhini commentary",
+        "printed_pages": [
+          75
+        ],
+        "pdf_pages": [
+          106
+        ],
+        "reading": "Current tithi counted from bright Pratipada, increased by one and joined with current weekday, divided by four. Commentary: zero or three earth, two underworld, one heaven. Earth homa is associated with happiness; underworld with loss of wealth, heaven with loss of life. The passage excludes samskara, nitya and naimittika rites from this consideration; other historical exclusions remain to be collated.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "sacred_fire",
+      "note": "Selected applicable homa with earth residence. No blanket cancellation or guarantee."
     }
   },
   "source_witnesses": {
@@ -4256,6 +4356,6 @@ const profile=C.freeze({
     }
   }
 })
-const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge","malaDaylight","malaUndertaking","cintamaniGocara","cintamaniMoonModifiers","malaMoonGocara","malaPhysicalCycle","sunrise","lunarMonth","malaTithiInterval","malaBhadraInterval","malaNakshatraInterval","malaShavingContext","housePolicy","natalNakshatra"],"active")
-const adapter={evaluate:({c,o,d,meta,out,key,p})=>{if(d.kind==='mala_activity_component'){out.results[key]={...require('./mala-activity-core.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_temporal_component'){out.results[key]={...require('./mala-temporal.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='source_time_component'){out.results[key]={...require('./consolidated-source-time.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_bala_component'){out.results[key]={...require('./mala-bala.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
+const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge","malaDaylight","malaUndertaking","cintamaniGocara","cintamaniMoonModifiers","malaMoonGocara","malaPhysicalCycle","sunrise","lunarMonth","malaTithiInterval","malaBhadraInterval","malaNakshatraInterval","malaShavingContext","housePolicy","natalNakshatra","malaAgniVasa"],"active")
+const adapter={evaluate:({c,o,d,meta,out,key,p})=>{if(d.kind==='mala_agni_vasa'){out.results[key]={...require('./mala-agni-vasa.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_activity_component'){out.results[key]={...require('./mala-activity-core.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_temporal_component'){out.results[key]={...require('./mala-temporal.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='source_time_component'){out.results[key]={...require('./consolidated-source-time.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_bala_component'){out.results[key]={...require('./mala-bala.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
 module.exports={profile,manifest,adapter}

@@ -413,6 +413,33 @@
       "unresolved_source_conditions": [
         "mala_3_49_complete_nakshatra_exclusion_list"
       ]
+    },
+    "sacred_fire": {
+      "scope": "Mālā 3.61–62 selected homa scope, inheriting same-witness general rules.",
+      "inherit_general": true,
+      "roles": {
+        "restriction": [
+          "agni_vasa_adverse_restriction"
+        ],
+        "support": [
+          "agni_vasa_earth_support"
+        ],
+        "waiver_candidate": [],
+        "classification": [
+          "agni_vasa_residence",
+          "agni_vasa_applicable"
+        ]
+      },
+      "judgments": [
+        "agni_vasa_homa_indication"
+      ],
+      "optional_judgments": [],
+      "relations": [],
+      "unresolved_source_conditions": [
+        "mala_3_62_remaining_historical_ritual_exemptions",
+        "mala_3_61_weekday_ordinal_and_day_ownership_collation",
+        "mala_3_60_63_other_ritual_fire_conditions"
+      ]
     }
   }
 }

@@ -482,4 +482,47 @@ eq(N.planActivity(mart,{id:'marriage'}).fields.includes(support),true)
 eq(N.planActivity(mart,{id:'marriage'}).plan.roles.classification.includes(raw),true)
 }
 
+
+{
+const AV=require('../runtime/muhurta-modules/mala-agni-vasa.cjs'),keys=['agni_vasa_residence','agni_vasa_applicable','agni_vasa_adverse_restriction','agni_vasa_earth_support'],judgment='agni_vasa_homa_indication'
+const labels=['earth','heaven','underworld','earth'],phala={earth:'saukhya',heaven:'prana_nasha',underworld:'artha_nasha'}
+const ritual=(t,w,kind='elective_homa')=>({c:{...ctx(1),activity:{id:'sacred_fire'},phase:{elongation_deg:String(t*12+1)}},o:{sunrise:sunrise(w),malaAgniVasa:{policy:AV.POLICY,axis:'model_day',day:'1/4',status:'determined',ritual_kind:kind,source:'synthetic selected ritual scope'}}})
+const evalAll=(c,o)=>ml.evaluate(c,{fields:keys,...o})
+const judge=r=>N.evaluate(N.select(mala,judgment),r).results[judgment]
+cat='mala_agni_vasa'
+for(let t=0;t<30;t++)for(let w=0;w<7;w++){
+ const {c,o}=ritual(t,w),r=evalAll(c,o),n=(t+w+3)%4,label=labels[n]
+ eq(r.results[keys[0]].value,label)
+ eq(r.results[keys[0]].branches,[{tithi_ordinal:t+1,weekday_ordinal:w+1,remainder:n,residence:label}])
+ eq(r.results[keys[1]].raw_match,true);eq(r.results[keys[2]].raw_match,label!=='earth');eq(r.results[keys[3]].raw_match,label==='earth')
+ eq(judge(r).value,phala[label]);eq(judge(r).traditional_phala[0].value,phala[label])
+ for(const k of ['samskara','nitya','naimittika']){
+  const z=evalAll(c,{...o,malaAgniVasa:{...o.malaAgniVasa,ritual_kind:k}})
+  eq(z.results[keys[1]].raw_match,false);eq(z.results[keys[2]].raw_match,false);eq(z.results[keys[3]].raw_match,false)
+  eq(judge(z).value,'not_applicable_to_listed_rite');eq(judge(z).traditional_phala,[])
+ }
+}
+const {c,o}=ritual(0,0)
+const missingScope=evalAll(c,{sunrise:o.sunrise})
+eq(missingScope.results[keys[0]].value,'earth');eq(missingScope.results[keys[1]].status,'unavailable');eq(judge(missingScope).status,'unavailable')
+const missingCalendar={...c,phase:undefined};const exempt={...o,malaAgniVasa:{...o.malaAgniVasa,ritual_kind:'nitya'}}
+eq(judge(evalAll(missingCalendar,exempt)).value,'not_applicable_to_listed_rite')
+eq(run(ml,keys[2],missingCalendar,exempt).raw_match,false)
+for(const patch of [{day:'1/3'},{axis:'julian_date_ut'},{source:''},{ritual_kind:'unknown'},{status:'underdetermined'}])eq(run(ml,keys[1],c,{...o,malaAgniVasa:{...o.malaAgniVasa,...patch}}).status,'unavailable')
+for(const [t,w,categoryStatus,adverse] of [[1,0,'determined',false],[2,0,'underdetermined',null],[3,0,'underdetermined',true]]){
+ const x=ritual(t,w);x.c.phase={elongation_deg:String(12*t),elongation_error_deg:'1/3600'}
+ const r=evalAll(x.c,x.o)
+ eq(r.results[keys[0]].status,categoryStatus);eq(r.results[keys[2]].raw_match,adverse)
+}
+eq(run(ml,keys[0],c,{sunrise:{...o.sunrise,axis:'julian_date_ut'}}).status,'unavailable')
+fail(()=>AV.category(30,0));fail(()=>AV.category(0,7))
+cat='mala_agni_vasa_integration'
+const plan=N.planActivity(mala,{id:'sacred_fire'});for(const k of keys)eq(plan.fields.includes(k),true)
+eq(plan.named.ids.includes(judgment),true);eq(plan.fields.includes('bhadra_vishti_restriction'),true)
+eq(N.planActivity(mala,{id:'marriage'}).fields.includes(keys[0]),false)
+eq(M.manifest(mala).outputs[keys[0]].type,'categorical_classification')
+const r=evalAll(c,o),summary=N.evaluateActivity(plan,{provider:mala,results:{...r.results,bhadra_vishti_restriction:{status:'determined',raw_match:true}}}).activity_assessment.resolution_summary
+eq(summary.remaining_listed_restrictions.includes('bhadra_vishti_restriction'),true);eq(summary.full_activity_suitability,'not_evaluated')
+}
+
 console.log('PASS '+count+' consolidated source batch assertions '+JSON.stringify(counts))

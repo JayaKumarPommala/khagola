@@ -24,7 +24,7 @@ for(const id of [dip,mart,mala,pad,kal]){
   eq(r.unresolved_source_conditions.length>0,true)
  }
 }
-eq(plans,54)
+eq(plans,55)
 eq(N.planActivity(dip,{id:'marriage'}).fields.includes('pancaka_category'),true)
 eq(N.planActivity(dip,{id:'marriage'}).fields.includes('boat_travel_nakshatra_match'),false)
 eq(N.planActivity(dip,{id:'travel'}).fields.includes('marriage_rikta_exclusion'),false)

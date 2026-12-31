@@ -2824,5 +2824,174 @@
         }
       }
     ]
+  },
+  "agni_vasa_homa_indication": {
+    "scope": "Mālā 3.61–62: selected ordinary elective homa only; named exemptions are nonapplication, not relief of unrelated restrictions.",
+    "required": [
+      "agni_vasa_residence",
+      "agni_vasa_applicable"
+    ],
+    "context": [],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "mala_deccan_025268",
+          "printed_pages": [
+            75
+          ],
+          "pdf_pages": [
+            106
+          ],
+          "verse": "3.61–62 root and Saundaryabodhini commentary",
+          "source_tier": "printed_passage_checked",
+          "reading": "Current tithi counted from bright Pratipada, increased by one and joined with current weekday, divided by four. Commentary: zero or three earth, two underworld, one heaven. Earth homa is associated with happiness; underworld with loss of wealth, heaven with loss of life. The passage excludes samskara, nitya and naimittika rites from this consideration; other historical exclusions remain to be collated."
+        },
+        "meaning": "Other historical ritual categories and exact weekday-origin collation remain open."
+      }
+    ],
+    "cases": [
+      {
+        "id": "exempt",
+        "when": {
+          "field": "agni_vasa_applicable",
+          "equals": false
+        },
+        "value": "not_applicable_to_listed_rite",
+        "meaning": "The text excludes this ritual scope from Agni Vasa consideration.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              75
+            ],
+            "pdf_pages": [
+              106
+            ],
+            "verse": "3.61–62 root and Saundaryabodhini commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Current tithi counted from bright Pratipada, increased by one and joined with current weekday, divided by four. Commentary: zero or three earth, two underworld, one heaven. Earth homa is associated with happiness; underworld with loss of wealth, heaven with loss of life. The passage excludes samskara, nitya and naimittika rites from this consideration; other historical exclusions remain to be collated."
+          }
+        ],
+        "phala": []
+      },
+      {
+        "id": "earth",
+        "when": {
+          "all": [
+            {
+              "field": "agni_vasa_applicable",
+              "equals": true
+            },
+            {
+              "field": "agni_vasa_residence",
+              "equals": "earth",
+              "property": "value"
+            }
+          ]
+        },
+        "value": "saukhya",
+        "meaning": "Traditional association with happiness or well-being.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              75
+            ],
+            "pdf_pages": [
+              106
+            ],
+            "verse": "3.61–62 root and Saundaryabodhini commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Current tithi counted from bright Pratipada, increased by one and joined with current weekday, divided by four. Commentary: zero or three earth, two underworld, one heaven. Earth homa is associated with happiness; underworld with loss of wealth, heaven with loss of life. The passage excludes samskara, nitya and naimittika rites from this consideration; other historical exclusions remain to be collated."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_homa_indication",
+            "value": "saukhya",
+            "qualification": "Historical textual label only; not a prediction of actual harm, death, financial loss or well-being."
+          }
+        ]
+      },
+      {
+        "id": "heaven",
+        "when": {
+          "all": [
+            {
+              "field": "agni_vasa_applicable",
+              "equals": true
+            },
+            {
+              "field": "agni_vasa_residence",
+              "equals": "heaven",
+              "property": "value"
+            }
+          ]
+        },
+        "value": "prana_nasha",
+        "meaning": "Traditional adverse association labelled loss of life.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              75
+            ],
+            "pdf_pages": [
+              106
+            ],
+            "verse": "3.61–62 root and Saundaryabodhini commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Current tithi counted from bright Pratipada, increased by one and joined with current weekday, divided by four. Commentary: zero or three earth, two underworld, one heaven. Earth homa is associated with happiness; underworld with loss of wealth, heaven with loss of life. The passage excludes samskara, nitya and naimittika rites from this consideration; other historical exclusions remain to be collated."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_homa_indication",
+            "value": "prana_nasha",
+            "qualification": "Historical textual label only; not a prediction of actual harm, death, financial loss or well-being."
+          }
+        ]
+      },
+      {
+        "id": "underworld",
+        "when": {
+          "all": [
+            {
+              "field": "agni_vasa_applicable",
+              "equals": true
+            },
+            {
+              "field": "agni_vasa_residence",
+              "equals": "underworld",
+              "property": "value"
+            }
+          ]
+        },
+        "value": "artha_nasha",
+        "meaning": "Traditional adverse association labelled loss of wealth.",
+        "evidence": [
+          {
+            "source_witness_id": "mala_deccan_025268",
+            "printed_pages": [
+              75
+            ],
+            "pdf_pages": [
+              106
+            ],
+            "verse": "3.61–62 root and Saundaryabodhini commentary",
+            "source_tier": "printed_passage_checked",
+            "reading": "Current tithi counted from bright Pratipada, increased by one and joined with current weekday, divided by four. Commentary: zero or three earth, two underworld, one heaven. Earth homa is associated with happiness; underworld with loss of wealth, heaven with loss of life. The passage excludes samskara, nitya and naimittika rites from this consideration; other historical exclusions remain to be collated."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_homa_indication",
+            "value": "artha_nasha",
+            "qualification": "Historical textual label only; not a prediction of actual harm, death, financial loss or well-being."
+          }
+        ]
+      }
+    ]
   }
 }
