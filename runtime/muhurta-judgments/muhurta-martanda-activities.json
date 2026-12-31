@@ -428,7 +428,8 @@
           "marriage_mahakartari_lagna_match",
           "marriage_mahakartari_moon_match",
           "martanda_pancaka_category",
-          "marriage_geometric_hora_lord"
+          "marriage_geometric_hora_lord",
+          "marriage_godhuli_window_match"
         ]
       },
       "judgments": [],

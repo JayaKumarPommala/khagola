@@ -57,7 +57,7 @@ const allFalse=Object.fromEntries(mplan.fields.map(k=>[k,k==='martanda_pancaka_c
 a=N.evaluateActivity(mplan,{provider:mart,results:allFalse}).activity_assessment
 eq(a.status,'evaluated_subset');eq(a.full_activity_suitability,'not_evaluated')
 eq(a.indications.filter(x=>x.role!=='classification').every(x=>x.state==='not_matched'),true)
- eq(a.indications.filter(x=>x.role==='classification').map(x=>x.field),['marriage_mahakartari_lagna_match','marriage_mahakartari_moon_match','martanda_pancaka_category','marriage_geometric_hora_lord'])
+ eq(a.indications.filter(x=>x.role==='classification').map(x=>x.field),['marriage_mahakartari_lagna_match','marriage_mahakartari_moon_match','martanda_pancaka_category','marriage_geometric_hora_lord','marriage_godhuli_window_match'])
  eq(a.indications.filter(x=>x.role==='classification').every(x=>x.state==='classified'&&(x.field==='martanda_pancaka_category'?x.result.value==='none':x.field==='marriage_geometric_hora_lord'?x.result.value==='sun':x.result.raw_match===false)),true)
 const ka=N.planActivity(kal,{id:'door_installation'})
 const kr=N.evaluateActivity(ka,{provider:kal,results:{quoted_door_cakra_sector:{status:'determined',value:'head'}}}).activity_assessment

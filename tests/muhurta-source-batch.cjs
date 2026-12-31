@@ -479,6 +479,7 @@ for(const [act,key] of [['reservoir_excavation','reservoir_excavation_planetary_
  const p=N.planActivity(mala,{id:act});eq(p.fields.includes(key),true);eq(p.fields.includes('bhadra_vishti_restriction'),true);eq(p.fields.length,new Set(p.fields).size)
 }
 eq(N.planActivity(mart,{id:'marriage'}).fields.includes(support),true)
+eq(N.planActivity(mart,{id:'marriage'}).plan.roles.classification.includes(raw),true)
 }
 
 console.log('PASS '+count+' consolidated source batch assertions '+JSON.stringify(counts))
