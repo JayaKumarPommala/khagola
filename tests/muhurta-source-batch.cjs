@@ -83,4 +83,131 @@ for(const [id,keys] of [[mart,['marriage_birth_lagna_eighth_restriction','marria
 const p=N.planActivity(mart,{id:'marriage'},{marriage_natal_eighth_view:'selected'})
 eq(p.named.ids.includes('marriage_birth_lagna_eighth_parihara'),true)
 eq(p.named.ids.includes('marriage_birth_moon_eighth_parihara'),true)
+
+{
+const MC=require('../runtime/muhurta-modules/martanda-marriage32.cjs'),MG=require('../runtime/muhurta-modules/martanda-graha.cjs'),R=require('../runtime/rules.cjs')
+const natalSign=index=>({index,frame,convention:'equal_sidereal_12_v1',source:'independent synthetic natal sign'})
+const names=O.MONTH_NAMES,month=(i,basis='amanta')=>({name:names[i],basis,source:'synthetic supplied lunar month'})
+const set=(c,b,x,err='0')=>{if(b==='sun'||b==='moon'){c.longitudes[b]=String(x);(c.angular_error_deg??={})[b]=err}else c.planet_positions[b]=pos(x,err)}
+const starDeg=i=>str(Q(i*40+1,3))
+cat='mala_full_ghata'
+const gc=[0,5,10,4,9,2,8,1,11,4,8,10],gv=[0,6,1,3,6,6,4,5,5,2,4,5],gn=[9,12,14,16,18,21,23,26,1,3,5,8]
+for(let n=0;n<12;n++){
+ for(let s=0;s<12;s++)eq(run(ml,'ghata_candra',ctx(1,30*s+1),{janmaRashi:natalSign(n)}).raw_match,s===gc[n])
+ for(let w=0;w<7;w++)eq(run(ml,'ghata_vara',ctx(1),{janmaRashi:natalSign(n),sunrise:sunrise(w)}).raw_match,w===gv[n])
+ for(let k=0;k<27;k++)eq(run(ml,'ghata_nakshatra',ctx(1,starDeg(k)),{janmaRashi:natalSign(n)}).raw_match,k===gn[n])
+}
+eq(run(ml,'ghata_candra',ctx(1,151),{janmaRashi:natalSign(1)}).raw_match,true)
+eq(run(ds,'ghata_candra',ctx(1,151),{janmaRashi:natalSign(1)}).raw_match,false)
+eq(run(ml,'ghata_nakshatra',ctx(1,starDeg(23)),{janmaRashi:natalSign(6)}).raw_match,true)
+eq(run(ds,'ghata_nakshatra',ctx(1,starDeg(23)),{janmaRashi:natalSign(6)}).raw_match,false)
+eq(run(ml,'ghata_candra',ctx(1)).status,'unavailable')
+eq(run(ml,'ghata_vara',ctx(1),{janmaRashi:natalSign(0)}).status,'unavailable')
+const gu=ctx(1,150);gu.angular_error_deg={moon:'1/3600'}
+eq(run(ml,'ghata_candra',gu,{janmaRashi:natalSign(1)}).status,'underdetermined')
+cat='mala_shunya'
+const sr=['kumbha','mina','vrshabha','mithuna','mesha','kanya','vrshchika','tula','dhanu','karka','makara','simha']
+const st=[[[8,9],[8,9]],[[12],[12]],[[13],[14]],[[7],[6]],[[2,3],[2,3]],[[1,2],[1,2]],[[10,11],[10,11]],[[14],[5]],[[7,8],[7,8]],[[4,5],[4,5]],[[6],[5]],[[3],[4]]]
+const sn=[[3,0],[14,13],[20,7],[10,22],[21,20],[23,26],[24],[2,9],[13,15],[12,5,0],[18,21],[17,1]]
+for(let m=0;m<12;m++)for(const basis of ['amanta','purnimanta']){
+ const o={lunarMonth:month(m,basis)}
+ eq(run(ml,'shunya_month_rashi',ctx(1),o).value,sr[m])
+ for(let t=0;t<30;t++){
+  const z=ctx(1);z.phase={elongation_deg:String(12*t+1)}
+  eq(run(ml,'shunya_month_tithi_exclusion',z,o).raw_match,st[m][Math.floor(t/15)].includes(t%15+1))
+ }
+ for(let k=0;k<27;k++)eq(run(ml,'shunya_month_nakshatra_exclusion',ctx(1,starDeg(k)),o).raw_match,sn[m].includes(k))
+}
+const sl={1:[6,9],3:[9,4],5:[2,5],7:[8,3],9:[4,3],11:[8,11],13:[1,11]}
+for(let t=0;t<30;t++)for(let s=0;s<12;s++){
+ const c=ctx(30*s+1);c.phase={elongation_deg:String(12*t+1)}
+ eq(run(ml,'shunya_tithi_lagna_exclusion',c).raw_match,(sl[t%15+1]??[]).includes(s))
+}
+eq(run(ml,'shunya_month_tithi_exclusion',ctx(1)).status,'unavailable')
+const mt=ctx(1);mt.phase={elongation_deg:'96',elongation_error_deg:'1/3600'}
+eq(run(ml,'shunya_month_tithi_exclusion',mt,{lunarMonth:month(0)}).raw_match,true)
+mt.phase={elongation_deg:'108',elongation_error_deg:'1/3600'}
+eq(run(ml,'shunya_month_tithi_exclusion',mt,{lunarMonth:month(0)}).status,'underdetermined')
+eq(run(ml,'shunya_month_rashi',ctx(1),{lunarMonth:{...month(0),basis:'solar'}}).status,'unavailable')
+const lu=ctx(180);lu.planet_positions.lagna=pos(180,'1/3600');lu.phase={elongation_deg:'1'}
+eq(run(ml,'shunya_tithi_lagna_exclusion',lu).status,'underdetermined')
+cat='mala_activity_pairs'
+const map={travel:[6,3],marriage:[4,7],house_entry:[2,0]}
+for(const act of [...Object.keys(map),'naming'])for(let w=0;w<7;w++)for(let k=0;k<27;k++){
+ const c=ctx(1,starDeg(k));c.activity={id:act}
+ eq(run(ml,'activity_weekday_star_exclusion',c,{sunrise:sunrise(w)}).raw_match,!!map[act]&&map[act][0]===w&&map[act][1]===k)
+}
+const missingAct=ctx(1);delete missingAct.activity
+eq(run(ml,'activity_weekday_star_exclusion',missingAct).status,'unavailable')
+eq(run(ml,'activity_weekday_star_exclusion',ctx(1,starDeg(7))).status,'unavailable')
+cat='dark_terminal'
+for(let t=0;t<30;t++){
+ const c=ctx(1);c.phase={elongation_deg:String(12*t+1)}
+ eq(run(ms,'dark_terminal_tithi_exclusion',c).raw_match,[0,27,28,29].includes(t))
+}
+const dark=ctx(1);dark.phase={elongation_deg:'324',elongation_error_deg:'1/3600'}
+eq(run(ms,'dark_terminal_tithi_exclusion',dark).status,'underdetermined')
+dark.phase={elongation_deg:'0',elongation_error_deg:'1/3600'}
+eq(run(ms,'dark_terminal_tithi_exclusion',dark).raw_match,true)
+eq(run(ms,'dark_terminal_civil_day_exclusion',dark).reason,'edition_collation_pending')
+cat='dipaka_rite_placements'
+const dt={sun:[1,8],mars:[1,8],saturn:[1,8],mercury:[8],jupiter:[8],rahu:[1,8]}
+for(const [body,targets] of Object.entries(dt))for(let s=0;s<12;s++)for(let h=1;h<=12;h++){
+ const c=ctx(s*30+1);c.activity={id:'upanayana'};set(c,body,30*((s+h-1)%12)+1)
+ eq(run(ds,'upanayana_'+body+'_house_exclusion',c,{housePolicy:O.HOUSE}).raw_match,targets.includes(h))
+}
+for(let s=0;s<12;s++){
+ const c=ctx(1);c.activity={id:'annaprashana'};set(c,'sun',30*s+1);set(c,'jupiter',30*s+1)
+ eq(run(ds,'annaprashana_solar_dhanu_mina_exclusion',c).raw_match,[8,11].includes(s))
+ eq(run(ds,'annaprashana_jupiter_leo_exclusion',c).raw_match,s===4)
+}
+const pu=ctx(1);pu.activity={id:'annaprashana'};set(pu,'jupiter',120,'1/3600')
+eq(run(ds,'annaprashana_jupiter_leo_exclusion',pu).status,'underdetermined')
+eq(run(ds,'annaprashana_jupiter_leo_exclusion',ctx(1)).status,'unavailable')
+cat='martanda_shuddhi32'
+const bodies=['sun','moon','mars','mercury','jupiter','venus','saturn']
+const ordinary={3:'1/4',10:'1/4',5:'1/2',9:'1/2',4:'3/4',8:'3/4',7:'1'},special={mars:[4,8],jupiter:[5,9],saturn:[3,10]}
+function sees(b,x,y,policy){const h=(y-x+12)%12+1,f=(special[b]??[]).includes(h)?'1':ordinary[h]??'0';return policy===MG.FULL?f==='1':f!=='0'}
+const sopts=policy=>({martandaMarriage32:{policy:MC.POLICY,aspect_policy:policy,source:'synthetic selected source'}})
+const refs=[['udaya',0],['asta',6]]
+for(const [ref,offset] of refs)for(let cell=0;cell<108;cell++)for(const policy of [MG.FULL,MG.NONZERO]){
+ const s=(Math.floor(cell/9)+offset)%12,n=(cell%12+offset)%12,A=bodies[lords[s]],D=bodies[lords[n]]
+ for(const pair of [[s,n],[n,s],[(s+2)%12,(n+4)%12]]){
+  const c=ctx(str(Q(10*cell+1,3))),x=pair[0],y=A===D?pair[0]:pair[1]
+  set(c,A,30*x+1);set(c,D,30*y+1)
+  const expected=(x===s||sees(A,x,s,policy))&&(y===n||sees(D,y,n,policy))||x===n&&y===s||sees(A,x,n,policy)&&sees(D,y,s,policy)
+  const r=run(ms,'marriage_'+ref+'_shuddhi_support',c,sopts(policy))
+  eq(r.status,'determined');eq(r.raw_match,expected)
+  eq(r.branches[0].sign_lord_position,x);eq(r.branches[0].navamsa_lord_position,y)
+ }
+}
+const su=ctx(1);set(su,'mars',1);eq(run(ms,'marriage_udaya_shuddhi_support',su,sopts(MG.FULL)).raw_match,true)
+eq(run(ms,'marriage_udaya_shuddhi_support',ctx(1),sopts(MG.FULL)).status,'unavailable')
+eq(run(ms,'marriage_udaya_shuddhi_support',su).status,'unavailable')
+const support=ms.evaluate(su,{fields:['marriage_udaya_shuddhi_support'],...sopts(MG.FULL)})
+const sj=N.evaluate(N.select(mart,'marriage_udaya_shuddhi_view'),support).results.marriage_udaya_shuddhi_view
+eq(sj.value,'selected_support_established');eq(sj.traditional_phala[0].value,'udaya_shuddhi_favorable_indication')
+cat='martanda_geometric_hora'
+const order=['sun','venus','mercury','moon','saturn','jupiter','mars'],week=['sun','moon','mars','mercury','jupiter','venus','saturn']
+const ho=w=>({sunrise:sunrise(w),martandaGeometricHora:{policy:MC.HORA,source:'synthetic selected geometric Hora'}})
+for(let w=0;w<7;w++)for(let ss=0;ss<12;ss++)for(let h=0;h<24;h++){
+ const c=ctx((ss*30+15*h)%360);set(c,'sun',ss*30)
+ const r=run(ms,'marriage_geometric_hora_lord',c,ho(w))
+ eq(r.status,'determined');eq(r.value,order[(order.indexOf(week[w])+h)%7]);eq(r.hora_ordinals,[h+1])
+}
+const hw=ctx(0);set(hw,'sun',0);hw.planet_positions.lagna=pos(0,'1/3600')
+eq(run(ms,'marriage_geometric_hora_lord',hw,ho(0)).status,'underdetermined')
+eq(run(ms,'marriage_geometric_hora_lord',hw,ho(0)).hora_ordinals,[1,24])
+eq(run(ms,'marriage_geometric_hora_lord',ctx(1),ho(0)).status,'unavailable')
+cat='second_batch_integration'
+const plan=N.planActivity(mart,{id:'marriage'},{marriage_shuddhi32_view:'selected'})
+for(const k of ['marriage_udaya_shuddhi_view','marriage_asta_shuddhi_view'])eq(plan.named.ids.includes(k),true)
+eq(plan.plan.roles.classification.includes('marriage_geometric_hora_lord'),true)
+eq(N.planActivity(dip,{id:'upanayana'}).fields.includes('upanayana_rahu_house_exclusion'),true)
+eq(N.planActivity(mala,{id:'travel'}).fields.includes('shunya_month_nakshatra_exclusion'),true)
+const lc=ctx(180);lc.phase={elongation_deg:'1'};const rr=ml.evaluate(lc,{fields:['shunya_tithi_lagna_exclusion']})
+const identity=require('../runtime/rule-identities.cjs').records(lc,{},rr,{context_key:'synthetic',input_key:'synthetic'})
+eq(identity.shunya_tithi_lagna_exclusion.value,true);eq(identity.shunya_tithi_lagna_exclusion.inputs_complete,true)
+}
+
 console.log('PASS '+count+' consolidated source batch assertions '+JSON.stringify(counts))
