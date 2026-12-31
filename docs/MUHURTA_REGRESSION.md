@@ -277,3 +277,17 @@ pending civil-day ownership field, two judgments, twenty roles.
 311 executable / 352 registered, 36 judgments, 220 roles, 46 plans.
 Completion false. See MUHURTA_SOURCE_BATCH_2.md. Selected printed
 pages only, not full collation, native Node, CI or empirical validation.
+
+## Third consolidated multi-witness source batch
+
+Tested f26bbf0e726aed88049557b72f9ad4a2bd01abb0: all 31 registered suites passed,
+331,557 assertions, 158 pinned Git blobs verified, zero failures.
+Source batch 22,454 -> 45,370 (+22,916); activity knowledge
+2,486 -> 3,081 (+595); architecture 880 -> 965 (+85).
+307,961 + 22,916 + 595 + 85 = 331,557. Other 28 counts unchanged.
+Initial exact Nirnaya all-judgment inventory fixture expanded;
+existing truth expectations unchanged. 37 new fields, ten judgments,
+39 roles (two existing Dipaka travel fields), four plans. Six-work
+348 executable / 389 registered, 46 judgments, 259 roles, 50 plans.
+Completion false. See MUHURTA_SOURCE_BATCH_3.md. Selected passages,
+not full collation, native Node, CI or empirical validation.

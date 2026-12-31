@@ -1556,6 +1556,285 @@
       ],
       "status": "implemented_selected_positional_subsets",
       "qualification": "26 gloss gives Sun/Mars/Saturn/Rahu/Moon in Lagna and all grahas in eighth; current selected subset adds five classical missing subjects and Rahu, while Moon/Venus prior fields remain. Ketu extension and strong benefic Navamsa not inferred. 57 commentary names Annaprashana and Sun Dhanu/Mina or southern course and Jupiter Simha; only two sign restrictions activated, other state/region clauses remain. 27 current tithi core corroborated; purvatithiyuta does not establish a previous civil-day interval."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_235_237_yoga_and_tithi_star",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.35–37",
+        "printed_pages": [
+          36,
+          37
+        ],
+        "pdf_pages": [
+          67,
+          68
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_calendar_conjunction_tables",
+      "inputs": [
+        "enclosing sunrise weekday",
+        "within-paksha tithi",
+        "canonical 27-star index"
+      ],
+      "existing_or_new_fields": [
+        "halahala_weekday_tithi_star",
+        "tithi_star_exclusion"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Halahala requires weekday AND tithi AND star. Printed text expressly distinguishes it despite ordinary Amrtasiddhi. The second table is a listed tithi/star exclusion only. No general cancellation, automatically combined strength, or affirmative reading of unlisted entries."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_239_randhra_elapsed",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.39",
+        "printed_pages": [
+          37
+        ],
+        "pdf_pages": [
+          68
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "target_specific_elapsed_time_relief",
+      "inputs": [
+        "exact enclosing monthly tithi interval",
+        "matching admitted tithi identity",
+        "explicit fixed normalized ghati policy"
+      ],
+      "existing_or_new_fields": [
+        "paksha_randhra_exclusion",
+        "paksha_randhra_elapsed_relief",
+        "randhra_elapsed_view"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Initial thresholds for tithis 4,6,8,9,12,14 are 8,9,14,25,10,9 ghatis. Selected fixed 1/60-day ghati; no inferred tithi-duration scaling. Relief begins inclusively at onset plus threshold and applies only inside the enclosing transit. Raw Randhra target remains visible."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_249_253_bhadra_temporal_realm",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.49–53",
+        "printed_pages": [
+          40,
+          41,
+          42
+        ],
+        "pdf_pages": [
+          71,
+          72,
+          73
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_half_tithi_target_and_selected_relief_opinions",
+      "inputs": [
+        "admitted monthly half-tithi indices",
+        "current Moon sign",
+        "exact physical sunrise/sunset/next sunrise cycle where needed",
+        "exact enclosing Bhadra transit for face/tail"
+      ],
+      "existing_or_new_fields": [
+        "bhadra_vishti_restriction",
+        "bhadra_realm",
+        "bhadra_day_night_relief",
+        "bhadra_after_midday_relief",
+        "bhadra_nonhuman_realm_relief",
+        "bhadra_face_exclusion",
+        "bhadra_tail_relief",
+        "bhadra_day_night_view",
+        "bhadra_midday_view",
+        "bhadra_realm_view",
+        "bhadra_tail_view"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Vishti indices 7,14,21,28,35,42,49,56. Former half at night or latter half in daytime under one opinion; former half after physical midday in daytime under another selected opinion. Human realm Cancer/Leo/Aquarius/Pisces; heaven Aries/Taurus/Gemini/Scorpio; remaining underworld. Realm is a source-specific exception, not a geographical region. Face/tail quarter tables from 2.53 use declared normalized 30-ghati transit and half-open boundaries; face first five ghatis of selected quarter, tail final three. No automatic OR of authorities, no inferred historical activity mapping or universal relief."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_246_shunya_regional_scope",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.46",
+        "printed_pages": [
+          39,
+          40
+        ],
+        "pdf_pages": [
+          70,
+          71
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "independent_historical_region_nonapplication",
+      "inputs": [
+        "explicit traditional Madhyadesha or outside-Madhyadesha selection",
+        "nonblank independent region evidence"
+      ],
+      "existing_or_new_fields": [
+        "shunya_month_tithi_exclusion",
+        "shunya_tithi_lagna_exclusion",
+        "shunya_month_tithi_region_view",
+        "shunya_tithi_lagna_region_view"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Only the two listed Shunya targets receive regional nonapplication outside Madhyadesha. Do not infer region from present-day location, or extend to Shunya stars, Ghata or month-rashi designation."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_258_262_nadi_and_visha",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.58–62",
+        "printed_pages": [
+          43,
+          44,
+          45
+        ],
+        "pdf_pages": [
+          74,
+          75,
+          76
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "natal_relative_labels_and_exact_scaled_transit_window",
+      "inputs": [
+        "independent natal 27-star reference",
+        "compatible current star",
+        "exact enclosing star transit with explicit policy"
+      ],
+      "existing_or_new_fields": [
+        "natal_nadi_star_label",
+        "nakshatra_visha_interval"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Natal-relative inclusive positions 1/10/16/18/23/25 retain Janma/Karma/Sanghatika/Samudaya/Vinashaka/Manasa labels. Other nadi types and affliction-dependent interpretation not inferred. Independent printed onset table and four-sixtieth transit width; the existing generic visha transit calculation is reused, not Martanda textual identity or waiver."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_3_activity_nature_and_scoped_plans",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.2–7, 3.13, 3.18–20",
+        "printed_pages": [
+          59,
+          60,
+          62,
+          63,
+          64
+        ],
+        "pdf_pages": [
+          90,
+          91,
+          93,
+          94,
+          95
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "same_witness_general_rule_inheritance_and_activity_specific_membership",
+      "inputs": [
+        "canonical 27-star classification and declared traditional undertaking nature",
+        "weekday and within-paksha tithi",
+        "explicit activity id",
+        "same-witness Tripushkara where selected"
+      ],
+      "existing_or_new_fields": [
+        "nakshatra_nature",
+        "weekday_nature",
+        "activity_nakshatra_match",
+        "clothing_nakshatra_match",
+        "clothing_weekday_exclusion",
+        "clothing_rikta_exclusion",
+        "vidyarambha_nakshatra_exclusion",
+        "vidyarambha_nakshatra_match",
+        "vidyarambha_tithi_match",
+        "vidyarambha_weekday_exclusion",
+        "vidyarambha_alternate_star_relief",
+        "vidyarambha_alternate_sunday_relief",
+        "jewellery_making_nakshatra_match",
+        "jewellery_making_weekday_exclusion",
+        "boat_building_nakshatra_match",
+        "boat_building_weekday_match",
+        "vidyarambha_alternate_star_view",
+        "vidyarambha_alternate_sunday_view",
+        "jewellery_tripushkara_weekday_view"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Four explicit plans: clothing, study commencement, ornament manufacture and boat construction. Each inherits Mala general roles and judgments, with same field identity and deduplicated evaluation. Nature groups preserve 27-star projection and omit Abhijit rather than remap it. Study alternate-star and Sunday views clear only their corresponding targets. Ornament fabrication weekday exception uses existing Mala Tripushkara, not another provider. No boat-travel/launch alias, no complete benefic ensemble or anadhyaya definition inferred. Remaining chapter rules and historical person-scope clauses still require extraction."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "framework": "martanda_7_7_8_travel_direction_and_natal_lagna",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Travel 7–8",
+        "printed_pages": [
+          115,
+          116
+        ],
+        "pdf_pages": [
+          121,
+          122
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "natal_relative_lagna_and_direction_lord_geometry",
+      "inputs": [
+        "independent natal Moon sign",
+        "current Lagna and relevant direction lord positions",
+        "explicit whole-sign convention",
+        "declared eight-direction source policy"
+      ],
+      "existing_or_new_fields": [
+        "travel_lagna_natal_nonupachaya_exclusion",
+        "travel_lagna_aquarius_exclusion",
+        "travel_lagna_prishthodaya_exclusion",
+        "travel_direction_lalatagata_exclusion",
+        "travel_direction_lord_kendra_support"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Natal relative 3/6/10/11 allowed for this selected raw subset; separate Aquarius and five prishthodaya restrictions. Direction sequence E/SE/S/SW/W/NW/N/NE has Sun/Venus/Mars/Rahu/Saturn/Moon/Mercury/Jupiter; excluded houses 1;11,12;10;8,9;7;5,6;4;2,3. Kendra support also requires absence of that direction's Lalatagata condition. Not a cancellation of other travel targets or a full definition of Bala."
+    },
+    {
+      "provider": "muhurta-dipaka",
+      "framework": "dipaka_32_travel_direction_and_raw_membership",
+      "locator": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 32",
+        "printed_pages": [
+          33,
+          34
+        ],
+        "pdf_pages": [
+          33,
+          34
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "independent_cardinal_direction_weekday_star_and_travel_membership",
+      "inputs": [
+        "declared cardinal direction",
+        "existing Dipaka shifted weekday evidence",
+        "canonical 27-star and tithi/karana inputs",
+        "independent natal star for Tara"
+      ],
+      "existing_or_new_fields": [
+        "travel_nakshatra_core_match",
+        "travel_direction_weekday_exclusion",
+        "travel_direction_star_exclusion",
+        "travel_rikta_exclusion",
+        "tara_raw_exclusion",
+        "vishti_karana_raw"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Four directions are E/S/W/N. Selected weekday rows Sat/Mon, Thu, Fri/Sun, Wed/Tue. Star rows Jyeshtha/Mula; six from Shravana; Pushya/Rohini; Uttaraphalguni/Hasta. Nine favorable star subset and Rikta exclusion distinct. Existing Tara 3/5/7 and Vishti fields wired into travel without new registrations. No Martanda direction lord substitution. Remaining weekday-tithi reading stays open."
     }
   ]
 }
