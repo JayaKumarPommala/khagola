@@ -305,3 +305,15 @@ verified it without changing mathematical predicate.
 360 executable / 401 registered, 46 judgments, 271 roles, 54 plans.
 Completion false. See MUHURTA_SOURCE_BATCH_4.md. Selected printed
 passages only; not full collation, native Node, CI or empirical validation.
+
+## Mālā Agni Vāsa ritual classification and Phala
+
+Tested 990f09b4537667ec0b19b87b3edc20d4b8e9a3d6: all 31 suites passed, 338,997 assertions,
+161 pinned Git blobs verified, zero failures. Source batch
+47,470 -> 52,119 (+4,649); activity knowledge 3,599 -> 3,731
+(+132); architecture 993 -> 1,006 (+13).
+334,203 + 4,649 + 132 + 13 = 338,997. Other 28 counts unchanged.
+Four fields, one named judgment, four roles, one plan. Six-work
+364 executable / 405 registered; 47 judgments, 275 roles, 55 plans.
+Completion false. See MUHURTA_MALA_AGNI_VASA.md. Selected printed
+passage, not full collation, native Node, CI or empirical validation.

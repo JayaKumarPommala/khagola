@@ -1974,6 +1974,36 @@
       ],
       "status": "implemented_selected_source_subsets",
       "qualification": "Marathi commentary specifies 15 palas before and 15 after sunset. Declared fixed 60-ghati day and 60-pala ghati gives sunset ±1/240 day, half-open. The window is a classification, not a restriction; selected support additionally needs independently established scope and Panchanga shuddhi. Does not infer historical social identity, marital eligibility, general twilight duration or automatic relief of other marriage defects. Remaining source placement conditions and sufficient shuddhi definition remain open."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_3_61_62_agni_vasa",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.61–62 root and Saundaryabodhini commentary",
+        "printed_pages": [
+          75
+        ],
+        "pdf_pages": [
+          106
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_modular_calendar_classification_ritual_scope_and_traditional_phala",
+      "inputs": [
+        "admitted one-based monthly tithi from bright Pratipada",
+        "enclosing Sunday-first weekday one-based ordinal",
+        "independently sourced same-snapshot explicit ritual scope"
+      ],
+      "existing_or_new_fields": [
+        "agni_vasa_residence",
+        "agni_vasa_applicable",
+        "agni_vasa_adverse_restriction",
+        "agni_vasa_earth_support",
+        "agni_vasa_homa_indication"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "R=(T+W+1) mod 4; earth 0/3, heaven 1, underworld 2. Source commentary associates earth with saukhya, heaven with prana nasha, underworld with artha nasha. Selected elective homa scope excludes samskara/nitya/naimittika; other historical exclusions not settled. One-based Sunday-first and enclosing sunrise are declared conventions. Uncertain categories can leave the adverse predicate determined while Phala remains unresolved. Exempt scope needs no calendar classification. No unrelated restriction automatically cleared or empirical prediction."
     }
   ]
 }
