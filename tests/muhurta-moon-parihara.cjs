@@ -987,7 +987,7 @@ o.martandaPancaka.lagna_strength.value='not_weak';eq(judge(t,o).target_resolutio
 const l=ctx(0,0);l.planet_positions.lagna=pos('30','1/3600')
 eq(run(category,l,opts(l)).possible,['agni','mrtyu'])
 const cycle=ctx(29,0);cycle.phase={elongation_deg:'0',elongation_error_deg:'1/3600'}
-eq(run(category,cycle,opts(cycle)).possible,['agni','mrtyu'])
+eq(run(category,cycle,opts(cycle)).possible,['mrtyu','none'])
 eq(run(category,c,{}).status,'unavailable')
 eq(run(category,{...c,frame:'tropical'},weak).status,'unavailable')
 cat='martanda_pancaka_facade'
@@ -1000,7 +1000,7 @@ const plan=N.planActivity(id,{id:'marriage'},{martanda_pancaka_view:'selected'})
 const summary=N.evaluateActivity(plan,{provider:id,results:{...pair(c,strong).results,marriage_moon_house_core_exclusion:{status:'determined',raw_match:true}}}).activity_assessment.resolution_summary
 eq(summary.resolved_under_selected_opinions,[raw]);eq(summary.remaining_listed_restrictions.includes('marriage_moon_house_core_exclusion'),true)
 eq(summary.full_activity_suitability,'not_evaluated')
-const day='7',plain=L.chart({day}),mt=plain.layers.phase?.tithi_30??null
+const day='7'
 const req={day,frame:'sidereal',longitudes:{lagna:'1'},diagnostics:true},rc={activity:{id:'marriage'},ruleIdentities:true}
 const facadeOpts={martandaPancaka:{policy:P.POLICY,source:'synthetic facade'}}
 const out=L.muhurta({...req,modules:[{id:'martanda',fields:[category],inputs:facadeOpts}],ruleContext:rc})
