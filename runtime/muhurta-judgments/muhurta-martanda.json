@@ -2154,5 +2154,142 @@
         }
       }
     ]
+  },
+  "marriage_jupiter_natal_dignity_parihara": {
+    "scope": "Saṃskāra 15 applied to bride's natal Moon sign by its explicit marriage extension. Current Jupiter 4/8/12 target, own or exalted sign exception only.",
+    "required": [
+      "marriage_jupiter_natal_adverse_restriction",
+      "marriage_jupiter_natal_dignity_relief"
+    ],
+    "context": [
+      "marriage_jupiter_dignity_view"
+    ],
+    "target_field": "marriage_jupiter_natal_adverse_restriction",
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            27
+          ],
+          "pdf_pages": [
+            33
+          ],
+          "verse": "Saṃskāra 15 root and Sanskrit/Marathi commentary, including Bṛhajjātaka quotation",
+          "source_tier": "printed_passage_checked",
+          "reading": "Jupiter in natal-relative 12, 4, 8 is adverse even with worship; own sign or exaltation makes him favorable even there. Apply likewise from the girl's birth sign. Commentary identifies Dhanu/Mīna as Jupiter's own signs and Karka as exaltation, and quotes the seven classical exaltation signs."
+        },
+        "meaning": "Separate worship exceptions, other natal-relative positions, Vedha and the full strength definitions remain independent."
+      }
+    ],
+    "cases": [
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_jupiter_natal_adverse_restriction",
+          "equals": false
+        },
+        "value": "target_absent",
+        "meaning": "None of these three natal-relative placements is established.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              27
+            ],
+            "pdf_pages": [
+              33
+            ],
+            "verse": "Saṃskāra 15 root and Sanskrit/Marathi commentary, including Bṛhajjātaka quotation",
+            "source_tier": "printed_passage_checked",
+            "reading": "Jupiter in natal-relative 12, 4, 8 is adverse even with worship; own sign or exaltation makes him favorable even there. Apply likewise from the girl's birth sign. Commentary identifies Dhanu/Mīna as Jupiter's own signs and Karka as exaltation, and quotes the seven classical exaltation signs."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_jupiter_natal_adverse_restriction",
+          "disposition": "target_absent"
+        }
+      },
+      {
+        "id": "relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_jupiter_natal_adverse_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_jupiter_natal_dignity_relief",
+              "equals": true
+            }
+          ]
+        },
+        "value": "specific_relief_established",
+        "meaning": "Own or exalted sign relieves this selected Jupiter indication.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              27
+            ],
+            "pdf_pages": [
+              33
+            ],
+            "verse": "Saṃskāra 15 root and Sanskrit/Marathi commentary, including Bṛhajjātaka quotation",
+            "source_tier": "printed_passage_checked",
+            "reading": "Jupiter in natal-relative 12, 4, 8 is adverse even with worship; own sign or exaltation makes him favorable even there. Apply likewise from the girl's birth sign. Commentary identifies Dhanu/Mīna as Jupiter's own signs and Karka as exaltation, and quotes the seven classical exaltation signs."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_transit_indication",
+            "value": "jupiter_favorable_by_own_or_exalted_sign",
+            "qualification": "Only the traditional indication in Saṃskāra 15; no general prediction."
+          }
+        ],
+        "parihara": {
+          "target_field": "marriage_jupiter_natal_adverse_restriction",
+          "disposition": "relieved_by_listed_exception"
+        }
+      },
+      {
+        "id": "not_relieved",
+        "when": {
+          "all": [
+            {
+              "field": "marriage_jupiter_natal_adverse_restriction",
+              "equals": true
+            },
+            {
+              "field": "marriage_jupiter_natal_dignity_relief",
+              "equals": false
+            }
+          ]
+        },
+        "value": "specific_relief_not_established",
+        "meaning": "The specified dignity exception does not hold. Other opinions remain independent.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              27
+            ],
+            "pdf_pages": [
+              33
+            ],
+            "verse": "Saṃskāra 15 root and Sanskrit/Marathi commentary, including Bṛhajjātaka quotation",
+            "source_tier": "printed_passage_checked",
+            "reading": "Jupiter in natal-relative 12, 4, 8 is adverse even with worship; own sign or exaltation makes him favorable even there. Apply likewise from the girl's birth sign. Commentary identifies Dhanu/Mīna as Jupiter's own signs and Karka as exaltation, and quotes the seven classical exaltation signs."
+          }
+        ],
+        "phala": [],
+        "parihara": {
+          "target_field": "marriage_jupiter_natal_adverse_restriction",
+          "disposition": "not_relieved_by_listed_exception"
+        }
+      }
+    ]
   }
 }

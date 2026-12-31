@@ -172,7 +172,8 @@
           "marriage_moon_association_restriction",
           "marriage_mahapata_restriction",
           "marriage_visha_interval_restriction",
-          "marriage_lagna_shadvarga_restriction"
+          "marriage_lagna_shadvarga_restriction",
+          "marriage_jupiter_natal_adverse_restriction"
         ],
         "support": [
           "marriage_nakshatra_match"
@@ -191,7 +192,8 @@
           "marriage_moon_twelfth_specific_relief",
           "marriage_moon_association_specific_relief",
           "marriage_mahapata_luminary_relief",
-          "marriage_visha_specific_relief"
+          "marriage_visha_specific_relief",
+          "marriage_jupiter_natal_dignity_relief"
         ],
         "classification": []
       },
@@ -206,7 +208,8 @@
         "complete_benefic_eighth_membership",
         "marriage_26_quantitative_luminary_strength_and_other_named_patadika_targets",
         "marriage_23_benefic_friend_aspect_strength_and_permitted_lagna_lord_definition",
-        "marriage_34_friendship_reference_and_full_lagna_bala_definition"
+        "marriage_34_friendship_reference_and_full_lagna_bala_definition",
+        "samskara_15_worship_and_complete_jupiter_transit_strength"
       ],
       "optional_judgments": [
         "marriage_mercury_strength_criterion",
@@ -219,7 +222,8 @@
         "marriage_selected_benefic_eighth_indication",
         "marriage_moon_association_parihara",
         "marriage_mahapata_luminary_parihara",
-        "marriage_visha_parihara"
+        "marriage_visha_parihara",
+        "marriage_jupiter_natal_dignity_parihara"
       ],
       "relations": [
         {
@@ -277,6 +281,14 @@
             "marriage_visha_specific_relief"
           ],
           "scope": "Marriage 22–23 Viṣaghaṭikā only; older whole-sign waiver criterion remains independent."
+        },
+        {
+          "judgment": "marriage_jupiter_natal_dignity_parihara",
+          "fields": [
+            "marriage_jupiter_natal_adverse_restriction",
+            "marriage_jupiter_natal_dignity_relief"
+          ],
+          "scope": "Bride's natal-relative Jupiter sign target only; no current-bhava or Vedha override."
         }
       ]
     },

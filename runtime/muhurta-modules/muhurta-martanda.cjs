@@ -3305,11 +3305,86 @@ const profile=C.freeze({
       "opt_in": true,
       "activity": "marriage",
       "note": "Fewer than four favorable divisions among D1/D2/D3/D9/D12/D30. Explicit primary benefic-lord or alternative natural-friend opinion; alternative reference direction declared, not total strength or cancellation. Existing SVM projections and joint closed angular error cells."
+    },
+    "graha_own_or_exalted_sign": {
+      "verse": "Saṃskāra 15",
+      "kind": "martanda_bhava_component",
+      "component": "graha_own_or_exalted_sign",
+      "semantic": "martanda_graha_own_or_exalted_sign",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          33
+        ],
+        "verse": "Saṃskāra 15 root and Sanskrit/Marathi commentary, including Bṛhajjātaka quotation",
+        "reading": "Jupiter in natal-relative 12, 4, 8 is adverse even with worship; own sign or exaltation makes him favorable even there. Apply likewise from the girl's birth sign. Commentary identifies Dhanu/Mīna as Jupiter's own signs and Karka as exaltation, and quotes the seven classical exaltation signs.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "note": "Selected seven-classical-body equal-sign dignity membership; own/exalted, opposite debilitation and directional sign-lord relation are retained per admitted sign. No exact-peak score, total strength, or automatic waiver."
+    },
+    "marriage_jupiter_natal_adverse_restriction": {
+      "verse": "Saṃskāra 15",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_jupiter_natal_adverse",
+      "semantic": "martanda_marriage_jupiter_natal_adverse_restriction",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          33
+        ],
+        "verse": "Saṃskāra 15 root and Sanskrit/Marathi commentary, including Bṛhajjātaka quotation",
+        "reading": "Jupiter in natal-relative 12, 4, 8 is adverse even with worship; own sign or exaltation makes him favorable even there. Apply likewise from the girl's birth sign. Commentary identifies Dhanu/Mīna as Jupiter's own signs and Karka as exaltation, and quotes the seven classical exaltation signs.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Explicit bride natal Moon sign; current Jupiter relative signs 4,8,12 only, no overall transit judgment."
+    },
+    "marriage_jupiter_natal_dignity_relief": {
+      "verse": "Saṃskāra 15",
+      "kind": "martanda_bhava_component",
+      "component": "marriage_jupiter_natal_dignity_relief",
+      "semantic": "martanda_marriage_jupiter_natal_dignity_relief",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-3",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "printed_pages": [
+          27
+        ],
+        "pdf_pages": [
+          33
+        ],
+        "verse": "Saṃskāra 15 root and Sanskrit/Marathi commentary, including Bṛhajjātaka quotation",
+        "reading": "Jupiter in natal-relative 12, 4, 8 is adverse even with worship; own sign or exaltation makes him favorable even there. Apply likewise from the girl's birth sign. Commentary identifies Dhanu/Mīna as Jupiter's own signs and Karka as exaltation, and quotes the seven classical exaltation signs.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "activity": "marriage",
+      "note": "Same admitted Jupiter sign satisfies both the target and own/exalted sign membership. No worship or Vedha inference."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out,diag})=>{
+   if(['graha_own_or_exalted_sign','marriage_jupiter_natal_adverse','marriage_jupiter_natal_dignity_relief'].includes(d.component)){out.results[key]={...require('./martanda-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(d.component==='marriage_lagna_shadvarga'){out.results[key]={...require('./martanda-shadvarga.cjs').evaluate(c,o,diag),...meta};return true}
    if(['marriage_visha_interval','marriage_visha_relief'].includes(d.component)){out.results[key]={...require('./martanda-visha-relief.cjs').evaluate(c,o,d,profile.fields.nakshatra_visha_interval,d.component==='marriage_visha_relief'),...meta};return true}
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
