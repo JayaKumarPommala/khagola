@@ -291,3 +291,17 @@ existing truth expectations unchanged. 37 new fields, ten judgments,
 348 executable / 389 registered, 46 judgments, 259 roles, 50 plans.
 Completion false. See MUHURTA_SOURCE_BATCH_3.md. Selected passages,
 not full collation, native Node, CI or empirical validation.
+
+## Fourth consolidated multi-witness source batch
+
+Tested 39241b3e5a2b017cebe6971df15de3970d6cf014: all 31 suites passed, 334,203 assertions,
+160 pinned Git blobs verified, zero failures. Source batch 45,370
+-> 47,470 (+2,100); activity knowledge 3,081 -> 3,599 (+518);
+architecture 965 -> 993 (+28). 331,557 + 2,100 + 518 + 28 = 334,203.
+Other 28 suite counts unchanged. Initial activity inventory
+caught omitted Godhuli classification; registered role and
+verified it without changing mathematical predicate.
+12 fields, 12 roles, four plans, no new judgment or opcode.
+360 executable / 401 registered, 46 judgments, 271 roles, 54 plans.
+Completion false. See MUHURTA_SOURCE_BATCH_4.md. Selected printed
+passages only; not full collation, native Node, CI or empirical validation.

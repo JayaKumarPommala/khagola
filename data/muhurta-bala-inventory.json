@@ -1835,6 +1835,145 @@
       ],
       "status": "implemented_selected_source_subsets",
       "qualification": "Four directions are E/S/W/N. Selected weekday rows Sat/Mon, Thu, Fri/Sun, Wed/Tue. Star rows Jyeshtha/Mula; six from Shravana; Pushya/Rohini; Uttaraphalguni/Hasta. Nine favorable star subset and Rikta exclusion distinct. Existing Tara 3/5/7 and Vishti fields wired into travel without new registrations. No Martanda direction lord substitution. Remaining weekday-tithi reading stays open."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_3_25_reservoir_planetary_support",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.25 root and commentary",
+        "printed_pages": [
+          66
+        ],
+        "pdf_pages": [
+          97
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "selected_joint_activity_specific_planetary_support",
+      "inputs": [
+        "compatible current Lagna and Jupiter/Mercury/Venus/Moon signs",
+        "explicit whole-sign house policy"
+      ],
+      "existing_or_new_fields": [
+        "reservoir_excavation_planetary_support"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Selected conjunction: Jupiter or Mercury in Lagna, Venus tenth, Moon in Cancer/Scorpio/Pisces under declared water-sign convention. One common Lagna branch used for all relations. Known decisive false or true survives irrelevant missing facts; otherwise missing material positions unavailable and angular alternatives underdetermined. Remaining star list, Abhijit convention and malefic qualification are not inferred."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_3_26_30_31_shaving_scope",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.26, 3.30–31",
+        "printed_pages": [
+          66,
+          67
+        ],
+        "pdf_pages": [
+          97,
+          98
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "selected_weekday_time_context_and_natal_star_restrictions",
+      "inputs": [
+        "enclosing sunrise weekday",
+        "exact physical sunrise/sunset cycle",
+        "explicit independently sourced twilight and immediate circumstances",
+        "compatible independent natal 27-star reference"
+      ],
+      "existing_or_new_fields": [
+        "shaving_weekday_exclusion",
+        "shaving_night_exclusion",
+        "shaving_twilight_exclusion",
+        "shaving_circumstance_exclusion",
+        "shaving_natal_star_exclusion"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Selected Sun/Mars/Saturn weekdays, physical night, attested twilight, after anointing/eating/bathing/adornment or battle commencement/journey, and natal star as a shaving-specific exception to the general natal-star commendation. Circumstances are explicit independently supplied facts, not inferred from astronomy. Unknown facts cannot establish a complete negative. Remaining star, tithi, yoga and regional relief clauses stay unresolved."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_3_40_41_crop_work",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.40–41 root and commentary",
+        "printed_pages": [
+          70
+        ],
+        "pdf_pages": [
+          101
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "activity_specific_star_membership_and_28_star_site_classification",
+      "inputs": [
+        "canonical 27-star index after explicit source-group projection"
+      ],
+      "existing_or_new_fields": [
+        "crop_transplanting_nakshatra_match",
+        "crop_work_nakshatra_site"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Six named transplanting stars: Rohini, Uttaraphalguni, Vishakha, Mula, Shatabhishaj, Uttarabhadrapada. Interior/exterior groups formed as four then three beginning Krittika in the source's 28-star order, including Abhijit in exterior; only afterward omit Abhijit for canonical 27-star projection. Interior indices 2,3,4,5,9,10,11,12,16,17,18,19,22,23,24,25; remaining eleven exterior. Site label is not a physical-site inference. Other tithi/weekday and exact site application conditions remain open."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_3_49_grain_harvesting",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "3.49 root and commentary",
+        "printed_pages": [
+          71,
+          72
+        ],
+        "pdf_pages": [
+          102,
+          103
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "selected_fixed_lagna_and_weekday_conditions",
+      "inputs": [
+        "current Lagna sign",
+        "enclosing sunrise weekday"
+      ],
+      "existing_or_new_fields": [
+        "grain_harvesting_fixed_lagna_support",
+        "grain_harvesting_weekday_exclusion"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Fixed signs Taurus/Leo/Scorpio/Aquarius are selected support; Tuesday/Saturday are excluded. Full star-exclusion list not reconstructed in this pass."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "framework": "martanda_4_38_godhuli_window_and_selected_scope",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 38 root and Sanskrit/Marathi commentary",
+        "printed_pages": [
+          70,
+          71
+        ],
+        "pdf_pages": [
+          76,
+          77
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_sunset_relative_window_and_source_scoped_support",
+      "inputs": [
+        "explicit complete enclosing physical cycle and exact sunset on matching time axis",
+        "independent same-snapshot source-scope and Panchanga shuddhi Boolean attestations"
+      ],
+      "existing_or_new_fields": [
+        "marriage_godhuli_window_match",
+        "marriage_godhuli_selected_scope_support"
+      ],
+      "status": "implemented_selected_source_subsets",
+      "qualification": "Marathi commentary specifies 15 palas before and 15 after sunset. Declared fixed 60-ghati day and 60-pala ghati gives sunset ±1/240 day, half-open. The window is a classification, not a restriction; selected support additionally needs independently established scope and Panchanga shuddhi. Does not infer historical social identity, marital eligibility, general twilight duration or automatic relief of other marriage defects. Remaining source placement conditions and sufficient shuddhi definition remain open."
     }
   ]
 }
