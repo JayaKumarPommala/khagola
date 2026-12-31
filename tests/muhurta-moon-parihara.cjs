@@ -738,7 +738,7 @@ eq(run(thread,tc,{}).status,'unavailable')
 fail(()=>run(thread,tc,to('unknown')))
 fail(()=>run(thread,tc,{martandaThreadDignity:{...to('rgveda').martandaThreadDignity,body:'venus'}}))
 eq(run(thread,{...tc,activity:{id:'travel'}},to('rgveda')).status,'unavailable')
-const tb=ctx('upanayana','1');put(tb,'mercury','30','1/3600')
+const tb=ctx('upanayana','61');put(tb,'mercury','60','1/3600')
 eq(run(thread,tb,to('atharvaveda')).status,'underdetermined')
 cat='activity_dignity_travel'
 const tr=(body,index)=>({martandaTravelDignity:{policy:AD.TRAVEL,body,source:'explicit selected natal scope',natal:{body,index,frame,convention:'equal_sidereal_12_v1',source:'independent synthetic birth sign'}}})
