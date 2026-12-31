@@ -406,4 +406,79 @@ eq(jplan.named.ids.includes('jewellery_tripushkara_weekday_view'),true)
 eq(jplan.fields.filter(k=>k==='tripushkara_match').length,1)
 }
 
+
+{
+const A=require('../runtime/muhurta-modules/mala-activity-core.cjs'),Gd=require('../runtime/muhurta-modules/martanda-godhuli.cjs')
+const {sub,cmp}=F,star=i=>str(Q(40*i+1,3))
+const cFor=(activity,lagna=1,moon=1,day='1/4')=>({...ctx(lagna,moon,day),activity:{id:activity}})
+cat='mala_reservoir'
+for(let l=0;l<12;l++)for(const j of [false,true])for(const m of [false,true])for(const v of [false,true])for(let n=0;n<12;n++){
+ const c=cFor('reservoir_excavation',l*30+1,n*30+1)
+ c.planet_positions.jupiter=pos(30*((l+(j?0:1))%12)+1)
+ c.planet_positions.mercury=pos(30*((l+(m?0:1))%12)+1)
+ c.planet_positions.venus=pos(30*((l+(v?9:8))%12)+1)
+ eq(run(ml,'reservoir_excavation_planetary_support',c,{housePolicy:O.HOUSE}).raw_match,(j||m)&&v&&[3,7,11].includes(n))
+}
+const wc=cFor('reservoir_excavation',1,91);wc.planet_positions.jupiter=pos(1);wc.planet_positions.venus=pos(271)
+eq(run(ml,'reservoir_excavation_planetary_support',wc,{housePolicy:O.HOUSE}).raw_match,true)
+delete wc.planet_positions.jupiter
+eq(run(ml,'reservoir_excavation_planetary_support',wc,{housePolicy:O.HOUSE}).status,'unavailable')
+wc.longitudes.moon='1';eq(run(ml,'reservoir_excavation_planetary_support',wc,{housePolicy:O.HOUSE}).raw_match,false)
+eq(run(ml,'reservoir_excavation_planetary_support',wc).status,'unavailable')
+cat='mala_shaving'
+for(let w=0;w<7;w++)eq(run(ml,'shaving_weekday_exclusion',cFor('shaving'),{sunrise:sunrise(w)}).raw_match,[0,2,6].includes(w))
+for(const t of ['0','1/4','1/2','3/4']){
+ const c=cFor('shaving',1,1,t)
+ eq(run(ml,'shaving_night_exclusion',c,{sunrise:sunrise(0),malaPhysicalCycle:cycle()}).raw_match,cmp(F.parse(t),Q(1,2))>=0)
+}
+const sc=cFor('shaving'),fact=(facts,twilight='not_twilight')=>({malaShavingContext:{policy:A.POLICY,axis:'model_day',day:sc.day,source:'synthetic independent context',facts,twilight}})
+for(let mask=0;mask<64;mask++){
+ const f=Object.fromEntries(A.FLAGS.map((k,i)=>[k,!!(mask&(1<<i))]))
+ eq(run(ml,'shaving_circumstance_exclusion',sc,fact(f)).raw_match,mask!==0)
+}
+eq(run(ml,'shaving_circumstance_exclusion',sc,fact({after_eating:true})).raw_match,true)
+eq(run(ml,'shaving_circumstance_exclusion',sc,fact({after_eating:false})).status,'unavailable')
+fail(()=>run(ml,'shaving_circumstance_exclusion',sc,fact({unknown:true})))
+eq(run(ml,'shaving_twilight_exclusion',sc,fact({},'twilight')).raw_match,true)
+eq(run(ml,'shaving_twilight_exclusion',sc,fact({})).raw_match,false)
+eq(run(ml,'shaving_twilight_exclusion',sc).status,'unavailable')
+for(let n=0;n<27;n++)for(let k=0;k<27;k++){
+ const c=cFor('shaving',1,star(k)),o={natalNakshatra:{index:n,frame,source:'synthetic independent natal star'}}
+ eq(run(ml,'shaving_natal_star_exclusion',c,o).raw_match,n===k)
+}
+eq(run(ml,'shaving_natal_star_exclusion',sc,{natalNakshatra:{index:0,frame}}).status,'unavailable')
+cat='mala_cultivation'
+const interior=[2,3,4,5,9,10,11,12,16,17,18,19,22,23,24,25]
+for(let k=0;k<27;k++){
+ const c=cFor('crop_transplanting',1,star(k))
+ eq(run(ml,'crop_transplanting_nakshatra_match',c).raw_match,[3,11,15,18,23,25].includes(k))
+ eq(run(ml,'crop_work_nakshatra_site',c).value,interior.includes(k)?'interior':'exterior')
+}
+for(let l=0;l<12;l++)eq(run(ml,'grain_harvesting_fixed_lagna_support',cFor('grain_harvesting',l*30+1)).raw_match,[1,4,7,10].includes(l))
+for(let w=0;w<7;w++)eq(run(ml,'grain_harvesting_weekday_exclusion',cFor('grain_harvesting'),{sunrise:sunrise(w)}).raw_match,[2,6].includes(w))
+cat='martanda_godhuli'
+const eps=Q(1,86400),a=Q(119,240),b=Q(121,240),sunset=Q(1,2)
+const oFor=t=>({martandaGodhuli:{policy:Gd.POLICY,axis:'model_day',start:'0',sunset:'1/2',end:'1',sunset_error_days:'0',eventsComplete:true,source:'synthetic exact sunset'}})
+const raw='marriage_godhuli_window_match',support='marriage_godhuli_selected_scope_support'
+for(const t of [sub(a,eps),a,add(a,eps),sunset,sub(b,eps),b,add(b,eps)]){
+ const c=ctx(1,1,str(t)),o=oFor(t),r=run(ms,raw,c,o)
+ eq(r.status,'determined');eq(r.raw_match,cmp(t,a)>=0&&cmp(t,b)<0);eq(r.start,str(a));eq(r.end,str(b))
+ eq(run(ms,support,c,o).status,r.raw_match?'unavailable':'determined')
+}
+const gc=ctx(1,1,'1/2')
+const att=value=>({day:'1/2',axis:'model_day',status:'determined',value,source:'synthetic selected source qualification'})
+for(const x of [true,false,null])for(const y of [true,false,null]){
+ const o=oFor(sunset);if(x!==null)o.martandaGodhuli.selected_scope=att(x);if(y!==null)o.martandaGodhuli.panchanga_shuddhi=att(y)
+ const r=run(ms,support,gc,o)
+ eq(r.raw_match,x===false||y===false?false:x===null||y===null?null:true)
+}
+const u=oFor(sunset);u.martandaGodhuli.sunset_error_days='1/86400';eq(run(ms,raw,gc,u).status,'unavailable')
+u.martandaGodhuli.sunset_error_days='-1';fail(()=>run(ms,raw,gc,u))
+cat='fourth_integration'
+for(const [act,key] of [['reservoir_excavation','reservoir_excavation_planetary_support'],['shaving','shaving_night_exclusion'],['crop_transplanting','crop_work_nakshatra_site'],['grain_harvesting','grain_harvesting_fixed_lagna_support']]){
+ const p=N.planActivity(mala,{id:act});eq(p.fields.includes(key),true);eq(p.fields.includes('bhadra_vishti_restriction'),true);eq(p.fields.length,new Set(p.fields).size)
+}
+eq(N.planActivity(mart,{id:'marriage'}).fields.includes(support),true)
+}
+
 console.log('PASS '+count+' consolidated source batch assertions '+JSON.stringify(counts))

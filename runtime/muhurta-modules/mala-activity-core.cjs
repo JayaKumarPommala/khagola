@@ -31,7 +31,7 @@ function evaluate(c,o,d){
   return state([cmp(z.t,z.s)>=0],{policy:P.POLICY,start:str(z.a),sunset:str(z.s),end:str(z.b),instant:str(z.t)},z.source)
  }
  if(d.component==='natal_star'){
-  const n=O.natalNakshatra(c,o),s=C.nakshatras(c)
+  const n=nonblank(o.natalNakshatra?.source)?require('../muhurta-engine.cjs').natalNakshatra(c,o):null,s=C.nakshatras(c)
   if(!n||!s)return missing('compatible_natal_and_current_star_required')
   return state(s.map(i=>i===n[0]),{natal:n,current:s},{natal:o.natalNakshatra.source,current:c.source_provenance??null})
  }
