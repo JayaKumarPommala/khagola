@@ -751,7 +751,8 @@ for(const body of ['sun','mars','saturn'])for(let natal=0;natal<12;natal++)for(l
  eq(r.condition_trace.current_lagna_occupancy.value,current===0)
 }
 const tc2=ctx('travel');put(tc2,'mars','1')
-eq(run(travel,tc2,tr('mars',0)).raw_match,true);eq(run(travel,tc2,tr('mars',3)).raw_match,false)
+eq(run(travel,tc2,tr('mars',0)).raw_match,true);eq(run(travel,tc2,tr('mars',5)).raw_match,false)
+const overlapDignity=run(travel,tc2,tr('mars',3));eq(overlapDignity.condition_trace.natal_dignity.debilitated,true);eq(overlapDignity.raw_match,true)
 const bad=tr('mars',0);bad.martandaTravelDignity.natal.body='sun'
 eq(run(travel,tc2,bad).status,'unavailable')
 put(tc2,'mars','31');eq(run(travel,tc2,bad).raw_match,false)
