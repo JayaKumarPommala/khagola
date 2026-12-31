@@ -1393,6 +1393,169 @@
       ],
       "status": "implemented_source_based_reconstruction",
       "qualification": "1952 commentary witness only. Day offsets 26,22,18,14,10,6,2 thirtieths; night fifth weekday inclusive. Two exact onsets, no forbidden interval, rising sign or root authentication; no other Padavi witness borrowing."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_2_19_21_independent_ghata_vectors",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.19–21 root and commentary",
+        "printed_pages": [
+          32
+        ],
+        "pdf_pages": [
+          63
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "independent_natal_indexed_tables",
+      "inputs": [
+        "independently sourced natal Moon sign",
+        "canonical current lunar sign, weekday, or 27-star index"
+      ],
+      "existing_or_new_fields": [
+        "ghata_candra",
+        "ghata_vara",
+        "ghata_nakshatra",
+        "ghata_tithi"
+      ],
+      "status": "implemented_selected_printed_tables",
+      "qualification": "Mala's Ghata-candra sequence differs from the active Dipaka vector. The Mala root/gloss Shata=Shatataraka gives Shatabhishaj for Libra natal sign, whereas the active Dipaka star table gives Purvashada. These are independently stored witness readings, not harmonized. Weekday and tithi vectors agree with the active Dipaka tables but retain separate identity and weekday convention. 2.21 identifies journey etc.; raw subsets only, not universal prohibition."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "mala_2_14_18_24_shunya_and_contextual_pairs",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.14–18, 2.24 root and commentary",
+        "printed_pages": [
+          30,
+          31,
+          33,
+          34
+        ],
+        "pdf_pages": [
+          61,
+          62,
+          64,
+          65
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_monthly_sign_tithi_star_and_activity_tables",
+      "inputs": [
+        "explicit named lunar month and amanta/purnimanta basis",
+        "current monthly or within-paksha tithi",
+        "canonical current 27-star or Lagna sign",
+        "enclosing weekday and declared undertaking"
+      ],
+      "existing_or_new_fields": [
+        "shunya_month_rashi",
+        "shunya_month_tithi_exclusion",
+        "shunya_month_nakshatra_exclusion",
+        "shunya_tithi_lagna_exclusion",
+        "activity_weekday_star_exclusion"
+      ],
+      "status": "implemented_selected_printed_tables",
+      "qualification": "Month Rashi designation is categorical only, not an assumed Lagna or natal rule. Both-paksha and distinct-paksha month tithis retained; Ashvina one Shunya star and Pausha three preserved. 2.24 lists odd tithis 1 through 13 in both pakshas; no restriction inferred for unlisted tithis. 2.18 maps Saturday/Rohini to travel, Thursday/Pushya to marriage, Tuesday/Ashvini to house entry. Other activity ids not silently aliased. No lunar-month ownership inferred or automatic Krakaca relief."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "framework": "martanda_tyajya_1_dark_terminal_tithi_core",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Tyajya 1 root and commentary (digital 1.2)",
+        "printed_pages": [
+          2,
+          3
+        ],
+        "pdf_pages": [
+          8,
+          9
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_tithi_range_instantaneous_projection",
+      "inputs": [
+        "current monthly tithi indices and angular uncertainty"
+      ],
+      "existing_or_new_fields": [
+        "dark_terminal_tithi_exclusion",
+        "dark_terminal_civil_day_exclusion"
+      ],
+      "status": "implemented_tithi_core_civil_day_ownership_pending",
+      "qualification": "Commentary explicitly gives krsnatrayodasyadi-pratipadantam, dark Trayodashi through following bright Pratipad. Promoted existing dark_terminal_tithi_exclusion as opt-in instantaneous tithi core {0,27,28,29}, not earlier erroneous {26,27,28,29}. Civil-day ownership remains separately pending in dark_terminal_civil_day_exclusion. This is not complete civil-day timing."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "framework": "martanda_4_32_shuddhi_and_geometric_hora",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 32 root and commentary",
+        "printed_pages": [
+          64,
+          65
+        ],
+        "pdf_pages": [
+          70,
+          71
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "selected_lord_contact_and_geometric_hora",
+      "inputs": [
+        "joint current Lagna D1/D9 cells",
+        "admitted sign sets of relevant lords",
+        "explicit source-specific full/nonzero sign aspect policy",
+        "current Sun and Lagna exact longitude with angular uncertainty",
+        "compatible enclosing weekday"
+      ],
+      "existing_or_new_fields": [
+        "marriage_udaya_shuddhi_support",
+        "marriage_asta_shuddhi_support",
+        "marriage_geometric_hora_lord",
+        "marriage_udaya_shuddhi_view",
+        "marriage_asta_shuddhi_view"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "Own sign/D9 lord contact OR reciprocal occupancy OR reciprocal aspects; repeat same lord uses one position. Asta uses seventh of D1 and D9, separate support. Full/nonzero sign aspect is explicitly selected, not silently settled by verse. Positive traditional support labels only; no adverse outcome inferred from failure of this selected subset. Horā computed by 15-degree sectors of wrapped Lagna minus Sun, weekday lord sequence, not a fixed civil-time division; Hora valence and complete Bala unresolved."
+    },
+    {
+      "provider": "muhurta-dipaka",
+      "framework": "dipaka_26_57_rite_placements",
+      "locator": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous 26, 57 root and commentary; 27 selected study collation",
+        "printed_pages": [
+          29,
+          30,
+          57
+        ],
+        "pdf_pages": [
+          29,
+          30,
+          57
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "selected_activity_specific_positional_restrictions",
+      "inputs": [
+        "explicit whole-sign house policy for Upanayana",
+        "compatible current Lagna and graha positions",
+        "current Sun and Jupiter signs for Annaprashana"
+      ],
+      "existing_or_new_fields": [
+        "upanayana_sun_house_exclusion",
+        "upanayana_mars_house_exclusion",
+        "upanayana_saturn_house_exclusion",
+        "upanayana_mercury_house_exclusion",
+        "upanayana_jupiter_house_exclusion",
+        "upanayana_rahu_house_exclusion",
+        "annaprashana_solar_dhanu_mina_exclusion",
+        "annaprashana_jupiter_leo_exclusion"
+      ],
+      "status": "implemented_selected_positional_subsets",
+      "qualification": "26 gloss gives Sun/Mars/Saturn/Rahu/Moon in Lagna and all grahas in eighth; current selected subset adds five classical missing subjects and Rahu, while Moon/Venus prior fields remain. Ketu extension and strong benefic Navamsa not inferred. 57 commentary names Annaprashana and Sun Dhanu/Mina or southern course and Jupiter Simha; only two sign restrictions activated, other state/region clauses remain. 27 current tithi core corroborated; purvatithiyuta does not establish a previous civil-day interval."
     }
   ]
 }

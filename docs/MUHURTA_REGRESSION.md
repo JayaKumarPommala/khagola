@@ -264,3 +264,16 @@ architecture +60 (824). 285,215 + 7,349 = 292,564.
 34 judgments, 200 roles, 46 plans. Completion false.
 See MUHURTA_SOURCE_BATCH.md. Selected printed passages only;
 not full collation, native Node, CI or empirical validation.
+
+## Second consolidated multi-witness source batch
+
+Tested 67c3b82547124d54f871d71bf9f748ff7000f681: 31 registered suites passed,
+307,961 assertions, 156 pinned Git blobs verified, zero failures.
+Source batch 7,210 -> 22,454 (+15,244); activity knowledge
+2,389 -> 2,486 (+97); architecture 824 -> 880 (+56).
+292,564 + 15,244 + 97 + 56 = 307,961. Other 28 counts unchanged.
+20 executable additions (one promotion, 19 new fields), one new
+pending civil-day ownership field, two judgments, twenty roles.
+311 executable / 352 registered, 36 judgments, 220 roles, 46 plans.
+Completion false. See MUHURTA_SOURCE_BATCH_2.md. Selected printed
+pages only, not full collation, native Node, CI or empirical validation.
