@@ -124,7 +124,13 @@
       "roles": {
         "restriction": [
           "upanayana_moon_house_exclusion",
-          "upanayana_venus_house_exclusion"
+          "upanayana_venus_house_exclusion",
+          "upanayana_sun_house_exclusion",
+          "upanayana_mars_house_exclusion",
+          "upanayana_saturn_house_exclusion",
+          "upanayana_mercury_house_exclusion",
+          "upanayana_jupiter_house_exclusion",
+          "upanayana_rahu_house_exclusion"
         ],
         "support": [
           "upanayana_nakshatra_match",
@@ -265,7 +271,9 @@
       "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
       "roles": {
         "restriction": [
-          "annaprashana_tithi_exclusion"
+          "annaprashana_tithi_exclusion",
+          "annaprashana_solar_dhanu_mina_exclusion",
+          "annaprashana_jupiter_leo_exclusion"
         ],
         "support": [
           "annaprashana_nakshatra_core_match",

@@ -3480,5 +3480,171 @@
         }
       }
     ]
+  },
+  "marriage_udaya_shuddhi_view": {
+    "scope": "Selected Marriage 32 udaya sign-lord support, not complete suitability.",
+    "required": [
+      "marriage_udaya_shuddhi_support"
+    ],
+    "context": [
+      "marriage_shuddhi32_view"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            64
+          ],
+          "pdf_pages": [
+            70
+          ],
+          "verse": "Marriage 32",
+          "source_tier": "printed_passage_checked",
+          "reading": "Lagna and Navamsa joined/aspected by respective lords, or cross-occupied or cross-aspected by lords. Analogous seventh signs for Asta. Hora: subtract Sun from Lagna, double remaining signs, count weekday lord sequence Sun Venus Mercury Moon Saturn Jupiter Mars."
+        },
+        "meaning": "Exact qualifying aspect and other marital conditions remain separate."
+      }
+    ],
+    "cases": [
+      {
+        "id": "support",
+        "when": {
+          "field": "marriage_udaya_shuddhi_support",
+          "equals": true
+        },
+        "value": "selected_support_established",
+        "meaning": "Traditional favorable indication for the selected reference.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              64
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "Marriage 32",
+            "source_tier": "printed_passage_checked",
+            "reading": "Lagna and Navamsa joined/aspected by respective lords, or cross-occupied or cross-aspected by lords. Analogous seventh signs for Asta. Hora: subtract Sun from Lagna, double remaining signs, count weekday lord sequence Sun Venus Mercury Moon Saturn Jupiter Mars."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_marriage_support",
+            "value": "udaya_shuddhi_favorable_indication",
+            "qualification": "Source indication only, not a prediction of actual marriage outcome."
+          }
+        ]
+      },
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_udaya_shuddhi_support",
+          "equals": false
+        },
+        "value": "selected_support_not_established",
+        "meaning": "Selected branch does not hold; no adverse outcome inferred.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              64
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "Marriage 32",
+            "source_tier": "printed_passage_checked",
+            "reading": "Lagna and Navamsa joined/aspected by respective lords, or cross-occupied or cross-aspected by lords. Analogous seventh signs for Asta. Hora: subtract Sun from Lagna, double remaining signs, count weekday lord sequence Sun Venus Mercury Moon Saturn Jupiter Mars."
+          }
+        ],
+        "phala": []
+      }
+    ]
+  },
+  "marriage_asta_shuddhi_view": {
+    "scope": "Selected Marriage 32 asta sign-lord support, not complete suitability.",
+    "required": [
+      "marriage_asta_shuddhi_support"
+    ],
+    "context": [
+      "marriage_shuddhi32_view"
+    ],
+    "alternatives": [
+      {
+        "status": "unresolved",
+        "evidence": {
+          "source_witness_id": "martanda_1897",
+          "printed_pages": [
+            64
+          ],
+          "pdf_pages": [
+            70
+          ],
+          "verse": "Marriage 32",
+          "source_tier": "printed_passage_checked",
+          "reading": "Lagna and Navamsa joined/aspected by respective lords, or cross-occupied or cross-aspected by lords. Analogous seventh signs for Asta. Hora: subtract Sun from Lagna, double remaining signs, count weekday lord sequence Sun Venus Mercury Moon Saturn Jupiter Mars."
+        },
+        "meaning": "Exact qualifying aspect and other marital conditions remain separate."
+      }
+    ],
+    "cases": [
+      {
+        "id": "support",
+        "when": {
+          "field": "marriage_asta_shuddhi_support",
+          "equals": true
+        },
+        "value": "selected_support_established",
+        "meaning": "Traditional favorable indication for the selected reference.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              64
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "Marriage 32",
+            "source_tier": "printed_passage_checked",
+            "reading": "Lagna and Navamsa joined/aspected by respective lords, or cross-occupied or cross-aspected by lords. Analogous seventh signs for Asta. Hora: subtract Sun from Lagna, double remaining signs, count weekday lord sequence Sun Venus Mercury Moon Saturn Jupiter Mars."
+          }
+        ],
+        "phala": [
+          {
+            "kind": "traditional_marriage_support",
+            "value": "asta_shuddhi_favorable_indication",
+            "qualification": "Source indication only, not a prediction of actual marriage outcome."
+          }
+        ]
+      },
+      {
+        "id": "absent",
+        "when": {
+          "field": "marriage_asta_shuddhi_support",
+          "equals": false
+        },
+        "value": "selected_support_not_established",
+        "meaning": "Selected branch does not hold; no adverse outcome inferred.",
+        "evidence": [
+          {
+            "source_witness_id": "martanda_1897",
+            "printed_pages": [
+              64
+            ],
+            "pdf_pages": [
+              70
+            ],
+            "verse": "Marriage 32",
+            "source_tier": "printed_passage_checked",
+            "reading": "Lagna and Navamsa joined/aspected by respective lords, or cross-occupied or cross-aspected by lords. Analogous seventh signs for Asta. Hora: subtract Sun from Lagna, double remaining signs, count weekday lord sequence Sun Venus Mercury Moon Saturn Jupiter Mars."
+          }
+        ],
+        "phala": []
+      }
+    ]
   }
 }

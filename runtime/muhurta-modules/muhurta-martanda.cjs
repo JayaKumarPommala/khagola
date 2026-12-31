@@ -456,10 +456,36 @@ const profile=C.freeze({
       "note": "Anuradha, Hasta, Revati, Dhanishtha, three Uttaras, Pushya, Shatabhisha, Jyeshtha."
     },
     "dark_terminal_tithi_exclusion": {
-      "kind": "pending",
-      "verse": "1.2",
+      "kind": "mask",
+      "input": "tithi30",
+      "matches": [
+        0,
+        27,
+        28,
+        29
+      ],
+      "verse": "Tyajya 1 commentary (digital 1.2)",
+      "semantic": "martanda_dark_terminal_tithi_core",
       "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
-      "note": "kṛṣṇānaṅgacaturdinam. Prior instant mask [26,27,28,29] withdrew: monthly zero-based 26 denotes dark Dvādaśī, not Trayodaśī, and four civil days beginning at dark Trayodaśī may cross the pakṣa boundary. Do not equate dinas with instant tithi labels. Printed commentary and day ownership pending."
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Tyajya 1 (digital 1.2), commentary",
+        "printed_pages": [
+          2,
+          3
+        ],
+        "pdf_pages": [
+          8,
+          9
+        ],
+        "reading": "kṛṣṇatrayodaśyādi-pratipadantaṃ: from dark Trayodashi through the following Pratipad; distinct rejected alternative begins Dvadashi.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "opt_in": true,
+      "note": "Promoted from pending only as the instantaneous tithi-level reading of the explicit commentary range. Bright Pratipada is included; dark Dvadashi is not. No civil-day ownership inferred."
     },
     "travel_nakshatra_match": {
       "verse": "7.1",
@@ -3966,16 +3992,106 @@ const profile=C.freeze({
         "full_edition_collation": false
       },
       "note": "Movable D1 and movable D9 with Moon in Libra or Capricorn; selected conditional commentary interpretation."
+    },
+    "dark_terminal_civil_day_exclusion": {
+      "kind": "pending",
+      "verse": "Tyajya 1 commentary (digital 1.2)",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-1",
+      "note": "Separate civil-day ownership remains unresolved; instantaneous dark-terminal tithi predicate does not establish four sunrise days."
+    },
+    "marriage_udaya_shuddhi_support": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_udaya_shuddhi_support",
+      "kind": "martanda_bhava_component",
+      "component": "marriage32_shuddhi",
+      "reference": "lagna",
+      "activity": "marriage",
+      "verse": "Marriage 32",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 32",
+        "printed_pages": [
+          64,
+          65
+        ],
+        "pdf_pages": [
+          70,
+          71
+        ],
+        "reading": "Lagna and Navamsa joined/aspected by respective lords, or cross-occupied or cross-aspected by lords. Analogous seventh signs for Asta. Hora: subtract Sun from Lagna, double remaining signs, count weekday lord sequence Sun Venus Mercury Moon Saturn Jupiter Mars.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected sign-level own-lord joined/aspected OR reciprocal lord occupancy OR reciprocal aspects. Explicit full/nonzero aspect convention, no total Lagna Bala."
+    },
+    "marriage_asta_shuddhi_support": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_asta_shuddhi_support",
+      "kind": "martanda_bhava_component",
+      "component": "marriage32_shuddhi",
+      "reference": "seventh",
+      "activity": "marriage",
+      "verse": "Marriage 32",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 32",
+        "printed_pages": [
+          64,
+          65
+        ],
+        "pdf_pages": [
+          70,
+          71
+        ],
+        "reading": "Lagna and Navamsa joined/aspected by respective lords, or cross-occupied or cross-aspected by lords. Analogous seventh signs for Asta. Hora: subtract Sun from Lagna, double remaining signs, count weekday lord sequence Sun Venus Mercury Moon Saturn Jupiter Mars.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected sign-level own-lord joined/aspected OR reciprocal lord occupancy OR reciprocal aspects. Explicit full/nonzero aspect convention, no total Lagna Bala."
+    },
+    "marriage_geometric_hora_lord": {
+      "opt_in": true,
+      "semantic": "muhurta-martanda.marriage_geometric_hora_lord",
+      "kind": "martanda_bhava_component",
+      "component": "marriage32_hora",
+      "activity": "marriage",
+      "verse": "Marriage 32",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-4",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 32",
+        "printed_pages": [
+          64,
+          65
+        ],
+        "pdf_pages": [
+          70,
+          71
+        ],
+        "reading": "Lagna and Navamsa joined/aspected by respective lords, or cross-occupied or cross-aspected by lords. Analogous seventh signs for Asta. Hora: subtract Sun from Lagna, double remaining signs, count weekday lord sequence Sun Venus Mercury Moon Saturn Jupiter Mars.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "15-degree sectors of wrapped current Lagna minus Sun, starting from enclosing weekday lord. This is a geometric Hora, not Dipaka's fixed-duration one. Valence and full strength not inferred."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari","martandaPancaka","sunrise","martandaNatalMarriage"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari","martandaPancaka","sunrise","martandaNatalMarriage","martandaMarriage32","martandaGeometricHora"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out,diag})=>{
    if(['graha_own_or_exalted_sign','marriage_jupiter_natal_adverse','marriage_jupiter_natal_dignity_relief'].includes(d.component)){out.results[key]={...require('./martanda-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(['thread_dignity_support','travel_natal_dignity_support','jamitra_core_target','jamitra_core_relief'].includes(d.component)){out.results[key]={...require('./martanda-activity-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(['kartari_target','kartari_maha','kartari_relief'].includes(d.component)){out.results[key]={...require('./martanda-kartari.cjs').evaluate(c,o,d),...meta};return true}
    if(['pancaka_category','pancaka_context','pancaka_lagna_relief'].includes(d.component)){out.results[key]={...require('./martanda-pancaka.cjs').evaluate(c,o,d,profile.fields["day_night_muhurta"]),...meta};return true}
    if(['natal_eighth','natal_eighth_relief','praised_navamsa','final_navamsa','movable_navamsa'].includes(d.component)){out.results[key]={...require('./consolidated-martanda.cjs').evaluate(c,o,d),...meta};return true}
+   if(['marriage32_shuddhi','marriage32_hora'].includes(d.component)){out.results[key]={...require('./martanda-marriage32.cjs').evaluate(c,o,d),...meta};return true}
    if(d.component==='marriage_lagna_shadvarga'){out.results[key]={...require('./martanda-shadvarga.cjs').evaluate(c,o,diag),...meta};return true}
    if(['marriage_visha_interval','marriage_visha_relief'].includes(d.component)){out.results[key]={...require('./martanda-visha-relief.cjs').evaluate(c,o,d,profile.fields.nakshatra_visha_interval,d.component==='marriage_visha_relief'),...meta};return true}
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}

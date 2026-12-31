@@ -9,7 +9,8 @@
           "vedic_study_phalguna_tithi_core_exclusion",
           "vedic_study_magha_tithi_core_exclusion",
           "vedic_study_kartika_tithi_core_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [],
         "waiver_candidate": [
@@ -23,7 +24,8 @@
       "unresolved_source_conditions": [
         "adjacent_day_ownership",
         "other_study_restrictions",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -46,7 +48,8 @@
         "restriction": [
           "naming_tithi_exclusion",
           "naming_weekday_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [],
         "waiver_candidate": [
@@ -59,7 +62,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -80,7 +84,8 @@
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
         "restriction": [
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "cradle_nakshatra_match"
@@ -95,7 +100,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -118,7 +124,8 @@
         "restriction": [
           "ear_rite_weekday_exclusion",
           "ear_rite_tithi_core_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "ear_rite_nakshatra_core_match",
@@ -134,7 +141,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -156,7 +164,8 @@
       "roles": {
         "restriction": [
           "ploughing_weekday_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "ploughing_tithi_match"
@@ -171,7 +180,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -192,7 +202,8 @@
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
         "restriction": [
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "dancing_nakshatra_match"
@@ -207,7 +218,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -231,7 +243,8 @@
           "travel_nakshatra_exclusion",
           "travel_tithi_core_exclusion",
           "travel_bright_pratipada_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "travel_nakshatra_match",
@@ -249,7 +262,8 @@
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
         "travel_10_other_planets_and_independent_restrictions",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -271,7 +285,8 @@
       "roles": {
         "restriction": [
           "coronation_weekday_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [],
         "waiver_candidate": [
@@ -284,7 +299,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -305,7 +321,8 @@
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
         "restriction": [
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "new_clothes_weekday_match",
@@ -321,7 +338,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -366,11 +384,14 @@
           "marriage_birth_moon_eighth_restriction",
           "marriage_birth_lagna_eighth_restriction",
           "marriage_final_navamsa_nonvargottama_exclusion",
-          "marriage_movable_navamsa_moon_condition_exclusion"
+          "marriage_movable_navamsa_moon_condition_exclusion",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "marriage_nakshatra_match",
-          "marriage_lagna_navamsa_praised_sign"
+          "marriage_lagna_navamsa_praised_sign",
+          "marriage_udaya_shuddhi_support",
+          "marriage_asta_shuddhi_support"
         ],
         "waiver_candidate": [
           "visha_moon_house_waiver_match",
@@ -399,7 +420,8 @@
         "classification": [
           "marriage_mahakartari_lagna_match",
           "marriage_mahakartari_moon_match",
-          "martanda_pancaka_category"
+          "martanda_pancaka_category",
+          "marriage_geometric_hora_lord"
         ]
       },
       "judgments": [],
@@ -419,7 +441,9 @@
         "marriage_28_motion_source_node_dignity_and_relief_reference",
         "martanda_29_lagna_strength_twilight_and_activity_scope",
         "marriage_30_remaining_eighth_lord_occupant_vargas_and_bala",
-        "marriage_31_five_favorable_planets_definition"
+        "marriage_31_five_favorable_planets_definition",
+        "dark_terminal_civil_day_ownership",
+        "marriage_32_qualifying_aspect_and_hora_valence"
       ],
       "optional_judgments": [
         "marriage_mercury_strength_criterion",
@@ -440,7 +464,9 @@
         "marriage_kartari_moon_parihara",
         "martanda_pancaka_qualification",
         "marriage_birth_moon_eighth_parihara",
-        "marriage_birth_lagna_eighth_parihara"
+        "marriage_birth_lagna_eighth_parihara",
+        "marriage_udaya_shuddhi_view",
+        "marriage_asta_shuddhi_view"
       ],
       "relations": [
         {
@@ -563,6 +589,20 @@
             "marriage_birth_lagna_eighth_specific_relief"
           ],
           "scope": "This independently sourced natal reference only."
+        },
+        {
+          "judgment": "marriage_udaya_shuddhi_view",
+          "fields": [
+            "marriage_udaya_shuddhi_support"
+          ],
+          "scope": "Independent support; no restriction cleared."
+        },
+        {
+          "judgment": "marriage_asta_shuddhi_view",
+          "fields": [
+            "marriage_asta_shuddhi_support"
+          ],
+          "scope": "Independent support; no restriction cleared."
         }
       ]
     },
@@ -571,7 +611,8 @@
       "roles": {
         "restriction": [
           "house_building_solar_relative_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "house_building_nakshatra_match"
@@ -586,7 +627,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -609,7 +651,8 @@
         "restriction": [
           "house_pillar_rikta_exclusion",
           "house_pillar_weekday_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [],
         "waiver_candidate": [
@@ -622,7 +665,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -645,7 +689,8 @@
         "restriction": [
           "house_entry_solar_relative_exclusion",
           "house_entry_additional_solar_relative_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [],
         "waiver_candidate": [
@@ -658,7 +703,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -679,7 +725,8 @@
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
         "restriction": [
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "sacred_fire_nakshatra_match"
@@ -694,7 +741,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -716,7 +764,8 @@
       "roles": {
         "restriction": [
           "annaprashana_tithi_core_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "annaprashana_nakshatra_core_match"
@@ -731,7 +780,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -753,7 +803,8 @@
       "roles": {
         "restriction": [
           "choula_tithi_core_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "choula_lunar_month_core_match",
@@ -769,7 +820,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -790,7 +842,8 @@
       "scope": "Selected activity-specific Mārtaṇḍa conditions only; no assumed general waiver.",
       "roles": {
         "restriction": [
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "aksharambha_nakshatra_match"
@@ -805,7 +858,8 @@
       "judgments": [],
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"
@@ -828,7 +882,8 @@
         "restriction": [
           "upanayana_tithi_core_exclusion",
           "upanayana_nakshatra_exclusion",
-          "martanda_pancaka_context_restriction"
+          "martanda_pancaka_context_restriction",
+          "dark_terminal_tithi_exclusion"
         ],
         "support": [
           "upanayana_bright_paksha_match",
@@ -846,7 +901,8 @@
       "unresolved_source_conditions": [
         "full_activity_source_coverage",
         "samskara_17_complete_graha_ensemble_and_strong_veda_lord",
-        "martanda_29_lagna_strength_twilight_and_activity_scope"
+        "martanda_29_lagna_strength_twilight_and_activity_scope",
+        "dark_terminal_civil_day_ownership"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"

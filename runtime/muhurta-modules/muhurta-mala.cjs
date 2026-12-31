@@ -456,7 +456,7 @@ const profile=C.freeze({
       "source": "https://archive.org/stream/in.ernet.dli.2015.405996/2015.405996.Muhurt-Mala_djvu.txt",
       "source_tier": "digital_transcription_provisional",
       "opt_in": true,
-      "note": "Commentary explicitly lists Sunday Hasta, Monday Mṛgaśīrṣa, Tuesday Aśvinī, Wednesday Anurādhā, Thursday Puṣya, Friday Revatī, Saturday Rohiṇī. Explicit canonical 27 sectors and enclosing sunrise convention; source does not independently settle weekday boundary. Printed collation pending.",
+      "note": "Commentary explicitly lists Sunday Hasta, Monday Mṛgaśīrṣa, Tuesday Aśvinī, Wednesday Anurādhā, Thursday Puṣya, Friday Revatī, Saturday Rohiṇī. Explicit canonical 27 sectors and enclosing sunrise convention; source does not independently settle weekday boundary. Printed collation pending. The 1892 print p.30 confirms all seven pairs; this earlier DLI record retains its original witness identity.",
       "source_witness_id": "dli_2015_405996",
       "ocr_locator": {
         "format": "Archive.org web full-text rendering; line numbers not printed verse numbering",
@@ -672,7 +672,7 @@ const profile=C.freeze({
         2,
         4
       ],
-      "note": "Independently read class sequence, Aries-first natal rashi. Final Pūrṇā normalized from damaged OCR using root abbreviation and gloss. Raw classification, no other Ghāta vector inferred.",
+      "note": "Independently read class sequence, Aries-first natal rashi. Final Pūrṇā normalized from damaged OCR using root abbreviation and gloss. Raw classification, no other Ghāta vector inferred. The 1892 print p.32 confirms the class table; the DLI source identity remains separate.",
       "source_witness_id": "dli_2015_312413",
       "ocr_locator": {
         "format": "Archive.org web full-text rendering",
@@ -2284,6 +2284,458 @@ const profile=C.freeze({
         "full_edition_collation": false
       },
       "note": "Selected exact physical cycle and proportional partition; no broader exception or complete temporal restriction claim."
+    },
+    "ghata_candra": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.ghata_candra",
+      "kind": "indexed_predicate",
+      "origin": "janma_rashi",
+      "input": "lunar_rashi",
+      "domain": 12,
+      "table": [
+        0,
+        5,
+        10,
+        4,
+        9,
+        2,
+        8,
+        1,
+        11,
+        4,
+        8,
+        10
+      ],
+      "verse": "2.19",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.19",
+        "printed_pages": [
+          32
+        ],
+        "pdf_pages": [
+          63
+        ],
+        "reading": "Mesha Kanya Kumbha Simha Makara Mithuna Dhanu Vrshabha Mina Simha Dhanu Kumbha, Aries-first. Commentary explicit for all twelve.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Independent Mala witness; Ghata raw classification, canonical 27 stars or enclosing sunrise as applicable. 2.21 identifies travel etc.; not universal prohibition."
+    },
+    "ghata_vara": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.ghata_vara",
+      "kind": "indexed_predicate",
+      "origin": "janma_rashi",
+      "input": "vara",
+      "domain": 7,
+      "table": [
+        0,
+        6,
+        1,
+        3,
+        6,
+        6,
+        4,
+        5,
+        5,
+        2,
+        4,
+        5
+      ],
+      "verse": "2.20",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.20",
+        "printed_pages": [
+          32
+        ],
+        "pdf_pages": [
+          63
+        ],
+        "reading": "Ravi Shani Chandra Budha Shani Shani Guru Shukra Shukra Mangala Guru Shukra, consecutive Venus readings retained.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Independent Mala witness; Ghata raw classification, canonical 27 stars or enclosing sunrise as applicable. 2.21 identifies travel etc.; not universal prohibition."
+    },
+    "ghata_nakshatra": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.ghata_nakshatra",
+      "kind": "indexed_predicate",
+      "origin": "janma_rashi",
+      "input": "nakshatra",
+      "domain": 27,
+      "table": [
+        9,
+        12,
+        14,
+        16,
+        18,
+        21,
+        23,
+        26,
+        1,
+        3,
+        5,
+        8
+      ],
+      "verse": "2.21",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.21",
+        "printed_pages": [
+          32
+        ],
+        "pdf_pages": [
+          63
+        ],
+        "reading": "Magha Hasta Svati Mitra=Anuradha Asapa=Mula Achyuta=Shravana Shata=Shatataraka (Shatabhishaj) Antya=Revati Bharani Brahma=Rohini Raudra=Ardra Ashlesha. Shata is explicit Satataraka, not Purvashada.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Independent Mala witness; Ghata raw classification, canonical 27 stars or enclosing sunrise as applicable. 2.21 identifies travel etc.; not universal prohibition."
+    },
+    "shunya_month_rashi": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.shunya_month_rashi",
+      "kind": "category",
+      "input": "lunar_month_name",
+      "groups": {
+        "kumbha": [
+          0
+        ],
+        "mina": [
+          1
+        ],
+        "vrshabha": [
+          2
+        ],
+        "mithuna": [
+          3
+        ],
+        "mesha": [
+          4
+        ],
+        "kanya": [
+          5
+        ],
+        "vrshchika": [
+          6
+        ],
+        "tula": [
+          7
+        ],
+        "dhanu": [
+          8
+        ],
+        "karka": [
+          9
+        ],
+        "makara": [
+          10
+        ],
+        "simha": [
+          11
+        ]
+      },
+      "verse": "2.14",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.14",
+        "printed_pages": [
+          30
+        ],
+        "pdf_pages": [
+          61
+        ],
+        "reading": "Chaitra-first vacant sign ordinals 11,12,2,3,1,6,8,7,9,4,10,5.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Category of sign designated shunya by lunar month only. Does not decide which current/natal referent to test. Explicit caller lunar-month basis."
+    },
+    "shunya_month_tithi_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.shunya_month_tithi_exclusion",
+      "kind": "indexed_set_predicate",
+      "origin": "lunar_month_name",
+      "input": "tithi30",
+      "domain": 30,
+      "table": [
+        [
+          7,
+          22,
+          8,
+          23
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          1,
+          16,
+          2,
+          17
+        ],
+        [
+          0,
+          15,
+          1,
+          16
+        ],
+        [
+          9,
+          24,
+          10,
+          25
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          6,
+          21,
+          7,
+          22
+        ],
+        [
+          3,
+          18,
+          4,
+          19
+        ],
+        [
+          5,
+          19
+        ],
+        [
+          2,
+          18
+        ]
+      ],
+      "verse": "2.15–16",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.15–16",
+        "printed_pages": [
+          30,
+          31
+        ],
+        "pdf_pages": [
+          61,
+          62
+        ],
+        "reading": "Both fortnights: Chaitra 8/9, Vaishakha 12, Shravana 2/3, Bhadra 1/2, Ashvina 10/11, Margashirsha 7/8, Pausha 4/5. Bright/dark: Jyeshtha 13/14, Ashadha 7/6, Kartika 14/5, Magha 6/5, Phalguna 3/4.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Paksha-dependent monthly table; month name and amanta/purnimanta basis must be explicitly supplied, text not used to choose calendar ownership."
+    },
+    "shunya_month_nakshatra_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.shunya_month_nakshatra_exclusion",
+      "kind": "indexed_set_predicate",
+      "origin": "lunar_month_name",
+      "input": "nakshatra",
+      "domain": 27,
+      "table": [
+        [
+          3,
+          0
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          10,
+          22
+        ],
+        [
+          21,
+          20
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          24
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          12,
+          5,
+          0
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          17,
+          1
+        ]
+      ],
+      "verse": "2.17",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.17",
+        "printed_pages": [
+          31
+        ],
+        "pdf_pages": [
+          62
+        ],
+        "reading": "Gloss Chaitra Rohini/Ashvini; Vaishakha Svati/Citra; Jyeshtha Uttarashada/Pushya; Ashadha Purvaphalguni/Dhanishtha; Shravana Shravana/Uttarashada; Bhadra Shatatara/Revati; Ashvina Purvabhadrapada; Kartika Krittika/Magha; Marga Citra/Vishakha; Pausha Hasta/Ardra/Ashvini; Magha Mula/Shravana; Phalguna Jyeshtha/Bharani.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Retains single Ashvina star and three Pausha stars, no forced 2-star symmetry. Canonical 27-star projection."
+    },
+    "shunya_tithi_lagna_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.shunya_tithi_lagna_exclusion",
+      "kind": "indexed_set_predicate",
+      "origin": "tithi15",
+      "input": "lagna_sign",
+      "domain": 12,
+      "table": [
+        [
+          6,
+          9
+        ],
+        [],
+        [
+          9,
+          4
+        ],
+        [],
+        [
+          2,
+          5
+        ],
+        [],
+        [
+          8,
+          3
+        ],
+        [],
+        [
+          4,
+          3
+        ],
+        [],
+        [
+          8,
+          11
+        ],
+        [],
+        [
+          1,
+          11
+        ],
+        [],
+        []
+      ],
+      "verse": "2.24",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.24",
+        "printed_pages": [
+          33,
+          34
+        ],
+        "pdf_pages": [
+          64,
+          65
+        ],
+        "reading": "From Pratipada in each fortnight, odd ordinals 1/3/5/7/9/11/13 give Tula/Makara, Makara/Simha, Mithuna/Kanya, Dhanu/Karka, Simha/Karka, Dhanu/Mina, Vrshabha/Mina.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Only listed odd tithis through 13; terminal 15 and unlisted tithis have no listed pair, not proof of complete suitability."
+    },
+    "activity_weekday_star_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-mala.activity_weekday_star_exclusion",
+      "kind": "activity_weekday_star_set",
+      "input": "nakshatra",
+      "by_activity": {
+        "travel": {
+          "weekday": 6,
+          "star": 3
+        },
+        "marriage": {
+          "weekday": 4,
+          "star": 7
+        },
+        "house_entry": {
+          "weekday": 2,
+          "star": 0
+        }
+      },
+      "verse": "2.18",
+      "source": "https://virasat.dcpune.ac.in/jspui/handle/123456789/51141",
+      "source_witness_id": "mala_deccan_025268",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.18",
+        "printed_pages": [
+          31
+        ],
+        "pdf_pages": [
+          62
+        ],
+        "reading": "Saturday Rohini for journey; Thursday Pushya for marriage; Tuesday Ashvini for house entry.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Explicit activity ids, weekday-star conjunction. Unlisted undertaking has no listed combination under this field; no other activity aliases inferred."
     }
   },
   "source_witnesses": {
@@ -2345,6 +2797,6 @@ const profile=C.freeze({
     }
   }
 })
-const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge","malaDaylight","malaUndertaking","cintamaniGocara","cintamaniMoonModifiers","malaMoonGocara","malaPhysicalCycle","sunrise"],"active")
+const manifest=C.manifest("muhurta-mala","mala","raghunatha-selected-catalog",profile,["malaNumerals","janmaRashi","explicitStar28","yogaTransit","malaBala","malaLunarAge","malaDaylight","malaUndertaking","cintamaniGocara","cintamaniMoonModifiers","malaMoonGocara","malaPhysicalCycle","sunrise","lunarMonth"],"active")
 const adapter={evaluate:({c,o,d,meta,out,key,p})=>{if(d.kind==='source_time_component'){out.results[key]={...require('./consolidated-source-time.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_bala_component'){out.results[key]={...require('./mala-bala.cjs').evaluate(c,o,d),...meta};return true}if(d.kind==='mala_word_numeral'||d.kind==='mala_digit_sequence'){out.results[key]={...require('../mala-numerals.cjs').evaluate(key,o,p),...meta};return true}return false}}
 module.exports={profile,manifest,adapter}

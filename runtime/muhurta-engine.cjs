@@ -57,6 +57,7 @@ function create(id,p,adapter={},manifest=null){
    if(Object.hasOwn(adapter.inputs??{},k))return adapter.inputs[k](c,o)
    if(k.startsWith('natal_house_')&&['sun','moon','mars','mercury','jupiter','venus','saturn'].includes(k.slice(12)))return Operators.natalHouse(c,o,k.slice(12))
    if(k==='lunar_month_name')return Operators.lunarMonth(c,o)
+   if(k==='lagna_sign')return Operators.signOfPosition(c,'lagna')
    if(k==='janma_rashi')return Operators.janmaRashi(c,o)
    if(k==='explicit_star28')return Operators.explicitStar28(c,o)
    switch(k){case 'natal_nakshatra':return natalNakshatra(c,o);case 'solar_rashi':return C.solarRashis(c);case 'lunar_rashi':return C.lunarRashis(c);case 'sun_nakshatra':return sunNakshatras(c);case 'nakshatra':return C.nakshatras(c);case 'jupiter_nakshatra':return planetNakshatras(c,'jupiter');case 'vara':return weekday(c,o);case 'half_tithi':return halfTithis(c);case 'tithi15':return C.tithis(c);case 'tithi30':return monthlyTithis(c);case 'tithi_class':{const a=get('tithi15');return a&&distinct(a.map(i=>i%5))}default:throw Error('unknown Muhurta classification '+k)}
@@ -97,6 +98,21 @@ function create(id,p,adapter={},manifest=null){
     jobs.push({key,meta,admitted:a,target:d.by_weekday[w[0]]});continue
    }
    if(adapter.evaluate?.({c,o,key,d,p,meta,out,jobs,get,missing,diag}))continue
+   if(d.kind==='indexed_set_predicate'){
+    const a=get(d.origin),b=get(d.input)
+    if(!a||!b){out.results[key]=missing(meta,'compatible_'+d.origin+'_and_'+d.input+'_required');continue}
+    if(!Number.isInteger(d.domain)||d.domain<1||d.domain>60||!Array.isArray(d.table)||d.table.some(row=>!Array.isArray(row)||row.some(i=>!Number.isInteger(i)||i<0||i>=d.domain))||a.some(i=>!Number.isInteger(i)||i<0||i>=d.table.length)||b.some(i=>!Number.isInteger(i)||i<0||i>=d.domain))throw Error('invalid indexed set table')
+    jobs.push({key,meta,admitted:distinct(a.flatMap(i=>b.map(v=>Number(d.table[i].includes(v))))),target:[1]});continue
+   }
+   if(d.kind==='activity_weekday_star_set'){
+    if(!act){out.results[key]=missing(meta,'explicit_activity_required');continue}
+    const row=Object.hasOwn(d.by_activity,act.id)?d.by_activity[act.id]:null
+    if(!row){out.results[key]={status:'determined',raw_match:false,...rawMeta,...meta};continue}
+    const w=get('vara'),a=get('nakshatra')
+    const values=Operators.conjunction([{admitted:w,target:[row.weekday]},{admitted:a,target:[row.star]}])
+    if(!values){out.results[key]=missing(meta,'compatible_weekday_and_star_required');continue}
+    jobs.push({key,meta,admitted:values,target:[1]});continue
+   }
    if(d.kind==='indexed_predicate'){
     const a=get(d.origin),b=get(d.input)
     if(!a||!b){out.results[key]=missing(meta,'compatible_'+d.origin+'_and_'+d.input+'_required');continue}

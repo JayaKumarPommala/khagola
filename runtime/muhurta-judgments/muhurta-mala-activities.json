@@ -21,7 +21,14 @@
         "yamaghanta_day_core",
         "kulika_day_core",
         "kulika_night_core",
-        "ardhayama_day_core"
+        "ardhayama_day_core",
+        "ghata_candra",
+        "ghata_vara",
+        "ghata_nakshatra",
+        "shunya_month_tithi_exclusion",
+        "shunya_month_nakshatra_exclusion",
+        "shunya_tithi_lagna_exclusion",
+        "activity_weekday_star_exclusion"
       ],
       "support": [
         "amritasiddhi_weekday_star",
@@ -41,7 +48,8 @@
         "paksha_tithi_grade",
         "karana_nature",
         "tripushkara_match",
-        "dvipushkara_match"
+        "dvipushkara_match",
+        "shunya_month_rashi"
       ]
     },
     "judgments": [
@@ -68,7 +76,8 @@
       "performer_gochara_definition",
       "remaining_243_244_scope_and_bala_definition",
       "cintamani_reference_full_bala_and_gocara",
-      "mala_2_11_day_scope_and_2_12_saturday_additional_slot"
+      "mala_2_11_day_scope_and_2_12_saturday_additional_slot",
+      "mala_2_14_month_rashi_referent_and_month_ownership"
     ],
     "relations": [
       {

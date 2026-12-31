@@ -1060,8 +1060,23 @@ const profile=C.freeze({
       "activity": "vidyarambha",
       "source": "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/pramANa-sankalanam/laghu_muhurtadipaka-mahadeva/sarva-prastutiH/02/",
       "source_tier": "digital_transcription_provisional",
-      "note": "Raw core list: Pratipadā, Caturthī, Aṣṭamī, Navamī, Trayodaśī, Caturdaśī, both terminal tithis (full/new moon). Pakṣa-independent for unqualified ordinals. Previous-day anadhyāya conditions and separately quoted list are not inferred.",
-      "opt_in": true
+      "note": "Raw core list: Pratipadā, Caturthī, Aṣṭamī, Navamī, Trayodaśī, Caturdaśī, both terminal tithis (full/new moon). Pakṣa-independent for unqualified ordinals. Previous-day anadhyāya conditions and separately quoted list are not inferred. Printed pp.29–30 corroborate the current within-paksha set. Puradinayuta gloss purvatithiyuta does not establish a previous civil-day interval; that temporal condition remains pending.",
+      "opt_in": true,
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 27",
+        "printed_pages": [
+          29,
+          30
+        ],
+        "pdf_pages": [
+          29,
+          30
+        ],
+        "reading": "Gloss names Ashtami, Navami, Trayodashi, Chaturdashi, Amavasya, Purnima, Pratipad and Chaturthi; preceding-tithi/Anadhyaya clauses separately stated.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      }
     },
     "upanayana_nakshatra_match": {
       "verse": "2.26; continuous verse 26",
@@ -2745,6 +2760,237 @@ const profile=C.freeze({
         "full_edition_collation": false
       },
       "note": "Selected nine-graha interpretation of other seven; whole-sign seventh only."
+    },
+    "upanayana_sun_house_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.upanayana_sun_house_exclusion",
+      "kind": "mask",
+      "input": "house_sun",
+      "matches": [
+        1,
+        8
+      ],
+      "activity": "upanayana",
+      "verse": "Continuous verse 26",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 26",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          29
+        ],
+        "reading": "Gloss names Sun Mars Saturn Rahu Moon as adverse Lagna occupancy; avoids all grahas in eighth. Explicit selected whole-sign subset; independent strength and benefic Navamsa not inferred.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected classical graha whole-sign restriction from print; does not determine total ritual eligibility or strength."
+    },
+    "upanayana_mars_house_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.upanayana_mars_house_exclusion",
+      "kind": "mask",
+      "input": "house_mars",
+      "matches": [
+        1,
+        8
+      ],
+      "activity": "upanayana",
+      "verse": "Continuous verse 26",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 26",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          29
+        ],
+        "reading": "Gloss names Sun Mars Saturn Rahu Moon as adverse Lagna occupancy; avoids all grahas in eighth. Explicit selected whole-sign subset; independent strength and benefic Navamsa not inferred.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected classical graha whole-sign restriction from print; does not determine total ritual eligibility or strength."
+    },
+    "upanayana_saturn_house_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.upanayana_saturn_house_exclusion",
+      "kind": "mask",
+      "input": "house_saturn",
+      "matches": [
+        1,
+        8
+      ],
+      "activity": "upanayana",
+      "verse": "Continuous verse 26",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 26",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          29
+        ],
+        "reading": "Gloss names Sun Mars Saturn Rahu Moon as adverse Lagna occupancy; avoids all grahas in eighth. Explicit selected whole-sign subset; independent strength and benefic Navamsa not inferred.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected classical graha whole-sign restriction from print; does not determine total ritual eligibility or strength."
+    },
+    "upanayana_mercury_house_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.upanayana_mercury_house_exclusion",
+      "kind": "mask",
+      "input": "house_mercury",
+      "matches": [
+        8
+      ],
+      "activity": "upanayana",
+      "verse": "Continuous verse 26",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 26",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          29
+        ],
+        "reading": "Gloss names Sun Mars Saturn Rahu Moon as adverse Lagna occupancy; avoids all grahas in eighth. Explicit selected whole-sign subset; independent strength and benefic Navamsa not inferred.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected classical graha whole-sign restriction from print; does not determine total ritual eligibility or strength."
+    },
+    "upanayana_jupiter_house_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.upanayana_jupiter_house_exclusion",
+      "kind": "mask",
+      "input": "house_jupiter",
+      "matches": [
+        8
+      ],
+      "activity": "upanayana",
+      "verse": "Continuous verse 26",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 26",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          29
+        ],
+        "reading": "Gloss names Sun Mars Saturn Rahu Moon as adverse Lagna occupancy; avoids all grahas in eighth. Explicit selected whole-sign subset; independent strength and benefic Navamsa not inferred.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected classical graha whole-sign restriction from print; does not determine total ritual eligibility or strength."
+    },
+    "upanayana_rahu_house_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.upanayana_rahu_house_exclusion",
+      "kind": "dipaka_geometry_component",
+      "component": "node_house",
+      "body": "rahu",
+      "target_houses": [
+        1,
+        8
+      ],
+      "activity": "upanayana",
+      "verse": "Continuous verse 26",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 26",
+        "printed_pages": [
+          29
+        ],
+        "pdf_pages": [
+          29
+        ],
+        "reading": "Gloss names Sun Mars Saturn Rahu Moon as adverse Lagna occupancy; avoids all grahas in eighth. Explicit selected whole-sign subset; independent strength and benefic Navamsa not inferred.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Rahu explicitly named in Lagna list, and included in all-graha eighth clause under selected scope; explicit node position and whole-sign policy required."
+    },
+    "annaprashana_solar_dhanu_mina_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.annaprashana_solar_dhanu_mina_exclusion",
+      "kind": "mask",
+      "input": "solar_rashi",
+      "matches": [
+        8,
+        11
+      ],
+      "activity": "annaprashana",
+      "verse": "Continuous verse 57",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 57",
+        "printed_pages": [
+          57
+        ],
+        "pdf_pages": [
+          57
+        ],
+        "reading": "Sun in Dhanu or Mina (or southern course), Jupiter in Simha, or other stated conditions; Annaprashana explicitly named in gloss. These sign restrictions alone do not settle regional exceptions.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Selected explicit solar sign branch only; no Dakshinayana definition or exception imported."
+    },
+    "annaprashana_jupiter_leo_exclusion": {
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.annaprashana_jupiter_leo_exclusion",
+      "kind": "dipaka_geometry_component",
+      "component": "planet_sign",
+      "body": "jupiter",
+      "target_signs": [
+        4
+      ],
+      "activity": "annaprashana",
+      "verse": "Continuous verse 57",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "printed_passage_checked",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 57",
+        "printed_pages": [
+          57
+        ],
+        "pdf_pages": [
+          57
+        ],
+        "reading": "Sun in Dhanu or Mina (or southern course), Jupiter in Simha, or other stated conditions; Annaprashana explicitly named in gloss. These sign restrictions alone do not settle regional exceptions.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "note": "Raw Jupiter-in-Leo criterion, no regional or age/motion/combustion exception inferred."
     }
   }
 })
