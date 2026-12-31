@@ -1264,6 +1264,135 @@
       ],
       "status": "implemented_source_based_reconstruction_with_attested_strength",
       "qualification": "1897 printed p.61 example completed tithi 14 + Scorpio 8 = 22 remainder 4 Raja; modulo nine table 1 Mrtyu,2 Agni,4 Raja,6 Chora,8 Roga, others none. Listed weekday/time/undertaking conditions evaluated as alternatives. House-work mapping to house_building/pillar_raising/house_entry declared, service direct explicit activity, no unregistered activity alias. Reuses exact physical day/night and sunrise weekday; twilight attested without invented duration. Nonweak Lagna is independently attested, not inferred from four-of-six, sign dignity or generic numerical Bala. Negative traditional label only when active context, weak Lagna and unique category are established. Uncertain category remains unresolved for category-specific judgment even if contextual target itself is determined. No imported Dipaka monthly convention, other cancellation, or actual outcome forecast."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "framework": "consolidated_martanda_natal_eighth_and_navamsa",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 30–31",
+        "printed_pages": [
+          62,
+          63
+        ],
+        "pdf_pages": [
+          68,
+          69
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "independent_natal_reference_and_joint_d1_d9",
+      "inputs": [
+        "independently sourced natal Moon and ascendant signs",
+        "admitted current Lagna and lunar longitudes",
+        "declared mutual natural friendship interpretation"
+      ],
+      "existing_or_new_fields": [
+        "marriage_birth_moon_eighth_restriction",
+        "marriage_birth_moon_eighth_specific_relief",
+        "marriage_birth_lagna_eighth_restriction",
+        "marriage_birth_lagna_eighth_specific_relief",
+        "marriage_lagna_navamsa_praised_sign",
+        "marriage_final_navamsa_nonvargottama_exclusion",
+        "marriage_movable_navamsa_moon_condition_exclusion",
+        "marriage_birth_moon_eighth_parihara",
+        "marriage_birth_lagna_eighth_parihara"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "Selected direct eighth-sign scope and same or mutually friendly natal/eighth lords; other eighth-lord/occupant varga conditions, full strength and consequences unresolved. Joint D1/D9 cells for praised signs, final non-vargottama and conditional movable Navamsa. Neither natal reference substitutes for the other."
+    },
+    {
+      "provider": "muhurta-dipaka",
+      "framework": "consolidated_dipaka_marriage_navamsa_nodes",
+      "locator": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 15",
+        "printed_pages": [
+          19,
+          20
+        ],
+        "pdf_pages": [
+          19,
+          20
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "selected_marriage_positional_rules",
+      "inputs": [
+        "compatible admitted current Lagna degrees",
+        "explicit whole-sign house policy and independently sourced node positions"
+      ],
+      "existing_or_new_fields": [
+        "marriage_human_navamsa_support",
+        "marriage_rahu_seventh_exclusion",
+        "marriage_ketu_seventh_exclusion"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "Four Navamsa signs named in gloss; seventh-position other-seven reading under selected nine-graha projection excludes Moon and Jupiter. Human D1 sign halves and complete marriage suitability not inferred. Node input contract remains Dipaka-local."
+    },
+    {
+      "provider": "muhurta-mala",
+      "framework": "consolidated_mala_weekday_and_physical_slots",
+      "locator": {
+        "witness": "mala_deccan_025268",
+        "verse": "2.6 commentary, 2.7–13",
+        "printed_pages": [
+          28,
+          29
+        ],
+        "pdf_pages": [
+          59,
+          60
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "weekday_tithi_star_tables_and_physical_slots",
+      "inputs": [
+        "enclosing sunrise weekday",
+        "within-paksha tithi or canonical 27-star projection",
+        "exact physical day/night cycle for temporal slots"
+      ],
+      "existing_or_new_fields": [
+        "samvarta_weekday_tithi",
+        "dagdha_weekday_tithi",
+        "visha_weekday_tithi",
+        "vahnijihva_weekday_tithi",
+        "dagdha_weekday_star",
+        "janma_weekday_tithi",
+        "mrtyu_weekday_star",
+        "yamaghanta_weekday_star",
+        "siddha_weekday_tithi",
+        "yamaghanta_day_core",
+        "kulika_day_core",
+        "kulika_night_core",
+        "ardhayama_day_core"
+      ],
+      "status": "implemented_selected_printed_tables_and_source_based_temporal_reconstruction",
+      "qualification": "Independent Mala tables; no transfer from Cintamani/Dipaka. Proportional fifteen-slot day/night and eighth-day Ardhayama; additional Saturday final slot and Yamaghanta full temporal scope unresolved. New raw restrictions not automatically relieved by Krakaca-specific opinions."
+    },
+    {
+      "provider": "muhurta-padavi-purushottama",
+      "framework": "consolidated_padavi_1952_gulika_onsets",
+      "locator": {
+        "witness": "vasudeva_sharma_1952_indexed_commentary",
+        "verse": "Nityadosha item 4",
+        "printed_pages": [
+          4
+        ],
+        "pdf_pages": [
+          16
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "exact_physical_onset_instants",
+      "inputs": [
+        "same-cycle exact sunrise/sunset/next sunrise and weekday"
+      ],
+      "existing_or_new_fields": [
+        "gulika_rise_times_1952"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "1952 commentary witness only. Day offsets 26,22,18,14,10,6,2 thirtieths; night fifth weekday inclusive. Two exact onsets, no forbidden interval, rising sign or root authentication; no other Padavi witness borrowing."
     }
   ]
 }

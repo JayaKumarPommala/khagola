@@ -253,3 +253,14 @@ Three fields, one judgment, three roles. Six-work 267 executable /
 reference fields. Completion false; no new suite or opcode.
 See MUHURTA_MARTANDA_PANCAKA.md. Selected printed passage review,
 not full collation, native Node, CI or empirical validation.
+
+## Consolidated multi-witness source batch
+
+Tested e2709c217a768904087a386ac35c16b3baaa2c99: all 31 registered suites passed,
+292,564 assertions, 155 verified Git blobs, zero failures.
+New source batch suite 7,210; activity knowledge +79 (2,389),
+architecture +60 (824). 285,215 + 7,349 = 292,564.
+24 fields, 2 judgments, 23 roles; 291 executable / 332 registered,
+34 judgments, 200 roles, 46 plans. Completion false.
+See MUHURTA_SOURCE_BATCH.md. Selected printed passages only;
+not full collation, native Node, CI or empirical validation.
