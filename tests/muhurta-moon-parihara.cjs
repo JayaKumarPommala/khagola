@@ -643,4 +643,69 @@ const active=N.evaluateActivity(a,{provider:id,results:{[key]:run(key,ctx(three)
 eq(active.remaining_listed_restrictions.includes(key),true);eq(active.full_activity_suitability,'not_evaluated')
 }
 
+
+{
+const D=require('../runtime/muhurta-modules/martanda-dignity.cjs')
+const raw='marriage_jupiter_natal_adverse_restriction',relief='marriage_jupiter_natal_dignity_relief',judgment='marriage_jupiter_natal_dignity_parihara',generic='graha_own_or_exalted_sign'
+const grahas=['sun','moon','mars','mercury','jupiter','venus','saturn'],exalt=[0,1,9,5,3,11,6],own=[[4],[3],[0,7],[2,5],[8,11],[1,6],[9,10]]
+const put=(c,b,lon,error='0')=>{if(['sun','moon'].includes(b)){c.longitudes[b]=String(lon);(c.angular_error_deg??={})[b]=error}else c.planet_positions[b]=pos(lon,error)}
+const ctx=()=>{const c=mk(0,1);c.longitudes.sun='1';return c}
+const opts=body=>({martandaDignity:{policy:D.POLICY,body,source:'synthetic selected dignity interpretation'}})
+const natal=index=>({index,frame,convention:'equal_sidereal_12_v1',source:'synthetic bride birth Moon sign'})
+const jo=index=>({janmaRashi:natal(index),martandaJupiterMarriage:{policy:D.BRIDE,source:'explicit bride natal reference'}})
+const pair=(c,o)=>m.evaluate(c,{fields:[raw,relief],...o})
+cat='martanda_dignity_signs'
+for(let i=0;i<7;i++)for(let sign=0;sign<12;sign++){
+ const b=grahas[i],c=ctx();put(c,b,30*sign+1)
+ const r=run(generic,c,opts(b)),v=r.branches[0]
+ eq(r.status,'determined');eq(v.sign,sign);eq(v.exalted,sign===exalt[i]);eq(v.debilitated,sign===(exalt[i]+6)%12)
+ eq(v.own,own[i].includes(sign));eq(r.raw_match,own[i].includes(sign)||sign===exalt[i])
+ eq(r.exaltation_sign,exalt[i]);eq(r.own_signs,own[i])
+}
+cat='martanda_jupiter_dignity_target'
+for(let n=0;n<12;n++)for(let s=0;s<12;s++){
+ const c=ctx();put(c,'jupiter',30*s+1)
+ const r=pair(c,jo(n)),h=(s-n+12)%12+1,a=[4,8,12].includes(h),f=a&&[3,8,11].includes(s)
+ eq(r.results[raw].raw_match,a);eq(r.results[raw].branches[0].natal_house,h);eq(r.results[relief].raw_match,f)
+ const j=N.evaluate(N.select(id,judgment),r).results[judgment]
+ eq(j.status,'determined');eq(j.target_resolution.disposition,!a?'target_absent':f?'relieved_by_listed_exception':'not_relieved_by_listed_exception')
+ eq(j.traditional_phala.length,f?1:0)
+}
+cat='martanda_dignity_guards'
+const c=ctx();put(c,'jupiter','90','1/3600')
+eq(run(generic,c,opts('jupiter')).status,'underdetermined')
+eq(run(generic,c,opts('jupiter')).possible,[false,true])
+eq(run(relief,c,jo(0)).status,'underdetermined')
+eq(run(relief,c,jo(1)).raw_match,false)
+eq(run(raw,c,jo(0)).status,'underdetermined')
+// Mercury is both own and exalted in Virgo; it is still one predicate.
+const mer=ctx();put(mer,'mercury','150')
+eq(run(generic,mer,opts('mercury')).branches[0].own,true)
+eq(run(generic,mer,opts('mercury')).branches[0].exalted,true)
+eq(run(generic,mer,opts('mercury')).raw_match,true)
+eq(run(generic,ctx(),{}).status,'unavailable')
+eq(run(generic,ctx(),{martandaDignity:{...opts('sun').martandaDignity,policy:'other'}}).status,'unavailable')
+fail(()=>run(generic,ctx(),opts('rahu')))
+eq(run(raw,ctx(),{janmaRashi:natal(0)}).status,'unavailable')
+eq(run(raw,ctx(),{martandaJupiterMarriage:jo(0).martandaJupiterMarriage}).status,'unavailable')
+eq(run(raw,ctx(),{...jo(0),janmaRashi:{...natal(0),frame:'lahiri_sidereal'}}).status,'unavailable')
+eq(run(raw,{...ctx(),activity:{id:'travel'}},jo(0)).status,'unavailable')
+const absent=ctx();delete absent.planet_positions.jupiter
+eq(run(raw,absent,jo(0)).status,'unavailable')
+cat='martanda_dignity_facade'
+const req={day:'7',frame:'sidereal',longitudes:{jupiter:'91',lagna:'0'},diagnostics:true},rc={activity:{id:'marriage'},ruleIdentities:true}
+const o=jo(0),out=L.muhurta({...req,modules:[{id:'martanda',judgments:'activity',inputs:o,judgmentInputs:{marriage_jupiter_dignity_view:'selected'}}],ruleContext:rc})
+eq(out.layers,L.chart(req).layers);eq(out.diagnostics.events.filter(e=>e.event==='vm'&&e.program==='lagadha').length,1)
+eq(out.nirnayaByProvider[id].results[judgment].target_resolution.disposition,'relieved_by_listed_exception')
+eq(out.nirnayaByProvider[id].activity_assessment.resolution_summary.resolved_under_selected_opinions.includes(raw),true)
+eq(out.ruleIdentitiesByProvider[id][raw].value,true);eq(out.ruleIdentitiesByProvider[id][relief].value,true)
+const q=ctx();put(q,'jupiter',91)
+const plan=N.planActivity(id,{id:'marriage'},{marriage_jupiter_dignity_view:'selected'})
+const z=N.evaluateActivity(plan,{provider:id,results:{...pair(q,o).results,marriage_moon_house_core_exclusion:{status:'determined',raw_match:true}}}).activity_assessment.resolution_summary
+eq(z.resolved_under_selected_opinions,[raw]);eq(z.remaining_listed_restrictions.includes('marriage_moon_house_core_exclusion'),true)
+eq(z.full_activity_suitability,'not_evaluated')
+eq(M.manifest(id).outputs[relief].dependencies.includes('janma_rashi'),true)
+eq(m.fields().includes(raw),false);eq(m.fields().includes(relief),false);eq(m.fields().includes(generic),false)
+}
+
 console.log('PASS '+count+' Moon Parihara and selected benefic assertions '+JSON.stringify(counts))
