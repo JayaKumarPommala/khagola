@@ -708,4 +708,109 @@ eq(M.manifest(id).outputs[relief].dependencies.includes('janma_rashi'),true)
 eq(m.fields().includes(raw),false);eq(m.fields().includes(relief),false);eq(m.fields().includes(generic),false)
 }
 
+
+{
+const AD=require('../runtime/muhurta-modules/martanda-activity-dignity.cjs')
+const thread='upanayana_selected_graha_dignity_support',travel='travel_selected_natal_dignity_support'
+const grahas=['sun','moon','mars','mercury','jupiter','venus','saturn']
+const exalt=[0,1,9,5,3,11,6],own=[[4],[3],[0,7],[2,5],[8,11],[1,6],[9,10]]
+const lords=['mars','venus','mercury','moon','sun','mercury','venus','mars','jupiter','saturn','saturn','jupiter']
+const mat=['OFFNFEE','FONFNNN','FFOEFNN','FENONFN','FFFEOEN','EENFNOF','EEEFNFO']
+const put=(c,b,lon,error='0')=>{if(['sun','moon'].includes(b)){c.longitudes[b]=String(lon);(c.angular_error_deg??={})[b]=error}else c.planet_positions[b]=pos(lon,error)}
+const ctx=(activity='marriage',lagna='1',moon='1')=>{
+ const c=mk(lagna,moon,31,31,{elongation_deg:'150'});c.activity={id:activity}
+ for(const b of [...grahas,'rahu','ketu'].filter(b=>b!=='moon'))put(c,b,'31')
+ return c
+}
+const to=(veda)=>({martandaThreadDignity:{policy:AD.UPANAYANA,role:'veda_lord',veda,source:'synthetic selected source'}})
+cat='activity_dignity_thread'
+for(const [veda,body] of Object.entries({rgveda:'jupiter',yajurveda:'venus',samaveda:'mars',atharvaveda:'mercury'}))for(let cell=0;cell<108;cell++)for(const h of [1,2,4,7,9,12]){
+ const s=Math.floor(cell/9),l=(s-h+13)%12,c=ctx('upanayana',String(30*l+1)),longitude=str(add(F.mul(Q(cell),Q(10,3)),Q(1))),i=grahas.indexOf(body)
+ put(c,body,longitude)
+ const r=run(thread,c,to(veda)),expected=[1,4,5,7,9,10].includes(h)&&(own[i].includes(s)||exalt[i]===s||own[i].includes(cell%12))
+ eq(r.raw_match,expected);eq(r.condition_trace.body,body);eq(r.condition_trace.branches[0].house,h)
+}
+const tc=ctx('upanayana','1');put(tc,'jupiter','1')
+const b=(body)=>({martandaThreadDignity:{policy:AD.UPANAYANA,role:'benefic',body,source:'synthetic selected benefic'}})
+put(tc,'mars','1');eq(run(thread,tc,b('mars')).raw_match,false)
+put(tc,'jupiter','121');eq(run(thread,tc,b('jupiter')).status,'determined')
+eq(run(thread,tc,{}).status,'unavailable')
+fail(()=>run(thread,tc,to('unknown')))
+fail(()=>run(thread,tc,{martandaThreadDignity:{...to('rgveda').martandaThreadDignity,body:'venus'}}))
+eq(run(thread,{...tc,activity:{id:'travel'}},to('rgveda')).status,'unavailable')
+const tb=ctx('upanayana','1');put(tb,'mercury','30','1/3600')
+eq(run(thread,tb,to('atharvaveda')).status,'underdetermined')
+cat='activity_dignity_travel'
+const tr=(body,index)=>({martandaTravelDignity:{policy:AD.TRAVEL,body,source:'explicit selected natal scope',natal:{body,index,frame,convention:'equal_sidereal_12_v1',source:'independent synthetic birth sign'}}})
+for(const body of ['sun','mars','saturn'])for(let natal=0;natal<12;natal++)for(let current=0;current<12;current++){
+ const c=ctx('travel');put(c,body,30*current+1)
+ const i=grahas.indexOf(body),qualified=own[i].includes(natal)||exalt[i]===natal||mat[i][grahas.indexOf(lords[natal])]==='F'
+ const r=run(travel,c,tr(body,natal))
+ eq(r.raw_match,current===0&&qualified)
+ eq(r.condition_trace.natal_qualification.value,qualified)
+ eq(r.condition_trace.current_lagna_occupancy.value,current===0)
+}
+const tc2=ctx('travel');put(tc2,'mars','1')
+eq(run(travel,tc2,tr('mars',0)).raw_match,true);eq(run(travel,tc2,tr('mars',3)).raw_match,false)
+const bad=tr('mars',0);bad.martandaTravelDignity.natal.body='sun'
+eq(run(travel,tc2,bad).status,'unavailable')
+put(tc2,'mars','31');eq(run(travel,tc2,bad).raw_match,false)
+put(tc2,'mars','30','1/3600');eq(run(travel,tc2,tr('mars',0)).status,'underdetermined')
+fail(()=>run(travel,tc2,tr('rahu',0)))
+eq(run(travel,tc2,{}).status,'unavailable')
+cat='activity_jamitra'
+const jo={martandaJamitra:{policy:AD.JAMITRA,source:'explicit selected classical whole-sign reconstruction'}}
+const raw=ref=>'marriage_jamitra_'+ref+'_restriction',relief=ref=>'marriage_jamitra_'+ref+'_specific_relief',judgment=ref=>'marriage_jamitra_'+ref+'_parihara'
+for(const ref of ['lagna','moon'])for(let s=0;s<12;s++)for(const body of grahas.filter(b=>b!==ref))for(let p=0;p<12;p++){
+ const other=(s+1)%12,c=ctx('marriage',String(s*30+1),String(s*30+1))
+ for(const b of grahas.filter(b=>b!==ref))put(c,b,String(other*30+1))
+ put(c,body,30*p+1)
+ const r=run(raw(ref),c,jo)
+ eq(r.status,'determined');eq(r.raw_match,p===(s+6)%12)
+}
+const c=ctx();put(c,'mars','181')
+const evalPair=(ref,c)=>m.evaluate(c,{fields:[raw(ref),relief(ref)],...jo})
+const assessJ=(ref,c)=>N.evaluate(N.select(id,judgment(ref)),evalPair(ref,c)).results[judgment(ref)]
+eq(run(raw('lagna'),c,jo).raw_match,true)
+eq(run(relief('lagna'),c,jo).raw_match,false)
+eq(assessJ('lagna',c).target_resolution.disposition,'not_relieved_by_listed_exception')
+const solar=ctx();put(solar,'mars',181);put(solar,'sun',61)
+let r=run(relief('lagna'),solar,jo)
+eq(r.raw_match,true);eq(r.condition_trace.branches[0].solar_upachaya.value,true)
+eq(assessJ('lagna',solar).target_resolution.disposition,'relieved_by_listed_exception')
+const dignified=ctx();put(dignified,'mars',181);put(dignified,'jupiter','203/3')
+r=run(relief('lagna'),dignified,jo)
+eq(r.raw_match,true);eq(r.condition_trace.branches[0].dignity_full_aspect.value,true)
+eq(r.condition_trace.branches[0].solar_upachaya.value,false)
+const moonAspect=ctx();put(moonAspect,'mars',181);put(moonAspect,'jupiter',121)
+r=run(relief('lagna'),moonAspect,jo)
+eq(r.raw_match,true);eq(r.condition_trace.branches[0].benefic_full_moon_aspect.value,true)
+const split=ctx('marriage','1','31');put(split,'mars',181);put(split,'sun',61)
+eq(run(raw('lagna'),split,jo).raw_match,true);eq(run(raw('moon'),split,jo).raw_match,false)
+eq(run(relief('moon'),split,jo).raw_match,false)
+const missing=ctx();delete missing.planet_positions.mars
+eq(run(raw('lagna'),missing,jo).status,'unavailable')
+put(missing,'venus',181);eq(run(raw('lagna'),missing,jo).raw_match,true)
+const uncertain=ctx();put(uncertain,'mars',180,'1/3600')
+eq(run(raw('lagna'),uncertain,jo).status,'underdetermined')
+eq(run(raw('lagna'),ctx(),{}).status,'unavailable')
+const plan=N.planActivity(id,{id:'marriage'},{marriage_jamitra_view:'selected'})
+eq(plan.named.ids,[judgment('lagna'),judgment('moon')])
+const results={...evalPair('lagna',solar).results,...evalPair('moon',solar).results,marriage_moon_house_core_exclusion:{status:'determined',raw_match:true}}
+const summary=N.evaluateActivity(plan,{provider:id,results}).activity_assessment.resolution_summary
+eq(summary.resolved_under_selected_opinions.includes(raw('lagna')),true)
+eq(summary.remaining_listed_restrictions.includes('marriage_moon_house_core_exclusion'),true)
+eq(summary.full_activity_suitability,'not_evaluated')
+cat='activity_dignity_facade'
+const req={day:'7',frame:'sidereal',longitudes:{lagna:'1',mars:'181',mercury:'31',jupiter:'31',venus:'31',saturn:'31',rahu:'31',ketu:'31'},diagnostics:true}
+const rc={activity:{id:'marriage'},ruleIdentities:true}
+const out=L.muhurta({...req,modules:[{id:'martanda',fields:[raw('lagna'),relief('lagna')],inputs:jo}],ruleContext:rc})
+eq(out.layers,L.chart(req).layers);eq(out.diagnostics.events.filter(x=>x.event==='vm'&&x.program==='lagadha').length,1)
+eq(out.ruleIdentitiesByProvider[id][raw('lagna')].value,true)
+eq(M.manifest(id).outputs[thread].dependencies.includes('martandaThreadDignity'),true)
+eq(M.manifest(id).outputs[travel].dependencies.includes('martandaTravelDignity'),true)
+eq(M.manifest(id).outputs[relief('lagna')].dependencies.includes('martandaJamitra'),true)
+for(const k of [thread,travel,raw('lagna'),relief('lagna'),raw('moon'),relief('moon')])eq(m.fields().includes(k),false)
+}
+
 console.log('PASS '+count+' Moon Parihara and selected benefic assertions '+JSON.stringify(counts))
