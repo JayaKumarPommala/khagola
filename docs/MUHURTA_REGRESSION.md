@@ -223,3 +223,19 @@ Six fields, two judgments, six roles. Six-work 258 executable /
 Cintamani 17 reference fields. No new suite/opcode. Completion false.
 See MUHURTA_MARTANDA_ACTIVITY_DIGNITY.md. Selected printed source
 review, not full collation, native Node, CI or empirical validation.
+
+## Mārtaṇḍa Kartarī and Mahākartarī follow-up
+
+Tested 82058e3a679d4ff2f83dfd8d3d94963c357ed5dd: all 30 registered suites passed,
+273,501 assertions; 150 pinned Git blobs verified, zero failures.
+Moon Parihara 49,106 -> 52,576 (+3,470 = 3,395 pairs/motion +
+46 relief + 14 guards + 15 facade). Activity knowledge 2,173 ->
+2,199 (+26); architecture 713 -> 749 (+36).
+269,969 + 3,470 + 26 + 36 = 273,501. Other 27 suites unchanged.
+Initial activity fixture corrected to distinguish determined severity
+classifications from Boolean predicates; no production change for repair.
+Six fields, two judgments, six roles. Six-work 264 executable /
+305 registered, 31 judgments, 174 roles, 46 plans. Cintamani 17
+reference fields. Completion false; no new suite or opcode.
+See MUHURTA_MARTANDA_KARTARI.md. Selected printed passage review,
+not full collation, native Node, CI or empirical validation.

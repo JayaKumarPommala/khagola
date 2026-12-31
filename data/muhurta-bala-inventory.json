@@ -1194,6 +1194,43 @@
       ],
       "status": "implemented_source_based_reconstruction",
       "qualification": "Selected whole-sign seventh from Lagna or Moon evaluated separately. Classical graha subset excludes reference subject for lunar target; node rules unimplemented. Three positional alternatives: benefic with own/exalted/friend sign or own D9 and full aspect to selected seventh sign; Sun in 3/6/11 from Lagna; benefic in 1/4/5/9/10 from Lagna giving full aspect to Moon. Whole-sign projection and directional natural friend/own-D9 subset explicitly declared, not exact degree-based Jāmitra or complete interpretation of every varga condition. Earlier degree-dependent fourth exception remains unresolved. Missing relevant positions/nature unresolved; definite evidence can decide. Specific relief not universal or a cross-reference override."
+    },
+    {
+      "provider": "muhurta-martanda",
+      "locator": {
+        "witness": "martanda_1897",
+        "verse": "Marriage 28, root and Sanskrit/Marathi commentary",
+        "printed_pages": [
+          60,
+          61
+        ],
+        "pdf_pages": [
+          66,
+          67
+        ],
+        "source_tier": "printed_passage_checked"
+      },
+      "classification": "explicit_paired_restriction_motion_classification_and_alternative_relief",
+      "framework": "martanda_kartari_28_pair_motion_relief",
+      "inputs": [
+        "current Lagna or Moon sign and compatible nine-graha sign sets",
+        "Mārtaṇḍa 2.3 conditional planetary nature",
+        "independent same-snapshot motion attestations for Mahākartarī only",
+        "selected current-Lagna reference for positional exceptions",
+        "classical debilitation signs, no node dignity inferred"
+      ],
+      "existing_or_new_fields": [
+        "marriage_kartari_lagna_restriction",
+        "marriage_mahakartari_lagna_match",
+        "marriage_kartari_lagna_specific_relief",
+        "marriage_kartari_lagna_parihara",
+        "marriage_kartari_moon_restriction",
+        "marriage_mahakartari_moon_match",
+        "marriage_kartari_moon_specific_relief",
+        "marriage_kartari_moon_parihara"
+      ],
+      "status": "implemented_source_based_reconstruction",
+      "qualification": "Printed p.60–61/PDF66–67 directly examined; digital 4.28 root corroborated. Two distinct krura grahas occupy twelfth and second from Lagna or Moon. Selected Mahakartari conjunction direct twelfth AND retrograde second; no motion solver, stationary distinct, source ambiguity concerning alternate motion wording retained for collation. Six listed relief alternatives: Jupiter twelfth; benefic Lagna; Moon second; benefic second; Jupiter/Venus/Mercury all kendra/trikona; both causative grahas debilitated. Commentary glosses tanu as Lagna; counting all positional relief clauses from current Lagna even for lunar target is explicitly selected reconstruction. Multi-pair dignity exception requires every active pair to be relieved (conservative policy); one pair's dignity cannot clear unrelated active pair. Under current classical nature and opposite-sign debilitation table no two classical adverse debilitation signs are separated by two signs, so this last branch cannot be satisfied by two known classical adverse agents in the selected whole-sign model. Node dignity unresolved, not false. No exact-bhava or actual planetary-motion solver, total Bala or empirical forecast."
     }
   ]
 }
