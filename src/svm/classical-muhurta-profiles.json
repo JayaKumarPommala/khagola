@@ -4079,6 +4079,251 @@
           "full_edition_collation": false
         },
         "note": "15-degree sectors of wrapped current Lagna minus Sun, starting from enclosing weekday lord. This is a geometric Hora, not Dipaka's fixed-duration one. Valence and full strength not inferred."
+      },
+      "travel_lagna_natal_nonupachaya_exclusion": {
+        "activity": "travel",
+        "opt_in": true,
+        "semantic": "muhurta-martanda.travel_lagna_natal_nonupachaya_exclusion",
+        "verse": "Travel 7–8",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+        "source_witness_id": "martanda_1897",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Travel 7–8",
+          "printed_pages": [
+            115,
+            116
+          ],
+          "pdf_pages": [
+            121,
+            122
+          ],
+          "reading": "Avoid own natal sign and non-upachaya signs; Aquarius and five prishthodaya signs. Directional lords clockwise from east: Sun Venus Mars Rahu Saturn Moon Mercury Jupiter. Kendra support; Lalatagata exclusions: E Sun 1; SE Venus 11/12; S Mars 10; SW Rahu 8/9; W Saturn 7; NW Moon 5/6; N Mercury 4; NE Jupiter 2/3.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "travel_direction_component",
+        "component": "natal_nonupachaya",
+        "note": "Whole-sign natal Moon reference, adverse unless 3/6/10/11. Explicit natal source."
+      },
+      "travel_lagna_aquarius_exclusion": {
+        "activity": "travel",
+        "opt_in": true,
+        "semantic": "muhurta-martanda.travel_lagna_aquarius_exclusion",
+        "verse": "Travel 7–8",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+        "source_witness_id": "martanda_1897",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Travel 7–8",
+          "printed_pages": [
+            115,
+            116
+          ],
+          "pdf_pages": [
+            121,
+            122
+          ],
+          "reading": "Avoid own natal sign and non-upachaya signs; Aquarius and five prishthodaya signs. Directional lords clockwise from east: Sun Venus Mars Rahu Saturn Moon Mercury Jupiter. Kendra support; Lalatagata exclusions: E Sun 1; SE Venus 11/12; S Mars 10; SW Rahu 8/9; W Saturn 7; NW Moon 5/6; N Mercury 4; NE Jupiter 2/3.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mask",
+        "input": "lagna_sign",
+        "matches": [
+          10
+        ],
+        "note": "Selected Aquarius Lagna raw prohibition, no automatic cancellation."
+      },
+      "travel_lagna_prishthodaya_exclusion": {
+        "activity": "travel",
+        "opt_in": true,
+        "semantic": "muhurta-martanda.travel_lagna_prishthodaya_exclusion",
+        "verse": "Travel 7–8",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+        "source_witness_id": "martanda_1897",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Travel 7–8",
+          "printed_pages": [
+            115,
+            116
+          ],
+          "pdf_pages": [
+            121,
+            122
+          ],
+          "reading": "Avoid own natal sign and non-upachaya signs; Aquarius and five prishthodaya signs. Directional lords clockwise from east: Sun Venus Mars Rahu Saturn Moon Mercury Jupiter. Kendra support; Lalatagata exclusions: E Sun 1; SE Venus 11/12; S Mars 10; SW Rahu 8/9; W Saturn 7; NW Moon 5/6; N Mercury 4; NE Jupiter 2/3.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mask",
+        "input": "lagna_sign",
+        "matches": [
+          0,
+          1,
+          3,
+          8,
+          9
+        ],
+        "note": "Five named prishthodaya signs in commentary."
+      },
+      "travel_direction_lalatagata_exclusion": {
+        "activity": "travel",
+        "opt_in": true,
+        "semantic": "muhurta-martanda.travel_direction_lalatagata_exclusion",
+        "verse": "Travel 7–8",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+        "source_witness_id": "martanda_1897",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Travel 7–8",
+          "printed_pages": [
+            115,
+            116
+          ],
+          "pdf_pages": [
+            121,
+            122
+          ],
+          "reading": "Avoid own natal sign and non-upachaya signs; Aquarius and five prishthodaya signs. Directional lords clockwise from east: Sun Venus Mars Rahu Saturn Moon Mercury Jupiter. Kendra support; Lalatagata exclusions: E Sun 1; SE Venus 11/12; S Mars 10; SW Rahu 8/9; W Saturn 7; NW Moon 5/6; N Mercury 4; NE Jupiter 2/3.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "travel_direction_component",
+        "component": "lalatagata",
+        "directions": [
+          "east",
+          "southeast",
+          "south",
+          "southwest",
+          "west",
+          "northwest",
+          "north",
+          "northeast"
+        ],
+        "bodies": [
+          "sun",
+          "venus",
+          "mars",
+          "rahu",
+          "saturn",
+          "moon",
+          "mercury",
+          "jupiter"
+        ],
+        "prohibited_houses": [
+          [
+            1
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            10
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "note": "7.7–8 explicit direction lord and selected whole-sign positions. Kendra support requires absence of that direction's Lalatagata condition; does not cancel unrelated restrictions."
+      },
+      "travel_direction_lord_kendra_support": {
+        "activity": "travel",
+        "opt_in": true,
+        "semantic": "muhurta-martanda.travel_direction_lord_kendra_support",
+        "verse": "Travel 7–8",
+        "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+        "source_witness_id": "martanda_1897",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "martanda_1897",
+          "verse": "Travel 7–8",
+          "printed_pages": [
+            115,
+            116
+          ],
+          "pdf_pages": [
+            121,
+            122
+          ],
+          "reading": "Avoid own natal sign and non-upachaya signs; Aquarius and five prishthodaya signs. Directional lords clockwise from east: Sun Venus Mars Rahu Saturn Moon Mercury Jupiter. Kendra support; Lalatagata exclusions: E Sun 1; SE Venus 11/12; S Mars 10; SW Rahu 8/9; W Saturn 7; NW Moon 5/6; N Mercury 4; NE Jupiter 2/3.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "travel_direction_component",
+        "component": "direction_kendra",
+        "directions": [
+          "east",
+          "southeast",
+          "south",
+          "southwest",
+          "west",
+          "northwest",
+          "north",
+          "northeast"
+        ],
+        "bodies": [
+          "sun",
+          "venus",
+          "mars",
+          "rahu",
+          "saturn",
+          "moon",
+          "mercury",
+          "jupiter"
+        ],
+        "prohibited_houses": [
+          [
+            1
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            10
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "note": "7.7–8 explicit direction lord and selected whole-sign positions. Kendra support requires absence of that direction's Lalatagata condition; does not cancel unrelated restrictions."
       }
     }
   },
@@ -7072,6 +7317,181 @@
           "full_edition_collation": false
         },
         "note": "Raw Jupiter-in-Leo criterion, no regional or age/motion/combustion exception inferred."
+      },
+      "travel_nakshatra_core_match": {
+        "activity": "travel",
+        "opt_in": true,
+        "semantic": "muhurta-dipaka.travel_nakshatra_core_match",
+        "verse": "Continuous verse 32",
+        "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+        "source_witness_id": "dipaka_1937",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "dipaka_1937",
+          "verse": "Continuous verse 32",
+          "printed_pages": [
+            33,
+            34
+          ],
+          "pdf_pages": [
+            33,
+            34
+          ],
+          "reading": "Travel nine named stars; avoid third/fifth/seventh Tara. East: Jyeshtha/Mula and Saturn/Monday; South: six from Shravana and Thursday; West: Pushya/Rohini and Friday/Sunday; North: Uttaraphalguni/Hasta and Wednesday/Tuesday. Rikta and Vishti separately named.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mask",
+        "input": "nakshatra",
+        "matches": [
+          0,
+          4,
+          6,
+          7,
+          12,
+          16,
+          21,
+          22,
+          26
+        ],
+        "note": "Nine named stars; Tara and direction restrictions remain separate."
+      },
+      "travel_direction_weekday_exclusion": {
+        "activity": "travel",
+        "opt_in": true,
+        "semantic": "muhurta-dipaka.travel_direction_weekday_exclusion",
+        "verse": "Continuous verse 32",
+        "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+        "source_witness_id": "dipaka_1937",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "dipaka_1937",
+          "verse": "Continuous verse 32",
+          "printed_pages": [
+            33,
+            34
+          ],
+          "pdf_pages": [
+            33,
+            34
+          ],
+          "reading": "Travel nine named stars; avoid third/fifth/seventh Tara. East: Jyeshtha/Mula and Saturn/Monday; South: six from Shravana and Thursday; West: Pushya/Rohini and Friday/Sunday; North: Uttaraphalguni/Hasta and Wednesday/Tuesday. Rikta and Vishti separately named.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "travel_direction_component",
+        "component": "direction_weekday",
+        "directions": [
+          "east",
+          "south",
+          "west",
+          "north"
+        ],
+        "table": [
+          [
+            6,
+            1
+          ],
+          [
+            4
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "note": "Selected cardinal-direction table, separate weekday and star conditions. Weekday uses existing Dīpaka shifted boundary; explicitly selected source convention."
+      },
+      "travel_direction_star_exclusion": {
+        "activity": "travel",
+        "opt_in": true,
+        "semantic": "muhurta-dipaka.travel_direction_star_exclusion",
+        "verse": "Continuous verse 32",
+        "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+        "source_witness_id": "dipaka_1937",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "dipaka_1937",
+          "verse": "Continuous verse 32",
+          "printed_pages": [
+            33,
+            34
+          ],
+          "pdf_pages": [
+            33,
+            34
+          ],
+          "reading": "Travel nine named stars; avoid third/fifth/seventh Tara. East: Jyeshtha/Mula and Saturn/Monday; South: six from Shravana and Thursday; West: Pushya/Rohini and Friday/Sunday; North: Uttaraphalguni/Hasta and Wednesday/Tuesday. Rikta and Vishti separately named.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "travel_direction_component",
+        "component": "direction_star",
+        "directions": [
+          "east",
+          "south",
+          "west",
+          "north"
+        ],
+        "table": [
+          [
+            17,
+            18
+          ],
+          [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "note": "Selected cardinal-direction table, separate weekday and star conditions. Weekday uses existing Dīpaka shifted boundary; explicitly selected source convention."
+      },
+      "travel_rikta_exclusion": {
+        "activity": "travel",
+        "opt_in": true,
+        "semantic": "muhurta-dipaka.travel_rikta_exclusion",
+        "verse": "Continuous verse 32",
+        "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+        "source_witness_id": "dipaka_1937",
+        "source_tier": "source_based_reconstruction",
+        "printed_evidence": {
+          "witness": "dipaka_1937",
+          "verse": "Continuous verse 32",
+          "printed_pages": [
+            33,
+            34
+          ],
+          "pdf_pages": [
+            33,
+            34
+          ],
+          "reading": "Travel nine named stars; avoid third/fifth/seventh Tara. East: Jyeshtha/Mula and Saturn/Monday; South: six from Shravana and Thursday; West: Pushya/Rohini and Friday/Sunday; North: Uttaraphalguni/Hasta and Wednesday/Tuesday. Rikta and Vishti separately named.",
+          "review_status": "selected_printed_passage_checked",
+          "full_edition_collation": false
+        },
+        "kind": "mask",
+        "input": "tithi15",
+        "matches": [
+          3,
+          8,
+          13
+        ],
+        "note": "Quoted 4/9/14 Rikta travel exclusion in gloss; no complete weekday-tithi interpretation."
       }
     }
   },

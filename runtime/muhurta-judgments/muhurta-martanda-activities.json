@@ -244,11 +244,16 @@
           "travel_tithi_core_exclusion",
           "travel_bright_pratipada_exclusion",
           "martanda_pancaka_context_restriction",
-          "dark_terminal_tithi_exclusion"
+          "dark_terminal_tithi_exclusion",
+          "travel_lagna_natal_nonupachaya_exclusion",
+          "travel_lagna_aquarius_exclusion",
+          "travel_lagna_prishthodaya_exclusion",
+          "travel_direction_lalatagata_exclusion"
         ],
         "support": [
           "travel_nakshatra_match",
-          "travel_selected_natal_dignity_support"
+          "travel_selected_natal_dignity_support",
+          "travel_direction_lord_kendra_support"
         ],
         "waiver_candidate": [
           "travel_any_direction_exception_star",
@@ -263,7 +268,8 @@
         "full_activity_source_coverage",
         "travel_10_other_planets_and_independent_restrictions",
         "martanda_29_lagna_strength_twilight_and_activity_scope",
-        "dark_terminal_civil_day_ownership"
+        "dark_terminal_civil_day_ownership",
+        "travel_7_7_remaining_natal_strength_and_affliction_clauses"
       ],
       "optional_judgments": [
         "martanda_pancaka_qualification"

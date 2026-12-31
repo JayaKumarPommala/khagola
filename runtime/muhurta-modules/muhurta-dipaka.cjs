@@ -2991,10 +2991,185 @@ const profile=C.freeze({
         "full_edition_collation": false
       },
       "note": "Raw Jupiter-in-Leo criterion, no regional or age/motion/combustion exception inferred."
+    },
+    "travel_nakshatra_core_match": {
+      "activity": "travel",
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.travel_nakshatra_core_match",
+      "verse": "Continuous verse 32",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 32",
+        "printed_pages": [
+          33,
+          34
+        ],
+        "pdf_pages": [
+          33,
+          34
+        ],
+        "reading": "Travel nine named stars; avoid third/fifth/seventh Tara. East: Jyeshtha/Mula and Saturn/Monday; South: six from Shravana and Thursday; West: Pushya/Rohini and Friday/Sunday; North: Uttaraphalguni/Hasta and Wednesday/Tuesday. Rikta and Vishti separately named.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "nakshatra",
+      "matches": [
+        0,
+        4,
+        6,
+        7,
+        12,
+        16,
+        21,
+        22,
+        26
+      ],
+      "note": "Nine named stars; Tara and direction restrictions remain separate."
+    },
+    "travel_direction_weekday_exclusion": {
+      "activity": "travel",
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.travel_direction_weekday_exclusion",
+      "verse": "Continuous verse 32",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 32",
+        "printed_pages": [
+          33,
+          34
+        ],
+        "pdf_pages": [
+          33,
+          34
+        ],
+        "reading": "Travel nine named stars; avoid third/fifth/seventh Tara. East: Jyeshtha/Mula and Saturn/Monday; South: six from Shravana and Thursday; West: Pushya/Rohini and Friday/Sunday; North: Uttaraphalguni/Hasta and Wednesday/Tuesday. Rikta and Vishti separately named.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "travel_direction_component",
+      "component": "direction_weekday",
+      "directions": [
+        "east",
+        "south",
+        "west",
+        "north"
+      ],
+      "table": [
+        [
+          6,
+          1
+        ],
+        [
+          4
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "note": "Selected cardinal-direction table, separate weekday and star conditions. Weekday uses existing Dīpaka shifted boundary; explicitly selected source convention."
+    },
+    "travel_direction_star_exclusion": {
+      "activity": "travel",
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.travel_direction_star_exclusion",
+      "verse": "Continuous verse 32",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 32",
+        "printed_pages": [
+          33,
+          34
+        ],
+        "pdf_pages": [
+          33,
+          34
+        ],
+        "reading": "Travel nine named stars; avoid third/fifth/seventh Tara. East: Jyeshtha/Mula and Saturn/Monday; South: six from Shravana and Thursday; West: Pushya/Rohini and Friday/Sunday; North: Uttaraphalguni/Hasta and Wednesday/Tuesday. Rikta and Vishti separately named.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "travel_direction_component",
+      "component": "direction_star",
+      "directions": [
+        "east",
+        "south",
+        "west",
+        "north"
+      ],
+      "table": [
+        [
+          17,
+          18
+        ],
+        [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "note": "Selected cardinal-direction table, separate weekday and star conditions. Weekday uses existing Dīpaka shifted boundary; explicitly selected source convention."
+    },
+    "travel_rikta_exclusion": {
+      "activity": "travel",
+      "opt_in": true,
+      "semantic": "muhurta-dipaka.travel_rikta_exclusion",
+      "verse": "Continuous verse 32",
+      "source": "https://sa.wikisource.org/wiki/मुहूर्तदीपकः",
+      "source_witness_id": "dipaka_1937",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "dipaka_1937",
+        "verse": "Continuous verse 32",
+        "printed_pages": [
+          33,
+          34
+        ],
+        "pdf_pages": [
+          33,
+          34
+        ],
+        "reading": "Travel nine named stars; avoid third/fifth/seventh Tara. East: Jyeshtha/Mula and Saturn/Monday; South: six from Shravana and Thursday; West: Pushya/Rohini and Friday/Sunday; North: Uttaraphalguni/Hasta and Wednesday/Tuesday. Rikta and Vishti separately named.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "tithi15",
+      "matches": [
+        3,
+        8,
+        13
+      ],
+      "note": "Quoted 4/9/14 Rikta travel exclusion in gloss; no complete weekday-tithi interpretation."
     }
   }
 })
-const manifest=C.manifest("muhurta-dipaka","dipaka","mahadeva-mohanabodhini",profile,["dipakaVara","natalNakshatra","janmaRashi","ghataVaraPolicy","vedha28","abhijitPolicy","horaPolicy","dipakaPancaka","dipakaGandanta","housePolicy","lunarMonth","yogaTransit"],"active")
+const manifest=C.manifest("muhurta-dipaka","dipaka","mahadeva-mohanabodhini",profile,["dipakaVara","natalNakshatra","janmaRashi","ghataVaraPolicy","vedha28","abhijitPolicy","horaPolicy","dipakaPancaka","dipakaGandanta","housePolicy","lunarMonth","yogaTransit","dipakaTravelDirection"],"active")
 const baseAdapter=require('./dipaka.cjs')
-const adapter={...baseAdapter,evaluate(args){if(args.d.kind==='dipaka_geometry_component'){args.out.results[args.key]={...require('./consolidated-dipaka.cjs').evaluate(args.c,args.o,args.d),...args.meta};return true}return baseAdapter.evaluate(args)}}
+const adapter={...baseAdapter,evaluate(args){if(args.d.kind==='travel_direction_component'){args.out.results[args.key]={...require('./travel-direction.cjs').evaluate(args.c,args.o,args.d),...args.meta};return true}if(args.d.kind==='dipaka_geometry_component'){args.out.results[args.key]={...require('./consolidated-dipaka.cjs').evaluate(args.c,args.o,args.d),...args.meta};return true}return baseAdapter.evaluate(args)}}
 module.exports={profile,manifest,adapter}

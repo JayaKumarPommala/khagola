@@ -53,8 +53,16 @@
     "travel": {
       "scope": "Selected activity-specific Dīpaka conditions only; other general rules and exceptions are not inferred.",
       "roles": {
-        "restriction": [],
-        "support": [],
+        "restriction": [
+          "travel_direction_weekday_exclusion",
+          "travel_direction_star_exclusion",
+          "travel_rikta_exclusion",
+          "tara_raw_exclusion",
+          "vishti_karana_raw"
+        ],
+        "support": [
+          "travel_nakshatra_core_match"
+        ],
         "waiver_candidate": [],
         "classification": [
           "travel_yoga_remainder"
@@ -64,7 +72,8 @@
         "pancaka_activity"
       ],
       "unresolved_source_conditions": [
-        "full_activity_source_coverage"
+        "full_activity_source_coverage",
+        "dipaka_32_remaining_weekday_tithi_reading"
       ]
     },
     "bridal_entry": {

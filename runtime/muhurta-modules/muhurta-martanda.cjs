@@ -4081,10 +4081,255 @@ const profile=C.freeze({
         "full_edition_collation": false
       },
       "note": "15-degree sectors of wrapped current Lagna minus Sun, starting from enclosing weekday lord. This is a geometric Hora, not Dipaka's fixed-duration one. Valence and full strength not inferred."
+    },
+    "travel_lagna_natal_nonupachaya_exclusion": {
+      "activity": "travel",
+      "opt_in": true,
+      "semantic": "muhurta-martanda.travel_lagna_natal_nonupachaya_exclusion",
+      "verse": "Travel 7–8",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Travel 7–8",
+        "printed_pages": [
+          115,
+          116
+        ],
+        "pdf_pages": [
+          121,
+          122
+        ],
+        "reading": "Avoid own natal sign and non-upachaya signs; Aquarius and five prishthodaya signs. Directional lords clockwise from east: Sun Venus Mars Rahu Saturn Moon Mercury Jupiter. Kendra support; Lalatagata exclusions: E Sun 1; SE Venus 11/12; S Mars 10; SW Rahu 8/9; W Saturn 7; NW Moon 5/6; N Mercury 4; NE Jupiter 2/3.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "travel_direction_component",
+      "component": "natal_nonupachaya",
+      "note": "Whole-sign natal Moon reference, adverse unless 3/6/10/11. Explicit natal source."
+    },
+    "travel_lagna_aquarius_exclusion": {
+      "activity": "travel",
+      "opt_in": true,
+      "semantic": "muhurta-martanda.travel_lagna_aquarius_exclusion",
+      "verse": "Travel 7–8",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Travel 7–8",
+        "printed_pages": [
+          115,
+          116
+        ],
+        "pdf_pages": [
+          121,
+          122
+        ],
+        "reading": "Avoid own natal sign and non-upachaya signs; Aquarius and five prishthodaya signs. Directional lords clockwise from east: Sun Venus Mars Rahu Saturn Moon Mercury Jupiter. Kendra support; Lalatagata exclusions: E Sun 1; SE Venus 11/12; S Mars 10; SW Rahu 8/9; W Saturn 7; NW Moon 5/6; N Mercury 4; NE Jupiter 2/3.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "lagna_sign",
+      "matches": [
+        10
+      ],
+      "note": "Selected Aquarius Lagna raw prohibition, no automatic cancellation."
+    },
+    "travel_lagna_prishthodaya_exclusion": {
+      "activity": "travel",
+      "opt_in": true,
+      "semantic": "muhurta-martanda.travel_lagna_prishthodaya_exclusion",
+      "verse": "Travel 7–8",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Travel 7–8",
+        "printed_pages": [
+          115,
+          116
+        ],
+        "pdf_pages": [
+          121,
+          122
+        ],
+        "reading": "Avoid own natal sign and non-upachaya signs; Aquarius and five prishthodaya signs. Directional lords clockwise from east: Sun Venus Mars Rahu Saturn Moon Mercury Jupiter. Kendra support; Lalatagata exclusions: E Sun 1; SE Venus 11/12; S Mars 10; SW Rahu 8/9; W Saturn 7; NW Moon 5/6; N Mercury 4; NE Jupiter 2/3.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "mask",
+      "input": "lagna_sign",
+      "matches": [
+        0,
+        1,
+        3,
+        8,
+        9
+      ],
+      "note": "Five named prishthodaya signs in commentary."
+    },
+    "travel_direction_lalatagata_exclusion": {
+      "activity": "travel",
+      "opt_in": true,
+      "semantic": "muhurta-martanda.travel_direction_lalatagata_exclusion",
+      "verse": "Travel 7–8",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Travel 7–8",
+        "printed_pages": [
+          115,
+          116
+        ],
+        "pdf_pages": [
+          121,
+          122
+        ],
+        "reading": "Avoid own natal sign and non-upachaya signs; Aquarius and five prishthodaya signs. Directional lords clockwise from east: Sun Venus Mars Rahu Saturn Moon Mercury Jupiter. Kendra support; Lalatagata exclusions: E Sun 1; SE Venus 11/12; S Mars 10; SW Rahu 8/9; W Saturn 7; NW Moon 5/6; N Mercury 4; NE Jupiter 2/3.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "travel_direction_component",
+      "component": "lalatagata",
+      "directions": [
+        "east",
+        "southeast",
+        "south",
+        "southwest",
+        "west",
+        "northwest",
+        "north",
+        "northeast"
+      ],
+      "bodies": [
+        "sun",
+        "venus",
+        "mars",
+        "rahu",
+        "saturn",
+        "moon",
+        "mercury",
+        "jupiter"
+      ],
+      "prohibited_houses": [
+        [
+          1
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "note": "7.7–8 explicit direction lord and selected whole-sign positions. Kendra support requires absence of that direction's Lalatagata condition; does not cancel unrelated restrictions."
+    },
+    "travel_direction_lord_kendra_support": {
+      "activity": "travel",
+      "opt_in": true,
+      "semantic": "muhurta-martanda.travel_direction_lord_kendra_support",
+      "verse": "Travel 7–8",
+      "source": "https://vedicpupil.in/library/books/muhurta-martanda/chapter-7",
+      "source_witness_id": "martanda_1897",
+      "source_tier": "source_based_reconstruction",
+      "printed_evidence": {
+        "witness": "martanda_1897",
+        "verse": "Travel 7–8",
+        "printed_pages": [
+          115,
+          116
+        ],
+        "pdf_pages": [
+          121,
+          122
+        ],
+        "reading": "Avoid own natal sign and non-upachaya signs; Aquarius and five prishthodaya signs. Directional lords clockwise from east: Sun Venus Mars Rahu Saturn Moon Mercury Jupiter. Kendra support; Lalatagata exclusions: E Sun 1; SE Venus 11/12; S Mars 10; SW Rahu 8/9; W Saturn 7; NW Moon 5/6; N Mercury 4; NE Jupiter 2/3.",
+        "review_status": "selected_printed_passage_checked",
+        "full_edition_collation": false
+      },
+      "kind": "travel_direction_component",
+      "component": "direction_kendra",
+      "directions": [
+        "east",
+        "southeast",
+        "south",
+        "southwest",
+        "west",
+        "northwest",
+        "north",
+        "northeast"
+      ],
+      "bodies": [
+        "sun",
+        "venus",
+        "mars",
+        "rahu",
+        "saturn",
+        "moon",
+        "mercury",
+        "jupiter"
+      ],
+      "prohibited_houses": [
+        [
+          1
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "note": "7.7–8 explicit direction lord and selected whole-sign positions. Kendra support requires absence of that direction's Lalatagata condition; does not cancel unrelated restrictions."
     }
   }
 })
-const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari","martandaPancaka","sunrise","martandaNatalMarriage","martandaMarriage32","martandaGeometricHora"],"active")
+const manifest=C.manifest("muhurta-martanda","martanda","narayana-selected-digital",profile,["martandaNakshatraInterval","martandaLunation","martandaHouse","natalNakshatra","martandaDayNight","yogaTransit","housePolicy","janmaRashi","martandaIngress","martandaVedha","lunarMonth","martandaBhava","martandaMarsCombustion","martandaMoonRelief","martandaBeneficNature","martandaAssociatedMoonRelief","martandaMahapata","martandaLuminaryStrength","martandaVishaRelief","martandaShadvarga","martandaDignity","martandaJupiterMarriage","martandaThreadDignity","martandaTravelDignity","martandaJamitra","martandaKartari","martandaPancaka","sunrise","martandaNatalMarriage","martandaMarriage32","martandaGeometricHora","martandaTravelDirection","janmaRashi","housePolicy"],"active")
 const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','jupiter'].map(body=>['house_'+body,(c,o)=>require('../muhurta-operators.cjs').relativeHouse(c,o,body)])),martanda_ingress_sign:(c,o)=>require('./martanda-events.cjs').ingressSign(c,o)},evaluate:({c,o,key,d,meta,out,diag})=>{
    if(['graha_own_or_exalted_sign','marriage_jupiter_natal_adverse','marriage_jupiter_natal_dignity_relief'].includes(d.component)){out.results[key]={...require('./martanda-dignity.cjs').evaluate(c,o,d),...meta};return true}
    if(['thread_dignity_support','travel_natal_dignity_support','jamitra_core_target','jamitra_core_relief'].includes(d.component)){out.results[key]={...require('./martanda-activity-dignity.cjs').evaluate(c,o,d),...meta};return true}
@@ -4092,6 +4337,7 @@ const adapter={inputs:{...Object.fromEntries(['moon','mercury','venus','mars','j
    if(['pancaka_category','pancaka_context','pancaka_lagna_relief'].includes(d.component)){out.results[key]={...require('./martanda-pancaka.cjs').evaluate(c,o,d,profile.fields["day_night_muhurta"]),...meta};return true}
    if(['natal_eighth','natal_eighth_relief','praised_navamsa','final_navamsa','movable_navamsa'].includes(d.component)){out.results[key]={...require('./consolidated-martanda.cjs').evaluate(c,o,d),...meta};return true}
    if(['marriage32_shuddhi','marriage32_hora'].includes(d.component)){out.results[key]={...require('./martanda-marriage32.cjs').evaluate(c,o,d),...meta};return true}
+   if(d.kind==='travel_direction_component'){out.results[key]={...require('./travel-direction.cjs').evaluate(c,o,d),...meta};return true}
    if(d.component==='marriage_lagna_shadvarga'){out.results[key]={...require('./martanda-shadvarga.cjs').evaluate(c,o,diag),...meta};return true}
    if(['marriage_visha_interval','marriage_visha_relief'].includes(d.component)){out.results[key]={...require('./martanda-visha-relief.cjs').evaluate(c,o,d,profile.fields.nakshatra_visha_interval,d.component==='marriage_visha_relief'),...meta};return true}
    if(d.kind==='martanda_bhava_component'){out.results[key]={...require('./martanda-bala.cjs').evaluate(c,o,d),...meta};return true}
