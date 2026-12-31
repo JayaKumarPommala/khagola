@@ -45,7 +45,8 @@ function evaluate(c,o,d,dayNightProfile){
  const source={policy:a.source,lagna:L.source,phase:c.source_provenance??null}
  if(d.component==='pancaka_category')return {status:cats.length===1?'determined':'underdetermined',value:cats.length===1?cats[0]:null,possible:cats,possible_remainders:[...new Set(branches.map(x=>x.remainder))].sort((a,b)=>a-b),branches,identity_input:cats.length===1?input:null,source_event:source,qualification:'Source category only, not effective restriction or prediction.'}
  const relevant=cats.filter(x=>x!=='none').map(x=>CONTEXT[x])
- const w=relevant.length?E.weekday(c,o):null,act=E.activity(o.activity??c.activity)?.id??null
+ const sunrise=o.sunrise??c.sunrise
+ const w=relevant.length&&sunrise&&(sunrise.axis??c.day_axis??'model_day')===(c.day_axis??'model_day')?E.weekday(c,o):null,act=E.activity(o.activity??c.activity)?.id??null
  // Reuse physical day/night intervals, requiring explicit zero errors.
  const x=o.martandaDayNight
  let part=null

@@ -917,4 +917,99 @@ eq(M.manifest(id).outputs[maha('lagna')].dependencies.includes('martandaKartari'
 for(const ref of ['lagna','moon'])for(const k of [raw(ref),maha(ref),relief(ref)])eq(m.fields().includes(k),false)
 }
 
+
+{
+const P=require('../runtime/muhurta-modules/martanda-pancaka.cjs'),I=require('../runtime/martanda-intervals.cjs')
+const category='martanda_pancaka_category',raw='martanda_pancaka_context_restriction',relief='martanda_pancaka_lagna_relief',judgment='martanda_pancaka_qualification'
+const labels=['none','mrtyu','agni','none','raja','none','chora','none','roga']
+const ctx=(t,s,activity='marriage',day='1')=>({...mk(30*s+1,1,61,91,{elongation_deg:String(12*t+1)}),day,activity:{id:activity}})
+const evidence=(day,value,body)=>({frame,axis:'model_day',day,status:'determined',value,source:'synthetic independent evidence',...(body?{body}:{})})
+const opts=(c,w=0,part='day',twilight=false,strength='weak')=>{
+ const day=c.day,start=part==='night'?'1/4':'3/4',sunset=part==='night'?'3/4':'5/4',end=part==='night'?'5/4':'7/4'
+ return {sunrise:{axis:'model_day',start,end,weekday:w,source:'synthetic sunrise'},
+ martandaDayNight:{policy:I.DAY_NIGHT_POLICY,axis:'model_day',start,sunset,end,start_error_days:'0',sunset_error_days:'0',end_error_days:'0',eventsComplete:true,source:'synthetic exact cycle'},
+ martandaPancaka:{policy:P.POLICY,source:'synthetic selected Pancaka interpretation',twilight:evidence(day,twilight?'twilight':'not_twilight'),lagna_strength:evidence(day,strength,'lagna')}}
+}
+const pair=(c,o)=>m.evaluate(c,{fields:[category,raw,relief],...o})
+const judge=(c,o)=>N.evaluate(N.select(id,judgment),pair(c,o)).results[judgment]
+cat='martanda_pancaka_arithmetic'
+for(let t=0;t<30;t++)for(let s=0;s<12;s++){
+ const c=ctx(t,s),v=run(category,c,opts(c)),r=(t+s+1)%9
+ eq(v.status,'determined');eq(v.value,labels[r]);eq(v.possible_remainders,[r])
+ eq(v.branches,[{completed_tithis:t,lagna_ordinal:s+1,remainder:r,category:labels[r]}])
+}
+eq(run(category,ctx(14,7),opts(ctx(14,7))).value,'raja')
+eq(run(category,ctx(0,0),opts(ctx(0,0))).value,'mrtyu')
+eq(run(category,ctx(15,0),opts(ctx(15,0))).value,'none')
+fail(()=>P.category(30,0));fail(()=>P.category(0,12))
+cat='martanda_pancaka_context'
+const contexts={roga:{w:[0],a:['upanayana'],part:'night'},agni:{w:[2],a:['house_building','pillar_raising','house_entry'],part:'day'},raja:{w:[6,1],a:['service'],part:'day'},chora:{w:[4,2],a:['travel']},mrtyu:{w:[5,3],a:['marriage'],twilight:true}}
+const acts=['marriage','upanayana','house_building','pillar_raising','house_entry','service','travel','naming']
+for(let r=0;r<9;r++)for(let w=0;w<7;w++)for(const a of acts)for(const part of ['day','night'])for(const tw of [false,true]){
+ const c=ctx((r+8)%9,0,a),o=opts(c,w,part,tw),k=labels[r],d=contexts[k]
+ const expected=!!d&&(d.w.includes(w)||d.a.includes(a)||d.part===part||d.twilight===true&&tw)
+ const v=run(raw,c,o),v2=run(relief,c,o)
+ eq(v.status,'determined');eq(v.raw_match,expected);eq(v2.raw_match,false)
+ const j=judge(c,o)
+ eq(j.target_resolution.disposition,expected?'not_relieved_by_listed_exception':'target_absent')
+ eq(j.traditional_phala.map(x=>x.value),expected?[k]:[])
+}
+cat='martanda_pancaka_uncertainty'
+const c=ctx(0,0,'marriage'),weak=opts(c,0,'day',false,'weak'),strong=opts(c,0,'day',false,'not_weak')
+eq(run(raw,c,weak).raw_match,true);eq(run(relief,c,strong).raw_match,true)
+eq(judge(c,strong).target_resolution.disposition,'relieved_by_listed_exception')
+const noStrength=opts(c);delete noStrength.martandaPancaka.lagna_strength
+eq(run(raw,c,noStrength).raw_match,true);eq(run(relief,c,noStrength).status,'unavailable')
+eq(judge(c,noStrength).traditional_phala,[])
+for(const patch of [{body:'jupiter'},{day:'2'},{frame:'lahiri_sidereal'},{axis:'julian_date_ut'},{source:''},{status:'underdetermined'}]){
+ const o=opts(c);Object.assign(o.martandaPancaka.lagna_strength,patch)
+ eq(run(relief,c,o).status,'unavailable')
+}
+const absent=ctx(2,0),minimal={martandaPancaka:{policy:P.POLICY,source:'synthetic'}}
+eq(run(raw,absent,minimal).raw_match,false);eq(run(relief,absent,minimal).raw_match,false)
+eq(run(raw,c,minimal).raw_match,true)
+const fire=ctx(1,0,'naming'),fo=opts(fire,0,'night',false)
+eq(run(raw,fire,fo).raw_match,false)
+delete fo.martandaDayNight
+eq(run(raw,fire,fo).status,'unavailable')
+fo.sunrise.weekday=2;eq(run(raw,fire,fo).raw_match,true)
+const dusk=ctx(0,0,'naming'),do_=opts(dusk,0,'day',false)
+eq(run(raw,dusk,do_).raw_match,false);delete do_.martandaPancaka.twilight
+eq(run(raw,dusk,do_).status,'unavailable')
+do_.sunrise.weekday=5;eq(run(raw,dusk,do_).raw_match,true)
+const t=ctx(0,0);t.phase={elongation_deg:'12',elongation_error_deg:'1/3600'}
+const o=opts(t,0,'night',false)
+eq(run(category,t,o).possible,['agni','mrtyu']);eq(run(category,t,o).status,'underdetermined')
+eq(run(raw,t,o).status,'underdetermined')
+o.sunrise.weekday=2;eq(run(raw,t,o).raw_match,true)
+eq(judge(t,o).status,'underdetermined') // category-specific Phala cannot be chosen
+o.martandaPancaka.lagna_strength.value='not_weak';eq(judge(t,o).target_resolution.disposition,'relieved_by_listed_exception')
+const l=ctx(0,0);l.planet_positions.lagna=pos('30','1/3600')
+eq(run(category,l,opts(l)).possible,['agni','mrtyu'])
+const cycle=ctx(29,0);cycle.phase={elongation_deg:'0',elongation_error_deg:'1/3600'}
+eq(run(category,cycle,opts(cycle)).possible,['agni','mrtyu'])
+eq(run(category,c,{}).status,'unavailable')
+eq(run(category,{...c,frame:'tropical'},weak).status,'unavailable')
+cat='martanda_pancaka_facade'
+for(const act of ['marriage','upanayana','travel','house_building','vedic_study']){
+ const plan=N.planActivity(id,{id:act},{martanda_pancaka_view:'selected'})
+ eq(plan.named.ids,[judgment]);eq(plan.plan.roles.classification.includes(category),true)
+ eq(plan.plan.roles.restriction.includes(raw),true);eq(plan.plan.roles.waiver_candidate.includes(relief),true)
+}
+const plan=N.planActivity(id,{id:'marriage'},{martanda_pancaka_view:'selected'})
+const summary=N.evaluateActivity(plan,{provider:id,results:{...pair(c,strong).results,marriage_moon_house_core_exclusion:{status:'determined',raw_match:true}}}).activity_assessment.resolution_summary
+eq(summary.resolved_under_selected_opinions,[raw]);eq(summary.remaining_listed_restrictions.includes('marriage_moon_house_core_exclusion'),true)
+eq(summary.full_activity_suitability,'not_evaluated')
+const day='7',plain=L.chart({day}),mt=plain.layers.phase?.tithi_30??null
+const req={day,frame:'sidereal',longitudes:{lagna:'1'},diagnostics:true},rc={activity:{id:'marriage'},ruleIdentities:true}
+const facadeOpts={martandaPancaka:{policy:P.POLICY,source:'synthetic facade'}}
+const out=L.muhurta({...req,modules:[{id:'martanda',fields:[category],inputs:facadeOpts}],ruleContext:rc})
+eq(out.layers,L.chart(req).layers);eq(out.diagnostics.events.filter(x=>x.event==='vm'&&x.program==='lagadha').length,1)
+const rr=out.rulesByProvider[id].results[category]
+eq(rr.status,'determined');eq(out.ruleIdentitiesByProvider[id][category].value,rr.value)
+eq(M.manifest(id).outputs[category].type,'categorical_classification')
+eq(M.manifest(id).outputs[relief].dependencies.includes('martandaPancaka'),true)
+for(const k of [category,raw,relief])eq(m.fields().includes(k),false)
+}
+
 console.log('PASS '+count+' Moon Parihara and selected benefic assertions '+JSON.stringify(counts))
